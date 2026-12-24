@@ -8,7 +8,8 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 
 ## Collatz
 
-Each Zenodo record links to the paper. The signed GitHub release also includes
+For each paper, the all-versions DOI opens the latest Zenodo record.
+The version link opens the exact preprint listed below. The signed GitHub release also includes
 the illustrated synopsis, the research story and the files needed to
 [verify the release](#verify-a-release).
 
@@ -20,7 +21,7 @@ the illustrated synopsis, the research story and the files needed to
 | Counting backwards in Collatz trees | [Illustrated synopsis · 7 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-synopsis-v1.1.1.pdf) | [Source](collatz/conjecture-c/synopsis/synopsis.tex) |
 | From binary digits to Conjecture C | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-origins-v1.1.1.pdf) | [Source](collatz/conjecture-c/origins/origins.tex) |
 
-[Zenodo DOI 10.5281/zenodo.25610570](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · [Lean statements](collatz/formal/Collatz/TreeStatement.lean)
+[Zenodo · all versions · 10.5281/zenodo.25601108](https://doi.org/10.5281/zenodo.25601108) · [v1.1.1](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · [Lean statements](collatz/formal/Collatz/TreeStatement.lean)
 
 How fast can a pruned inverse tree grow? Even when the integer root varies
 with depth, the smallest and largest trees have the same exponential growth

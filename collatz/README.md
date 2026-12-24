@@ -25,7 +25,7 @@ The counting convention follows Applegate and Lagarias,
 [*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=7),
 §2, equations (5)–(7) and Conjecture C on page 7.
 
-[Preprint · v1.1.1](https://doi.org/10.5281/zenodo.25610570) · [Proof overview](conjecture-c/) · [Lean statements](formal/Collatz/TreeStatement.lean) · [Verification guide](conjecture-c/verification/)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25601108) · [v1.1.1](https://doi.org/10.5281/zenodo.25610570) · [Proof overview](conjecture-c/) · [Lean statements](formal/Collatz/TreeStatement.lean) · [Verification guide](conjecture-c/verification/)
 
 ## Exact-depth asymptotics and parity statistics
 

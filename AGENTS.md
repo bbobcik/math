@@ -5,6 +5,9 @@ If [AGENTS.local.md](AGENTS.local.md) exists, read it for checkout-specific guid
 
 - Preserve the exact claim and attribution when editing.
   Flag mathematical changes separately.
+- Use the verified Zenodo Concept DOI (all versions) for a work in catalogues and new bibliographies.
+  Link the cited version label to its Version DOI for precise results and reproducibility.
+  Keep historical release references pinned. Verify the pair in Zenodo or DataCite.
 - Distinguish conjectures, finite evidence, conditional results and proofs.
   Never hide a gap with a placeholder, an added axiom or a weaker statement.
 - Report the checks performed, what they establish and what remains open.
