@@ -42,3 +42,14 @@ for pdf in conjecture-c*-v1.1.1.pdf; do
 done
 sha256sum -c SHA256SUMS
 ```
+
+### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
+
+[Preprint · 19 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-v1.0.0.pdf) · [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-synopsis-v1.0.0.pdf) · [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-origins-v1.0.0.pdf)
+
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) · [Sources and verification](collatz/exact-depth/) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
+
+For almost every 3-adic unit root, the leaf count divided by $(4/3)^k$
+tends to a positive limit and the leaf weights approach the binomial law
+with parameters $k$ and $1/4$ in total variation. A separate theorem on parity patterns holds
+for every eligible root, including 1.

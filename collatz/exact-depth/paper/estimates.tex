@@ -1,0 +1,330 @@
+\section{Digit bias at a specified elapsed time}\label{bias}
+We give the modification of \cite[\S7 and Appendix C]{growth}
+needed for Lemma~\ref{digit}. The distinction is that the success
+time is retained even in the term for the infinite series.
+We use Leen's prefix--tail contraction and logarithmic averaging
+method \cite[\S3]{leen}. In his notation the refinement information
+\(I_i\) is computed given the lower digits. Here we also give the
+time \(S_{i+1}\) to the observer of digit \(i\). This can increase
+the information, so the bound for \(I_i\) alone does not suffice.
+The finite entropy bound used below is from \cite{growth}.
+
+For a three-point probability vector \(v\), put
+\[
+ D(v)=|v_0+\omega v_1+\omega^2v_2|^2
+     =\tfrac12(3\sum_d v_d^2-1),\qquad \omega=e^{2\pi\mathrm i/3}.
+\]
+It is convex, invariant under permutation and multiplicative for
+convolution modulo three. Let \(d_i\) be the expectation of \(D\)
+for digit \(i\) of \(Z\) conditional on the lower \(i\) digits and
+\(S_{i+1}\). At digit zero use the two possible unit digits with
+zero mass on the third digit. Then \(d_0=1\) and for \(i\ge1\)
+the quantity in Lemma~\ref{digit} is \(2d_i\).
+
+Write \(V_n\) for reduction modulo \(3^n\). Let \(A_m\) be the
+first \(m\) summands in \eqref{series} and let \(u_{m,i}\) be the
+expected bias \(D\) of digit \(m+i\) of \(A_m\) conditional on
+\(S_m,V_{m+i}(A_m)\). We claim
+\begin{equation}\label{multiply}
+ d_{m+i}\le u_{m,i}d_i\quad(m\ge1,\ i\ge0).
+\end{equation}
+Split \(Z=A_m+3^m2^{-S_m}Z'\) with independent tail \(Z'\).
+Reveal the two times \(S_m,S_{m+i+1}-S_m\) separately, and
+the lower \(m+i\) digits of each summand separately. These data
+determine the original observation and the carry. The finer
+conditioning can only increase the expected bias. For fixed
+\(S_m\), the additional observations on the two blocks are
+separate. Multiplication by the unit \(2^{-S_m}\) permutes lower
+residues and permutes the next digit over each residue. The mean
+bias of the tail with its own time retained is therefore \(d_i\)
+for every \(S_m\). Conditional convolution and averaging prove
+\eqref{multiply}.
+
+\subsection{The available entropy}
+Use natural logarithms and put
+\[
+ L=\log3,\quad \beta=4\log2/L-1,\quad
+ \gamma=L+4\log(4/3),\quad \alpha=4\log2/3.
+\]
+The finite estimate of \cite[Appendix C.2]{growth} is
+\begin{equation}\label{budget}
+ \limsup_{m\to\infty}\frac{\alpha}{m}
+ \sum_{0\le i<\beta m} u_{m,i}\le(1+\beta)L-\gamma .
+\end{equation}
+For clarity, its inputs are unchanged. The entropy per gap is
+\(\gamma\). With \(S_m\) given, the integer
+\(2^{S_m}A_m=\sum_{t=1}^m3^{t-1}2^{S_m-S_t}\)
+determines the gaps. Subtract the last term \(3^{m-1}\), take
+the power of two dividing the remainder to recover the last gap,
+and continue, using \(S_m\) for the first gap. For \(m=1\) only
+the last instruction is needed. The strong law gives
+\(\max_{t\le m}|S_t-4t|=o(m)\) almost surely. Hence the integer is
+at most \(\exp(4m\log2+o(m))\), since \(3<2^4\).
+For every fixed \(\epsilon>0\), its first
+\(\lceil(1+\beta+\epsilon)m\rceil\) ternary digits suffice
+except on an event of probability \(o(1)\). On this event at most
+\(2^{S_m}\) words are possible at fixed \(S_m\), so the remaining
+entropy is \(o(m)\) by Cauchy--Schwarz and \(\E S_m^2=O(m^2)\).
+The time itself has entropy \(O(\log m)\) by comparison with the
+geometric law of the same mean. The first \(m\) digits carry at
+most \(mL\) entropy. Each subsequent digit loses at least
+\(\alpha u_{m,i}\) from \(L\) by the three-point entropy inequality
+in \cite[Appendix C.1]{growth}. The chain rule and then
+\(\epsilon\downarrow0\) give \eqref{budget}.
+
+\subsection{The exponent}
+By \eqref{multiply} the \(d_i\) decrease. If one vanishes the
+assertion follows. Otherwise suppose \(d_N\ge N^{-\kappa}\) for
+arbitrarily large \(N\). Take \(C>2+\beta\) and average in \(t\)
+on \([1,N/C]\) with probability measure \(dt/(t\log(N/C))\).
+Write \(m=\lfloor t\rfloor\). For \(0<y<x<\beta\) and all large
+\(t\),
+\[
+ \frac{d_{m+\lfloor xm\rfloor}}{d_{\lfloor xm\rfloor}}
+ \ge \frac{d_{\lfloor(1+x)t\rfloor}}{d_{\lfloor yt\rfloor}}.
+\]
+For \(F(t)=\log d_{\lfloor t\rfloor}\), the integral of the
+logarithm on the right against \(dt/t\) is
+\[
+ \int_{yN/C}^{(1+x)N/C} F(v)\frac{dv}{v}
+ -\int_y^{1+x} F(v)\frac{dv}{v}
+ \ge -\kappa\log N\log((1+x)/y).
+\]
+Jensen's inequality gives lower limiting average at least
+\((y/(1+x))^\kappa\) along the chosen sequence. The omitted
+bounded interval of \(t\) has vanishing normalized measure.
+Let \(y\uparrow x\) and integrate in \(x\) from zero to \(\beta\).
+Fatou's lemma, \eqref{multiply} and \eqref{budget} imply
+\[
+ \alpha\int_0^\beta (x/(1+x))^\kappa\,dx\le(1+\beta)L-\gamma .
+\]
+Indeed the integral of the step function of ratios is bounded by
+\(m^{-1}\sum_{i<\beta m}u_{m,i}\).
+For \(0\le v\le1\), \(v^\kappa\ge v-0.0106\) by
+\(-v\log v\le1\). The left side is therefore at least
+\(\alpha(\beta-\log(1+\beta)-0.0106\beta)>0.537\),
+whereas the right side is below \(0.524\). These inequalities
+follow already from \(1.5237<\beta<1.5238\),
+\(\log(1+\beta)<0.926\), \(\alpha>0.924\) and the logarithm
+bounds in \cite[Appendix C.3]{growth}.
+This contradiction proves Lemma~\ref{digit}.
+
+\subsection{The observed-total exponent of Garcia-Labiad}\label{envelope}
+We give a second derivation of \cite[Lemma~3.1]{limits} using
+the same averaging argument. Replace the linear price \(\alpha v\)
+by \(Q(v)=L-\mathcal E(v)\), where \(\mathcal E\) is the concave
+entropy envelope of \cite[Lemma~2.4]{leen}. Explicitly,
+\[
+ Q(v)=\begin{cases}
+ \alpha v,&0\le v\le1/4,\\
+ L+a\log a+2b\log b,&1/4<v\le1,
+ \end{cases}\qquad
+ a=(1+2\sqrt v)/3,\quad b=(1-\sqrt v)/3.
+\]
+Use \(0\log0=0\). The function \(Q\) is continuous, increasing
+and convex. The conditional entropy of the prefix digit averaged
+over its histories is at most \(L-Q(u_{m,i})\), by the envelope
+inequality and Jensen. Thus the proof of \eqref{budget} gives
+\[
+ \limsup_{m\to\infty}\frac1m\sum_{0\le i<\beta m}Q(u_{m,i})
+ \le (1+\beta)L-\gamma .
+\]
+This change affects only the prefix. The observed total in the
+tail is still present in \eqref{multiply}.
+
+Take \(\kappa=27/25\) in the preceding contradiction argument.
+At each \(x\), apply Jensen once more to \(Q\) of the ratio.
+Monotonicity and continuity of \(Q\) give lower limiting average
+at least \(Q((x/(1+x))^\kappa)\). Fatou's lemma now gives
+\[
+ \gamma-L\le\int_1^{1+\beta}\mathcal E(((t-1)/t)^\kappa)\,dt .
+\]
+But \(1+\beta<2019/800\), and even with this larger endpoint
+the integral is strictly less than \(\gamma-L=4\log(4/3)\)
+by \cite[Corollary~4.1]{leen}. The supplement checks a margin
+greater than \(6/10000\) with \(4096\) left rectangles. It rounds
+\(\sqrt v\) down by integer comparisons of fiftieth powers, so the
+decreasing envelope is rounded upwards. This proves the claimed
+decay with the time retained.
+
+\section{A maximal estimate with the weights retained}\label{maxproof}
+We prove Lemma~\ref{maximal}. Use the integers \(0\le k<2K\),
+\(0\le i<2K\), and extend vectors by zero outside their weight range.
+All maxima below are functions of the root. Put
+\[
+ W_{i,j}^{(t)}=P_iD_{t,j},\quad
+ V_{t,j}=\max_{0\le i\le2K}W_{i,j}^{(t)},\qquad
+ R=\max_{0\le t<2K}\sum_j V_{t,j}.
+\]
+The maximum over digit positions is inside the sum. This allows
+different weights to have their largest averages at different
+precisions.
+
+\subsection{Intervals of success times}
+For a nonempty interval \(J\subset[1,t]\) of integers ending at \(t\),
+write \(T_{i,j}=\sum_{s\in J} b_{t-s,j-i-1}X_{i,s}\).
+The partition used in \eqref{split}, before differencing, gives
+\[
+ W_{i,j}^{(t)}
+ \ge\sum_{s\in J} b_{t-s,j-i-1}a_{i,s}
+       +p^{-1}{\ind}_{j=i}a_{i,t+1}.
+\]
+The omitted cases have nonnegative mass. By weighted Cauchy--Schwarz,
+then summing the binomial probabilities over \(j\),
+\begin{equation}\label{blockenergy}
+ \sum_j\int |T_{i,j}|^2/W_{i,j}^{(t)}\,d\eta
+ \le\sum_{s\in J} e_{i,s}.
+\end{equation}
+For the last term \(p^{-1}{\ind}_{j=i}Y_{i,t+1}\) alone the bound
+is \(p^{-1}e_{i,t+1}\), also for \(t=0\).
+
+For every interval \(I\) of digit positions,
+\begin{equation}\label{ortho}
+ \int\frac{|\sum_{i\in I}T_{i,j}|^2}{V_{t,j}}\,d\eta
+ \le\sum_{i\in I}\int\frac{|T_{i,j}|^2}{W_{i,j}^{(t)}}\,d\eta .
+\end{equation}
+To see this add the increments in increasing order. At step \(i\)
+divide the squared partial sum by
+\(\varepsilon+\max_{0\le v\le i} W_{v,j}^{(t)}\).
+The denominator and the previous partial sum are constant on each
+parent. Therefore the cross term integrates to zero. Increasing
+the denominator decreases the previous squared term. Iterate,
+increase the denominator to \(\varepsilon+V_{t,j}\), and let
+\(\varepsilon\downarrow0\). Vanishing parent masses force the
+corresponding increments to vanish. This proves \eqref{ortho}
+and the same inequality for the last term.
+
+\subsection{Two decompositions into intervals}
+Fix \(l\) as in Lemma~\ref{maximal}. Define
+\[
+ U_{J,j}=\max_{l\le u\le2K}\left|\sum_{l\le i<u}T_{i,j}\right|,
+ \qquad L_J^2=\sum_j U_{J,j}^2/V_{t,j}.
+\]
+Partition \([0,2K)\) into aligned blocks
+\([v2^h,(v+1)2^h)\) at each scale \(h\).
+Every interval \([l,u)\) is a union of at most two such blocks
+per scale, by taking the maximal blocks it contains.
+Squaring the sum costs \(O(\log(2K))\) by Cauchy--Schwarz.
+Bound the maximum by including the squares for all blocks
+contained in \([l,2K)\). At each scale these are disjoint, so
+\eqref{ortho} and \eqref{blockenergy} give
+\begin{equation}\label{digitmax}
+ \int L_J^2\,d\eta\ll\log^2(2K)\sum_{i\ge l,\ s\in J}e_{i,s}.
+\end{equation}
+Also \(\sum_jU_{J,j}\le\sqrt R\,L_J\).
+For the last term alone define \(L'_t\) by the same construction
+with \(T_{i,j}\) replaced by \(p^{-1}{\ind}_{j=i}Y_{i,t+1}\).
+Its cost on the right is \(p^{-1}\sum_{i\ge l}e_{i,t+1}\).
+
+Now decompose the time prefix \(1,\ldots,k\) into blocks aligned
+starting at one, at most one per scale. The contribution of \(J\)
+at depth \(k\ge t\) is the convolution in \(j\) of \(T_{i,j}\)
+with \(b_{k-t}\), since independent binomial counts add. This
+convolution is positive and preserves sums. Thus after partial
+summation over digits and a maximum over \(u\), the absolute
+values are bounded by the same convolution of \(U_{J,j}\).
+Consequently
+\[
+ H_l\le\sqrt R\,Z_l,\qquad
+ Z_l=\sum_h\max_{J:\,|J|=2^h} L_J+\max_{t<2K}L'_t,
+\]
+where the blocks in the maximum are aligned and end before \(2K\).
+Use zero for an empty maximum. Squaring costs another logarithm.
+At each scale bound the squared maximum by the sum of squares
+and apply \eqref{digitmax} to disjoint time blocks. Summation over
+scales and Lemma~\ref{digit} give
+\[
+ \int Z_l^2\,d\eta\ll \log^4(2K)\sum_{i\ge l,s}e_{i,s}
+ \ll\log^4(2K)(1+l)^{-2\rho}.
+\]
+
+Finally \(P_0D_{k,j}=b_{k,j}\), so
+\(R\le1+H_0\le1+\sqrt R\,Z_0\) and \(R\le2+Z_0^2\).
+Cauchy--Schwarz applied to \(\sqrt R\,Z_l\) proves
+Lemma~\ref{maximal}. In particular the estimate does not require
+the uniform upper bound in Conjecture~C\(^{\prime}\).
+
+\subsection{Comparing the weights one digit at a time}\label{refined}
+The single cutoff in \Sec{joint} costs a factor \(1/\kappa\) in
+the exponent. We can avoid this loss by comparing the weight laws
+while the digit increments still have zero parent mean.
+
+\begin{lemma}
+Suppose Lemma~\ref{digit} holds with \(1<\kappa<3/2\), and set
+\(\rho=(\kappa-1)/2\). For all sufficiently large dyadic \(K\),
+\[
+ \int\max_{K\le k<2K} E_k\,d\eta
+ \ll \log^4(2K) K^{-\rho}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(L=K/16\). Removing all digits \(i\ge L\) from both sides
+costs at most \(\int H_L\,d\eta+\|f-P_L f\|_1\), which has the
+required order. At precision zero both weight vectors are \(b_k\).
+We compare their increments from precision zero to \(L\).
+
+For each \(0\le i<L\) keep the times
+\[
+ G_i=\{i+1\le s\le K/2:\ |i+1-ps|\le\sqrt{s}\log K\}.
+\]
+Uniformly in \(i\), \(\Prob(S_{i+1}\notin G_i)\ll_A K^{-A}\)
+for every \(A>0\). Indeed, fewer than \(L\) successes by \(K/2\)
+has exponentially small probability. At each earlier time the
+success count is binomial, so Hoeffding's inequality and a union
+bound give the other assertion. On \(G_i\) we have
+\(s\ll i+1+\log^2 K\), by absorbing half of \(ps\) in
+\(ps\le i+1+\sqrt s\log K\).
+
+Write
+\[
+ c_{i,s,j}=b_{K-s,j-i-1}-b_{K,j},\qquad
+ T_{i,j}=\sum_{s\in G_i}c_{i,s,j}X_{i,s}.
+\]
+By \eqref{split} and \(\Delta_i f=\sum_s X_{i,s}\), the retained
+part of \(\Delta_i(D_{k,j}-b_{k,j}f)\) is the convolution of
+\(T_{i,\cdot}\) with \(b_{k-K}\). Its kernel is the same for every
+\(i\). For the discarded terms, each of \(\|X_{i,s}\|_1\) and
+\(\|Y_{i,s}\|_1\) is at most \(2\Prob(S_{i+1}=s)\).
+The auxiliary success at \(k+1\) is always discarded and costs
+at most the additional factor \(p^{-1}\). Thus even summing over
+all \(i,k\) gives \(O_A(K^{2-A})\) in integrated sum distance.
+By contraction of convolution it remains to estimate
+\(\int\sum_j|\sum_{i<L}T_{i,j}|\,d\eta\) at the single depth \(K\).
+
+Use the parent denominators
+\[
+ B_{i,j}=P_iD_{K,j}+b_{K,j}P_i f,\qquad
+ B_j^*=\max_{i<L}B_{i,j}.
+\]
+They dominate \(\sum_{s\in G_i}|c_{i,s,j}|a_{i,s}\) by the two
+positive decompositions before differencing.
+Weighted Cauchy--Schwarz and the proof of \eqref{ortho} give
+\[
+ \sum_j\int\frac{|\sum_{i<L}T_{i,j}|^2}{B_j^*}\,d\eta
+ \le\sum_{i<L}\sum_{s\in G_i} e_{i,s}\sum_j|c_{i,s,j}|.
+\]
+Indeed the proof needs only parent measurability of \(B_{i,j}\)
+and zero parent mean of \(T_{i,j}\). A vanishing denominator
+forces a vanishing numerator at that digit.
+
+By \eqref{shift} with \(t=s\) and \(r=i+1\), the last sum over
+\(j\) is \(O(K^{-1/2}\sqrt s\log K)\). The right side is at most
+\[
+ C K^{-1/2}\log K
+ \sum_{i<L}(1+i)^{-\kappa}(\sqrt{1+i}+\log K)
+ \ll K^{1-\kappa}\log^2 K ,
+\]
+where the last inequality uses \(1<\kappa<3/2\).
+Finally \(\sum_j B_j^*\le R+\max_{i<L}P_i f\).
+The second term is at most
+\(R+\sum_{i<L}|P_i(f-W_K)|\), whose additional sum has exponentially
+small integral by \eqref{couple}. Hence
+\(\int\sum_j B_j^*\,d\eta\ll\log^4(2K)\) by the bound on \(R\)
+above. Cauchy--Schwarz now gives \(O(K^{-\rho}\log^3 K)\)
+for the retained part. Restoring the higher digits proves the claim.
+\end{proof}
+
+The same dyadic summation as in \Sec{joint} gives every positive
+exponent below \(\rho\) for the joint estimate and the almost-sure
+total variation bound. With Lemma~\ref{digit} this includes \(1/189\).
+Using \cite[Lemma~3.1]{limits} it gives every exponent below \(1/25\).

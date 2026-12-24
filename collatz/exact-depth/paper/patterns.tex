@@ -1,0 +1,100 @@
+\section{Equality in the counting bound}\label{equality}
+This appendix proves Lemma~\ref{rigid}. The stationary entropy
+theorem of \cite[Theorem 5.1]{growth} is the main input.
+We specify its observation and the equality case needed here.
+
+\subsection{Stationary gap laws}
+Let \(\nu\) be a shift-invariant law of a doubly infinite sequence
+of positive integer gaps with finite mean \(u\). Write \(H\) for
+Shannon entropy using natural logarithms and \(h\) for the limit
+of the entropy of \(n\) successive gaps divided by \(n\). Let \(R_n\)
+be the conditional entropy of these gaps given the first \(n\)
+digits of the series \eqref{series} formed from them. Those digits
+are determined by these \(n\) gaps. Put \(c=\inf_n R_n/n\).
+Indeed \(R_{n+m}\le R_n+R_m\), since after the first \(n\) gaps
+are revealed one can remove their contribution and recover the
+first \(m\) digits for the remaining gaps. Thus \(R_n/n\to c\).
+
+For an extreme stationary law, meaning one admitting no nontrivial
+mixture into distinct stationary laws, the cited theorem gives
+\(c=\max(0,h-\log3)\). Write \(Q=\log(4/3)\) as in \Sec{parity}.
+Comparison of the one-gap distribution with
+\(r_g=e^{-Qg}/3=pq^{g-1}\) gives
+\[
+ h\le H(G_1)\le \log3+Qu .
+\]
+The second inequality is nonnegativity of relative entropy, with
+equality only for the distribution \(r\). Equality in the first
+requires independence, since the conditional entropies given
+successively longer pasts decrease to \(h\). Hence for extreme
+laws \(c-Qu\le0\), with equality possible only for independent gaps
+of law \(r\). The alternative \(c=0\) gives a strict inequality.
+
+The same bound and uniqueness hold without extremality. We recall
+the compactness argument of \cite[Appendix A]{growth}.
+Under a common mean bound, stationary laws are sequentially compact
+for convergence of finite word probabilities, and every \(R_n\)
+is continuous. Indeed tightness on finite blocks follows by Markov's
+inequality, and the entropy of a tail of mass \(v\) in one coordinate
+with mean bounded by \(M\) costs at most
+\(-v\log v+v(1+\log(M/v))\), by comparison of its conditional law
+with a geometric law. This tends to zero uniformly as the cutoff
+increases. Apply the chain rule to truncate a fixed block and use
+the finite range of the digit observation.
+
+The mean is lower semicontinuous, so \(c-Qu\) is upper
+semicontinuous under such a bound. Since \(c\le1+\log u\),
+maximization may be restricted to bounded means. The objective
+is affine, because revealing a binary mixture label changes each
+\(R_n\) by at most \(\log2\). Thus the maximizers form a compact
+face. Successively maximizing finite word probabilities over this
+face selects a single extreme law after all words have been used.
+The maximum is consequently nonpositive. If it is zero, one can
+first maximize or minimize any one cylinder probability and repeat
+the selection. Both extremes must have the independent law above.
+Therefore every maximizing law in this case has that law.
+
+\subsection{Passage from a family to a stationary law}
+Let \(M\) be the size of the family in Lemma~\ref{rigid}.
+Pass to any subsequence with \(j/k\to x\). Since \(M\le\binom kj\)
+and \(k^{-1}\log M\to Q>0\), the binary entropy bound gives
+\(0<x<1\). Choose a path uniformly, repeat its \(j\) complete
+gaps periodically and choose a uniform origin among those gaps.
+The resulting stationary law \(\nu_k\) has mean at most \(k/j\).
+The final run of doublings is recovered from the gaps and \(k\).
+
+For each fixed \(n\le j\) the cyclic window estimate is
+\[
+ j R_n(\nu_k)\ge n\log M-n(n-1)\log3 .
+\]
+Indeed assign to each position its entropy conditional on earlier
+gaps in the original order. These entropies sum to \(\log M\).
+In a window wholly inside the word, the original root and preceding
+gaps determine the observed digits. Conditioning also on the
+position and preceding gaps leaves the sum of the assigned
+entropies in the window. For a window crossing the join, its
+unconditional entropy at fixed position is at least the sum of the
+assigned entropies, by reading the selected positions in original
+order. Revealing the digits costs at most \(n\log3\). There are
+\(n-1\) such windows and each position occurs \(n\) times.
+
+Take a convergent subsequence. Its limit has \(u\le1/x\) and
+\(R_n/n\ge Q/x\) for every fixed \(n\). Thus
+\(0\ge c-Qu\ge Q(1/x-u)\ge0\). Equality forces the independent
+geometric law, of mean four, and \(x=1/4\). This identifies all
+subsequential limits.
+
+\subsection{From gaps to overlapping patterns}
+For a word containing \(h\ge1\) ones, write its runs of zeros as
+\(z_0,\ldots,z_h\), including the possibly empty end runs.
+Anchor an occurrence at its first one. The gap ending there must
+exceed \(z_0\), the next \(h-1\) gaps must equal \(z_i+1\)
+for \(1\le i<h\), and the following gap must exceed \(z_h\).
+These tests involve only a fixed finite block with entries truncated
+at \(r+1\). At most \(h\) anchors near the end can be affected by
+cyclic continuation in place of the actual final run. Under the
+limiting gap law the probability of the tests is
+\(p^{h-1}q^{r-h}\). Multiplication by \(j/(k-r+1)\to p\)
+gives the claimed expected frequency. The word of all zeros follows
+by subtracting all the other frequencies of length \(r\) from one.
+This completes the proof of Lemma~\ref{rigid}.

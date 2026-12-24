@@ -24,3 +24,9 @@ and the Lake manifest pins mathlib and its dependencies. The library imports
 estimate in [ConjectureCProof](Collatz/ConjectureCProof.lean).
 The conversion to real powers uses positive counts. The limit at infinity is independent
 of the value of the expression at depth zero.
+
+## Exact-depth asymptotics and parity statistics
+
+The same library exports the [exact-depth results](Collatz/ExactDepth.lean).
+The [paper and verification guide](../exact-depth/) maps the theorems to
+their declarations and gives the finite checks and replay commands.

@@ -26,3 +26,11 @@ The counting convention follows Applegate and Lagarias,
 §2, equations (5)–(7) and Conjecture C on page 7.
 
 [Preprint on Zenodo](https://doi.org/10.5281/zenodo.25601108) · [Manuscript and index](conjecture-c/paper/) · [How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)
+
+## Exact-depth asymptotics and parity statistics
+
+[Preprint and verification](exact-depth/) · [Main Lean statement](formal/Collatz/ExactDepth.lean)
+
+For almost every ternary unit the normalized counts converge through all depths,
+and leaf weights approach a binomial law. Uniform parity-pattern frequencies hold
+even when the root varies with the depth.

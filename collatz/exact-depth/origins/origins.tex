@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=19mm,top=17mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},
+ pdftitle={How the depth entered the proof (v\releaseversion)},
+ pdfsubject={Exact-depth asymptotics, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Exact-depth asymptotics\enspace\textperiodcentered\enspace v\releaseversion\hfil\thepage}}
+\makeatother
+\pagestyle{story}
+\newcommand{\chapterhead}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
+\begin{document}
+\color{ink}
+\chapterhead{24 DECEMBER 2026 \quad / \quad BOLESLAV BOBČÍK}{How the depth entered the proof}
+The first clue to the second paper appeared in the proof of the
+first. We had been counting ways to arrive at the same integer.
+By the time the count was working, the argument was telling us
+something about the journeys themselves.
+
+Take 20, the example in the illustrated guide to our first paper.
+Here are two ways to get there in five steps.
+\[
+\begin{array}{r@{\ \to\ }r@{\ \to\ }r@{\ \to\ }r@{\ \to\ }r@{\ \to\ }r}
+640&320&160&80&40&20\\
+7&11&17&26&13&20
+\end{array}
+\]
+On the first line we keep halving. On the second line four of the
+five inputs are odd. At each odd input we multiply by three, add
+one and halve the result. Both journeys add one leaf to the tree
+at 20. The count alone gives no hint of how different they are.
+
+\sub{A consequence of equality}
+During the investigation of Conjecture~C we put an upper bound
+on how many paths a tree could contain. To do so we recorded the
+gaps between odd steps, reading backwards. There was a particular
+way to distribute the gaps that used all the freedom allowed by the
+bound. Every other limiting distribution fell short.
+
+The research conversation records that observation at 01:32 UTC on
+24 December. Codex was already checking what it meant for short
+patterns, including patterns that ran up against either end of a path.
+Four minutes later it reported an argument covering all intervals
+that occupy a fixed positive fraction of the path.
+
+That result appears in Section~7 of the paper. It was the first of
+the new conclusions to emerge.
+\aside{The two journeys are illustrations. The research was part of a
+longer investigation of how Collatz trajectories meet. The
+\href{https://doi.org/10.5281/zenodo.25601109}{first paper and its
+companions} describe the route to Conjecture~C.}
+
+\chapterhead{02:39 UTC \quad / \quad THE REMAINING FACTOR}{What survives division by the mean}
+After a detour through other counting problems, the work returned
+to the trees. Our argument had yet to give the stronger bounds
+of Applegate and Lagarias.
+
+Their mean count at depth \(k\) is \((4/3)^k\), with the average
+taken over the possible root classes. We had proved that the
+smallest and largest counts both have growth rate \(4/3\).
+Even so, multiplying the mean by \(k\) would leave that rate
+unchanged. Dividing by \(k\) would do the same.
+\[
+ \sqrt[k]{k}\longrightarrow1,\qquad
+ \sqrt[k]{1/k}\longrightarrow1 .
+\]
+The stronger question asks whether, after dividing by the mean,
+all trees stay between the same two positive constants.
+
+\sub{A change of variable}
+The argument now turned from trees to probabilities. The branching
+of a tree is determined by the last few digits of its root in base
+three. For each possible ending we could compare its probability
+under a particular random construction with its probability under
+uniform choice.
+
+At 02:41 the notes record an equivalence. Bounds on those probability
+ratios would give bounds on the trees, and bounds on the trees would
+give bounds on the ratios. The finite comparison had been checked
+through five base-three digits. We still had no such constants.
+
+That left another possibility. The ratio for one tree might settle
+down as we followed it to greater depths, even if a single pair of
+constants for all trees remained out of reach.
+
+\aside{We later learned that
+\href{https://doi.org/10.5281/zenodo.25461863}{Garcia-Labiad}
+had already given this equivalence and that
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}{singletaps}
+had formalized the constant bounds. Garcia-Labiad's
+\href{https://doi.org/10.5281/zenodo.25507978}{paper on limit laws}
+also gives convergence at individual depths for almost every root.}
+
+\chapterhead{02:49 UTC \quad / \quad THE LAST DIGIT}{The factor of two}
+A calculation with a single base-three digit had suggested a
+shorter proof of the growth rate. The next entry that matters for
+this paper says the calculation still worked when the elapsed
+time was kept. This meant we could ask about a tree at exactly
+five steps, or fifty, without mixing in earlier depths.
+
+There was a small trap at the end of the calculation. An odd
+backwards step from \(z\) gives \((2z-1)/3\). All three of the
+following numbers give an integer.
+\[
+\begin{array}{c|ccc}
+ z&2&5&8\\ \hline
+ (2z-1)/3&1&3&5
+\end{array}
+\]
+The middle answer is divisible by three. We prune it. The two
+outside answers survive. The root's first base-three digit was
+enough to make division possible. The next digit decides which
+of the three answers we get.
+
+The same issue recurs at the last odd step of every path. Two
+choices survive there. Forgetting one would change the normalization
+of the whole distribution.
+
+\sub{A finite check and a new difficulty}
+At 02:55 the recorded calculation agreed with direct tree counts
+on 59,048 root classes through depth nine. That number counts
+classes separately at each depth. At depth zero there are two,
+then six, then eighteen, and so on through \(2\cdot3^9\).
+
+The argument by then controlled the average error across roots
+at each depth. A small average still permits a few trees to have
+large errors. At the next depth a different group might take
+their place.
+\aside{An exceptional group can shrink while moving through the
+population. To follow one root indefinitely we needed to control
+the movement as well as the size of the group.}
+
+\chapterhead{02:58 UTC \quad / \quad ONE ROOT}{Keeping the time of each discovery}
+The useful record was the step at which each digit of the root
+became known. Once a path had fixed the first few digits, later
+steps could only add to that information.
+
+This gave us a way to compare many depths at once. We grouped
+the steps into intervals of lengths one, two, four, eight and so
+on. A calculation for a completed interval could be used again
+at later depths. We could now bound the largest error over a whole
+range of depths. The ranges grew, but the probabilities of large
+errors became small enough to have a finite sum.
+
+For almost every choice of an infinite string of root digits,
+only finitely many of those ranges can then contain a large error.
+The normalized tree size converges along the entire sequence.
+
+\sub{One more column in the count}
+At 02:59 the next question was already in the record. A total can
+be steady while its parts fluctuate. We kept each leaf's number
+of odd steps attached to it and repeated the comparison.
+
+This made the cost of the proof matter. At depth \(k\) there are
+\(k+1\) possible weights. Paying even a small error separately
+for every one could lose the entire estimate. The solution was
+to move all the counts forward together. An extra trial leaves a
+count in place or shifts it up by one. Both operations preserve
+the total mass, and mixing them cannot increase the sum of absolute
+differences between two distributions.
+
+By 03:03 the written argument had passed a first review and small
+exact checks. The research conversation immediately returned to
+the earlier problem of how two trajectories might meet.
+\aside{The order in the finished paper is different. Its joint estimate
+explains both the size of a tree and the distribution of its leaves.
+The research reached these questions one at a time.}
+
+\chapterhead{06:38--07:16 UTC \quad / \quad LEAN}{The distinction that stayed}
+The formal proofs followed the same three stages. At 06:38 Codex
+reported convergence in mean for the ordinary tree count. At 06:52
+it reported convergence at almost every fixed root through all
+sufficiently large depths. At 07:16 the estimate for the distribution
+of odd counts was in place.
+
+There was a useful gain in making the estimates precise. The early
+written bounds included powers of a logarithm. A slightly stronger
+estimate for the individual digits left enough room to absorb these
+factors. The exponents in the paper look small. Their purpose here
+is to make the errors tend to zero while we follow every depth.
+
+\sub{Back to 20}
+We can now say something quite specific about paths into 20.
+Choose a leaf uniformly at a large depth. Look at the final half
+of its path. The fraction of odd steps there is very likely to be
+close to one quarter. Fix any positive tolerance and the chance
+of missing it eventually falls exponentially with depth.
+
+It would be tempting to go on to say that the normalized size of
+the tree at 20 converges. Our argument gives that conclusion for
+almost every root chosen by random base-three digits. The chance
+of drawing precisely 20 is zero. Even the chance of drawing any
+ordinary integer at all is zero.
+
+The first observation of the night, about patterns, applies to 20.
+The stronger description that took the rest of the argument applies
+to a different class of roots. That distinction determines where
+the paper ends.
+\aside{This account follows the research conversations and mathematical
+notes of 24 December 2026. Times refer to recorded progress reports.
+Under my direction, OpenAI Codex did most of the work on the arguments,
+Lean proofs and writing, including this companion to \emph{Exact-depth
+asymptotics and parity statistics in pruned \(3x+1\) trees}.}
+\end{document}

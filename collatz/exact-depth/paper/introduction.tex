@@ -1,0 +1,198 @@
+\begin{abstract}
+Choose a leaf uniformly at depth \(k\) in a pruned \(3x+1\) tree.
+How many odd steps does its path contain, and where do they occur?
+For almost every \(3\)-adic unit root \(a\), the count has law within
+\(O_a(k^{-1/191})\) of \(\mathrm{Bin}(k,1/4)\) in total variation.
+We bound the sum of absolute errors over all weights before
+normalizing by the tree size. For every eligible root, on every
+interval occupying a fixed positive fraction of the path, the
+frequency of a prescribed parity pattern approaches its Bernoulli
+value outside an exponentially small fraction of leaves.
+We also recover the individual-depth limit of Garcia-Labiad for
+the normalized tree size, with error \(O(k^{-1/189})\) in mean
+and almost surely.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+For the \(3x+1\) function
+\[
+  T(x)=\begin{cases}x/2& x\text{ even},\\ (3x+1)/2& x\text{ odd},\end{cases}
+  \qquad x\in\Z,
+\]
+let \(\leaf{k}{a}\) count the integers \(x\) prime to three for which
+\(T^k(x)=a\). We take \(3\nmid a\) throughout. The inverse tree at
+\(a\) has an edge from each label to each of its predecessors.
+Pruning removes multiples of three and their descendants.
+Since \(T\) preserves the condition \(3\nmid x\), the remaining
+labels at depth \(k\) are exactly the integers counted above.
+Each label determines its path to the root, so it occurs only once
+at a given depth, even on a cycle \cite[(2.1), (2.7) and p.~6]{density}.
+For example, \(\leaf{2}{1}=2\) counts both the return of \(1\)
+and the first arrival of \(4\).
+
+The mean of \(\leaf{k}{a}\) over the unit classes modulo \(3^{k+1}\)
+is \((4/3)^k\). Even the smallest and largest counts have this
+exponential growth rate, by Applegate and Lagarias's Conjecture~C,
+proved in \cite[Theorem~1.3]{extremal} and \cite{growth}. The rate alone leaves open how the ratio
+\begin{equation}\label{normal}
+ W_k(a)=(3/4)^k\leaf{k}{a}
+\end{equation}
+varies with the depth.
+
+To follow a single root through successive depths, choose its
+base-three digits once, starting at the least significant end.
+Choose the first uniformly from \(1,2\), and each subsequent digit
+independently and uniformly from \(0,1,2\). At depth \(k\) only the
+first \(k+1\) digits matter. We prove that for almost every such
+choice, \(W_k(a)\) tends to a finite, strictly positive limit.
+
+\subsection{The choice of root}\label{roots}
+Every \(z\) has predecessor \(2z\). The odd predecessor
+\((2z-1)/3\) survives precisely for \(z\equiv2,8\pmod9\).
+Each division by three loses one digit of precision. Thus \(k+1\)
+digits suffice for \(k\) steps including the final unit test.
+
+\panel{\label{choices}Successive choices of the residue of one root.
+The highlighted classes give \(a\equiv2\pmod3\), then
+\(a\equiv2\pmod9\), then \(a\equiv11\pmod{27}\).
+The class \(5\bmod9\) has only the doubling branch.}{
+\begin{tikzpicture}[x=1.36cm,y=.73cm]
+\foreach \x/\n/\m in {0/1/3,2/2/9,4/3/27}{
+\node at (\x,2) {modulo \(\m\)};}
+\foreach \y/\v in {1/2,0/5,-1/8}{\draw[gray] (0,0)--(2,\y);
+\node[box,fill=white] at (2,\y){\(\v\)};}
+\foreach \y/\v in {1/2,0/11,-1/20}{\draw[gray] (2,1)--(4,\y);
+\node[box,fill=white] at (4,\y){\(\v\)};}
+\draw[thick,ink] (0,0)--(2,1)--(4,0);
+\node[box] at (0,-1){\(1\)};
+\foreach \x/\y/\v in {0/0/2,2/1/2,4/0/11}
+\node[box,fill=ink!15] at (\x,\y){\(\v\)};
+\end{tikzpicture}}
+
+A compatible sequence of these residues is a \emph{ternary unit}.
+Write \(U=\Z_3^\times\) for the space of such sequences and \(\eta\)
+for the probability just described. A \emph{cylinder} of precision
+\(n\ge1\) specifies one class modulo \(3^n\) and has probability
+\(1/(2\cdot3^{n-1})\). All statements about almost every root use
+\(\eta\). Each integer specifies a single sequence, so even the
+whole set of integer roots has measure zero.
+
+\begin{theorem}[Individual depths]\label{main}
+There is a probability density \(f\) with respect to \(\eta\),
+positive almost everywhere, such that
+\[
+ \int_U |W_k-f|\,d\eta=O(k^{-1/189}),\qquad
+ |W_k(a)-f(a)|=O(k^{-1/189})\quad\text{for almost every }a.
+\]
+In the second estimate the starting depth may depend on \(a\).
+\end{theorem}
+The density is nonconstant. Its integrals on the classes \(1,2\)
+modulo three are \(3/7,4/7\), respectively (\Sec{stationary}).
+
+\subsection{Previous work}
+Garcia-Labiad \cite[Theorem~1.1]{limits} already gives the
+individual-depth limit above. His live shortcut count is
+\(\leaf{k}{a}\), and his density \(F\) uses Haar probability on
+\(\Z_3\), so \(f=(2/3)F\) on \(U\). He gives an \(L^2\) error of
+order \(O(k^{-1/525})\). Our estimate in mean uses \(L^1\).
+We keep the weights separate throughout the maximal estimate
+and obtain an explicit almost-sure rate.
+
+The terminal law in \cite[Theorem~1.2]{limits} concerns words
+of logarithmic length at almost every root. Here we count odd
+steps on the whole path and study frequencies on all long
+intervals. The exact totals in \cite[Theorems~1.1 and~8.1]{totals}
+fix the time of the last odd step and allow a multiple of three
+at the endpoint. Our weight classes allow trailing doublings,
+require a unit endpoint and enter a single sum of absolute errors.
+
+
+Applegate and Lagarias \cite[\S6, Theorems 6.1 and 6.2]{trees}
+consider a different order of limits. Fix the first \(n\) digits
+of \(a\), and write \(P_n\) for the average over the corresponding
+cylinder. They first let the tree depth \(k\) tend to infinity and
+then let \(n\) increase. The resulting cylinder averages form a
+martingale in \(n\). In our notation their conclusion concerns
+the left side of
+\begin{equation}\label{limits}
+ \lim_{n\to\infty}\lim_{k\to\infty} P_n W_k(a)
+ \;=\;f(a)\;=\;\lim_{k\to\infty} W_k(a)
+ \quad\text{for almost every }a.
+\end{equation}
+Theorem~\ref{main} gives the right side. It also identifies the
+two limits. Indeed, convergence in mean gives
+\(P_nW_k\to P_nf\) on every fixed cylinder, and \(P_nf\to f\)
+almost everywhere by martingale convergence. On the right
+\(W_k=P_{k+1}W_k\), so the precision grows with the depth.
+The Limit Function Conjecture of \cite[p.~28]{trees} asks for
+everywhere convergence of the cylinder limits to a continuous,
+nonvanishing function. We do not establish that assertion.
+
+Leen \cite[Theorem~A]{leen} proves absolute continuity of the
+distribution in \Sec{stationary} and an \(O(n^{-1/25})\) error
+in mean for approximation of its density by cylinder averages.
+This rate concerns precision \(n\). Our comparison with trees at
+depth \(k\) requires a digit estimate conditional on the elapsed
+time as well as the preceding digits.
+
+Mahler \cite[Theorem~1, parts 2 and 3]{mahler} proves that the
+averages \(D^{-1}\sum_{k<D} W_k(a)\) have a positive limit
+for almost every unit. His density relative to Haar probability
+on \(\Z_3\) must be multiplied by \(2/3\) on \(U\) to give the
+density relative to \(\eta\). With this convention the limiting
+functions agree. Theorem~\ref{main} gives convergence through all
+depths and a rate. It leaves open the behavior of \(W_k(1)\).
+
+\subsection{Weights and parity patterns}\label{law}
+Give a leaf weight \(j\) if its path uses \(j\) odd predecessors.
+Once \(a\) is given, choose a leaf uniformly at depth \(k\).
+Write \(M_k\) for its weight and \(\Prob_a\) for this sampling law.
+The total variation distance of two laws on the integers is half
+the sum of the absolute differences of their masses.
+
+\begin{theorem}[Leaf weights]\label{binomial}
+For almost every fixed \(a\), the total variation distance between
+the law of \(M_k\) and \(\mathrm{Bin}(k,1/4)\) is
+\(O_a(k^{-1/191})\).
+\end{theorem}
+
+Record a doubling as \(0\) and an odd predecessor as \(1\).
+In a block of \(n\) steps count overlapping occurrences of a word
+of length \(r\) and divide by \(n-r+1\) when \(n\ge r\).
+Call the result its frequency, with value zero for \(n<r\).
+
+\begin{theorem}[Uniform pattern frequencies]\label{patterns}
+Fix a binary word of length \(r\ge1\) containing \(h\) ones, and
+fix \(\epsilon>0\), \(0<\delta\le1\). There exist \(c>0\) and
+\(k_0\) such that for every \(k\ge k_0\) and every \(a\in U\),
+the probability that some interval of at least \(\delta k\)
+steps has frequency differing from
+\((1/4)^h(3/4)^{r-h}\) by more than \(\epsilon\) is at most
+\(e^{-ck}\).
+\end{theorem}
+Here the root may vary with \(k\). The conclusion includes \(a=1\),
+where the first inverse step is always a doubling. It concerns
+empirical frequencies along the path.
+
+\subsection{Outline of the proof}
+Sections~\ref{weights} and~\ref{reduce} relate leaf counts of each
+weight to a single distribution on roots. The difficulty is to
+control all the digits revealed by a path of a given length.
+In \Sec{stationary} we retain the time at which each digit becomes
+known. This gives a summable estimate for its contribution.
+Section~\ref{depth} uses it to control whole intervals of depths
+at once. In \Sec{joint} we keep the weight as well, using a
+binomial convolution to compare paths of different lengths.
+
+The uniform result in \Sec{parity} uses a different argument.
+An exceptional family large enough to violate the estimate would
+have to attain equality in an entropy bound from \cite{growth}.
+Equality determines the frequencies. Section~\ref{criterion}
+relates the stronger uniform bounds of Conjecture~C\(^{\prime}\)
+to the density \(f\). Sections~\ref{formal} and~\ref{conclusion}
+give the scope of the Lean formalization and the remaining questions.
+
+\stephead{Use of generative AI}
+OpenAI Codex contributed substantially to the mathematics, the Lean
+proofs and the exposition. The author's statement closes
+\Sec{conclusion}.

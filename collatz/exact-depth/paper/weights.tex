@@ -1,0 +1,105 @@
+\section{Leaf counts of a given weight}\label{weights}
+Write \(w_j^k(a)\) for the number of leaves of weight \(j\),
+following \cite[(2.3), (2.6)--(2.7)]{density}. In the table of
+all roots modulo \(3^{k+1}\) one can sample leaves in two ways.
+At depth one the six trees have eight leaves in all.
+
+\panel{\label{eight}The six trees at depth one. Each solid edge is a
+doubling. The two dashed edges lead to odd predecessors.}{
+\begin{tikzpicture}[x=1.69cm,y=1cm]
+\foreach \x/\a/\b in {0/1/2,1/2/4,2/4/8,3/5/10,4/7/14,5/8/16}{
+\node[box] (a\x) at (\x,0){\(\a\)};
+\node (b\x) at (\x,-1.15){\(\b\)};
+\draw[flow] (a\x)--(b\x);}
+\foreach \x/\b in {1/1,5/5}{
+\node[ink] (c\x) at (\x+.42,-1.15){\(\b\)};
+\draw[flow,dashed] (a\x)--(c\x);}
+\node[left] at (-.35,0){root};
+\node[left] at (-.35,-1.15){leaf};
+\end{tikzpicture}}
+
+A uniform choice among all eight leaves gives probability \(1/4\)
+of weight one. A uniform choice of root followed by a uniform choice
+of leaf gives \((2/6)(1/2)=1/6\). The first experiment favors
+larger trees. In Theorem~\ref{binomial} the root is held fixed.
+
+\subsection{The admissible residues}\label{residue}
+A \emph{gap} consists of the steps up to and including the next
+odd predecessor. If the positions of the ones are
+\(s_1<\cdots<s_j\), the gaps have lengths \(s_t-s_{t-1}\), with
+\(s_0=0\). The final \(k-s_j\) doublings are unrestricted. Put
+\[
+ A_j=\sum_{t=1}^j 3^{t-1}2^{-s_t},\qquad A_0=0,
+\]
+where division by two is taken modulo the power of three in use.
+After the \(j\)th odd predecessor the label is
+\(2^{s_j}(a-A_j)/3^j\), by successive substitution.
+Hence the word is legal precisely on the two classes
+\begin{equation}\label{lifts}
+ a\equiv A_j\pm3^j2^{-(k+1)}\pmod{3^{j+1}}.
+\end{equation}
+Indeed, divisibility of \(a-A_j\) by \(3^j\) implies all earlier
+divisibilities by reduction. The next digit after each earlier
+division is nonzero because the next summand has unit coefficient.
+The two choices impose this last condition also at the end.
+For \(j=0\) they give both unit classes.
+
+Each word is therefore legal on a set of measure \(3^{-j}\).
+Every legal word specifies one leaf and the forward orbit of the
+leaf recovers the word. Consequently
+\begin{equation}\label{means}
+ \int w_j^k\,d\eta=\binom kj3^{-j},\qquad
+ \int \leaf{k}{a}\,d\eta(a)=(4/3)^k.
+\end{equation}
+Set \(p=1/4\), \(q=1-p\) and \(b_{k,j}=\binom kjp^jq^{k-j}\),
+extended by zero outside \(0\le j\le k\). Normalizing the first
+mean by the second gives \(b_{k,j}\) exactly.
+
+\subsection{A probability law on roots and weights}\label{trials}
+Take independent trials with success probability \(p\).
+Use their first \(k\) outcomes as the inverse word, with a success
+standing for an odd predecessor. Choose either sign in
+\eqref{lifts} with probability \(1/2\) and complete the higher
+digits independently and uniformly. Conditional on the word, the
+root has density \(3^j\) on its legal classes and zero elsewhere.
+Since \(3^jp^jq^{k-j}=q^k\), the density contributed by each
+legal word is the same. In particular
+\begin{equation}\label{marked}
+ D_{k,j}(a)=q^k w_j^k(a),\qquad
+ \sum_j D_{k,j}=W_k,\qquad \int D_{k,j}\,d\eta=b_{k,j}.
+\end{equation}
+Here \(D_{k,j}\,d\eta\) is the joint probability of the root and
+weight \(j\). Conditional on the root, all its leaves are equiprobable.
+This construction introduces independent trials before the root is
+specified. Conditioning on the root restricts the possible words.
+
+\section{Reduction to a joint estimate}\label{reduce}
+Consider the sum of errors over the weight classes
+\[
+ E_k(a)=\sum_{j=0}^k|D_{k,j}(a)-b_{k,j} f(a)|.
+\]
+We shall identify \(f\) in \Sec{stationary} and prove the following
+estimate in \Sec{joint}.
+\begin{theorem}[Joint estimate]\label{jointthm}
+For the density in Theorem~\ref{main},
+\[
+ \int E_k\,d\eta=O(k^{-1/191}),\qquad
+ E_k(a)=O(k^{-1/191})\quad\text{for almost every }a.
+\]
+\end{theorem}
+
+Summing inside the absolute value gives \(|W_k-f|\le E_k\).
+We prove the slightly stronger exponent \(1/189\) for this difference
+in \Sec{depth}. In the opposite direction, conditioning on the root
+costs a factor \(1/W_k(a)\). Indeed the all-doubling path ensures
+\(W_k(a)>0\), and
+\begin{align*}
+ W_k(a)\sum_j|\Prob_a(M_k=j)-b_{k,j}|
+ &=\sum_j|D_{k,j}(a)-b_{k,j}W_k(a)|\\
+ &\le E_k(a)+|W_k(a)-f(a)|\le 2E_k(a).
+\end{align*}
+For almost every \(a\), eventually \(W_k(a)\ge f(a)/2>0\).
+This proves Theorem~\ref{binomial} from Theorem~\ref{jointthm}.
+The resulting error controls every set of weights, even one chosen
+separately at each depth. For a single weight of very small probability
+the relative error may still be large.

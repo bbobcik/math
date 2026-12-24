@@ -1,9 +1,14 @@
 module
 
 public import Collatz.TreeStatement
+public import Collatz.ExactDepth
 
 /-!
-# Uniform growth of pruned inverse trees
+# Growth and statistics of pruned inverse trees
+
+For exact-depth asymptotics start with `Collatz.InverseTree.exact_depth`.
+See `leaf_patterns` for uniformity in the root and `extremes_iff_density`
+for the criterion for Conjecture C′.
 
 Import this module for the signed statement. Start with `Collatz.TreeStatement.level`
 for the forward definition and `Collatz.TreeStatement.limits` for the two extrema.

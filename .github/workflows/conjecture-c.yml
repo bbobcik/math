@@ -1,4 +1,4 @@
-name: Verify Conjecture C
+name: Verify Collatz preprints
 on: [push, pull_request]
 
 permissions:
@@ -22,3 +22,10 @@ jobs:
           lake exe cache get "${modules[@]}"
       - name: Verify the counts, theorem statements, axioms and kernel replay
         run: collatz/conjecture-c/verification/verify.sh
+      - name: Check exact-depth counts, statements and axioms
+        working-directory: collatz/formal
+        run: |
+          python3 -B ../exact-depth/verification/counts.py
+          python3 -B ../exact-depth/verification/envelope.py
+          python3 -B ../exact-depth/verification/retained.py
+          lake env lean -DwarningAsError=true ../exact-depth/verification/Check.lean

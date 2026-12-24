@@ -1,0 +1,64 @@
+\section{Correspondence with the formal proof}\label{formal}
+The Lean supplement uses the inverse limit of finite unit classes
+for \(U\). At depth \(k\) it evaluates the leaf count on the natural
+representative of the class modulo \(3^{k+1}\). The correspondence
+with signed integer roots is given in \cite[\S9]{growth}.
+In the namespace \code{Collatz.InverseTree}, the following
+declarations give the main statements.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Mathematical content\\
+\midrule
+\code{exact_depth} & Theorems \ref{main}, \ref{binomial} and \ref{jointthm} with one density\\
+\code{grid_depth_rates} & All positive exponents below \(53/10000\) and \(53/10106\)\\
+\code{observed_total_rates} & Conditional rates in \Sec{joint} given the observed digit bound\\
+\code{joint_counts} & Expression for \(E_k\) in terms of \(w_j^k\)\\
+\code{odd_count_events} & Error for arbitrary sets of weights\\
+\code{ternary_patterns} & Theorem~\ref{patterns} on \(U\)\\
+\code{leaf_patterns} & Forward reading at positive integer roots\\
+\code{sharp_equivalences} & The three conditions of Theorem~\ref{criterionthm}\\
+\code{extremes_iff_density} & Equivalent bounds for both extrema\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sum in \code{oddDistance} is twice the total variation
+distance. The formal proof obtains the unweighted limits separately
+before proving the joint estimate. Here we have used the maximal
+estimate with weights for both purposes. The formal proof also
+uses a finite grid in the digit estimate of Appendix~\ref{bias}.
+The bound with exponent \(27/25\) in \cite[Lemma~3.1]{limits}
+is a hypothesis of \code{observed_total_rates}. Its proof and the
+refinement in Appendix~\ref{refined} are outside the formalization.
+
+\section{Conclusion and further directions}\label{conclusion}
+The two limiting procedures in \eqref{limits} give the same answer.
+For almost every root the number of leaves is asymptotic to
+\(f(a)(4/3)^k\). The same density multiplies the binomial probabilities in the joint
+estimate of Theorem~\ref{jointthm}.
+After division by the total, it cancels.
+
+At the integer root \(1\) we still have the uniform pattern theorem.
+For example, outside an exponentially small fraction of the leaves,
+the fraction of odd steps on the last half of the path is within
+any prescribed positive tolerance of \(1/4\) for all sufficiently
+large depths. Convergence of \(W_k(1)\) remains open here.
+Assigning a value to the density at that single point cannot
+settle the question.
+
+The Lean statement \code{conjecture_C_prime_expanded} in
+\cite{cprime} gives the first condition of Theorem~\ref{criterionthm}.
+Combined with \cite[Theorem~7.2]{extremal}, it implies the Limit
+Function Conjecture. The functions converging uniformly there
+are the cylinder averages \(P_n f\). The individual tree counts
+\(W_k\) on the right of \eqref{limits} form a different sequence.
+Neither external result is used in our formal proof.
+
+\stephead{Author's statement on the use of generative AI}
+This work grew out of a broader investigation of the Collatz
+problem. Under my direction, generative AI working through OpenAI
+Codex carried out most of the development of the arguments, the
+Lean formalization and the drafting of the manuscript. I take
+responsibility for the paper and its supplement.

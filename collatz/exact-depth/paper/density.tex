@@ -1,0 +1,181 @@
+\section{The limiting distribution on ternary units}\label{stationary}
+Continue the trials of \Sec{trials} indefinitely. Write \(S_t\)
+for the time of success number \(t\), and \(G_t=S_t-S_{t-1}\)
+with \(S_0=0\). The \(G_t\) are independent with
+\(\Prob(G_t=g)=pq^{g-1}\), \(g=1,2,\ldots\). Let \(\mu\) be
+the law on \(U\) of the series
+\begin{equation}\label{series}
+ Z=\sum_{t\ge1}3^{t-1}2^{-S_t}.
+\end{equation}
+Specifying the first \(n\) terms fixes the residue modulo \(3^n\).
+Thus the sum is well defined and lies in \(U\).
+This is the tilted Syracuse law with parameter \(1/4\).
+The first digit is \(1\) if \(G_1\) is even and \(2\) otherwise.
+The even probability is \(pq/(1-q^2)=3/7\).
+
+Write \(P_i\) for averaging with respect to \(\eta\) on cylinders
+of precision \(i\), with \(P_0\) the overall average. Extend this
+notation to a measure by dividing the mass of each cylinder by
+its \(\eta\)-measure. Put \(\Delta_i=P_{i+1}-P_i\). Digit \(i\)
+is the coefficient of \(3^i\), starting with digit zero.
+
+\subsection{Conditioning on the elapsed time}\label{time}
+The series and the finite construction \eqref{lifts} agree through
+digit \(i\) if \(S_{i+1}\le k\). To compare the two even when
+\(k\) varies, separate the possible times of this success.
+For \(s\ge i+1\) let
+\[
+ \mu_{i,s}(A)=\Prob(Z\in A,\ S_{i+1}=s),\qquad
+ a_{i,s}=P_i\mu_{i,s},\qquad X_{i,s}=\Delta_i\mu_{i,s}.
+\]
+Use zero for earlier times. Each \(X_{i,s}\) has mean zero on every
+precision-\(i\) cylinder, called its parent. Define
+\begin{equation}\label{energy}
+ e_{i,s}=\int \frac{X_{i,s}^2}{a_{i,s}}\,d\eta,\qquad
+ \kappa=1.0106,\qquad \rho=(\kappa-1)/2.
+\end{equation}
+Throughout, a quotient of this kind is zero where both entries vanish.
+The parent mass is zero only when all child masses vanish.
+
+\begin{lemma}[Digit estimate]\label{digit}
+For \(i\ge0\), \(\sum_s e_{i,s}\ll(1+i)^{-\kappa}\).
+\end{lemma}
+For \(i\ge1\) let \(v\) be the conditional law of digit \(i\)
+given the lower digits and \(S_{i+1}=s\). On the three children
+the increment is \(a_{i,s}(3v_d-1)\), \(0\le d\le2\).
+Consequently the sum in the lemma is the expected value of
+\(3\sum_d v_d^2-1\). At \(i=0\) the time fixes the first digit and
+the sum is one. Appendix~\ref{bias} proves the required decay.
+The crucial point is that the estimate holds with the elapsed
+time retained in the conditioning.
+
+\subsection{Existence and positivity of the density}\label{positive}
+Put \(f_i=P_i\mu\). For \(n>l\ge1\), the relative entropy of the
+distribution at precision \(n\) with respect to its extension from
+precision \(l\) by independent uniform digits satisfies
+\[
+ \int f_n\log(f_n/f_l)\,d\eta
+ \le\sum_{i=l}^{n-1}\sum_s e_{i,s}\ll l^{-2\rho}.
+\]
+Indeed the chain rule sums the successive conditional relative
+entropies. Revealing the time increases their expectations by
+convexity. For the revealed law use
+\(\sum v_d\log(3v_d)\le3\sum v_d^2-1\), by \(\log x\le x-1\).
+Zero terms contribute zero. By Pinsker's inequality
+\(\|f_n-f_l\|_1\ll l^{-\rho}\). The limit \(f\) in \(L^1(\eta)\)
+is nonnegative and has integral one. Its integral on every cylinder
+agrees with \(\mu\), so \(\mu=f\eta\) and
+\begin{equation}\label{stationarytail}
+ \|f-P_l f\|_1\ll l^{-\rho}.
+\end{equation}
+
+Separating the first trial in \eqref{series} gives \(Z'/2\)
+after a failure and \((3Z'+1)/2\) after a success, with \(Z'\)
+an independent copy. The corresponding operator on densities is
+\begin{equation}\label{transfer}
+ Bh(a)=q h(2a)+3p\,{\ind}_{a\equiv2,8\bmod9}\,h((2a-1)/3).
+\end{equation}
+The second term is defined as zero off the indicated classes.
+Doubling permutes every finite unit group. The map \(z\mapsto(3z+1)/2\)
+sends a cylinder of positive precision bijectively to one a digit
+deeper, explaining the factor three. Thus \(Bf=f\) almost everywhere.
+Since \(3p=q\), the tree recursion gives \(B^k1=W_k\).
+
+The zero set of \(f\) is carried into itself by doubling up to a
+null set, hence is invariant modulo null sets. Doubling permutes
+the unit classes at each precision in a single cycle. Indeed \(2\)
+has order two modulo three and cubing \(1+3^i b\), \(3\nmid b\),
+increases the valuation of its difference from one by exactly one
+for \(i\ge1\). Thus the order triples at each lift. An invariant set
+has the same conditional proportion in every cylinder of a given
+precision. It is independent of every cylinder and hence of itself.
+The zero set cannot have full measure, proving \(f>0\) almost everywhere.
+
+\section{Convergence at individual depths}\label{depth}
+A precision \(l\) well below \(k/4\) already gives a good comparison.
+Use the same trials for \eqref{lifts} and \eqref{series}. If there are
+at least \(l\) successes by time \(k\), the first \(l\) digits agree.
+In particular
+\begin{equation}\label{couple}
+ \|P_l(W_k-f)\|_1\le 2\Prob\{\mathrm{Bin}(k,p)<l\}.
+\end{equation}
+For later digits the times \(S_{i+1}\) matter. We first give the
+decomposition that also keeps track of the weight.
+
+\subsection{The last available digit}\label{last}
+When \(S_{i+1}=s\), replace the term \(3^i2^{-s}\) in \(Z\)
+by either sign of that term with equal probabilities. Denote the
+resulting increment of the subprobability by \(Y_{i,s}\).
+The parent averages are unchanged. For \(i\ge1\) the replacement
+averages two permutations of the three children, one the identity.
+For \(i=0\) the two signs give equal unit masses. Hence
+\[
+ \int Y_{i,s}^2/a_{i,s}\,d\eta\le e_{i,s}.
+\]
+For \(0\le i\le k\) one has
+\begin{equation}\label{split}
+ \Delta_i D_{k,j}=
+ \sum_{s=1}^k b_{k-s,j-i-1}X_{i,s}
+ + p^{-1}{\ind}_{j=i}Y_{i,k+1}.
+\end{equation}
+If success \(i+1\) occurs by \(k\), only the number of successes
+after its time remains to be chosen. With exactly \(i\) successes
+by \(k\), impose one additional success at \(k+1\) and apply
+\eqref{lifts}. Its probability \(p\) must be divided out. With fewer
+successes digit \(i\) is filled uniformly and contributes zero.
+The increments for \(i>k\) vanish.
+
+\panel{\label{times}At depth six, successes at steps two and five
+determine digits zero and one. The two signs at the auxiliary seventh
+step select digit two. The seventh step contributes no leaf weight.}{
+\begin{tikzpicture}[x=1.22cm,y=.78cm]
+\draw[gray] (.7,0)--(7.4,0);
+\foreach \x/\v in {1/0,2/1,3/0,4/0,5/1,6/0}{
+\node[box,fill=white] at (\x,0){\(\v\)};
+\node at (\x,.73){\(\x\)};}
+\draw[ink,dashed] (6.48,-.6)--(6.48,1);
+\node[box,fill=ink!10] at (7,0){\(\pm\)};
+\node at (7,.73){\(7\)};
+\foreach \x/\v in {2/0,5/1,7/2}{
+\draw[flow] (\x,-.32)--(\x,-.87);
+\node at (\x,-1.2){digit \(\v\)};}
+\end{tikzpicture}}
+
+\subsection{Control over a range of depths}\label{range}
+For a power of two \(K\) and \(0\le l<2K\), set
+\[
+ H_l=\max_{0\le k<2K}\sum_{j=0}^k
+       \max_{l\le u\le2K}|(P_u-P_l)D_{k,j}|.
+\]
+This is a function of the root. The following estimate pays only
+logarithmic factors for taking both maxima.
+\begin{lemma}\label{maximal}
+With constants independent of \(K,l\),
+\[
+ \int H_l\,d\eta\ll \log^4(2K)(1+l)^{-\rho}.
+\]
+\end{lemma}
+The proof in Appendix~\ref{maxproof} groups the success times into
+intervals. A block ending at time \(t\) can be used at every later
+depth \(k\) by adding an independent binomial count of length \(k-t\).
+This is a contraction for the sum of absolute values over weights.
+The second ingredient is orthogonality across digit positions.
+We keep the parent masses in the denominators of \eqref{energy}
+so that no upper bound for \(f\) is needed.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take \(l=\lfloor K/8\rfloor\) for \(K\ge8\). Since \(P_{2K}D_{k,j}
+=D_{k,j}\) for \(k<2K\), the sum in \eqref{marked} gives
+\[
+ \max_{K\le k<2K}|W_k-f|
+ \le H_l+|P_l f-f|+\sum_{K\le k<2K}|P_l(W_k-f)|.
+\]
+The last sum has exponentially small integral by \eqref{couple}
+and the binomial tail bound. By Lemma~\ref{maximal} and
+\eqref{stationarytail} the integral of the maximum is
+\(O(\log^4(2K)K^{-\rho})\). Here \(\rho=0.0053>1/189\).
+This proves the assertion in mean. By Markov's inequality the
+probabilities of exceeding \((2K)^{-1/189}\) are summable over
+\(K=2^n\). The Borel--Cantelli lemma gives the assertion at every
+sufficiently large depth for almost every fixed root.
+\end{proof}

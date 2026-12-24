@@ -1,5 +1,21 @@
 # Changelog
 
+## [Exact-depth v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) · 2026-12-24
+
+### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
+
+- Added the [preprint](collatz/exact-depth/), the illustrated synopsis
+  *The odds in a Collatz tree* and the research story *How the depth
+  entered the proof*. The three documents share a version independent
+  of the Conjecture C releases.
+- Distinguished the joint weight and pattern results from earlier limit laws.
+  Lean verifies the rate transfer with Garcia-Labiad’s digit estimate
+  as a hypothesis. Appendix B gives a separate written refinement.
+- Improved the unconditional tree-size and joint error exponents to
+  $1/189$ and $1/191$. Added the Lean proofs, statement checks, rational
+  entropy certificate and finite counting tests.
+- Recorded the [external C′ replay and literature comparisons](collatz/exact-depth/RELATED.md).
+
 ## [Conjecture C v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · 2026-12-24
 
 ### Uniform growth of pruned 3x+1 trees

@@ -1,0 +1,185 @@
+\section{The distribution of leaf weights}\label{joint}
+The coupling \eqref{couple} uses a positive fraction of the available
+steps. If we also ask for the weight, those steps already contribute
+a random part of the count. We therefore shorten the initial segment.
+
+\begin{proof}[Proof of Theorem~\ref{jointthm}]
+For a large power of two \(K\), put \(l=\lfloor K^{1/\kappa}\rfloor\)
+and \(t=8l\). Eventually \(t\le K/2\). Take \(K\le k<2K\).
+Given a prefix of \(t\) trials containing \(r\) successes, the
+weight has law \(r+\mathrm{Bin}(k-t,p)\). Its sum distance from
+\(b_k=(b_{k,j})_j\) is at most
+\begin{equation}\label{shift}
+ C K^{-1/2}(|r-tp|+\sqrt t).
+\end{equation}
+Indeed, translating a unimodal probability vector by one costs
+twice its largest entry in sum distance, by telescoping on each
+side of a mode. For \(b_{k-t}\) that entry is \(O(K^{-1/2})\)
+by Stirling's formula at a mode \(\lfloor(k-t+1)p\rfloor\).
+Compare translation by \(r\) with translation by an independent
+\(R\sim\mathrm{Bin}(t,p)\), using
+\(\E|R-tp|\le\sqrt{tpq}\).
+
+Keep the prefixes with \(|r-tp|\le\sqrt t\log(2K)\).
+For large \(K\) they have \(r\ge l\), so each fixes the first
+\(l\) digits both in the finite construction and in \(Z\).
+On each cylinder the two contributions from such a prefix
+therefore have the same total mass. Their weight distributions
+differ by at most \eqref{shift}. The sum of the retained prefix
+densities at that precision is at most \(P_l f\).
+The discarded prefixes have probability \(O(K^{-A})\) for any
+fixed \(A>0\), by the exponential bound for sums of independent
+bounded variables. For each depth the discarded mass on each
+side integrates to this probability. Even summing over the \(K\)
+depths gives, with \(A=4\),
+\[
+ \int\max_{K\le k<2K}\sum_j|P_lD_{k,j}-b_{k,j}P_lf|\,d\eta
+ \ll \sqrt{l/K}\log(2K)+K^{-3}.
+\]
+It remains to remove \(P_l\) from both terms. The cost in the
+integral of the maximum is at most
+\(\int H_l\,d\eta+\|P_l f-f\|_1\).
+Thus
+\[
+ \int\max_{K\le k<2K}E_k\,d\eta
+ \ll \log^4(2K)\big(l^{-\rho}+\sqrt{l/K}\big)
+ \ll \log^4(2K)K^{-\rho/\kappa}.
+\]
+The two powers agree by the choice of \(l\).
+Since \(\rho/\kappa=53/10106>1/191\), Markov's inequality and
+summation over powers of two give the result as in \Sec{depth}.
+\end{proof}
+
+For example, the probability of an even weight differs from
+\((1+2^{-k})/2\) by \(O_a(k^{-1/191})\) at almost every fixed
+root, by evaluating the binomial polynomial at \(-1\).
+This event distinguishes adjacent weights throughout the range.
+A limit law for the rescaled weight alone would not give this conclusion.
+
+\stephead{Rates using a stronger digit estimate}
+The Lean supplement verifies the following implication with
+the digit bound as an explicit hypothesis. In \cite[Lemma~3.1]{limits} take shortcut time and
+\(h=i+1\). The partial sum there agrees with \(Z\) modulo
+\(3^{i+1}\) and the observed total is \(S_{i+1}\). For \(i\ge1\)
+the conditional chi-square divergence from the uniform law on
+three symbols therefore has mean \(\sum_s e_{i,s}\) by \eqref{energy}.
+At \(i=0\) our reference law has two children and the energy is one.
+Thus that lemma supplies \(\kappa=27/25\) in Lemma~\ref{digit}.
+Appendix~\ref{envelope} derives it using Leen's entropy envelope.
+
+With this input the energy tail is \(O(l^{-2/25})\).
+The proof of Lemma~\ref{maximal} takes its square root, giving
+\(\rho=1/25\). For \(K\le k<2K\), the integrals of the maxima
+of \(|W_k-f|\) and \(E_k\) are consequently bounded by
+\[
+ O(\log^4(2K)K^{-1/25})\quad\text{and}\quad
+ O(\log^4(2K)K^{-1/27}),
+\]
+respectively, using \(l=\lfloor K/8\rfloor\) and
+\(l=\lfloor K^{25/27}\rfloor\). For either exponent \(b\)
+and \(0<u<b\), the probability of exceeding \((2K)^{-u}\)
+is \(O(\log^4(2K)K^{u-b})\), summable over dyadic \(K\).
+This gives every smaller exponent in mean and almost surely.
+Division as in \Sec{reduce} gives the same almost-sure improvement
+for total variation. The endpoint powers without logarithms do
+not follow from this estimate.
+
+Appendix~\ref{refined} gives a second, written argument. It compares
+the weight vectors at each digit before summing over the digits.
+This gives every positive exponent below \(1/25\) for the joint
+estimate using the same external input.
+
+\section{Parity patterns at every eligible root}\label{parity}
+The previous estimates allow a null set of roots. We now use the
+uniform growth theorem of \cite{growth} to study frequencies on
+the paths themselves. The key fact is that a family of paths with
+the full exponential growth rate has very little freedom in its
+limiting distribution of gaps.
+
+\panel{\label{overlap}The word \(101\) occurs twice in the indicated
+five steps. The occurrences share an edge. Their frequency in the
+interval is \(2/3\), since three starting positions are available.}{
+\begin{tikzpicture}[x=.82cm,y=.72cm]
+\foreach \x/\v in {0/0,1/0,2/1,3/0,4/1,5/0,6/1,7/0,8/0}
+\node at (\x,0){\(\v\)};
+\draw[ink,thick] (1.7,.35)--(1.7,.6)--(4.3,.6)--(4.3,.35);
+\draw[ink,thick] (3.7,-.35)--(3.7,-.6)--(6.3,-.6)--(6.3,-.35);
+\foreach \x in {1.5,6.5} \draw[dashed] (\x,-.85)--(\x,.85);
+\end{tikzpicture}}
+
+\begin{lemma}\label{rigid}
+Suppose \(k\to\infty\) along a sequence, with a root and a family
+of \(\exp(k\log(4/3)+o(k))\) distinct paths at each depth.
+Suppose also that all paths at each depth have the same weight
+\(j=j(k)\). Then \(j/k\to1/4\). Under uniform choice in the family
+the expected frequency of any fixed pattern on the whole path
+tends to its Bernoulli value in Theorem~\ref{patterns}.
+\end{lemma}
+
+The proof in Appendix~\ref{equality} uses equality in the entropy
+bound for stationary gap sequences. We give the remaining steps here
+to distinguish selection of the family from selection of an interval.
+
+\begin{proof}[Proof of Theorem~\ref{patterns}]
+Write \(Q=\log(4/3)\). First consider the full path.
+If the number of paths with a deviation exceeding \(\epsilon\)
+did not admit a uniform upper bound \(C e^{(Q-d)k}\) for some
+\(d>0\), we could select depths tending to infinity and roots
+with at least \(\exp((Q-o(1))k)\) such paths. The corresponding
+upper rate is \(Q\) by \cite{growth}. Retain the more frequent
+direction of deviation and then the most frequent weight.
+This divides the count by at most \(2(k+1)\). Pass to a subsequence
+with the same direction. The expected frequency differs from its
+limit by at least \(\epsilon\), contradicting Lemma~\ref{rigid}.
+
+For an interval of length \(n\ge\delta k\), split the path at both
+ends of the interval. For any \(\zeta>0\) the total number of paths
+of length \(s\) lies between \(C_\zeta^{-1}e^{(Q-\zeta)s}\) and
+\(C_\zeta e^{(Q+\zeta)s}\), uniformly in the initial root, by
+\cite{growth}. Apply the upper estimate to the two outer portions
+and the deviation estimate to the middle portion at its own root.
+After division by the lower estimate at depth \(k\), the probability
+is at most \(C C_\zeta^3 e^{2\zeta k-dn}\).
+Choose \(2\zeta<d\delta\) and sum over at most \(k(k+1)/2\)
+intervals. A positive exponential saving remains.
+\end{proof}
+
+Reversing the path reverses both the test word and the interval,
+preserving the number of occurrences. Since the Bernoulli value
+depends only on length and weight, the same result holds in forward
+order for the parities of the inputs to \(T\).
+
+\section{Uniform bounds and Conjecture C\texorpdfstring{\(^{\prime}\)}{′}}\label{criterion}
+Theorem~\ref{main} gives \(0<\inf_k W_k(a)\le\sup_k W_k(a)<\infty\)
+for almost every root. The finitely many early terms are positive
+by the doubling path. Conjecture~C\(^{\prime}\)
+\cite[p.~11]{density} asks for constants independent of the root.
+
+Garcia-Labiad \cite[Proposition~7.1]{extremal} proves the
+equivalence of the first two conditions below. We include the
+density formulation and its proof in the formal development.
+
+\begin{theorem}\label{criterionthm}
+The following are equivalent.
+\begin{enumerate}
+\item There exist \(0<c\le C<\infty\) such that
+\(c\le W_k(a)\le C\) at every depth and every eligible integer root.
+\item The ratios \(\mu(A)/\eta(A)\) over all unit cylinders \(A\)
+are bounded above and bounded away from zero.
+\item There exist \(0<d\le D<\infty\) such that
+\(d\le f\le D\) almost everywhere.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At fixed \(k\) every possible value of \(W_k\) occurs on a
+positive integer representative, so the first bounds hold on \(U\).
+Passing to the limit gives the third assertion. Integration gives
+the second. Conversely, the second bounds pass from \(P_l f\)
+to \(f\) by \eqref{stationarytail} along a subsequence.
+Finally \(B\) in \eqref{transfer} is positive and fixes \(f\).
+Applying \(B^k\) to \(d\le f\le D\) gives
+\(d W_k\le f\le D W_k\) almost everywhere, so
+\(d/D\le W_k\le D/d\) almost everywhere. Each \(W_k\) is constant
+on cylinders of positive measure, whence these last bounds hold
+everywhere.
+\end{proof}

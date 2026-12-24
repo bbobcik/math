@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={The odds in a Collatz tree (v\releaseversion)},
+ pdfsubject={Exact-depth asymptotics, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Exact-depth asymptotics\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / 6}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{AN ILLUSTRATED PROOF SKETCH}{The odds in a Collatz tree}
+Start at 20 and trace the Collatz rule backwards. Two numbers lead
+to 20 in one step. The even one, 40, halves to 20. The odd one, 13,
+goes to \((3\cdot13+1)/2=20\). Count the halving as part of the odd step.
+
+\sub{Eight ways to arrive in five steps}
+From a number \(z\), try \(2z\) and \((2z-1)/3\). Keep only integers
+prime to three. Once a multiple of three appears in this backwards
+search, its only continuation is repeated doubling. Removing such
+branches gives the \emph{pruned tree}.
+\begin{fig}
+\begin{scope}[x=2.15cm,y=.61cm]
+\foreach \x in {0,...,5}{\node[text=slate] at (\x,1.3){\x};}
+\foreach \x/\y/\v/\parent in {0/-3.5/20/0,1/-1.5/40/20,1/-5.5/13/20,2/-1.5/80/40,2/-5.5/26/13,3/0/160/80,3/-1.7/53/80,3/-4/52/26,3/-5.8/17/26,4/0/320/160,4/-1/106/53,4/-2.5/35/53,4/-4/104/52,4/-5/34/17,4/-6.5/11/17,5/0/640/320,5/-1/212/106,5/-2/70/35,5/-3/23/35,5/-4/208/104,5/-5/68/34,5/-6/22/11,5/-7/7/11}{
+\ifnum\x=5 \node[leaf] (v\v) at (\x,\y){\v};
+\else \node[font=\bfseries] (v\v) at (\x,\y){\v};\fi
+\ifnum\parent>0 \ifodd\v \draw[odd] (v\parent)--(v\v);\else\draw[go](v\parent)--(v\v);\fi\fi}
+\end{scope}
+\end{fig}
+\note{Read from left to right. The top row gives the depth. Orange
+arrows lead to odd numbers. The leaves at the right are the starting
+numbers for the forward journey.}
+\sub{A second count}
+We call the number of orange arrows on a path its \emph{weight}.
+The path to 640 has weight zero. Along the path to 70, the odd
+numbers are 53 and 35, giving weight two.
+\key{The first paper counted leaves. Here we also sort them by the
+number of odd steps on the way back to the root.}
+
+\topic{02 \quad / \quad SAMPLING}{One quarter of which leaves?}
+At depth one it takes just six roots to see all the possibilities.
+Keep the remainder after division by nine. The remainders 0, 3 and
+6 are excluded. Of the six left, only 2 and 8 have an odd predecessor
+that survives pruning.
+\begin{fig}
+\foreach \x/\a/\b in {0/1/2,1/2/4,2/4/8,3/5/10,4/7/14,5/8/16}{
+\node[tag] (a\x) at (2*\x,0){\a};
+\node[leaf] (b\x) at (2*\x,-1.7){\b};
+\draw[go](a\x)--(b\x);}
+\foreach \x/\v in {1/1,5/5}{
+\node[leaf,fill=rust] (c\x) at (2*\x+1,-1.7){\v};
+\draw[odd](a\x)--(c\x);}
+\end{fig}
+\sub{Draw one of the eight leaves}
+Two are odd. If every leaf has the same chance, the chance of an
+odd step is \(2/8=1/4\). The roots 2 and 8 each get two chances
+to appear in this draw.
+\sub{Draw one of the six roots first}
+Now every root has the same chance. Pick one of its leaves uniformly.
+An odd step requires a root with two leaves, followed by the right
+choice of leaf. Its probability is
+\[
+  \frac26\times\frac12=\frac16.
+\]
+At root 1 the chance is zero. At root 2 it is one half.
+\sub{Keep the root fixed}
+The paper studies a third experiment. Keep a single root and look
+deeper and deeper into its tree. At each depth, pick a leaf uniformly
+among the leaves at that depth.
+\key{Pooling leaves gives a simple law. The problem is to recover
+that law inside a single tree.}
+
+\topic{03 \quad / \quad WEIGHT}{Where the binomial law comes from}
+Write 0 for a doubling and 1 for an odd predecessor. The path from
+20 to 70 on page one reads \(00110\). The two ones give it weight two.
+\begin{fig}
+\foreach \x/\n in {0/20,1/40,2/80,3/53,4/35,5/70}
+\node[tag] (z\x) at (2.1*\x,0){\n};
+\foreach \x/\y/\s/\v in {0/1/go/0,1/2/go/0,2/3/odd/1,3/4/odd/1,4/5/go/0}
+\draw[\s](z\x)--node[above]{\v}(z\y);
+\end{fig}
+Across all root classes at the required precision, each specified
+word with \(j\) ones works at a fraction \(3^{-j}\) of the roots.
+Each odd step requires a division by three. It fixes one more
+base-three digit, leaving two choices for the last digit that keeps
+the result prime to three.
+
+There are \(\binom{k}{j}\) ways to place \(j\) ones among \(k\)
+steps. So the mean number of leaves of weight \(j\) is
+\(\binom{k}{j}/3^j\). Adding over \(j\) gives the mean tree size
+\((4/3)^k\). Dividing the two gives the pooled fraction
+\[
+ \binom{k}{j}(1/4)^j(3/4)^{k-j}.
+\]
+\sub{At depth five}
+\begin{fig}
+\foreach \j/\n/\v in {0/1/243,1/2/405,2/2/270,3/2/90,4/1/15,5/0/1}{
+\fill[sea] (1.65*\j-.45,0) rectangle (1.65*\j-.04,\n*.64);
+\fill[rust] (1.65*\j+.04,0) rectangle (1.65*\j+.45,\v*.005);
+\node at (1.65*\j,-.34){\j};}
+\draw[slate] (-.7,0)--(8.95,0);
+\node[anchor=west,text=sea] at (3.4,2.4){Root 20};
+\node[anchor=west,text=rust] at (5.7,2.4){All roots pooled};
+\node at (4.1,-.9){Number of odd steps};
+\end{fig}
+\note{Bar heights show fractions of leaves. At root 20 the eight leaves
+split into groups of \(1,2,2,2,1,0\). The pooled fractions are already
+binomial, even at this small depth.}
+\key{The formula is exactly what independent trials with a one-in-four
+chance of success would give. A specified root restricts the choices.}
+
+\topic{04 \quad / \quad THE ROOT}{One more digit at a time}
+The odd predecessor of \(z\) is \((2z-1)/3\). Every division by
+three uses up one base-three digit of precision. We need one digit
+left at the end to check that the leaf survives. For depth \(k\),
+the remainder of the root modulo \(3^{k+1}\) always suffices.
+
+\sub{Following a single root}
+Pick the first digit uniformly from 1 and 2. Add further digits on
+the left, each independently chosen from 0, 1 and 2. Keep the digits
+already chosen. Here is one possible beginning.
+\begin{fig}
+\foreach \x/\v/\m/\r in {0/2/3/2,1/02/9/2,2/102/27/11,3/2102/81/65}{
+\node[tag,minimum width=2cm] (a\x) at (3.15*\x,0){\texttt{\v}};
+\node at (3.15*\x,-.85){\(\r\bmod\m\)};}
+\foreach \a/\b in {0/1,1/2,2/3}\draw[go](a\a)--(a\b);
+\end{fig}
+\note{The top row is in base three. Each entry below gives the
+corresponding remainder in ordinary decimal notation.}
+
+An infinite choice of this kind is a \emph{ternary unit}.
+At every finite depth we can draw its tree using an ordinary
+integer with the required ending.
+\sub{Compare the tree with the mean}
+Divide the number of leaves at depth \(k\) by \((4/3)^k\).
+The first paper established a common exponential growth rate.
+That still allows the ratio to oscillate, or even to grow like \(k\).
+
+The new result says that with probability one over the choice of
+digits, the ratio settles down to a finite positive number. Different
+roots can have different limits.
+\key{The same digits are kept as the depth increases. The result
+concerns every sufficiently large depth in that one tree.}
+
+\topic{05 \quad / \quad PROOF IDEA}{When a digit becomes known}
+To reconstruct the pooled distribution, generate a word with
+independent trials, writing 1 with probability \(1/4\). Choose a root
+uniformly among the classes where the word is legal. A word with
+one more 1 is three times less likely, but fits three times fewer
+root classes. The factors cancel. At a given root all legal words
+of the same length are then equally likely.
+
+\sub{Record the times of the ones}
+\begin{fig}
+\foreach \x/\v in {1/0,2/1,3/0,4/0,5/1,6/0}{
+\node at (1.65*\x,1){step \x};
+\ifnum\v=1 \node[leaf,fill=rust] at (1.65*\x,0){1};
+\else \node[tag] at (1.65*\x,0){0};\fi}
+\foreach \x/\v in {2/first,5/second}{
+\draw[odd] (1.65*\x,-.4)--(1.65*\x,-1.1);
+\node at (1.65*\x,-1.45){\v\ digit fixed};}
+\end{fig}
+The first 1 fixes the first digit of the root. The second fixes the
+next. If we stop here, the requirement that the last label survive
+leaves two choices for the third digit. All higher digits are free.
+
+\sub{Keep all the depths under control}
+A small average error at each depth could hide different exceptional
+roots each time. The proof bounds the largest error in a whole
+range of depths. It groups the times above into blocks, first of one
+step, then two, then four, and so on.
+\begin{fig}
+\foreach \i in {1,...,13}{\node at (.87*\i,0){\i};}
+\foreach \a/\b/\n in {1/8/8,9/12/4,13/13/1}{
+\fill[wash] (.87*\a-.39,-.45) rectangle (.87*\b+.39,-1.2);
+\node[text=sea] at (.435*\a+.435*\b,-.82){\bfseries\n};}
+\end{fig}
+\note{Thirteen steps need only three blocks. A block already counted
+can be carried to a later depth by adding the distribution of the
+remaining independent trials.}
+\key{The proof keeps the weight attached to each count. This controls
+the shape of the distribution as well as the size of the tree.}
+
+\topic{06 \quad / \quad TWO GUARANTEES}{Which conclusions hold at 1?}
+For almost every ternary unit the entire distribution of the
+weight approaches the binomial law. Even if we choose a different
+set of weights at each depth, the error in its probability tends to
+zero. For example, the probability of an even weight tends to one half.
+
+The ordinary integers together have probability zero in the random
+choice of digits. These results give neither the binomial approximation
+nor convergence of the normalized count at root 1.
+
+\sub{A result that does include 1}
+Look instead for a short pattern along one uniformly chosen path.
+Allow overlaps. In the example below, two copies of \(101\) share
+their middle 1 in the five-step block.
+\begin{fig}
+\foreach \x/\v in {0/1,1/0,2/1,3/0,4/1}
+\node[tag] at (1.6*\x,0){\v};
+\draw[rust,very thick](-.4,.46)--(-.4,.77)--(3.6,.77)--(3.6,.46);
+\draw[sea,very thick](2.8,-.46)--(2.8,-.77)--(6.8,-.77)--(6.8,-.46);
+\end{fig}
+Over long intervals the predicted frequency of \(101\) is
+\((1/4)(3/4)(1/4)=3/64\).
+Fix a tolerance and consider every interval covering, say, at least
+a tenth of the path. The fraction of leaves with even one interval
+outside that tolerance eventually falls exponentially with depth.
+
+This holds at every eligible root, even a different one at each depth.
+The proof uses the equality case of the counting bound from the
+\href{https://doi.org/10.5281/zenodo.25601109}{first paper}. A family
+as large in exponential rate as the whole tree must have the predicted
+average pattern frequencies.
+\key{Even at root 1, where the first backwards step is forced,
+long stretches of a typical path have predictable frequencies.}
+\note{\href{https://doi.org/10.5281/zenodo.25507978}{Garcia-Labiad}
+also proved the tree-size limit for almost every root.
+Companion to \emph{Exact-depth asymptotics and parity statistics
+in pruned \(3x+1\) trees}, §§1--7. OpenAI Codex helped develop the
+arguments and drafted this synopsis under the author's direction.}
+\end{document}
