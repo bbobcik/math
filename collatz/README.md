@@ -41,4 +41,4 @@ different scope. For every eligible root, all but an exponentially small
 fraction of leaves have the expected pattern frequencies to within any fixed
 tolerance on every interval occupying a fixed positive fraction of the path.
 
-[Preprint · all versions](https://doi.org/10.5281/zenodo.25610712) · [Proof overview](exact-depth/) · [Lean statements](formal/Collatz/ExactDepth.lean) · [Verification guide](exact-depth/README.md#verify-the-supplement)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25610712) · [v1.1.0](https://doi.org/10.5281/zenodo.25613290) · [Proof overview](exact-depth/) · [Lean statements](formal/Collatz/ExactDepth.lean) · [Verification guide](exact-depth/README.md#verify-the-supplement)

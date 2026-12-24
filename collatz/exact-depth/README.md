@@ -1,6 +1,6 @@
 # Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
 
-**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25610712](https://doi.org/10.5281/zenodo.25610712) · [Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0)
+**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25610712](https://doi.org/10.5281/zenodo.25610712) · [v1.1.0](https://doi.org/10.5281/zenodo.25613290) · [Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0)
 
 [Manuscript](paper/exact-depth.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/ExactDepth.lean)
 

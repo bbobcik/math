@@ -37,7 +37,7 @@ Conjecture C. Whether every positive orbit reaches 1 remains open.
 | The odds in a Collatz tree | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.1.0/exact-depth-synopsis-v1.1.0.pdf) | [Source](collatz/exact-depth/synopsis/synopsis.tex) |
 | How the depth entered the proof | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.1.0/exact-depth-origins-v1.1.0.pdf) | [Source](collatz/exact-depth/origins/origins.tex) |
 
-[Zenodo · all versions · 10.5281/zenodo.25610712](https://doi.org/10.5281/zenodo.25610712) · [Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
+[Zenodo · all versions · 10.5281/zenodo.25610712](https://doi.org/10.5281/zenodo.25610712) · [v1.1.0](https://doi.org/10.5281/zenodo.25613290) · [Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
 
 How many odd steps occur on a path to a uniformly chosen leaf at depth $k$?
 For almost every 3-adic unit root, the distribution approaches
