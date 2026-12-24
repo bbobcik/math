@@ -1,5 +1,7 @@
 # Uniform growth of pruned 3x+1 trees
 
+[Preprint and companions on Zenodo · v1.1.0](https://doi.org/10.5281/zenodo.25601109)
+
 [Research story](origins/) · [Illustrated proof sketch](synopsis/) · [Preprint](paper/) · [Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
 
 A root with few branches today might have many tomorrow. To control the two extremes

@@ -22,7 +22,7 @@ When sharing or adapting a document, credit the author, link to the source
 and license, and indicate any changes. For example, an adapted figure
 could carry this credit.
 
-> Adapted from [*Counting backwards in Collatz trees*](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.0),
+> Adapted from [*Counting backwards in Collatz trees*](https://doi.org/10.5281/zenodo.25601109),
 > © 2026 Boleslav Bobčík, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 > Labels translated into Czech.
 

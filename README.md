@@ -16,7 +16,7 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 | Counting backwards in Collatz trees | [Illustrated proof sketch · 7 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.0/conjecture-c-synopsis-v1.1.0.pdf) | [Source](collatz/conjecture-c/synopsis/) |
 | From binary digits to Conjecture C | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.0/conjecture-c-origins-v1.1.0.pdf) | [Source](collatz/conjecture-c/origins/) |
 
-[Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.0) · [Lean proof](collatz/formal/)
+[Zenodo DOI 10.5281/zenodo.25601109](https://doi.org/10.5281/zenodo.25601109) · [Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.0) · [Lean proof](collatz/formal/)
 
 The preprint proves Applegate–Lagarias Conjecture C. The smallest and largest
 pruned inverse trees have the same exponential growth rate, $4/3$, even when
