@@ -1,8 +1,12 @@
 # Uniform growth of pruned 3x+1 trees
 
-[Latest preprint on Zenodo](https://doi.org/10.5281/zenodo.25601108)
+**Boleslav Bobčík** · [Zenodo DOI 10.5281/zenodo.25610570](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1)
 
-[Research story](origins/) · [Illustrated proof sketch](synopsis/) · [Preprint](paper/) · [Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
+[Manuscript](paper/conjecture-c.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/TreeStatement.lean)
+
+[Counting conventions](../) · [Build the paper](paper/) · [Verify the proof](verification/)
+
+## How the two bounds meet
 
 A root with few branches today might have many tomorrow. To control the two extremes
 we need an upper estimate that no root can beat and a lower estimate that every root

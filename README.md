@@ -8,48 +8,70 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 
 ## Collatz
 
+Each Zenodo record links to the paper. The signed GitHub release also includes
+the illustrated synopsis, the research story and the files needed to
+[verify the release](#verify-a-release).
+
 ### Uniform growth of pruned 3x+1 trees
 
 | Document | PDF | TeX |
 |---|---|---|
-| Uniform growth of pruned 3x+1 trees | [Preprint · 33 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-v1.1.1.pdf) | [Source](collatz/conjecture-c/paper/) |
-| Counting backwards in Collatz trees | [Illustrated proof sketch · 7 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-synopsis-v1.1.1.pdf) | [Source](collatz/conjecture-c/synopsis/) |
-| From binary digits to Conjecture C | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-origins-v1.1.1.pdf) | [Source](collatz/conjecture-c/origins/) |
+| Uniform growth of pruned 3x+1 trees | [Preprint · 33 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-v1.1.1.pdf) | [Source](collatz/conjecture-c/paper/conjecture-c.tex) |
+| Counting backwards in Collatz trees | [Illustrated synopsis · 7 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-synopsis-v1.1.1.pdf) | [Source](collatz/conjecture-c/synopsis/synopsis.tex) |
+| From binary digits to Conjecture C | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-origins-v1.1.1.pdf) | [Source](collatz/conjecture-c/origins/origins.tex) |
 
-[Zenodo DOI 10.5281/zenodo.25610570](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · [Lean proof](collatz/formal/)
+[Zenodo DOI 10.5281/zenodo.25610570](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · [Lean statements](collatz/formal/Collatz/TreeStatement.lean)
 
-The preprint proves Applegate–Lagarias Conjecture C. The smallest and largest
-pruned inverse trees have the same exponential growth rate, $4/3$, even when
-the root varies with depth. The question of whether every positive orbit
-reaches 1 remains open.
+How fast can a pruned inverse tree grow? Even when the integer root varies
+with depth, the smallest and largest trees have the same exponential growth
+rate, $4/3$, provided the root is prime to three. This proves Applegate–Lagarias
+Conjecture C. Whether every positive orbit reaches 1 remains open.
 
-[Read the statement](collatz/) or [reproduce the proof checks](collatz/conjecture-c/verification/).
+[Proof overview](collatz/conjecture-c/) · [Verification guide](collatz/conjecture-c/verification/)
 
-### Verify the Conjecture C release
+### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
 
-Extract the source archive for the same tag. Put all three PDFs, their signatures,
-`SHA256SUMS` and `SHA256SUMS.asc` in the extracted repository root.
-Check the [public key](bbobcik.asc) fingerprint against an independently
-trusted copy before relying on the signatures.
+| Document | PDF | TeX |
+|---|---|---|
+| Exact-depth asymptotics and parity statistics in pruned 3x+1 trees | [Preprint · 19 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-v1.0.0.pdf) | [Source](collatz/exact-depth/paper/exact-depth.tex) |
+| The odds in a Collatz tree | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-synopsis-v1.0.0.pdf) | [Source](collatz/exact-depth/synopsis/synopsis.tex) |
+| How the depth entered the proof | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-origins-v1.0.0.pdf) | [Source](collatz/exact-depth/origins/origins.tex) |
+
+[Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
+
+How many odd steps occur on a path to a uniformly chosen leaf at depth $k$?
+For almost every 3-adic unit root, the distribution approaches
+$\mathrm{Bin}(k,1/4)$ in total variation. The theorem on parity patterns
+along long intervals holds for every eligible root, including 1.
+
+[Proof overview](collatz/exact-depth/) · [Verification guide](collatz/exact-depth/README.md#verify-the-supplement)
+
+## Verify a release
+
+Download the source archive and all eight assets from the same signed GitHub
+release. Extract the archive and place the three PDFs, their three detached
+signatures, `SHA256SUMS` and `SHA256SUMS.asc` beside `bbobcik.asc` in the
+extracted directory.
+
+From that directory, display the [public key](bbobcik.asc) fingerprint and
+compare it with an independently trusted copy before importing the key.
 
 ```sh
 gpg --show-keys --fingerprint bbobcik.asc
 # D474 A836 70D9 09FD 9221  C014 20FF F260 D3D8 F6EC
-gpg --import bbobcik.asc
-gpg --verify SHA256SUMS.asc SHA256SUMS
-for pdf in conjecture-c*-v1.1.1.pdf; do
-  gpg --verify "$pdf.asc" "$pdf" || exit 1
-done
-sha256sum -c SHA256SUMS
 ```
 
-### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
+If the fingerprint matches, verify the signed manifest, the three PDF
+signatures and the checksums of the PDFs and source files.
 
-[Preprint · 19 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-v1.0.0.pdf) · [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-synopsis-v1.0.0.pdf) · [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-origins-v1.0.0.pdf)
-
-[Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) · [Sources and verification](collatz/exact-depth/) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
-
-For almost every 3-adic unit root, the leaf count divided by $(4/3)^k$
-tends to a positive limit and the leaf weights approach the binomial law
-with parameters $k$ and $1/4$ in total variation. A separate theorem on parity patterns holds
-for every eligible root, including 1.
+```sh
+(
+  set -e
+  gpg --import bbobcik.asc
+  gpg --verify SHA256SUMS.asc SHA256SUMS
+  for pdf in ./*.pdf; do
+    gpg --verify "$pdf.asc" "$pdf"
+  done
+  sha256sum -c SHA256SUMS
+)
+```

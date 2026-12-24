@@ -25,12 +25,19 @@ The counting convention follows Applegate and Lagarias,
 [*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=7),
 §2, equations (5)–(7) and Conjecture C on page 7.
 
-[Preprint on Zenodo](https://doi.org/10.5281/zenodo.25601108) · [Manuscript and index](conjecture-c/paper/) · [How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)
+[Preprint · v1.1.1](https://doi.org/10.5281/zenodo.25610570) · [Proof overview](conjecture-c/) · [Lean statements](formal/Collatz/TreeStatement.lean) · [Verification guide](conjecture-c/verification/)
 
 ## Exact-depth asymptotics and parity statistics
 
-[Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Preprint and verification](exact-depth/) · [Main Lean statement](formal/Collatz/ExactDepth.lean)
+What happens to the leaf count after we divide out its exponential growth?
+For almost every 3-adic unit root $a$, the ratio $N_k^*(a)/(4/3)^k$ tends
+to a positive limit as $k$ runs through all depths.
 
-For almost every ternary unit the normalized counts converge through all depths,
-and leaf weights approach a binomial law. Uniform parity-pattern frequencies hold
-even when the root varies with the depth.
+The weight of a leaf counts the odd steps on its path to the root. For almost
+every such root, the weight distribution of a uniformly chosen leaf approaches
+$\mathrm{Bin}(k,1/4)$ in total variation. The result on parity patterns has a
+different scope. For every eligible root, all but an exponentially small
+fraction of leaves have the expected pattern frequencies to within any fixed
+tolerance on every interval occupying a fixed positive fraction of the path.
+
+[Preprint · v1.0.0](https://doi.org/10.5281/zenodo.25610713) · [Proof overview](exact-depth/) · [Lean statements](formal/Collatz/ExactDepth.lean) · [Verification guide](exact-depth/README.md#verify-the-supplement)

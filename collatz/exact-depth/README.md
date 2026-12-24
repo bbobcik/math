@@ -1,10 +1,32 @@
 # Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
 
-**Boleslav Bobčík** · [Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Preprint](paper/exact-depth.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/ExactDepth.lean)
+**Boleslav Bobčík** · [Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0)
 
-For almost every ternary unit root the weight of a uniformly chosen leaf approaches the binomial law with parameters $k$ and $1/4$ in total variation. The proof estimates the errors jointly over all weights. A separate pattern theorem applies to every eligible root, including 1.
+[Manuscript](paper/exact-depth.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/ExactDepth.lean)
 
-[Garcia-Labiad’s Theorem 1.1](https://doi.org/10.5281/zenodo.25507978) already gives the individual-depth tree-size limit. Lean verifies all positive exponents below $53/10000$ for tree size and $53/10106$ for the joint estimate. With the observed-time bound of Lemma 3.1 as an explicit hypothesis, Lean gives every positive exponent below $1/25$ and $1/27$, respectively. The final argument of Appendix B gives a written refinement of the joint exponent to every positive value below $1/25$ under that same input. See the [literature and proof comparisons](RELATED.md) for the status of C′ and the Limit Function Conjecture.
+[Build the paper](#build-the-paper-and-companions) · [Verify the proof](#verify-the-supplement) · [Related work](RELATED.md)
+
+## Leaf weights and parity patterns
+
+Choose a leaf uniformly at depth $k$. Its weight is the number of odd steps
+on the path to the root. For almost every 3-adic unit root, the distribution
+of this weight approaches $\mathrm{Bin}(k,1/4)$ in total variation. The proof
+bounds the errors jointly over all weights. The pattern theorem applies to
+every eligible root, including 1.
+
+[Garcia-Labiad’s Theorem 1.1](https://doi.org/10.5281/zenodo.25507978)
+gives the individual-depth tree-size limit. The table lists the upper
+endpoints for the error exponents. Each bound holds for every positive
+exponent strictly below the stated endpoint.
+
+| Proof and assumptions | Tree size | Joint estimate over weights |
+|---|---|---|
+| Lean, unconditional | $53/10000$ | $53/10106$ |
+| Lean, assuming the observed-time bound in Garcia-Labiad’s Lemma 3.1 | $1/25$ | $1/27$ |
+| Written refinement in Appendix B under the same assumption | — | $1/25$ |
+
+See the [literature and proof comparisons](RELATED.md) for the status of
+C′ and the Limit Function Conjecture.
 
 ## Build the paper and companions
 
@@ -16,9 +38,14 @@ Run `python3 paper/build.py all` from this directory with Tectonic on the execut
 | The odds in a Collatz tree | `synopsis/build/exact-depth-synopsis-v1.0.0.pdf` |
 | How the depth entered the proof | `origins/build/exact-depth-origins-v1.0.0.pdf` |
 
-Run `python3 paper/build.py prepare` to rebuild all three documents and collect the unsigned PDFs and `SHA256SUMS` together in `paper/build/exact-depth-v1.0.0/`. Run `sha256sum -c SHA256SUMS` inside that directory to check the set. The command stops before replacing a set containing signatures.
+To collect the three unsigned PDFs and their local checksums, run
+`python3 paper/build.py prepare`. In `paper/build/exact-depth-v1.0.0/`,
+run `sha256sum -c SHA256SUMS` to check the set. The command that prepares
+the PDFs stops before replacing a set containing signatures.
 
-The [signed GitHub release](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) includes a manifest covering both the PDFs and the tagged sources. To verify it, follow the [signature checks](../../README.md#verify-the-conjecture-c-release) with `exact-depth*-v1.0.0.pdf` as the file pattern. The paper has its own version sequence. A revision to any document advances the shared version for the set. For release, use the three PDFs from the same revision, their detached signatures, `SHA256SUMS` and its detached signature. GitHub provides the repository sources at the tag.
+The [signed release manifest](../../README.md#verify-a-release) also covers
+the tagged sources. The three documents share a version number independent
+of the Conjecture C releases.
 
 The drawings and the linked notation index are in the TeX sources. The proof uses the stationary entropy theorem and finite digit estimates of [Uniform growth of pruned 3x+1 trees, version 1.1.0](https://doi.org/10.5281/zenodo.25601109).
 

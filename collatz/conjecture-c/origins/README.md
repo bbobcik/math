@@ -1,5 +1,7 @@
 # From binary digits to Conjecture C
 
+[Download PDF · 5 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-origins-v1.1.1.pdf) · [TeX source](origins.tex) · [Paper and companions](../)
+
 An informal account of the research behind the [paper](../paper/).
 The [illustrated synopsis](../synopsis/) follows the argument in its final form.
 

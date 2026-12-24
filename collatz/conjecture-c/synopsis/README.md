@@ -1,5 +1,7 @@
 # Counting backwards in Collatz trees
 
+[Download PDF · 7 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.1/conjecture-c-synopsis-v1.1.1.pdf) · [TeX source](synopsis.tex) · [Paper and companions](../)
+
 A seven-page illustrated guide to the [proof of Conjecture C](../paper/).
 It assumes familiarity with simple algorithms, powers and probability.
 The entropy argument and the passage to long random sequences are sketched.

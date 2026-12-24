@@ -1,4 +1,4 @@
-# Checking Conjecture C in Lean
+# Checking the Collatz preprints in Lean
 
 From this directory, with Elan and Git installed, run
 
@@ -8,7 +8,11 @@ lake build Collatz
 ```
 
 The first command fetches compiled dependencies. The toolchain file selects Lean 4.37.1
-and the Lake manifest pins mathlib and its dependencies. The library imports
+and the Lake manifest pins mathlib and its dependencies.
+
+## Uniform growth of pruned 3x+1 trees
+
+The library imports
 [TreeStatement](Collatz/TreeStatement.lean), which defines the question directly on integers.
 
 | Declaration in `Collatz.TreeStatement` | What to check |
