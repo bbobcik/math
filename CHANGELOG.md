@@ -1,6 +1,6 @@
 # Changelog
 
-## [Critical patterns v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · 2026-12-24
+## [Critical patterns](collatz/critical-patterns/) · Unreleased
 
 ### Critical parity statistics in weighted pruned 3x+1 trees
 
