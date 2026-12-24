@@ -1,6 +1,6 @@
 ---
 name: math-publication
-description: "Reviews a specific preprint revision and its supporting materials for publication readiness, including attribution, references and reproducibility."
+description: "Reviews preprints for publication and checks Zenodo metadata when preparing or updating a deposit, including attribution, references and reproducibility."
 ---
 
 # Review a preprint revision
@@ -19,6 +19,16 @@ A readiness review grants no permission to upload, tag or release anything.
 - Inspect the final rendering when available.
   Check displays, page breaks, figure labels, fonts, links and unresolved references.
   Identify missing supplements and ensure references to earlier versions still identify the intended revision.
+
+## Zenodo references
+
+- For each new deposit or version, populate **References** explicitly. A bibliography in the PDF alone does not populate this field.
+- Enter one plain-text reference per bibliography item in the released PDF's order.
+  Check against the matching tagged sources. Preserve attribution, cited versions, locators and link targets.
+  Include verified DOI URLs where available and retain both DOI links when the bibliography cites a Zenodo work and a specific version.
+- Before publishing, compare the count and contents with the released bibliography.
+  After publication, verify the public References section and the ordered entries in `metadata.references` at `https://zenodo.org/api/records/<record-id>`.
+  For an authorized metadata correction, edit the existing record and verify that the DOIs, files and unrelated metadata are unchanged.
 
 ## Check the evidence
 

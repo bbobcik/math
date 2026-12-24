@@ -37,7 +37,7 @@ Read the linked instructions that apply to the requested work.
 | Check an argument or computational certificate | [math-audit](.agents/skills/math-audit/SKILL.md) |
 | Formalize or verify a Lean result | [math-lean](.agents/skills/math-lean/SKILL.md) |
 | Review explanations in retained mathematical code | [math-comments](.agents/skills/math-comments/SKILL.md) |
-| Assess a preprint revision for publication | [math-publication](.agents/skills/math-publication/SKILL.md) |
+| Review a preprint for publication or manage a Zenodo deposit | [math-publication](.agents/skills/math-publication/SKILL.md) |
 | Review engineering changes or diagnose repeated failures | [house-review](.agents/skills/house-review/SKILL.md) |
 | Prepare commits, branches or pull requests | [house-git-workflow](.agents/skills/house-git-workflow/SKILL.md) |
 | Maintain agent instructions and skills | [house-agent-guidance](.agents/skills/house-agent-guidance/SKILL.md) |
