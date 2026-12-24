@@ -1,4 +1,3 @@
-\clearpage
 \section{Formal verification}\label{formal}
 The Lean supplement proves the stationary implication used in
 Lemma~\ref{face} at \(C\) and the corresponding cylinder masses per tick.
@@ -13,10 +12,10 @@ in \code{Collatz/CriticalPressure.lean} are as follows.
 \toprule
 Declaration & Mathematical content\\
 \midrule
-\code{extreme_bound} & The two possibilities for an extreme maximizer\\
-\code{test} & Maximization of a continuous affine test\\
+\code{extreme_bound} & Bound and equality cases for extreme laws\\
+\code{test} & Affine test bound from the two candidate laws\\
 \code{rigidity} & A common mixture for all gap cylinders\\
-\code{identify} & Equality of the limiting mean and the budget\\
+\code{identify} & Attainment of the mean budget and the mixture\\
 \code{mixture_mean} & The mean \(1+2\lambda\) of the mixture\\
 \code{tick_segment} & One tick coefficient for all gap cylinders\\
 \code{adjacent} & The relation between single and adjacent ones\\
@@ -28,32 +27,83 @@ mean at most \(a\) and residual rate at least \((a-1)\log(3/2)\).
 Equation~\eqref{squeeze} supplies precisely these hypotheses at
 \(a=1/x\). In particular \code{adjacent} identifies the
 mass of gap index zero divided by \(a\) as \((4/a-1)/3\).
-The growth estimates, their application to cyclic samples,
-the passage to interval probabilities and the attainment construction
-are written arguments here. The supplement makes no claim to a
-formal proof of Theorems~\ref{main} and~\ref{side} in their entirety.
-A separate finite computation uses forward starts to check the
-opening example, the layer means and the comparison of weights through
-depth nine.
+Below \(C\), \code{Tilt.rigidity} proves stationary uniqueness.
+In \code{Collatz.InverseTree}, \code{rare_intervals} bounds the
+exceptional mass for one word on all long intervals.
+The theorem \code{weighted_patterns_of_lower} assumes the uniform
+lower bound. To recover the subcritical statement one supplies
+this bound from \Sec{growth}, uses integer representatives and
+takes a finite union over words.
 
+The growth bounds, critical path arguments and supercritical
+comparison are written proofs. The finite check through depth nine
+tests the opening example, layer means, adjacent pairs, the
+representative of \(-1\) and the bound in \Sec{above} at
+\(w=8/5,2,7\).
+
+\clearpage
 \section{Conclusion}\label{end}
-At root \(728\) weighting by two gives one path almost half the mass.
-At longer depths the corresponding roots \(3^{k+1}-1\) produce an
-entire range of possibilities at weight \(3/2\). The two simplest
-tests give \(F(1)=(1+2\alpha)/3\) and
+At root \(728=3^6-1\), weighting by two gives one path almost
+half the mass at depth five. Its five odd moves are also available
+at \(-1\), where the odd move can be repeated indefinitely.
+At weight \(3/2\) this one root realizes the whole segment at
+exponential scale. At almost every unit root the same weight gives
+only the Bernoulli endpoint.
+
+The two simplest tests give \(F(1)=(1+2\alpha)/3\) and
 \(F(11)=(1+8\alpha)/9\) on the segment. Eliminating \(\alpha\)
 gives \(F(11)=(4F(1)-1)/3\). A count of odd steps alone cannot
 distinguish this line from the independent curve.
 
-The exponential scale leaves open how probability is distributed
-along the segment. Even the probability of the single all-odd path
-at \(a_k\) depends on the finer growth of \(A_k(a_k,C)/C^k\).
-The construction varies the root with depth. It gives no exceptional
-fixed positive integer and no conclusion about universal descent.
+\subsection{The distribution along the segment}\label{distribution}
+At \(-1\), the first doubling separates the initial run of ones
+from a path at \(-2\). This gives an exact reduction of the question
+of how probability spreads along the segment.
+
+\panel{A path with \(k=9\) and \(j=4\). The first zero is forced
+once the length of the initial run has been specified.}{
+\begin{tikzpicture}[x=1.1cm,y=.75cm]
+\foreach \i in {0,...,4}{\node at (\i,0) {\(-1\)};}
+\foreach \i in {0,...,3}{\draw[flow] (\i+.21,0)--node[above]{\(1\)}(\i+.79,0);}
+\node at (5,0) {\(-2\)};
+\draw[->,thick] (4.21,0)--node[above]{\(0\)}(4.79,0);
+\draw[band] (5.3,-.36) rectangle (9,.36);
+\node at (7.15,0) {suffix of \(j\) ticks};
+\draw[<->] (0,-.55)--(4,-.55) node[midway,below]{\(k-1-j\) ticks};
+\end{tikzpicture}}
+
+Put \(T_j=A_j(-2,C)/C^j\). The first \(k-1-j\) odd moves contribute
+\(C^{k-1-j}\), the doubling contributes one, and the remaining
+\(j\) ticks contribute \(A_j(-2,C)\). Hence
+\[
+ A_k(-1,C)/C^k=1+C^{-1}\sum_{j=0}^{k-1}T_j .
+\]
+The term one is the all-odd path.
+
+Suppose \(k^{-1}\sum_{j<k}T_j\to t\in(0,\infty)\). Then the
+all-odd path has probability asymptotic to \(C/(tk)\).
+The initial run of ones divided by \(k\) tends in law to a
+uniform \(U\) on \([0,1]\), since the first \(\lfloor sk\rfloor\)
+terms of the sum carry limiting share \(s\) for \(0<s<1\).
+Thus \(j/k\) has a uniform limit, as does \((k-1-j)/k\) by reflection.
+
+If also \(F_j\to B\) in probability at \(-2\) under critical sampling,
+then \(F_k\) at \(-1\) tends in law to \((1-U)B+UJ\).
+Indeed, conditional on \(j\), the suffix has exactly the critical law
+at \(-2\) and depth \(j\). Its length tends to infinity in probability.
+The suffix error thus vanishes in probability. For each fixed word
+only boundedly many starts meet the first doubling, so the joining
+error is \(O(1/k)\).
+
+Both hypotheses remain open here. The positive roots \(a_k\) vary
+with depth. These results decide neither the behaviour at a specified
+positive integer nor convergence of all positive orbits.
 
 \stephead{Author's statement on the use of generative AI}\label{ai}
 This paper grew out of a broader investigation of the Collatz
 problem. Under my direction, generative AI working through OpenAI
 Codex developed most of the mathematical arguments, the Lean proofs
 and the manuscript, including the analysis of equality at the
-critical weight. I take responsibility for the paper and its supplement.
+critical weight. A review with Claude suggested the fixed-root
+formulation, the almost-everywhere result and the first-doubling
+argument. I take responsibility for the paper and its supplement.

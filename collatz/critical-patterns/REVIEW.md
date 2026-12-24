@@ -1,18 +1,19 @@
 # Review guide for Critical parity statistics in weighted pruned 3x+1 trees
 
-This is a working draft. Start with [Theorems 1.1 and 1.2](paper/introduction.tex).
+Start with [Theorems 1.1 and 1.2](paper/introduction.tex).
 The [build and verification instructions](README.md) cover the paper, both
 companions, the Lean supplement and a separate enumeration.
 
 ## What does the critical theorem add?
 
-At weight $3/2$, the proposed segment describes joint frequencies for any
+At weight $3/2$, the segment describes joint frequencies for any
 fixed finite collection of words. One coefficient must work for all words
 on the same interval. Exclusion holds uniformly over roots on all intervals
-of length at least $\delta k$. Attainment concerns whole paths at
-$a_k=3^{k+1}-1$. The same sequence of roots serves all points of the
-segment. A neighbourhood can have probability tending to zero even when
-its probability has $k$-th root tending to one.
+of length at least $\delta k$. At $-1$ every point of the segment is attained on whole paths at
+this exponential scale. The positive representative $3^{k+1}-1$ has
+the same legal words through depth $k$. The $k$-th root limit of one permits the probability of a
+neighbourhood to tend to zero. At Haar-almost every unit, §5.3 gives exponential
+exclusion away from the single Bernoulli endpoint.
 
 The distinction matters already for the words 1 and 11. At an odd
 fraction of $2/3$, the segment predicts $5/9$ adjacent ones. Independent
@@ -31,7 +32,9 @@ alone cannot distinguish them.
   maximum in §3. In (4), for odd fractions $p\ge1/3$, weighting adds
   $p\log_2(3/2)$ to $(1-p)\log_2(3/2)$. The resulting exponent is flat.
   The maximizing root can depend on the count. Compare the prefix
-  construction there with the uniform suffix estimate in §5.2.
+  construction there with §5.2. The proof of Garcia-Labiad’s Corollary 9.1
+  already uses a uniform suffix count. Here the odd prefix fixes $-1$
+  and the suffix must realize a whole vector of word frequencies.
 - Garcia-Labiad, [Growth, v2](https://doi.org/10.5281/zenodo.25461863),
   Theorem 1.5, and [Exact totals, v1](https://doi.org/10.5281/zenodo.25466522),
   §9 and Theorem 5.1. The maximum atom bound gives the upper estimate.
@@ -67,13 +70,14 @@ alone cannot distinguish them.
    one odd count hide cancellation? Check uniformity in the starting label
    when inserting an exceptional interval. In the converse direction,
    check the two endpoints and the order of the depth and weight limits.
-4. Look for an earlier proof of either part of Theorem 1.1 and for any
+4. In §5.3 check that averaging precedes normalization and that the
+   concentration argument handles overlapping starts. In §8.1 check
+   the two distinct hypotheses at $-2$ and the random suffix length.
+5. Look for an earlier proof of any part of Theorem 1.1 and for any
    stronger implication of the cited results. This comparison is selective
    and establishes no priority claim.
 
 The [Lean proof](../formal/Collatz/CriticalPressure.lean) covers the critical
 stationary equality argument and its cylinder consequences. The finite-path
-reduction, arbitrary word frequencies, interval bounds and attainment need
-independent mathematical review. Please identify the earliest unsupported
-step in any disputed argument and distinguish a proof gap from a false
-statement.
+reduction, arbitrary word frequencies, interval bounds and attainment
+are written arguments in the paper.

@@ -29,3 +29,9 @@ jobs:
           python3 -B ../exact-depth/verification/envelope.py
           python3 -B ../exact-depth/verification/retained.py
           lake env lean -DwarningAsError=true ../exact-depth/verification/Check.lean
+      - name: Check critical parity counts, statements and axioms
+        working-directory: collatz/formal
+        run: |
+          python3 -B ../critical-patterns/verification/forward.py
+          lake env lean -DwarningAsError=true Collatz/CriticalPressure.lean
+          lake env lean -DwarningAsError=true ../critical-patterns/verification/Check.lean

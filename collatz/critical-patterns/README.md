@@ -1,16 +1,25 @@
 # Critical parity statistics in weighted pruned 3x+1 trees
 
+**Boleslav Bobčík** · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0)
+
 Choose a path of length $k$ with probability proportional to $(3/2)^m$,
 where $m$ counts odd moves. Which combinations of pattern frequencies
-can occur without exponential loss? Theorem 1.1 gives a line segment.
-In the coordinates for single ones and adjacent pairs it has equation
+can occur without exponential loss? At the fixed root $-1$ the answer
+is a line segment. Every root has exponential suppression away from it.
+At Haar-almost every 3-adic unit root, only the Bernoulli endpoint of
+bias $1/3$ remains. This last assertion gives no conclusion at a
+specified positive integer.
+
+In the coordinates for single ones and adjacent pairs the segment has equation
 $y=(4x-1)/3$ for $1/3\le x\le1$.
 
 | Document | Source | Reading route |
 |---|---|---|
-| Critical parity statistics in weighted pruned 3x+1 trees | [Preprint](paper/critical-patterns.tex) | Statements in §1, equality in §4 and the two directions of the proof in §5 |
+| Critical parity statistics in weighted pruned 3x+1 trees | [Preprint](paper/critical-patterns.tex) | Statements in §1, equality in §4 and the three parts of Theorem 1.1 in §5 |
 | When the odds change | [Illustrated guide](synopsis/synopsis.tex) | Seven leaves and two ways to get two thirds ones |
 | The second equality case | [Research story](origins/origins.tex) | From binary operations to the critical weight |
+
+[Proof comparisons and review guide](REVIEW.md)
 
 ## Build the documents
 
@@ -37,16 +46,20 @@ the namespace is `StationaryWords.Critical`.
 | Declaration | Conclusion |
 |---|---|
 | `extreme_bound` | An extreme optimizer is geometric or has gap one everywhere. |
+| `test` | A continuous affine inequality at both candidates holds at every optimizer. |
 | `rigidity` | A common coefficient works for every finite gap cylinder. |
 | `identify` | The mean attains the budget. The law has the stated mixture. |
 | `mixture_mean` | Geometric gap proportion $\lambda$ gives mean $1+2\lambda$. |
 | `tick_segment` | Every gap cylinder has the corresponding mass per tick under a single tick mixture. |
 | `adjacent` | The gap-one probability divided by $a$ equals $(4/a-1)/3$. |
 
-Index zero encodes a gap of length one. The finite-family reduction,
-growth comparisons, arbitrary word and interval estimates and
-attainment are written proofs. Neither main theorem is claimed as a
-complete Lean formalization.
+Index zero encodes a gap of length one. Below the critical weight,
+[Tilt.rigidity](../formal/Collatz/TiltPressure.lean) gives uniqueness,
+[rare_intervals](../formal/Collatz/LongWindows.lean) bounds exceptional
+mass and [weighted_patterns_of_lower](../formal/Collatz/ParityPatterns.lean)
+assumes the uniform lower bound on the total. The critical finite-path
+arguments, growth bounds and supercritical comparison are written proofs.
+The distributional limit in §8.1 is conditional on two hypotheses at $-2$.
 
 From this directory run the [forward enumeration](verification/forward.py)
 and [statement and axiom checks](verification/Check.lean). The shared
@@ -63,6 +76,7 @@ LEAN_NUM_THREADS=1 lake env leanchecker -v Collatz
 ~~~
 
 The Python check uses exact arithmetic for all unit root classes through
-depth nine. It verifies the seven displayed paths, the layer means and
-the change of weights at every possible even-count threshold at the
+depth nine. It verifies the seven displayed paths, the layer means, the pooled count
+of overlapping pairs 11, equality of words at $-1$ and $3^{k+1}-1$,
+the first-doubling identity and the change of weights at every possible even-count threshold at the
 specified roots for $w=8/5,2,7$. These tests have no asymptotic force.

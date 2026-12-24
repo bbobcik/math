@@ -22,13 +22,12 @@
 \newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
 \begin{document}
 \color{ink}
-\chapterhead{24 DECEMBER 2026 \quad / \quad BOLESLAV BOBČÍK}{The second equality case}
-On 17 December I proposed beginning again with the binary
-representation of a number. The first calculation in the discussion
-was an implementation of \(3N+1\). Shift \(N\) left, add \(N\),
-then add one. The register holding the result was the object of
-interest. A week later another binary string had become useful.
-It recorded which operations had taken place.
+\chapterhead{BINARY WORDS \quad / \quad BOLESLAV BOBČÍK}{The second equality case}
+I proposed starting with the binary representation of a number.
+To compute \(3N+1\), shift \(N\) left, add \(N\), then add one.
+That calculation draws attention to the bits in the register.
+For counting paths, a different string of bits turned out to be
+more useful. It records the choices of operation.
 
 \sub{Two different strings}
 The difference is easy to see in a small example chosen for this
@@ -58,34 +57,33 @@ The second studied how the odd moves are distributed inside it.
 \sub{A second use for the number of ones}
 The number of ones had served as a label on a group of paths.
 It could also determine how much a path contributes to a sum.
-The note on weighted growth dated 24 December assigned a multiplier
-\(w\) to each odd move. A path with five odd moves then contributed
-\(w^5\), regardless of the positions of those moves.
+Give each odd move a multiplier \(w\). A path with five odd moves
+contributes \(w^5\), regardless of the positions of those moves.
 
-\aside{A word of operations carries information about an orbit.
-It is not the binary expansion of the starting number.}
+\aside{The digits describe a number. The word of operations describes
+a route through the tree. Counting its ones gives a way to weight that route.}
 
 \chapterhead{THE WEIGHTED COUNT}{Where the estimate stopped}
-The weighted note contained two observations whose endpoints
-differed. Up to and including \(w=3/2\), the largest and smallest
-trees shared the same exponential growth base. The argument for
-typical word frequencies stopped strictly below \(3/2\).
+Weighting the paths exposed a discrepancy. Up to and including
+\(w=3/2\), the largest and smallest trees shared the same exponential
+growth base. The argument for typical word frequencies stopped
+strictly below \(3/2\). Why did the two arguments stop at different
+places?
 
-That morning I asked for a review of what the research programme
-had completed. The review separated the uniform sampling result
-from the part of its weighted extension already checked in Lean.
-It was important to keep the two records distinct. The written
-argument covered weights below one, where the corresponding
-formal proof still lacked a lower estimate for the normalizing sum.
+\sub{From mass to probability}
+I asked for a review of what we had established. The weighted
+estimate in Lean bounded the mass of exceptional paths. Turning this into a probability required
+division by the total mass of the tree. For \(w<1\) every extra
+odd move makes a path lighter. Even a small numerator could be
+misleading if the denominator also became small.
 
-\sub{A question left by the earlier proof}
-In preparing this paper we compared the note with Garcia-Labiad's
-work on exact totals. His result could prescribe a final unit.
-That qualification mattered because the tree throws away a path
-if even its last vertex is divisible by three. With that choice his
-count supplied the lower estimate. The published supplement to
-the second paper already contained the argument that uses it.
+Garcia-Labiad's work on exact totals supplied a lower bound.
+The key was the freedom to prescribe a final unit. Our tree
+discards a path if even its last vertex is divisible by three.
+With the endpoint fixed suitably, the counted paths survived
+and the normalization argument from the second paper applied.
 
+\sub{A path as heavy as the average tree}
 The question at equality remained. The following example was chosen
 during preparation to make the difficulty visible. At root 728 one
 may take an odd predecessor five times in succession.
@@ -94,11 +92,11 @@ may take an odd predecessor five times in succession.
 \]
 There are seven leaves. With multiplier two this path alone carries
 32 tickets out of 65. At depth \(k\) the analogous root is
-\(3^{k+1}-1\). We can make this example as long as we like by
-changing the root.
+\(3^{k+1}-1\). These positive roots all represent \(-1\) at the
+required precision. At \(-1\) itself the odd move fixes the root.
 
 The all-odd path contributes \(w^k\). Averaging the whole tree
-over roots gives \((1+w/3)^k\). At the point where these agree,
+over roots gives \((1+w/3)^k\). At \(w=3/2\) the two agree, and
 even one word has enough mass to defeat an exponential bound on
 all the exceptions.
 
@@ -106,12 +104,12 @@ all the exceptions.
 how many other kinds of behaviour can share its exponential rate.}
 
 \chapterhead{RETURNING TO THE ARGUMENT}{A line between two laws}
-The critical example accounted for a single endpoint. In the review
-for this paper we went back to the equality argument in the second
-paper. There the proof treated separately the case in which the
-root leaves no entropy per gap. That case lost strictly because
-every gap costs at least one tick. At the critical weight, the reward
-for one odd move pays for exactly one tick.
+The all-odd path explained one endpoint. To find out what else
+could compete, we revisited the equality argument in the second
+paper. Group the moves into gaps, each ending at the next odd move.
+Each gap costs at least one tick. In the unweighted count this
+rules out equality when knowing the root leaves no entropy per gap. At the critical weight,
+the reward for one odd move pays for exactly one tick.
 
 This left a very specific possibility. To break even with no
 remaining entropy, every gap must have length one. That gives the
@@ -133,10 +131,10 @@ A gap from the geometric component occupies three ticks on average.
 A gap from the all-odd component occupies one.
 
 \sub{Making the intermediate points}
-For the converse we can use just the beginning of the long all-odd
-path. At its new root we keep continuations typical for a multiplier
-slightly below the critical value. Adjusting the length of the
-beginning gives the whole segment described in the paper.
+At \(-1\) an odd move returns to the same root. We can spend any
+chosen fraction of a long path repeating it, then use continuations
+typical for a multiplier slightly below the critical value. Changing
+the fraction changes the mixture while the root stays fixed.
 
 The original discrepancy between two endpoints had led to a
 question about the full distribution along that segment. The proof

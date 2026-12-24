@@ -47,6 +47,23 @@ along long intervals holds for every eligible root, including 1.
 
 [Proof overview](collatz/exact-depth/) · [Verification guide](collatz/exact-depth/README.md#verify-the-supplement)
 
+### Critical parity statistics in weighted pruned 3x+1 trees
+
+| Document | PDF | TeX |
+|---|---|---|
+| Critical parity statistics in weighted pruned 3x+1 trees | [Preprint · 13 pages](https://github.com/bbobcik/math/releases/download/critical-patterns-v1.0.0/critical-patterns-v1.0.0.pdf) | [Source](collatz/critical-patterns/paper/critical-patterns.tex) |
+| When the odds change | [Illustrated synopsis · 5 pages](https://github.com/bbobcik/math/releases/download/critical-patterns-v1.0.0/critical-patterns-synopsis-v1.0.0.pdf) | [Source](collatz/critical-patterns/synopsis/synopsis.tex) |
+| The second equality case | [Research story · 3 pages](https://github.com/bbobcik/math/releases/download/critical-patterns-v1.0.0/critical-patterns-origins-v1.0.0.pdf) | [Source](collatz/critical-patterns/origins/origins.tex) |
+
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · [Lean statements](collatz/formal/Collatz/CriticalPressure.lean)
+
+Give a path with $m$ odd moves mass $(3/2)^m$. At the fixed root $-1$,
+the joint frequencies of parity patterns attainable without exponential
+loss form a line segment. At almost every 3-adic unit root, only the
+Bernoulli endpoint of bias $1/3$ remains.
+
+[Proof overview](collatz/critical-patterns/) · [Verification guide](collatz/critical-patterns/README.md#verify-the-supplement)
+
 ## Verify a release
 
 Download the source archive and all eight assets from the same signed GitHub

@@ -26,14 +26,35 @@ def enumerate_layers(k):
     """
     limit = 3**(k+1)
     rows = {a: [0]*(k+1) for a in range(1, limit) if a % 3}
+    # Pool the number of overlapping 11 starts separately at each odd count.
+    pairs = [0]*(k+1)
     for r in range(2**k):
         y, word = forward(r, k)
         m = word.count("1")
+        hits = sum(word.startswith("11", i) for i in range(k-1))
         for t, a in enumerate(range(y, limit, 3**m)):
             start = r + 2**k*t
             if a % 3 and start % 3:
                 rows[a][m] += 1
-    return rows
+                pairs[m] += hits
+    return rows, pairs
+
+
+def words_at(a, k):
+    """Solve y + 3^m t = a for signed t, retaining only unit starts."""
+    words = set()
+    for r in range(2**k):
+        y, word = forward(r, k)
+        t, remainder = divmod(a-y, 3**word.count("1"))
+        start = r + 2**k*t
+        if not remainder and start % 3:
+            assert forward(start, k) == (a, word)
+            words.add(word)
+    return words
+
+
+def critical_mass(a, k):
+    return sum(C**word.count("1") for word in words_at(a, k))
 
 
 def mass(row, w):
@@ -41,11 +62,22 @@ def mass(row, w):
 
 
 def check(k):
-    rows = enumerate_layers(k)
+    rows, pairs = enumerate_layers(k)
+    # Under the critical mass pooled over roots, the bits are independent
+    # with bias 1/3. Every one of the k-1 possible pairs has mean 1/9.
+    if k >= 2:
+        assert mass(pairs, C)*9 == (k-1)*len(rows)*C**k
     for m in range(k+1):
         assert sum(row[m] for row in rows.values()) * 3**m == len(rows)*comb(k, m)
     root = 3**(k+1) - 1
     row = rows[root]
+    fixed = words_at(-1, k)
+    assert fixed == words_at(root, k)
+    assert len(fixed) == sum(row)
+    # Before its first doubling the path stays at -1. The all-odd path
+    # contributes C^k, and each remaining suffix of length j starts at -2.
+    assert mass(row, C) == C**k + sum(
+        C**(k-1-j)*critical_mass(-2, j) for j in range(k))
     assert row[k] == 1
     assert forward(3*2**k - 1, k) == (root, "1"*k)
     maximum = max(mass(layer, C) for layer in rows.values())

@@ -1,5 +1,16 @@
 # Changelog
 
+## [Critical patterns v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · 2026-12-24
+
+### Critical parity statistics in weighted pruned 3x+1 trees
+
+- Characterized joint parity frequencies at weight $3/2$, including
+  uniform exclusion on long intervals, attainment at $-1$ and the
+  almost-everywhere result for 3-adic unit roots.
+- Added the [illustrated synopsis and research story](collatz/critical-patterns/),
+  the Lean proof of the stationary equality case, and checks of the
+  declarations, axioms and finite counts.
+
 ## [Exact-depth v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0) · 2026-12-24
 
 ### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees

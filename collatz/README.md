@@ -42,3 +42,15 @@ fraction of leaves have the expected pattern frequencies to within any fixed
 tolerance on every interval occupying a fixed positive fraction of the path.
 
 [Preprint · all versions](https://doi.org/10.5281/zenodo.25610712) · [v1.1.0](https://doi.org/10.5281/zenodo.25613290) · [Proof overview](exact-depth/) · [Lean statements](formal/Collatz/ExactDepth.lean) · [Verification guide](exact-depth/README.md#verify-the-supplement)
+
+## Critical parity statistics in weighted trees
+
+At weight $3/2$ each odd move multiplies the mass of a path by $3/2$.
+For any finite collection of words, frequencies outside a fixed neighbourhood
+of the segment joining Bernoulli bits of bias $1/3$ to the all-ones sequence
+are exponentially unlikely, uniformly over roots and all long intervals.
+At $-1$ every point of the segment is attainable on whole paths without
+exponential loss. At Haar-almost every unit root only the Bernoulli endpoint
+survives at this scale.
+
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · [Proof overview](critical-patterns/) · [Verification guide](critical-patterns/README.md#verify-the-supplement) · [Lean statements](formal/Collatz/CriticalPressure.lean)
