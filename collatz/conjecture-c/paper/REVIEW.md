@@ -27,6 +27,15 @@ new version label and separator on page 1. The build and checks covered
 the examples, index, links, Lean names and version labels. The preprint
 byline and both companion footers were inspected visually.
 
+## Unreleased clarifications
+
+The manuscript fingerprint after the changes to §§1 and 9 is
+`852b129f5f2d85b7e9127277be63b4b8676a69f5c20e9013c28b11893b88ff91`.
+The formal fingerprint is unchanged from v1.1.0. The Lean build passed.
+The 33-page preprint passed the example, link, index and version checks,
+and all 26 Lean names resolved. Visual inspection covered the revised
+passages on pages 1, 3 and 19.
+
 ## Definitions and conventions
 
 The locators below use the authors' manuscripts. [The bibliography](references.tex)

@@ -40,7 +40,9 @@ leaf count is
  \leaf{k}{a}=\#\{x\in\Z:T^k(x)=a,\ 3\nmid T^i(x)\ (0\le i\le k)\}.
 \end{equation}
 Here \(T^0\) is the identity. It suffices to require \(3\nmid x\),
-since \(T\) preserves this condition.
+since \(T\) preserves this condition. Thus in the notation of
+Applegate and Lagarias \cite[(2.1), (2.7) and p.~6]{density},
+\(n_k^*(a)=N_k^*(a)\) even when \(a\) lies on a cycle.
 
 \entry{return}{First arrival}{}{least nonnegative time at the target}{leaf}{}
 A label may recur at a different depth \cite[p.~4, footnote 2]{trees}.
@@ -112,10 +114,11 @@ at this fixed depth gives no further improvement.
 One can also choose a root at random by specifying its base-three
 digits independently, starting at the least significant end.
 Choose the first digit uniformly from \(1,2\) and each subsequent
-digit uniformly from \(0,1,2\). The preprint \cite[abstract and Theorem~4(ii)]{mahler}
-reports growth rate \(4/3\) almost surely for this choice and bounds
-the lower and upper limiting rates at every such root by the interval
-\([1.332889,1.333875]\), with the same convention for the odd step.
+digit uniformly from \(0,1,2\). With the same convention for the odd
+step, the preprint \cite[abstract]{mahler} reports a growth rate of
+\(4/3\) almost surely for this choice. For every \(3\)-adic unit root,
+both the lower and upper limiting rates lie in
+\([1.332889,1.333875]\) according to \cite[Theorem~4(ii)]{mahler}.
 The almost sure assertion alone gives no control over the
 extrema. The integers together have probability zero, and roots
 realizing successive extrema need not even agree in their first digit.

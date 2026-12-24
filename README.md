@@ -4,7 +4,7 @@ Mathematical preprints and Lean sources.
 
 Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.com/bbobcik/math)
 
-[Licensing](LICENSE.md) · [CC BY 4.0 for documents and illustrations](LICENSES/CC-BY-4.0.txt) · [MIT for code and Lean proofs](LICENSES/MIT.txt)
+[Changelog](CHANGELOG.md) · [Licensing](LICENSE.md) · [CC BY 4.0 for documents and illustrations](LICENSES/CC-BY-4.0.txt) · [MIT for code and Lean proofs](LICENSES/MIT.txt)
 
 ## Collatz
 
