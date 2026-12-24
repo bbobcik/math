@@ -14,12 +14,13 @@ and the Lake manifest pins mathlib and its dependencies. The library imports
 | Declaration in `Collatz.TreeStatement` | What to check |
 |---|---|
 | `T`, `level`, `sizes` | Each odd step includes one halving. Pruning applies at every time from zero through the depth. |
+| `Nstar`, `weightCount`, `by_weight` | The signed leaf count $N_k^*(a)$ is the sum of the gap counts $w_j^k(a)$ at the nonnegative representative. See the [weight interpretation](../conjecture-c/paper/trees.tex). |
 | `finite_level` | The sets are finite, so the convention for infinite cardinalities cannot change the count. |
 | `sizes_eq` | The finite table contains every attainable count and each entry has an integer witness. |
 | `limits` | The two extremal limits are both 4/3. |
 | `moving` | The root can be any function of depth taking values prime to three. |
 
-[TreeExtremes](Collatz/TreeExtremes.lean) connects the table to the uniform logarithmic
+[TreeExtremes](Collatz/TreeExtremes.lean) defines `Collatz.InverseTree.Nminus` and `Nplus` for $N^-(k)$ and $N^+(k)$. It connects the table to the uniform logarithmic
 estimate in [ConjectureCProof](Collatz/ConjectureCProof.lean).
 The conversion to real powers uses positive counts. The limit at infinity is independent
 of the value of the expression at depth zero.

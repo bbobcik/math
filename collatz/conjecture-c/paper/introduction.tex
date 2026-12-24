@@ -1,0 +1,172 @@
+\section{Introduction}\label{trees}
+\entry{map}{3x+1 function}{T,T^k}{map on integers and its iterate}{}{TreeStatement.T}
+We study the number of preimages of an integer \(a\) under
+successive iterates of the \(3x+1\) function. Following Applegate
+and Lagarias \cite[(1)]{trees}, we take
+\[
+  T(x)=
+  \begin{cases}
+    x/2,       & x\text{ even},\\
+    (3x+1)/2,  & x\text{ odd},
+  \end{cases}
+  \qquad x\in\Z.
+\]
+A multiple of three has only one predecessor, its double, which
+is again a multiple of three. To study the branching of inverse
+paths we therefore restrict both \(a\) and its preimages to integers
+prime to three. At depth five, for example, \(7\) has two such
+preimages and \(20\) has eight (\fig{pair}). We prove that the
+exponential growth rate of this count is \(4/3\), uniformly in \(a\).
+
+\entry{tree}{Inverse tree}{\mathcal T_k(a)}{full tree of depth \(k\) at \(a\)}{map}{}
+Form the inverse tree
+\(\mathcal T_k(a)\) by starting at \(a\) and adjoining to each
+\(z\) its predecessors, the solutions of \(T(x)=z\), down to depth
+\(k\). An arrow \(z\to x\) in the tree thus runs against the
+direction of iteration. One edge corresponds to one application of
+\(T\), including the halving in the odd case.
+
+\entry{prune}{Pruned tree}{\mathcal T_k^*(a)}{remove multiples of three and descendants}{tree}{TreeStatement.level}
+We take \(3\nmid a\) throughout and call such a root eligible.
+Deleting multiples of three together with their descendants gives
+the \emph{pruned tree} \(\mathcal T_k^*(a)\). Every remaining
+node short of depth \(k\) has at least the child \(2z\) obtained by
+doubling its label \(z\). All leaves therefore lie on the last
+level. Distinct nodes on that level have distinct labels, since
+a label determines all its ancestors under \(T\). Hence the
+\entry{leaf}{Leaf count}{N_k^*(a)}{number at exact depth \(k\)}{prune}{TreeStatement.Nstar}
+leaf count is
+\begin{equation}\label{level}
+ \leaf{k}{a}=\#\{x\in\Z:T^k(x)=a,\ 3\nmid T^i(x)\ (0\le i\le k)\}.
+\end{equation}
+Here \(T^0\) is the identity. It suffices to require \(3\nmid x\),
+since \(T\) preserves this condition.
+
+\entry{return}{First arrival}{}{least nonnegative time at the target}{leaf}{}
+A label may recur at a different depth \cite[p.~4, footnote 2]{trees}.
+For example, the paths \(1\to2\to1\) and \(1\to2\to4\) both
+contribute to \(\leaf{2}{1}\), though only \(4\) makes its first
+arrival at \(1\) after two iterations.
+
+\subsection{The extremal limits}
+\entry{extrema}{Extreme leaf counts}{N^-(k),N^+(k)}{minimum and maximum over eligible roots}{leaf}{InverseTree.Nminus InverseTree.Nplus}
+Applegate and Lagarias \cite[(5)--(6)]{trees} consider
+\[
+ N^-(k)=\min_{3\nmid a}\leaf{k}{a},\qquad
+ N^+(k)=\max_{3\nmid a}\leaf{k}{a}.
+\]
+Both extrema are attained, since \(1\le\leaf{k}{a}\le2^k\).
+
+\panel{\label{pair}The trees of Applegate and Lagarias \cite[Fig.~2]{trees}
+at depth five. The two leaf counts, \(2\) and \(8\), straddle the mean
+\(1024/243\) over the \(486\) eligible classes modulo \(3^6\).}{
+\begin{tikzpicture}[x=1.98cm,y=.53cm]
+\foreach \x in {0,...,5}{\node[text=ink] at (\x,2){\(\x\)};}
+\node[anchor=east,text=ink] at (-.35,2){depth};
+\foreach \x/\y/\v/\parent in {0/0/7/0,1/0/14/7,2/0/28/14,3/0/56/28,4/1/112/56,5/1/224/112,4/-1/37/56,5/-1/74/37,0/-6/20/0,1/-4/40/20,2/-4/80/40,3/-3/160/80,4/-3/320/160,5/-3/640/320,3/-5/53/80,4/-4/106/53,5/-4/212/106,4/-5.5/35/53,5/-5/70/35,5/-6/23/35,1/-8/13/20,2/-8/26/13,3/-7/52/26,4/-7/104/52,5/-7/208/104,3/-9/17/26,4/-8/34/17,5/-8/68/34,4/-9.5/11/17,5/-9/22/11,5/-10/7/11}{
+\node[inner sep=2pt] (v\v) at (\x,\y){\(\v\)};
+\ifnum\parent>0 \draw[->,ink] (v\parent)--(v\v);\fi}
+\end{tikzpicture}}
+
+The branching to depth \(k\) depends only on \(a\bmod 3^{k+1}\).
+Over the \(2\cdot3^k\) eligible classes the mean of \(\leaf{k}{a}\)
+is exactly \((4/3)^k\) \cite[(2.8)]{density}. We recall the short
+proof of both facts in \Sec{weights}. In the notation of
+\cite[(2.13)]{density}, the mean thus gives
+\entry{rates}{Finite-depth growth rates}{g^-(k),g^+(k)}{positive depths only}{extrema}{}
+\[
+ g^-(k)\le \frac43\le g^+(k),
+ \qquad g^\pm(k)=N^\pm(k)^{1/k},\quad k\ge1 .
+\]
+Both inequalities become equalities in the limit.
+
+\entry{conjecture}{Conjecture C}{}{common exponential rate of the extrema}{rates}{TreeStatement.limits}
+\begin{theorem}[Applegate--Lagarias Conjecture C]\label{main}
+For the pruned trees of \eqref{level},
+\[
+ \lim_{k\to\infty}g^-(k)=\lim_{k\to\infty}g^+(k)=\frac43 .
+\]
+\end{theorem}
+Equivalently, \(N^\pm(k)=(4/3)^{k(1+o(1))}\), as in
+\cite[p.~9]{density}. Thus \(\leaf{k}{a}^{1/k}\to4/3\) uniformly
+in \(a\). In particular, the root may vary with the depth.
+
+\clearpage
+\subsection{Previous work}
+The computations of Applegate and Lagarias \cite[Table~1]{trees}
+give bounds on the limiting rates by a simple argument. Each
+leaf at depth \(k\) is a possible root for a further \(l\) steps.
+Consequently
+\[
+ N^-(k+l)\ge N^-(k)N^-(l),\qquad
+ N^+(k+l)\le N^+(k)N^+(l).
+\]
+Writing the depth as \(tk+r\), \(0\le r<k\), and letting \(t\to\infty\)
+shows that the two limits exist and are respectively
+\(\sup_k g^-(k)\) and \(\inf_k g^+(k)\). The difficulty lies in
+showing that they coincide. At depth \(30\), for example, the
+computed extrema confine both limits to
+\([2747^{1/30},9788^{1/30}]\). Iterating the two inequalities
+at this fixed depth gives no further improvement.
+
+One can also choose a root at random by specifying its base-three
+digits independently, starting at the least significant end.
+Choose the first digit uniformly from \(1,2\) and each subsequent
+digit uniformly from \(0,1,2\). The preprint \cite[abstract and Theorem~4(ii)]{mahler}
+reports growth rate \(4/3\) almost surely for this choice and bounds
+the lower and upper limiting rates at every such root by the interval
+\([1.332889,1.333875]\), with the same convention for the odd step.
+The almost sure assertion alone gives no control over the
+extrema. The integers together have probability zero, and roots
+realizing successive extrema need not even agree in their first digit.
+
+\entry{stronger}{Conjecture C′}{}{constant factors for the extreme leaf counts}{conjecture}{}
+The stronger Conjecture~C\(^{\prime}\) of Applegate and Lagarias
+\cite[p.~11]{density} asks for absolute upper and positive lower
+bounds on \(\leaf{k}{a}/(4/3)^k\). Theorem~\ref{main} leaves this
+question open, as well as that of convergence to the cycle of \(1\)
+under forward iteration on the positive integers.
+
+\subsection{Outline of the proof}
+Fix the root and the depth of an inverse path. To specify the
+path it suffices to record the positions at which the new value
+is odd, since at every other step the current value doubles.
+The first \(j\) recorded positions in turn determine the root
+modulo \(3^j\) (\Sec{weights}). Thus fixing the root imposes
+an arithmetic constraint on the choice of positions.
+
+For the upper bound we must count the possible choices for each
+\(j\). For the lower bound a single well-chosen \(j\) suffices.
+Averaging over the roots suggests taking \(j\) near \(k/4\).
+In \Sec{reduce} we make this reduction precise and show how to
+concatenate short paths to obtain the lower bound at arbitrary depths.
+
+Both estimates depend on how much the digits of the root tell us
+about the spacings between recorded positions.
+In \Sec{residues} we choose the spacings at random and measure the
+uncertainty that remains once the root is known. The key result
+of \Sec{sharedsection} is that, under the hypotheses of
+Theorem~\ref{shared}, a positive rate of residual uncertainty
+forces the digits of the root to convey the maximum possible
+information, \(\log 3\) per digit in the limit.
+
+To see the relevance of this result to the upper bound, choose
+a path uniformly from a large family at a single root. Revealing
+the root tells us nothing about which path was chosen. In
+\Sec{upperproof} we show how much of this uncertainty survives
+passage to the limit and thereby bound the size of the family.
+
+For the lower bound we first show in \Sec{smooth} that almost all
+residue classes admit sufficiently many short paths. The difficulty
+is that successive paths might return repeatedly to the few remaining
+classes. In \Sec{lowerproof} we choose the paths at random and apply
+Theorem~\ref{shared} again to control the frequency of such returns,
+uniformly in the initial root. Section~\ref{formal} relates the
+argument to the accompanying formal proof in Lean. In
+\Sec{conclusion} we return to the full inverse tree and discuss
+the dependence of the leaf count on the root.
+
+\stephead{Use of generative AI}
+Most of the work on the proof, the Lean formalization and the
+manuscript was carried out by OpenAI Codex. The author's
+statement at the end of \Sec{conclusion} describes its role.

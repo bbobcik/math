@@ -4,9 +4,13 @@ public import Collatz.CountableEntropy
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Continuity of entropy for distributions with bounded expected cost.
+/-!
+# Continuity under a mean cost bound
+
+Continuity of entropy for distributions with bounded expected cost.
 On a tuple of gaps take the sum of the gaps as cost. The proof uses
-finite sums only for moment bounds, so it allows loss of mean in a limit. -/
+finite sums only for moment bounds, so it allows loss of mean in a limit.
+-/
 
 @[expose] public section
 noncomputable section
@@ -16,10 +20,10 @@ open Real Filter Topology Finset
 variable {X Y : Type*}
 
 /-- Exponential reference weights must be summable at every positive price. -/
-def Light (c : X → ℝ) : Prop := ∀ d : ℝ, 0 < d → Summable fun x => exp (-d*c x)
+def Light (c : X → ℝ) : Prop := ∀ d : ℝ, 0 < d → Summable fun x => exp (-d * c x)
 
 /-- A single gap, indexed by its number of doubles. -/
-theorem gapLight : Light (fun i : ℕ => (i:ℝ)+1) := by
+theorem gapLight : Light (fun i : ℕ => (i : ℝ) + 1) := by
   intro d hd
   have h := summable_geometric_of_lt_one (exp_pos (-d)).le (exp_lt_one_iff.mpr (neg_lt_zero.mpr hd))
   apply (h.mul_right (exp (-d))).congr
@@ -40,7 +44,7 @@ theorem Light.prod {c : X → ℝ} {b : Y → ℝ} (hc : Light c) (hb : Light b)
 /-- Every finite partial moment is bounded. This condition is closed
 under pointwise convergence, without assuming convergence of means. -/
 def Controlled (c p : X → ℝ) (A : ℝ) : Prop :=
-  (∀ x, 0 ≤ p x ∧ p x ≤ 1) ∧ ∀ s : Finset X, ∑ x ∈ s, p x*c x ≤ A
+  (∀ x, 0 ≤ p x ∧ p x ≤ 1) ∧ ∀ s : Finset X, ∑ x ∈ s, p x * c x ≤ A
 
 variable {c p : X → ℝ} {A : ℝ}
 
@@ -54,11 +58,11 @@ theorem controlled_limit {f : ℕ → X → ℝ} (h : ∀ n, Controlled c (f n) 
 
 /-- Compare one atom with its unnormalized exponential weight. -/
 private theorem atom {x : ℝ} (hx : 0 ≤ x) (d t : ℝ) :
-    negMulLog x ≤ exp (-d*t) + d*(x*t) := by
-  by_cases eq : x = exp (-d*t)
+    negMulLog x ≤ exp (-d * t) + d * (x * t) := by
+  by_cases eq : x = exp (-d * t)
   · simp only [eq, negMulLog_def, log_exp]
-    nlinarith [exp_pos (-d*t)]
-  have l := FiniteEntropy.strict_loss hx (exp_pos (-d*t)) eq
+    nlinarith [exp_pos (-d * t)]
+  have l := FiniteEntropy.strict_loss hx (exp_pos (-d * t)) eq
   unfold FiniteEntropy.loss at l
   rw [log_exp] at l
   linarith
@@ -69,11 +73,11 @@ theorem truncate (hc : Light c) (h : Controlled c p A) {d : ℝ} (hd : 0 < d)
     (s : Finset X) :
     Summable (fun x => negMulLog (p x)) ∧
     (∑' x, negMulLog (p x)) ≤ (∑ x ∈ s, negMulLog (p x)) +
-      ((∑' x, exp (-d*c x)) - ∑ x ∈ s, exp (-d*c x)) + d*A := by
+      ((∑' x, exp (-d * c x)) - ∑ x ∈ s, exp (-d * c x)) + d * A := by
   classical
   have pos (x : X) := negMulLog_nonneg (h.1 x).1 (h.1 x).2
   suffices bound : ∀ u : Finset X, (∑ x ∈ u, negMulLog (p x)) ≤
-      (∑ x ∈ s, negMulLog (p x)) + ((∑' x, exp (-d*c x)) - ∑ x ∈ s, exp (-d*c x)) + d*A from
+      (∑ x ∈ s, negMulLog (p x)) + ((∑' x, exp (-d * c x)) - ∑ x ∈ s, exp (-d * c x)) + d * A from
     ⟨summable_of_sum_le pos bound, Real.tsum_le_of_sum_le pos bound⟩
   intro u
   let v := s ∪ u
@@ -94,23 +98,24 @@ theorem entropy_limit {f : ℕ → X → ℝ} (hc : Light c) (h : ∀ n, Control
   have ha : 0 ≤ A := by simpa using hp.2 ∅
   apply Metric.tendsto_nhds.mpr
   intro ε he
-  let d := ε/4/(A+1)
+  -- Reserve a uniform error for the tails before choosing the finite truncation.
+  let d := ε / 4 / (A + 1)
   have hd : 0 < d := div_pos (by linarith) (by linarith)
-  have cost : d*(A+1) = ε/4 := div_mul_cancel₀ _ (by linarith)
-  obtain ⟨s,hs⟩ := (Metric.tendsto_nhds.mp (hc d hd).hasSum (ε/4) (by linarith)).exists
+  have cost : d * (A + 1) = ε / 4 := div_mul_cancel₀ _ (by linarith)
+  obtain ⟨s, hs⟩ := (Metric.tendsto_nhds.mp (hc d hd).hasSum (ε / 4) (by linarith)).exists
   rw [Real.dist_eq, abs_lt] at hs
   have approx {q : X → ℝ} (hq : Controlled c q A) :
       0 ≤ (∑' x, negMulLog (q x)) - ∑ x ∈ s, negMulLog (q x) ∧
-      (∑' x, negMulLog (q x)) - ∑ x ∈ s, negMulLog (q x) ≤ ε/2 := by
-    obtain ⟨ok,upper⟩ := truncate hc hq hd s
+      (∑' x, negMulLog (q x)) - ∑ x ∈ s, negMulLog (q x) ≤ ε / 2 := by
+    obtain ⟨ok, upper⟩ := truncate hc hq hd s
     exact ⟨sub_nonneg.mpr (ok.sum_le_tsum s (fun x _ =>
       negMulLog_nonneg (hq.1 x).1 (hq.1 x).2)), by linarith [hs.1]⟩
   have partials := tendsto_finsetSum s fun i _ =>
     (continuous_negMulLog.tendsto (p i)).comp (lim i)
-  filter_upwards [Metric.tendsto_nhds.mp partials (ε/2) (by linarith)] with n hn
+  filter_upwards [Metric.tendsto_nhds.mp partials (ε / 2) (by linarith)] with n hn
   simp only [Function.comp_apply, Real.dist_eq, abs_lt] at hn ⊢
-  obtain ⟨a,b⟩ := approx (h n)
-  obtain ⟨u,v⟩ := approx hp
+  obtain ⟨a, b⟩ := approx (h n)
+  obtain ⟨u, v⟩ := approx hp
   constructor <;> linarith [hn.1, hn.2]
 
 end GapEntropy

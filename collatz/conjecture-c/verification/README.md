@@ -28,9 +28,9 @@ requests only the mathlib imports used by the project and their dependencies.
    inverse counts uses reduction of the target modulo the period.
 3. Lake builds [the public library](../../formal/Collatz.lean).
    [Check.lean](Check.lean) restates the signed sets and tests finiteness,
-   both limits and moving roots against the exported theorem types. It rejects
+   the sum over weights, both limits and moving roots against the exported theorem types. It rejects
    transitive axioms outside `propext`, `Classical.choice` and `Quot.sound`
-   for the six listed declarations.
+   for the seven listed declarations.
 4. Lean's kernel replays the compiled modules under the `Collatz` prefix against
    their imported environments. The output lists each replayed module.
    This uses the same kernel as the build.

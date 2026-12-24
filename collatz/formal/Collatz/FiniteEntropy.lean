@@ -4,9 +4,13 @@ public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Finite entropy in natural units, including zero masses. A joint law
+/-!
+# Entropy of finite joint distributions
+
+Finite entropy in natural units, including zero masses. A joint law
 is an array with rows indexed by x and columns by y. We use the entropy
-difference for information so continuity also holds at the boundary. -/
+difference for information so continuity also holds at the boundary.
+-/
 
 @[expose] public section
 noncomputable section
@@ -17,6 +21,7 @@ variable {X Y : Type*} [Fintype X] [Fintype Y]
 
 /-- Row and column sums are the two marginal probabilities. -/
 def row (p : X → Y → ℝ) (x : X) := ∑ y, p x y
+
 /-- Mass of a fixed second coordinate after summing out the first. -/
 def col (p : X → Y → ℝ) (y : Y) := ∑ x, p x y
 
@@ -47,7 +52,7 @@ theorem Law.sum_col (h : Law p) : ∑ y, col p y = 1 := by
 
 /-- A single cell's relative entropy after subtracting the linear term.
 Its comparison mass is the product of its marginal masses. -/
-def loss (a b : ℝ) := b - a - negMulLog a - a*log b
+def loss (a b : ℝ) := b - a - negMulLog a - a * log b
 
 /-- Strictness also holds at a zero observed mass if the product is positive. -/
 theorem strict_loss {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hne : a ≠ b) :
@@ -71,7 +76,8 @@ theorem cell (h : Law p) (x : X) (y : Y) :
     simp [loss, negMulLog_def]
   have pos : 0 < row p x * col p y := by
     have r : p x y ≤ row p x := single_le_sum (f := p x) (fun i _ => h.1 x i) (mem_univ y)
-    have c : p x y ≤ col p y := single_le_sum (f := fun i => p i y) (fun i _ => h.1 i y) (mem_univ x)
+    have c : p x y ≤ col p y := single_le_sum (f := fun i => p i y) (fun i _ => h.1 i y) (mem_univ
+        x)
     apply mul_pos
     · by_contra! hr
       rw [show row p x = 0 by linarith, zero_mul] at eq
@@ -86,7 +92,7 @@ theorem cell (h : Law p) (x : X) (y : Y) :
 private theorem splitLog (h : Law p) (x : X) (y : Y) :
     p x y * log (row p x * col p y) =
       p x y * log (row p x) + p x y * log (col p y) := by
-  rcases (h.1 x y).eq_or_lt with hz|hp
+  rcases (h.1 x y).eq_or_lt with hz | hp
   · simp [← hz]
   have r : p x y ≤ row p x := single_le_sum (f := p x) (fun i _ => h.1 x i) (mem_univ y)
   have c : p x y ≤ col p y := single_le_sum (f := fun i => p i y) (fun i _ => h.1 i y) (mem_univ x)

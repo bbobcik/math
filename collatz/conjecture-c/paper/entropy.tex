@@ -1,0 +1,380 @@
+\section{Information in ternary residues}\label{residues}
+Each list of \(n\) gaps determines \(n\) digits of its starting
+root by \eqref{series}. We now fix those digits and measure the
+freedom left in choosing the gaps. For the upper bound we need
+to limit that freedom. For the lower bound we shall construct a
+process in which it persists.
+
+\subsection{The information left in a finite list}
+\entry{unit}{3-adic unit}{\unit}{compatible ternary residues prime to three}{legal}{}
+To work at all precisions at once, regard a root as a \(3\)-adic
+integer, that is, a compatible sequence of residues modulo \(3^k\),
+\(k\ge1\). Its ternary digits are read from the least significant
+end. The \(3\)-adic units form the set \(\unit\) of strings beginning
+with \(1\) or \(2\). Arithmetic is performed modulo each \(3^k\).
+In particular, division of a multiple of three by three removes
+its initial zero.
+
+\entry{prefix}{Prefix}{V_k(z)}{least residue modulo \(3^k\)}{unit}{}
+Write \(V_k(z)\) for the least nonnegative residue of \(z\)
+modulo \(3^k\), or equivalently its prefix of \(k\) digits, and put
+\(V_0(z)=0\). Call a finite list of gaps a word. For a two-gap
+word \((g_1,g_2)\), formula~\eqref{series} gives
+\[
+ V_2(a)\equiv 2^{-g_1}+3\cdot 2^{-(g_1+g_2)}\pmod9 .
+\]
+For example, both \((2,2)\) and \((4,1)\) give \(V_2(a)=1\).
+A third digit would be needed to test legality at the last step.
+
+\panel{\label{table}The first gap is chosen uniformly from \(1,2,3,4\)
+and the second independently from \(1,2\). The two digits of the
+root distinguish four of the eight words uniquely.}{
+\begin{tabular}{clcc}
+\toprule
+\(V_2(a)\)&Words&Probability&Choices\\\midrule
+1&\((2,2),(4,1)\)&\(1/4\)&2\\
+2&\((1,2),(3,1)\)&\(1/4\)&2\\
+4&\((2,1)\)&\(1/8\)&1\\
+5&\((3,2)\)&\(1/8\)&1\\
+7&\((4,2)\)&\(1/8\)&1\\
+8&\((1,1)\)&\(1/8\)&1\\\bottomrule
+\end{tabular}}
+
+In \fig{table} the observation leaves a choice between two
+equally likely words with probability \(1/2\), and determines the word
+otherwise. Thus the average logarithm of the number of remaining
+choices is \(\tfrac12\log2\).
+
+\subsection{Information under conditioning}
+\entry{entropy}{Entropy}{\HH(X)}{expected negative log probability}{prefix}{}
+For unequal probabilities the corresponding quantity is expressed
+by entropy. For a discrete \(X\) with probabilities \(p_x\) put
+\[
+  \HH(X)=-\sum_x p_x\log p_x,\qquad 0\log0=0 .
+\]
+On \(r\) points this is at most \(\log r\), with equality only for
+the uniform law, by strict concavity.
+\entry{conditional}{Conditional entropy}{\HH(X\mid Y)}{average entropy after an observation}{entropy}{}
+The conditional entropy \(\HH(X\mid Y)\) is the mean entropy of
+the conditional distribution of \(X\) given \(Y\). The observation
+\(Y\) may be an entire sequence. For the random word in \fig{table}
+we have just computed its conditional entropy given \(V_2(a)\).
+
+\entry{information}{Conditional mutual information}{\I(X;Y\mid D)}{entropy decrease on learning \(Y\)}{conditional}{}
+We use the chain rule for joint entropy
+\[
+ \HH(X,Y\mid D)=\HH(X\mid D)+\HH(Y\mid X,D),
+\]
+which follows by factoring the joint probabilities. By concavity,
+conditioning further can only decrease entropy on average. The
+decrease is the conditional mutual information
+\[
+ \I(X;Y\mid D)=\HH(X\mid D)-\HH(X\mid Y,D).
+\]
+Here \(X\) has finite entropy. For discrete \(X,Y\) of finite
+entropy the chain rule gives symmetry in \(X,Y\). Subtracting two
+entropy chain rules gives the corresponding chain rule for information.
+
+\subsection{Stationary sequences of gaps}
+For long words we need to compare a list with its successive tails.
+It is convenient to place the origin at an arbitrary gap.
+\entry{stationary}{Stationary gap law}{G_i,G^n,\theta}{gap, initial word and shift}{gap}{StationaryWords.Stationary}
+Let \((G_i)_{i\in\Z}\) be a sequence of positive integer gaps whose
+law is stationary, meaning that the probability of each finite
+word is independent of its starting position. The shift \(\theta\)
+taking gap \(1\) to position \(0\) then preserves the law. Write
+\[
+ G^n=(G_0,\ldots,G_{n-1}),\qquad S_n=G_0+\cdots+G_{n-1},
+\]
+\entry{mean}{Mean gap}{u}{expected steps per gap}{stationary}{}
+and assume \(u=\E G_0<\infty\).
+
+\entry{series}{Starting unit}{Z_i}{unit determined by gaps from \(i\) onwards}{prefix stationary}{StationaryWords.digits}
+Each future sequence determines its own starting unit. Indeed,
+letting the length tend to infinity in \eqref{series} gives
+\begin{equation}\label{infinite}
+ Z_i=2^{-G_i}(1+3Z_{i+1})
+    =\sum_{t\ge1}3^{t-1}2^{-(G_i+\cdots+G_{i+t-1})}.
+\end{equation}
+Only the first \(k\) summands affect \(V_k(Z_i)\), so the series
+converges and the units are unique. In particular every gap is
+legal at its corresponding unit.
+
+\entry{ratesh}{Gap entropy rate}{H,h}{one-gap entropy and entropy per gap}{conditional stationary}{}
+The entropy \(H=\HH(G_0)\) of one gap is finite by
+Lemma~\ref{geomlemma}. Dependence between successive gaps may
+reduce the entropy per gap. There is a second reduction when we
+learn the digits of the root. Since \(V_n(Z_0)\) is a function
+of \(G^n\), the two contributions to the entropy of the word
+satisfy the identity
+\entry{residual}{Residual entropy}{R_n,c}{block entropy left after \(n\) digits and its rate}{ratesh series}{StationaryWords.residual}
+\begin{equation}\label{rates}
+ \HH(G^n)=\HH(V_n(Z_0))+R_n,\qquad
+ R_n=\HH(G^n\mid V_n(Z_0)).
+\end{equation}
+We call \(R_n\) the residual entropy. The same identity holds for
+the rates per gap.
+\entry{trit}{Ternary entropy rate}{s,\ell}{per digit and its maximum \(\log 3\)}{residual}{StationaryWords.tritRate}
+Writing \(h,s,c\) respectively for the gap, ternary and residual
+entropy rates, we obtain
+\[
+  \underbrace{\lim_n\frac{\HH(G^n)}n}_{h}
+   = \underbrace{\lim_n\frac{\HH(V_n(Z_0))}n}_{s}
+   + \underbrace{\lim_n\frac{R_n}n}_{c}.
+\]
+In particular \(s\le\ell:=\log3\). We next prove existence of
+the limits and identify what is lost by observing more than \(n\)
+digits.
+
+\subsection{Conditioning on preceding gaps}
+\entry{past}{Past}{\past_i}{information in all gaps before \(i\)}{stationary}{}
+Write \(\past_i=\sigma(G_j:j<i)\) for the information in the entire
+past before gap \(i\). Iterating \eqref{action} gives
+\entry{bias}{Integer in the inverse formula}{F_i}{integer subtracted after \(i\) gaps}{series}{}
+\begin{equation}\label{identity}
+ 3^i Z_i=2^{S_i} Z_0-F_i,\qquad
+ F_i=\sum_{t=1}^i3^{t-1}2^{S_i-S_t}.
+\end{equation}
+Given \(G^i\), knowing \(V_{i+j}(Z_0)\) is equivalent to knowing
+\(V_j(Z_i)\). The first \(i\) digits are fixed, and on the next \(j\)
+digits the coefficient \(2^{S_i}\) is invertible.
+
+Thus, when we expand \(R_n\) by the chain rule, the contribution
+from gap \(i\) is
+\begin{align*}
+ \HH(G_i\mid G^i,V_n(Z_0))
+ &=\HH(G_i\mid G^i,V_{n-i}(Z_i))\\
+ &=\HH(G_0\mid G_{-i},\ldots,G_{-1},V_{n-i}(Z_0)),
+\end{align*}
+where the last equality uses stationarity. Away from the ends of the
+word, both the preceding list and the observed prefix are long.
+
+Each term is bounded below by
+\(\HH(G_0\mid\past_0,Z_0)\). For \(i,n-i\ge r\) it is bounded above by the
+same finite expression with both lengths reduced to \(r\). Increasing
+observations converge in conditional entropy by Lemma~\ref{fields}.
+The remaining terms contribute at most \(2rH\) in all. Taking
+\(n\to\infty\) before \(r\to\infty\) proves the formula for \(c\)
+below. Omitting the digits, or observing all digits, gives the other
+two limits by the same averaging.
+\begin{align}
+ h&=\HH(G_0\mid\past_0)\le H,\qquad
+ c=\HH(G_0\mid\past_0,Z_0),\label{hc}\\
+ \HH(G^n\mid Z_0)&=cn+o(n),\qquad
+ \I(G^n;Z_0\mid V_n(Z_0))=o(n).\label{small}
+\end{align}
+The last equality is the difference \(R_n-\HH(G^n\mid Z_0)\).
+It says that once the first \(n\) digits are known, all the higher
+digits together reveal only \(o(n)\) further information about
+the word. We shall use precisely this weak form of independence.
+
+\section{Entropy of the digits determined by the gaps}\label{sharedsection}
+The identity \(h=s+c\) and the bound \(s\le\ell\) give
+\(c\ge\max(0,h-\ell)\). The important point is that equality
+holds under an extremality hypothesis.
+
+\entry{extreme}{Extreme law}{}{no nontrivial mixture of stationary laws}{stationary}{StationaryWords.Extreme}
+A stationary law is \emph{extreme} if it cannot be written as a
+mixture of two distinct stationary laws with both weights positive.
+For a law of finite mean any such components would also have finite
+mean.
+
+\begin{theorem}[Entropy of the starting unit]\label{shared}
+For an extreme stationary gap law of finite mean,
+\[
+ c>0\quad\Longrightarrow\quad s=\ell.
+ \quad\text{Hence}\quad
+ s=\min(h,\ell),\quad c=\max(0,h-\ell).
+\]
+\end{theorem}
+Thus if any positive rate of choice remains after observing the
+root, its digits have maximal entropy rate. This leaves room for bias
+in every finite prefix. In particular the first digit takes only
+two values.
+
+\subsection{Addition modulo a power of three}\label{addgain}
+The proof rests on the following elementary observation. Suppose
+\(A,B\) are independent residues modulo \(3^K\). If \(A\) is not
+uniform and \(B\) takes at least two different values modulo three
+with positive probability, then
+\[
+ \HH(A+B)>\HH(A).
+\]
+Indeed the law of \(A+B\) is a mixture of translates of the law
+of \(A\). Equality would force all these translates to coincide.
+Two of the translations differ by a unit, which generates the
+additive group. Invariance under this generator would make \(A\)
+uniform.
+
+Suppose now that \(c>0\) and \(s<\ell\). We shall express the unit
+after \(n\) gaps as a sum. One summand comes from the high digits of
+the original unit and has entropy rate \(s\). The other records the
+choices still available after the low digits are known. The aim is
+to apply the preceding observation to disjoint groups of digits.
+A fixed gain on a positive proportion of the groups would force the
+entropy rate of the sum above \(s\), contradicting stationarity.
+
+\subsection{The effect of conditioning on earlier gaps}
+\entry{ergodic}{Ergodicity}{}{invariant events have probability zero or one}{extreme}{}
+We use ergodicity, meaning that an event invariant under the shift
+up to a null set has probability zero or one. Otherwise conditioning
+on it and its complement decomposes the law, contradicting extremality.
+For such a shift the averages of translates of an integrable function
+converge in mean absolute error to its expectation
+(Lemma~\ref{erglemma}).
+
+\entry{pastentropy}{Entropy at a given past}{D_K}{entropy of \(K\) digits given the realized past}{past trit}{}
+Let \(D_K\) denote the entropy of \(V_K(Z_0)\) in the conditional law
+at the realized past \(\past_0\). The following fact is needed because
+an average over all pasts would allow a fixed proportion with nearly
+uniform digits.
+\begin{equation}\label{DK}
+ \E|D_K/K-s|\longrightarrow0.
+\end{equation}
+Indeed, \(\E D_K=Kh-\sum_{j=1}^K\HH(G_0\mid\past_0,V_j(Z_0))\)
+by the chain rule in \Sec{residues}, hence \(\E D_K/K\to s\).
+Write \(f\) for the mutual information between \(G_0\) and \(Z_0\)
+in the law at the given past. Its expectation is \(s\) by \eqref{hc}.
+Since \(V_K(Z_0)\) is common to \(G^K\) and \(Z_0\),
+\[
+ D_K\le\E\left[\sum_{i=0}^{K-1} f\circ\theta^i
+                         \ \middle|\ \past_0\right].
+\]
+The right side is their mutual information at that past, as verified
+in \Sec{infodetail}. After division by \(K\) it converges in mean
+absolute error to \(s\). The nonnegative difference has mean tending
+to zero, proving \eqref{DK}.
+
+\subsection{High digits and translations}
+Write \(Z_0=U+3^n X\), where \(U=V_n(Z_0)\) records the low
+digits and \(X\) the rest. Substitute in \eqref{identity} and condition
+on the pair \(D=(U,S_n)\). We obtain the promised sum
+\entry{split}{Translation of high digits}{Y,W,D}{high part, integer translation and observed pair}{bias trit}{}
+\[
+ Z_n=Y+W,\qquad
+ Y=2^{S_n}X,\qquad W=\frac{2^{S_n}U-F_n}{3^n}.
+\]
+Given \(D\), the high digits determine \(Y\), while the word
+determines the ordinary integer \(W\). The two summands can therefore
+share at most the information in \eqref{small}.
+
+We must keep enough digits to distinguish the possible translations
+\(W\). Fix \(a'>u\) and an integer \(C\) such that \(3^C>2^{a'}\).
+Write \(N=Cn\) and use a star for reduction modulo \(3^N\).
+Then
+\begin{align}
+ \HH(Y_*\mid D)&=sN+o(n),&
+ \HH(W_*\mid D)&\ge cn-o(n),\label{inputs}\\
+ \I(Y_*;W_*\mid D)&=o(n),&
+ \HH((Y+W)_*\mid D)&\le sN+o(n).\label{outputs}
+\end{align}
+For \(Y\), subtract the prefix entropies at lengths \(n+N\) and
+\(n\). Revealing \(S_n\) costs only \(O(\log n)\), and multiplication
+by \(2^{S_n}\) is invertible. For \(W\), the essential fact is that
+when \(S_n\le a'n\), the word can be recovered from \(W_*\) and
+\(D\). The words outside this range contribute \(o(n)\) entropy.
+We give both estimates in \Sec{separation}.
+
+The information bound in \eqref{outputs} follows from \eqref{small}
+since \(S_n\) is a function of the word. The upper bound on the sum
+follows from stationarity. Comparing it with \eqref{inputs}, we see
+that adding \(W\) to \(Y\) can increase the entropy by at most
+\(o(n)\). We shall obtain a gain proportional to \(n\).
+
+\subsection{Groups of consecutive ternary digits}
+\entry{window}{Window}{J,\low_i}{consecutive positions and information below \(i\)}{split}{}
+A window \(J=[i,i+K)\) comprises digit positions \(i,\ldots,i+K-1\).
+Write \(Y_J,W_J\) for those digits viewed as residues modulo \(3^K\).
+Let \(\low_i\) record \(D,V_i(Y),V_i(W)\). This fixes the carry
+into the window, the integer part of \((V_i(Y)+V_i(W))/3^i\).
+
+The estimate \eqref{outputs} permits the mutual information
+of the two summands to grow with \(n\). On windows of fixed length,
+however, the mean amount of shared information tends to zero.
+
+Partition \([0,N)\) into consecutive windows. For each window let
+\(i\) denote its start. Subtracting the joint entropy chain from
+the two separate chains gives
+\begin{align}
+ \sum_J\big[&\I(Y_J;W_J\mid\low_i)
+ +\I(Y_J;V_i(W)\mid D,V_i(Y))\notag\\
+ &+\I(W_J;V_i(Y)\mid D,V_i(W))\big]
+ =\I(Y_*;W_*\mid D)=o(n).\label{overlap}
+\end{align}
+All three terms are nonnegative. Thus the sum of
+\(\HH(Y_J\mid\low_i)\) equals \(sN+o(n)\), and that for \(W_J\)
+is at least \(cn-o(n)\).
+
+\panel{\label{win}Two offsets for \(K=4\), \(N=14\). A vertical line
+marks the start of one window in each row. Each row partitions the
+digits once in \eqref{overlap}. Dashed pieces are discarded when
+selecting full windows.}{
+\begin{tikzpicture}[x=.69cm]
+\foreach \i in {0,...,13}{\node[font=\scriptsize] at (\i+.5,1.65){\i};}
+\foreach \y/\a in {1/1,0/2}{
+ \draw[dashed] (0,\y-.27) rectangle (\a,\y+.27);
+ \foreach \b in {0,4,8}{\draw[band] (\a+\b,\y-.27) rectangle node{\(K\)}(\a+\b+4,\y+.27);}
+ \draw[dashed] (\a+12,\y-.27) rectangle (14,\y+.27);
+ \draw[ultra thick] (\a+4,\y-.4)--(\a+4,\y+.4);
+ \node[left] at (0,\y){offset \a};}
+\end{tikzpicture}}
+
+\stephead{The high digits}
+Fix \(s<s'<\ell\). For a full window write \(d_i\) for the
+entropy of \(Y_J\) at the realized \(\low_i\). For each offset
+modulo \(K\), partition into full windows of length \(K\) and
+possibly two shorter end pieces. We claim that the fraction of full
+windows with \(d_i>s'K\), in expectation, can be made arbitrarily
+small by choosing \(K\) large and then \(n\) large.
+
+Indeed \(\past_{n+i}\) determines \(\low_i\). Given that past,
+\(Y_J\) is an invertible affine function of \(V_K(Z_{n+i})\),
+by \eqref{identity}. Concavity therefore gives
+\[
+ d_i\ge b_i:=\E[D_K\circ\theta^{n+i}\mid\low_i].
+\]
+By \eqref{DK}, \(b_i/K\) is close to \(s\) in mean absolute error.
+Also \(\sum\!\E d_i\le\HH(Y_*\mid D)\) over full windows.
+Since \(\E b_i=\E D_K\), the nonnegative differences \(d_i-b_i\)
+are small on average after division by \(K\). The explicit estimate
+in \Sec{offset} proves the claim uniformly in the offset.
+
+\stephead{The translations}
+For the addition argument of \Sec{addgain} it is the \emph{first}
+digit of \(W_J\) that must take at least two values. We are free
+to choose the offset of the partition. Apply \eqref{overlap} first
+to single digits. Let \(p_i\) be the
+probability that the entropy of digit \(i\) of \(W\) at the realized
+\(\low_i\) is at least \(\tau=c/(4C)\). The sum of expected
+entropies is at least \(cn-o(n)\), each at most \(\ell\). Thus
+\(\sum_i p_i\ge cn/(2\ell)\) for large \(n\). Each possible window
+start belongs to one offset. Discarding the last \(K-1\) positions
+and selecting an offset with largest remaining sum gives at least
+\((cn/(2\ell)-K)/K\). By the preceding claim, for large fixed \(K\)
+and then large \(n\), a total probability of at least
+\(cn/(4\ell K)\) remains where also \(d_i\le s'K\).
+
+\subsection{The gain on the selected windows}
+On these histories the conditional law of \(Y_J\) has entropy
+at most \(s'K\) and the first digit of \(W_J\) has entropy at
+least \(\tau\). These are quantitative forms of the two conditions
+in \Sec{addgain}.
+
+By compactness the gain is bounded below by some \(\xi>0\) even
+for sufficiently small mutual information (\Sec{gain}). The sum
+of the probabilities of failing this last test is \(o(n)\) by
+\eqref{overlap}, with \(K\) fixed. At every history a possible
+loss is at most the mutual information, by conditioning on \(W_J\).
+The fixed carry only translates the sum. In the chain for
+\((Y+W)_*\), revealing both lower parts can only decrease each term.
+Consequently
+\[
+ \HH((Y+W)_*\mid D)\ge sN+\xi\,cn/(4\ell K)-o(n).
+\]
+This contradicts \eqref{outputs}. Hence \(c>0\) forces \(s=\ell\).
+If \(c=0\) then \(s=h\), proving Theorem~\ref{shared}.\hfill\(\square\)
+
+In particular \(c\le\max(0,H-\ell)\) since \(h\le H\). This is
+the bound needed for U. For L we will instead construct a random
+choice of blocks and show that its residual rate is positive even
+after the entire starting unit has been revealed.

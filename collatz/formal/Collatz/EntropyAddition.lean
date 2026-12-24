@@ -5,9 +5,13 @@ public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Adding two possibly dependent finite random variables. Replacing X
+/-!
+# Entropy gain under addition
+
+Adding two possibly dependent finite random variables. Replacing X
 by X+Y permutes each column of the joint law. The entropy gain corrected
-by the input mutual information is exactly the output mutual information. -/
+by the input mutual information is exactly the output mutual information.
+-/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +21,7 @@ open Real Finset
 variable {G : Type*} [Fintype G] [AddCommGroup G] {p : G → G → ℝ}
 
 /-- The joint law of (X+Y,Y). -/
-def shear (p : G → G → ℝ) (s y : G) := p (s-y) y
+def shear (p : G → G → ℝ) (s y : G) := p (s - y) y
 
 /-- Translating the first coordinate in each column leaves the second marginal unchanged. -/
 theorem col_shear (p : G → G → ℝ) : col (shear p) = col p := by
@@ -26,7 +30,7 @@ theorem col_shear (p : G → G → ℝ) : col (shear p) = col p := by
 
 /-- Columnwise permutations preserve positivity and total probability. -/
 theorem Law.shearLaw (h : Law p) : Law (shear p) := by
-  refine ⟨fun s y => h.1 (s-y) y, ?_⟩
+  refine ⟨fun s y => h.1 (s - y) y, ?_⟩
   unfold row
   rw [sum_comm]
   change ∑ y, col (shear p) y = 1
@@ -52,24 +56,24 @@ theorem gain_floor (h : Law p) : -info p ≤ H (row (shear p)) - H (row p) := by
 invariant under every difference of two support points of Y. -/
 theorem invariant (h : Law p) (hi : info p = 0) (ho : info (shear p) = 0)
     {a b : G} (ha : col p a ≠ 0) (hb : col p b ≠ 0) (x : G) :
-    row p (x+(a-b)) = row p x := by
-  have shift (y : G) (hy : col p y ≠ 0) (s : G) : row p (s-y) = row (shear p) s := by
+    row p (x + (a - b)) = row p x := by
+  have shift (y : G) (hy : col p y ≠ 0) (s : G) : row p (s - y) = row (shear p) s := by
     apply mul_right_cancel₀ hy
     have e := (info_zero h.shearLaw).mp ho s y
     rw [col_shear] at e
     rw [← (info_zero h).mp hi]
     exact e
-  rw [show x+(a-b) = x+a-b by rw [add_sub_assoc], shift b hb,
+  rw [show x + (a - b) = x + a - b by rw [add_sub_assoc], shift b hb,
       ← shift a ha, add_sub_cancel_right]
 
 /-- A unit generates all residues under addition. -/
 theorem constant_of_shift {n : ℕ} [NeZero n] {d : ZMod n} (hd : IsUnit d)
-    {f : ZMod n → ℝ} (h : ∀ x, f (x+d) = f x) (x : ZMod n) : f x = f 0 := by
-  have aux (k : ℕ) : f (k*d) = f 0 := by
+    {f : ZMod n → ℝ} (h : ∀ x, f (x + d) = f x) (x : ZMod n) : f x = f 0 := by
+  have aux (k : ℕ) : f (k * d) = f 0 := by
     induction k with
     | zero => simp
     | succ k ih => rw [Nat.cast_succ, add_mul, one_mul, h, ih]
-  have e := aux (x*d⁻¹).val
+  have e := aux (x * d⁻¹).val
   rwa [ZMod.natCast_zmod_val, mul_assoc, ZMod.inv_mul_of_unit d hd, mul_one] at e
 
 /-- Constant probabilities force maximum entropy, in natural logarithms. -/
@@ -90,10 +94,11 @@ def observe {Y T : Type*} [Fintype Y] [DecidableEq T] (tag : Y → T)
 theorem two_labels {Y T : Type*} [Fintype Y] [Fintype T] [DecidableEq T]
     {tag : Y → T} {q : Y → ℝ} (mass : ∑ y, q y = 1) (active : 0 < H (observe tag q)) :
     ∃ a b, q a ≠ 0 ∧ q b ≠ 0 ∧ tag a ≠ tag b := by
-  obtain ⟨a,ha⟩ : ∃ a, q a ≠ 0 := by
+  obtain ⟨a, ha⟩ : ∃ a, q a ≠ 0 := by
     by_contra! h
     simp [h] at mass
   by_contra! bad
+  -- A single supported label would make the observed distribution a point mass.
   have eq (t : T) : observe tag q t = if tag a = t then 1 else 0 := by
     unfold observe
     split
@@ -119,28 +124,28 @@ theorem two_labels {Y T : Type*} [Fintype Y] [Fintype T] [DecidableEq T]
 
 /-- Two different low trits force a unit difference modulo every positive
 power of three. A ring homomorphism records the reduction modulo three. -/
-theorem unit_difference {n : ℕ} [NeZero n] (tag : ZMod (3^n) →+* ZMod 3)
-    {a b : ZMod (3^n)} (h : tag a ≠ tag b) : IsUnit (a-b) := by
-  have cop : Nat.Coprime 3 (a-b).val := by
+theorem unit_difference {n : ℕ} [NeZero n] (tag : ZMod (3 ^ n) →+* ZMod 3)
+    {a b : ZMod (3 ^ n)} (h : tag a ≠ tag b) : IsUnit (a - b) := by
+  have cop : Nat.Coprime 3 (a - b).val := by
     apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 3)).mpr
-    rintro ⟨k,hk⟩
+    rintro ⟨k, hk⟩
     apply h
     apply sub_eq_zero.mp
-    rw [← map_sub, ← ZMod.natCast_zmod_val (a-b), map_natCast, hk, Nat.cast_mul,
+    rw [← map_sub, ← ZMod.natCast_zmod_val (a - b), map_natCast, hk, Nat.cast_mul,
       ZMod.natCast_self, zero_mul]
   have u := (ZMod.isUnit_iff_coprime _ _).mpr (cop.symm.pow_right n)
   rwa [ZMod.natCast_zmod_val] at u
 
 /-- If the sum of input and output information vanishes, active low
 digits would force the input entropy to be maximal. -/
-theorem positive_cost {n : ℕ} [NeZero n] (tag : ZMod (3^n) →+* ZMod 3)
-    {q : ZMod (3^n) → ZMod (3^n) → ℝ} (h : Law q)
-    (deficit : H (row q) < log (Fintype.card (ZMod (3^n))))
+theorem positive_cost {n : ℕ} [NeZero n] (tag : ZMod (3 ^ n) →+* ZMod 3)
+    {q : ZMod (3 ^ n) → ZMod (3 ^ n) → ℝ} (h : Law q)
+    (deficit : H (row q) < log (Fintype.card (ZMod (3 ^ n))))
     (active : 0 < H (observe tag (col q))) : 0 < info q + info (shear q) := by
   by_contra! le
   have i := info_nonneg h
   have o := info_nonneg h.shearLaw
-  obtain ⟨a,b,ha,hb,hab⟩ := two_labels h.sum_col active
+  obtain ⟨a, b, ha, hb, hab⟩ := two_labels h.sum_col active
   have shift := invariant h (by linarith) (by linarith) ha hb
   exact deficit.ne (uniform_entropy h.2 (constant_of_shift (unit_difference tag hab) shift))
 

@@ -1,3 +1,14 @@
 module
 
 public import Collatz.TreeStatement
+
+/-!
+# Uniform growth of pruned inverse trees
+
+Import this module for the signed statement. Start with `Collatz.TreeStatement.level`
+for the forward definition and `Collatz.TreeStatement.limits` for the two extrema.
+The equivalent theorem `Collatz.TreeStatement.moving` allows a different root at each depth.
+
+To follow the proof backwards, read `sizes_eq` for the reduction to residue classes,
+then `Collatz.InverseTree.conjectureC` for the common upper and lower growth rate.
+-/

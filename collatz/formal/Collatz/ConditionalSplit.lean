@@ -5,10 +5,14 @@ public import Collatz.WordDistribution
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Conditional entropy for sequential finite observations of countable
+/-!
+# Splitting the information in sequential observations
+
+Conditional entropy for sequential finite observations of countable
 variables. A full label determines the first label, and after the first
 symbol is given it also determines the second. The symbols themselves
-may be arbitrarily dependent. -/
+may be arbitrarily dependent.
+-/
 
 @[expose] public section
 noncomputable section
@@ -31,16 +35,16 @@ most one. This includes subsets containing only zero-mass atoms. -/
 theorem fiber_bound {p : X → ℝ} (a : X → A) (pos : ∀ x, 0 ≤ p x) (ok : Summable p)
     (s : Finset X) (same : ∀ x ∈ s, ∀ y ∈ s, a x = a y) :
     ∑ x ∈ s, given a p x ≤ 1 := by
-  rcases s.eq_empty_or_nonempty with h|⟨y,hy⟩
+  rcases s.eq_empty_or_nonempty with h|⟨y, hy⟩
   · simp [h]
   let q (x : X) := if a x = a y then p x else 0
   have eq : ∑ x ∈ s, given a p x = (∑ x ∈ s, q x) / dist a p (a y) := by
     simp only [div_eq_mul_inv, sum_mul]
-    exact sum_congr rfl fun x hx => by simp [given,div_eq_mul_inv,q,same x hx y hy]
+    exact sum_congr rfl fun x hx => by simp [given, div_eq_mul_inv, q, same x hx y hy]
   rw [eq]
   have F : HasSum q (dist a p (a y)) := fiber a ok _
   have low (x : X) : 0 ≤ q x := by unfold q; split <;> simp [pos]
-  rcases (F.nonneg low).eq_or_lt with hz|hz
+  rcases (F.nonneg low).eq_or_lt with hz | hz
   · simp [← hz]
   · exact (div_le_one hz).mpr ((F.summable.sum_le_tsum s (fun i _ => low i)).trans_eq F.tsum_eq)
 
@@ -48,7 +52,7 @@ theorem fiber_bound {p : X → ℝ} (a : X → A) (pos : ∀ x, 0 ≤ p x) (ok :
 on impossible labels. -/
 def Decodes (a : X → A) (b : Y → B) (c : X × Y → C) : Prop :=
   (∀ u v, c u = c v → a u.1 = a v.1) ∧
-  ∀ x y z, c (x,y) = c (x,z) → b y = b z
+  ∀ x y z, c (x, y) = c (x, z) → b y = b z
 
 variable {a : X → A} {b : Y → B} {c : X × Y → C}
   {p : X → ℝ} {q : Y → ℝ}
@@ -61,25 +65,26 @@ theorem product_bound (dec : Decodes a b c) (hp : Summable p) (hq : Summable q)
     (s : Finset (X × Y)) (z : C) (same : ∀ u ∈ s, c u = z) :
     ∑ u ∈ s, given a p u.1 * given b q u.2 ≤ 1 := by
   classical
+  -- Group by the first coordinate so the second predictor can depend on its value.
   have proj : ∀ u ∈ s, u.1 ∈ s.image Prod.fst := fun u hu => mem_image_of_mem _ hu
   rw [← sum_fiberwise_of_maps_to (g := Prod.fst) proj]
   have first : ∀ x ∈ s.image Prod.fst, ∀ y ∈ s.image Prod.fst, a x = a y := by
     rintro _ hx _ hy
-    obtain ⟨u,hu,rfl⟩ := mem_image.mp hx
-    obtain ⟨v,hv,rfl⟩ := mem_image.mp hy
+    obtain ⟨u, hu, rfl⟩ := mem_image.mp hx
+    obtain ⟨v, hv, rfl⟩ := mem_image.mp hy
     exact dec.1 u v ((same u hu).trans (same v hv).symm)
   apply le_trans _ (fiber_bound a pp hp _ first)
   apply sum_le_sum
   intro x _
   let t := s.filter (fun u => u.1 = x)
-  have pair (u : X × Y) (hu : u ∈ t) : (x,u.2) = u := by
+  have pair (u : X × Y) (hu : u ∈ t) : (x, u.2) = u := by
     rw [← (mem_filter.mp hu).2]
   have second : ∀ y ∈ t.image Prod.snd, ∀ v ∈ t.image Prod.snd, b y = b v := by
     rintro _ hy _ hv0
-    obtain ⟨u,hu,rfl⟩ := mem_image.mp hy
-    obtain ⟨v,hv,rfl⟩ := mem_image.mp hv0
+    obtain ⟨u, hu, rfl⟩ := mem_image.mp hy
+    obtain ⟨v, hv, rfl⟩ := mem_image.mp hv0
     apply dec.2 x
-    rw [pair u hu,pair v hv,same u (mem_filter.mp hu).1,same v (mem_filter.mp hv).1]
+    rw [pair u hu, pair v hv, same u (mem_filter.mp hu).1, same v (mem_filter.mp hv).1]
   have bound := mul_le_mul_of_nonneg_left (fiber_bound b pq hq _ second) (given_nonneg a pp x)
   rw [mul_one, sum_image, mul_sum] at bound
   · apply le_trans _ bound
@@ -110,8 +115,8 @@ theorem surprise_nonneg (a : X → A) (hp : Summable p) (pp : ∀ i, 0 ≤ p i) 
     0 ≤ -log (given a p x) := by
   apply neg_nonneg.mpr
   apply log_nonpos (given_nonneg a pp x)
-  rcases (pp x).eq_or_lt with hz|hz
-  · simp [given,← hz]
+  rcases (pp x).eq_or_lt with hz | hz
+  · simp [given, ← hz]
   · have le := dominates a hp pp x
     exact (div_le_one (hz.trans_le le)).mpr le
 
@@ -121,7 +126,7 @@ theorem conditional_sum [Fintype A] (a : X → A) (hp : Summable p) (pp : ∀ i,
     HasSum (fun x => p x * -log (given a p x)) (P - FiniteEntropy.H (dist a p)) := by
   apply (ent.sub (surprise a hp)).congr_fun
   intro i
-  rcases (pp i).eq_or_lt with hz|hz
+  rcases (pp i).eq_or_lt with hz | hz
   · simp [← hz]
   · rw [given, log_div hz.ne' (hz.trans_le (dominates a hp pp i)).ne']
     simp only [negMulLog_def]
@@ -138,7 +143,7 @@ theorem comparison {I : Type*} {r s : I → ℝ} {R S : ℝ}
   have le : R ≤ (∑' i, s i) - 1 + S := by
     apply hasSum_le _ ent ((sm.sub mr).add cross)
     intro i
-    rcases (pr i).eq_or_lt with z|z
+    rcases (pr i).eq_or_lt with z | z
     · simpa [← z] using ps i
     by_cases e : r i = s i
     · simp [e, negMulLog_def]
@@ -154,8 +159,8 @@ label, first predict X from its label, then Y from the label decoded
 with X. This is the entropy analogue of concatenating gap lists. -/
 theorem split_entropy (dec : Decodes a b c) {r : X × Y → ℝ}
     (pr : ∀ i, 0 ≤ r i) (mr : HasSum r 1)
-    (rows : ∀ x, HasSum (fun y => r (x,y)) (p x))
-    (cols : ∀ y, HasSum (fun x => r (x,y)) (q y))
+    (rows : ∀ x, HasSum (fun y => r (x, y)) (p x))
+    (cols : ∀ y, HasSum (fun x => r (x, y)) (q y))
     {P Q R : ℝ} (ep : HasSum (fun i => negMulLog (p i)) P)
     (eq : HasSum (fun i => negMulLog (q i)) Q)
     (er : HasSum (fun i => negMulLog (r i)) R) :
@@ -165,6 +170,7 @@ theorem split_entropy (dec : Decodes a b c) {r : X × Y → ℝ}
   have pq (y : Y) := (cols y).nonneg (fun _ => pr _)
   have hp := (mr.prod_fiberwise rows).summable
   have hq := (((Equiv.prodComm X Y).symm.hasSum_iff.mpr mr).prod_fiberwise cols).summable
+  -- Sum the two marginal costs separately before combining the predictors.
   have left : HasSum (fun u => r u * -log (given a p u.1))
       (P - FiniteEntropy.H (dist a p)) :=
     StationaryWords.sum_rows (fun u => mul_nonneg (pr u) (surprise_nonneg a hp pp _))
@@ -186,13 +192,13 @@ theorem split_entropy (dec : Decodes a b c) {r : X × Y → ℝ}
     (reference_bound dec hp hq pp pq pr mr) _ er
   · apply ((surprise c mr.summable).add (left.add right)).congr_fun
     intro u
-    rcases (pr u).eq_or_lt with h|h
+    rcases (pr u).eq_or_lt with h | h
     · simp [← h]
-    obtain ⟨d,x,y⟩ := live u h
+    obtain ⟨d, x, y⟩ := live u h
     rw [log_mul d.ne' (mul_pos x y).ne', log_mul x.ne' y.ne']
     ring
   · intro u h
-    obtain ⟨d,x,y⟩ := live u h
+    obtain ⟨d, x, y⟩ := live u h
     exact mul_pos d (mul_pos x y)
 
 end ObservedEntropy

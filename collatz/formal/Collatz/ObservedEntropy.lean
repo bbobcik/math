@@ -3,9 +3,13 @@ module
 public import Collatz.FiniteEntropy
 import Mathlib.Tactic.Linarith
 
-/-! Forgetting information in a countable experiment with a finite
+/-!
+# Entropy after a finite observation
+
+Forgetting information in a countable experiment with a finite
 observation. The observation can be any deterministic label, including
-the trits of an affine numerator. No independence is assumed. -/
+the trits of an affine numerator. No independence is assumed.
+-/
 
 @[expose] public section
 noncomputable section
@@ -24,7 +28,7 @@ theorem fiber (hp : Summable p) (y : Y) :
     have h : Summable (fun x => if tag x = y then p x else 0) := by
       apply (hp.indicator {x | tag x = y}).congr
       intro x
-      by_cases h : tag x = y <;> simp [Set.indicator,h]
+      by_cases h : tag x = y <;> simp [Set.indicator, h]
     exact h.hasSum
 
 /-- A fiber contains the sampled point itself, so grouping can only increase its mass. -/
@@ -46,7 +50,7 @@ private theorem lower {f : ℕ → X → ℝ} (pos : ∀ n i, 0 ≤ f n i)
     (ok : ∀ n, Summable (f n)) (hp : Summable p)
     (lim : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (p x)))
     {a : ℝ} (lt : a < ∑' i, p i) : ∀ᶠ n in atTop, a < ∑' i, f n i := by
-  obtain ⟨s,hs⟩ := (hp.hasSum.eventually_const_lt lt).exists
+  obtain ⟨s, hs⟩ := (hp.hasSum.eventually_const_lt lt).exists
   filter_upwards [(tendsto_finsetSum s (fun i _ => lim i)).eventually_const_lt hs] with n hn
   exact hn.trans_le ((ok n).sum_le_tsum s (fun i _ => pos n i))
 
@@ -69,12 +73,13 @@ theorem dist_limit {f : ℕ → X → ℝ} (pos : ∀ n i, 0 ≤ f n i)
   have lo := lower (f := fun n => mask (f n)) (fun n i => by unfold mask; split <;> simp [pos])
     (fun n => (M n).summable) P.summable L
     (a := dist tag p y - ε) (by rw [P.tsum_eq]; linarith)
+  -- Control the opposite inequality by applying the same argument to the complement.
   have hi := lower (f := fun n i => f n i - mask (f n) i)
     (fun n i => by unfold mask; split <;> simp [pos])
     (fun n => ((ok n).sub (M n)).summable) (hp.sub P).summable
-    (fun i => (lim i).sub (L i)) (a := 1-dist tag p y-ε)
+    (fun i => (lim i).sub (L i)) (a := 1 - dist tag p y - ε)
     (by rw [(hp.sub P).tsum_eq]; linarith)
-  filter_upwards [lo,hi] with n a b
+  filter_upwards [lo, hi] with n a b
   rw [(M n).tsum_eq] at a
   rw [((ok n).sub (M n)).tsum_eq] at b
   rw [Real.dist_eq, abs_lt]
@@ -98,7 +103,7 @@ theorem le_input (hp : Summable p) (pos : ∀ i, 0 ≤ p i)
     FiniteEntropy.H (dist tag p) ≤ ∑' i, negMulLog (p i) := by
   apply hasSum_le _ (surprise tag hp) ent.hasSum
   intro x
-  rcases (pos x).eq_or_lt with h|h
+  rcases (pos x).eq_or_lt with h | h
   · simp [← h]
   · exact mul_le_mul_of_nonpos_left (log_le_log h (dominates tag hp pos x)) (neg_nonpos.mpr h.le)
 

@@ -1,0 +1,66 @@
+\section{Conclusion and further directions}\label{conclusion}
+At depth five the leaf counts in \fig{pair} differ by a factor
+of four. Theorem~\ref{main} shows that even the two extreme
+counts have the same exponential growth rate \(4/3\) as the mean.
+Theorem~\ref{shared} connects the two bounds. When a positive
+entropy rate remains after the root is known, the digits of the
+root have maximal entropy rate. This limits the number of paths
+at a given root in \Sec{upperproof} and controls returns to
+exceptional classes in \Sec{lowerproof}.
+
+\subsection{The full inverse tree}
+\entry{fullcount}{Unpruned leaf count}{n_k(a)}{all integer preimages at exact depth \(k\)}{leaf}{}
+In the notation of Applegate and Lagarias \cite[(1.4)]{density}, let
+\[
+  n_k(a)=\#\{x\in\Z:T^k(x)=a\},\qquad 3\nmid a .
+\]
+This count includes preimages divisible by three. To compare
+the two growth rates \cite[pp.~5,~9]{density}, we give a bound
+independent of the depth.
+
+A path that first reaches a multiple of three at step \(i+1\)
+is determined by its first \(i\) steps in the pruned tree. At
+most one child is divisible by three, and thereafter every step
+is a doubling. Including the paths that remain in the pruned tree gives
+\[
+ \leaf{k}{a}\le n_k(a)\le \sum_{i=0}^k \leaf{i}{a}.
+\]
+Every pruned path has at least two continuations of length four.
+One consists of four doublings. For the other, take a legal gap
+of length at most four (\Sec{shortgap}) and complete it by
+doublings. Hence
+\(\leaf{i+4}{a}\ge 2\leaf{i}{a}\). Since the counts are also
+nondecreasing in the depth,
+\[
+ \sum_{i=0}^k\leaf{i}{a}
+ \le \leaf{k}{a}\sum_{i=0}^k 2^{-\lfloor(k-i)/4\rfloor}
+ \le 8\leaf{k}{a}.
+\]
+\entry{conjectureb}{Conjecture B}{}{growth rate of the full inverse tree at a fixed root}{fullcount}{}
+Taking \(k\)th roots and applying Theorem~\ref{main} yields
+\(n_k(a)^{1/k}\to4/3\) uniformly in \(a\). For a fixed root
+this is the conjecture of Lagarias and Weiss stated as
+Conjecture~B in \cite[(1.5)]{density}.
+
+\subsection{Dependence on the root}
+For the ratio of the two extrema Theorem~\ref{main} gives
+\[
+  \log\frac{N^+(k)}{N^-(k)}=o(k).
+\]
+For \(k\ge1\) the mean \((4/3)^k\) lies strictly between the
+extrema, since it is not an integer. Thus Conjecture~C\(^{\prime}\)
+is equivalent to boundedness of this logarithm. An intermediate
+goal would be an \(O(\log k)\) bound, allowing the two counts to
+differ by at most a polynomial factor.
+
+A first step towards a quantitative lower bound would be to
+estimate the budget \(K\) in \eqref{L} in terms of \(\delta\).
+This would allow us to balance the gain from a smaller tolerance
+against the loss on the final incomplete block in \Sec{repeatproof}.
+
+\stephead{Author's statement on the use of generative AI}
+This paper grew out of a broader investigation of the Collatz
+problem. I used ChatGPT-6.3 Astra through OpenAI Codex.
+Under my direction, the model did most of the work of developing
+the arguments, writing the Lean proofs and drafting the manuscript.
+I take full responsibility for the paper and its supplement.

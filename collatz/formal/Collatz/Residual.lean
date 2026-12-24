@@ -9,10 +9,14 @@ public import Collatz.BlockRates
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Linarith
 
-/-! Conditional block entropy for the inverse-gap process. The initial
+/-!
+# Entropy remaining after observing the root
+
+Conditional block entropy for the inverse-gap process. The initial
 n trits are a deterministic function of the n gaps. Their entropy can
 therefore be subtracted from the joint word entropy without constructing
-a conditional distribution on infinite sequences. -/
+a conditional distribution on infinite sequences.
+-/
 
 @[expose] public section
 noncomputable section
@@ -21,9 +25,9 @@ open Filter Topology Real Collatz.GapBias
 
 /-- The residue of F / 2^S, with F the integer numerator bias.
 The bias routine expects the most recently applied gap first. -/
-def digits (n : ℕ) (w : Word n) : ZMod (3^n) :=
+def digits (n : ℕ) (w : Word n) : ZMod (3 ^ n) :=
   let xs := (Word.list n w).reverse
-  (bias xs : ZMod (3^n)) * (2^cost xs : ZMod (3^n))⁻¹
+  (bias xs : ZMod (3 ^ n)) * (2 ^ cost xs : ZMod (3 ^ n))⁻¹
 
 /-- Probability of the low n trits under the cylinder law. -/
 def digitLaw (p : Law) (n : ℕ) :=
@@ -79,16 +83,16 @@ theorem residual_continuous (A : ℝ) (f : ℕ → Law) (p : Law) (hf : ∀ i, B
 
 -- A one-tick inverse gap starts at residue 2 modulo three.
 -- With a single preceding double the required residue is 1 instead.
-example : digits 1 (0,()) = 2 := by decide +kernel
-example : digits 1 (1,()) = 1 := by decide +kernel
+example : digits 1 (0, ()) = 2 := by decide +kernel
+example : digits 1 (1, ()) = 1 := by decide +kernel
 
 /-- The mixture label can change either entropy by at most its own
 entropy. Taking their difference gives the same absolute error bound. -/
 theorem residual_mix (x : Law) (hx : x ∈ domain) (y : Law) (hy : y ∈ domain)
     (z : Law) (hz : z ∈ domain) (t : ℝ) (a : 0 < t) (b : t < 1)
-    (mix : ∀ w, x w = t*y w + (1-t)*z w) :
-    ∃ C : ℝ, ∀ n, |residual x n - (t*residual y n + (1-t)*residual z n)| ≤ C := by
-  refine ⟨negMulLog t + negMulLog (1-t),?_⟩
+    (mix : ∀ w, x w = t * y w + (1 - t) * z w) :
+    ∃ C : ℝ, ∀ n, |residual x n - (t * residual y n + (1 - t) * residual z n)| ≤ C := by
+  refine ⟨negMulLog t + negMulLog (1 - t), ?_⟩
   intro n
   let m (p : Law) (w : Word n) := p (Word.list n w)
   have mass (p : Law) (hp : p ∈ domain) : HasSum (m p) 1 := Word.total (stationary hp) n
@@ -97,14 +101,14 @@ theorem residual_mix (x : Law) (hx : x ∈ domain) (y : Law) (hy : y ∈ domain)
   have H (p : Law) (hp : p ∈ domain) :
       HasSum (fun w => negMulLog (m p w)) (Word.joint p n) :=
     (Word.summable_entropy hp n).hasSum
-  have eq (w : Word n) : m x w = t*m y w + (1-t)*m z w := mix _
-  obtain ⟨u,v⟩ := ObservedEntropy.mix_bounds a b (pos y hy) (pos z hz)
+  have eq (w : Word n) : m x w = t * m y w + (1 - t) * m z w := mix _
+  obtain ⟨u, v⟩ := ObservedEntropy.mix_bounds a b (pos y hy) (pos z hz)
     (mass y hy) (mass z hz) (H x hx) (H y hy) (H z hz) eq
   have D (p : Law) : HasSum (fun i => negMulLog (digitLaw p n i))
       (FiniteEntropy.H (digitLaw p n)) := hasSum_fintype _
-  have ok (p : Law) (hp : p ∈ domain) (i : ZMod (3^n)) : 0 ≤ digitLaw p n i :=
+  have ok (p : Law) (hp : p ∈ domain) (i : ZMod (3 ^ n)) : 0 ≤ digitLaw p n i :=
     (ObservedEntropy.probability (digits n) (mass p hp) (pos p hp) i).1
-  obtain ⟨r,s⟩ := ObservedEntropy.mix_bounds a b (ok y hy) (ok z hz)
+  obtain ⟨r, s⟩ := ObservedEntropy.mix_bounds a b (ok y hy) (ok z hz)
     (ObservedEntropy.total_dist (digits n) (mass y hy))
     (ObservedEntropy.total_dist (digits n) (mass z hz)) (D x) (D y) (D z)
     (ObservedEntropy.mix_dist (digits n) (mass y hy).summable (mass z hz).summable eq)
@@ -114,6 +118,6 @@ theorem residual_mix (x : Law) (hx : x ∈ domain) (y : Law) (hy : y ∈ domain)
 
 /-- Only the split inequality remains in the abstract block contract. -/
 theorem residual_blocks (sub : ∀ p ∈ domain, Subadditive (residual p)) : Blocks residual :=
-  ⟨residual_nonneg,sub,residual_first,residual_continuous,residual_mix⟩
+  ⟨residual_nonneg, sub, residual_first, residual_continuous, residual_mix⟩
 
 end StationaryWords

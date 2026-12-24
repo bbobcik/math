@@ -1,0 +1,219 @@
+\section{Counting inverse paths by weight}\label{weights}
+\subsection{The residue of the root}
+The two trees in \fig{pair} first differ at the root itself.
+Both \(7\) and \(20\) have a child obtained by doubling, but only
+\(20\) has a second child. This distinction, and every subsequent
+branching decision, can be read from residues modulo nine.
+
+\entry{odd}{Odd predecessor}{(2z-1)/3}{retained for \(z=2,8\) modulo nine}{prune}{InverseTree.legal}
+Solving \(T(x)=z\) gives the even predecessor \(2z\) and at most
+one odd predecessor \((2z-1)/3\). The latter is integral precisely
+when \(z\equiv2\pmod3\), and is then odd. Of the three possibilities
+\(2,5,8\) modulo nine, the middle one would give a multiple of three.
+This explains, for example, the missing branch at 14 in \fig{pair}.
+
+If \(z,z'\) agree modulo \(3^{k+1}\), \(k\ge1\), both have the same
+available branches. Corresponding children agree modulo \(3^k\),
+since even on the odd branch we divide the difference only once
+by three. Induction gives identical branching to depth \(k\).
+This works without any sign restriction. In particular, we can
+replace \(a\) by its representative in \([0,3^{k+1})\) when counting.
+The actual integer labels need not be the same.
+
+\subsection{Weights and the decomposition of paths}\label{cutting}
+\entry{weight}{Edge and leaf weights}{j,w_j^k(a)}{number of odd edges and count at weight \(j\)}{odd}{TreeStatement.weightCount}
+Give a doubling edge weight zero and an edge to an odd predecessor
+weight one. The weight \(j\) of a leaf is the sum along its path.
+Following \cite[(2.3), (2.6)--(2.7)]{density}, write \(\wt{k}{j}{a}\)
+for the number of leaves of weight \(j\) in the pruned tree. We have
+\begin{equation}\label{partition}
+ \leaf{k}{a}=\sum_{j=0}^k\wt{k}{j}{a}.
+\end{equation}
+
+\entry{gap}{Gap}{g}{steps up to and including the next odd edge}{weight}{InverseTree.gaps}
+Cut immediately after each edge of weight one. Each completed piece,
+called a \emph{gap}, consists of \(g-1\) doublings and one odd
+predecessor, for a length \(g\ge1\). Its action on the current label is
+\begin{equation}\label{action}
+ z\longmapsto (2^g z-1)/3.
+\end{equation}
+\entry{legal}{Legal list}{S_j}{total length of the first \(j\) gaps}{gap}{InverseTree.gaps}
+A list \(g_1,\ldots,g_j\) is legal at \(a\) if every successive result
+of \eqref{action} is integral and prime to three. Its total length is
+\(S_j=\sum_{i=1}^j g_i\), with \(S_0=0\). The list is within a budget
+of \(k\) steps if \(S_j\le k\).
+
+\panel{\label{path}A leaf of weight two at depth five. Numbers above arrows
+are edge weights. The first gap has length three even though it
+contributes just one to the weight.}{
+\begin{tikzpicture}[x=2.08cm]
+\foreach \i/\v in {0/20,1/40,2/80,3/53,4/35,5/70}
+ \node (n\i) at (\i,0){\(\v\)};
+\foreach \i/\j/\w in {0/1/0,1/2/0,2/3/1,3/4/1,4/5/0}
+ \draw[flow] (n\i)--node[above]{\(\w\)}(n\j);
+\foreach \a/\b/\s in {0/3/gap \(3\),3/4/gap \(1\),4/5/doubling}
+ \draw[ink] (\a+.04,-.35)--++(0,-.12)--node[below,font=\footnotesize]{\s}(\b-.04,-.47)--++(0,.12);
+\end{tikzpicture}}
+
+A legal list within budget has exactly one completion to a path of
+weight \(j\) at depth \(k\). Double \(k-S_j\) times. Conversely, cutting
+a path recovers the list and the remaining number of doublings.
+Thus \(\wt{k}{j}{a}\) counts these lists, including one empty list
+when \(j=0\). For example, the path in
+\fig{path} is specified by \((3,1)\) together with the depth \(5\).
+Its last doubling contributes to the depth alone.
+
+\subsection{The mean number of leaves of a given weight}
+Fix the gaps and let \(z_t\) denote the label after the first \(t\)
+gaps, with \(z_0=a\). Solving \eqref{action} for the preceding label
+gives \(z_{t-1}=2^{-g_t}(1+3z_t)\). Substituting successively yields
+\begin{equation}\label{series}
+ a=\sum_{t=1}^j 3^{t-1}2^{-S_t}+3^j2^{-S_j}z_j .
+\end{equation}
+For residue computations a negative exponent of two means a modular
+inverse. Modulo \(3^{j+1}\) the two values \(z_j=1,2\bmod3\) give
+two distinct starting classes. Conversely each class works.
+Indeed the successive equations \(z_{t-1}=2^{-g_t}(1+3z_t)\)
+give units modulo the appropriate powers of three, where a unit
+means a residue prime to three. Starting with any integer in the
+specified class and using \eqref{action} recovers those residues,
+losing one digit at each division. The two classes for \(j=0\) are
+simply the two eligible classes modulo three.
+
+Each list therefore occurs for a fraction \(3^{-j}\) of eligible
+roots in the depth table. Choosing the \(j\) positions of the odd
+edges amounts to choosing the partial sums \(1\le S_1<\cdots<S_j\le k\).
+The mean of \(\wt{k}{j}{a}\) is \(\binom{k}{j}3^{-j}\).
+Summing \eqref{partition} gives \((1+1/3)^k\) as claimed.
+After division by this mean the contributions are
+\(\binom{k}{j}(1/4)^j(3/4)^{k-j}\). Their mean weight is \(k/4\).
+Thus, when all the leaves in the residue table are counted
+together, there is on average one odd edge in every four steps.
+
+\section{Reduction to two counting estimates}\label{reduce}
+For an upper bound on \(\leaf{k}{a}\) we must control every summand
+of \eqref{partition}. For a lower bound it suffices to find one
+large summand. The mean calculation suggests looking near weight
+\(k/4\). We shall need a lower bound there that can be used again
+at any leaf.
+
+\subsection{Estimates at specified weights}
+\entry{q}{Logarithmic growth constant}{q}{natural logarithm of \(4/3\) per step}{weight}{}
+Put \(q=\log(4/3)\), with natural logarithms throughout.
+
+\entry{upper}{Upper estimate}{\mathrm U}{fixed integers \(1\le j\le b\)}{legal q}{Growth.RayUpper}
+\textbf{U.} \emph{Upper bound at a fixed ratio.} Fix integers \(1\le j\le b\). For all sufficiently
+large integers \(n\), simultaneously for every eligible \(a\),
+\begin{equation}\label{U}
+ \wt{bn}{jn}{a}\le \exp((qb+1)n).
+\end{equation}
+The threshold may depend on \(b,j\). The extra \(n\) in the exponent
+costs \(1/b\) per step. See \Sec{upperproof}.
+
+\entry{lower}{Lower estimate}{\mathrm L}{common block of \(r\) gaps in \(K\) steps}{legal q}{InverseTree.FlexibleBlocks}
+\textbf{L.} \emph{Lower bound by repetition.} A block is a list of a specified number of consecutive
+gaps. Given any \(\delta>0\), there are positive integers \(r,K,B\),
+depending only on \(\delta\), such that
+\begin{equation}\label{L}
+ K\le(4+\delta)r,\qquad
+ \log B\ge(4q-\delta)r,\qquad
+ \wt{K}{r}{a}\ge B
+\end{equation}
+for every eligible \(a\). Both tolerances are measured per gap.
+See \Sec{lowerproof}.
+
+\panel{\label{dep}The two uses of Theorem~\ref{shared}. In the lower
+bound the additional input from \Sec{smooth} is a count for most
+residue classes.}{
+\begin{tikzpicture}
+\node[box] (h) at (0,0){Theorem~\ref{shared}\\\Sec{sharedsection}};
+\node[box] (u) at (4, .94){U, fixed ratios\\\Sec{upperproof}};
+\node[box] (l) at (4,-.94){L, repeatable blocks\\\Sec{lowerproof}};
+\node[box] (a) at (0,-1.85){Most roots\\\Sec{smooth}};
+\node[box,fill=ink!10] (m) at (8,0){Theorem~\ref{main}\\\Sec{reduce}};
+\draw[flow] (h)--(u);\draw[flow] (h)--(l);\draw[flow] (a)--(l);
+\draw[flow] (u)--(m);\draw[flow] (l)--(m);
+\end{tikzpicture}}
+
+\subsection{The upper bound at arbitrary depths}\label{shortgap}
+At any eligible label \(z\) a gap \(g\) is legal exactly when
+\(2^gz\equiv4\) or \(7\bmod9\). The powers of two run through the
+six units modulo nine in six steps. Of the three exponents of the
+required parity in this cycle only one fails. Hence some \(g\le4\)
+works, and there are two choices with \(g\le6\).
+
+Fix a positive integer \(M\), to be chosen large before taking the
+depth to infinity. Put \(b=M+5\) and use \eqref{U} for the finite
+set \(j=1,\ldots,M+1\), taking the largest threshold. For depth
+\(k\), put \(n=\lfloor k/M\rfloor\). Once \(n\ge M\) we have
+\(Mn\le k\le(M+1)n\). For any weight \(0\le t\le k\), take
+\[
+ j=\max(1,\lceil t/n\rceil).
+\]
+Then \(0\le jn-t\le n\). Extend any legal list of \(t\) gaps by
+this many gaps, each of length at most four, using the least available
+length. This costs at most \(4n\) extra steps, so the resulting list
+fits within \(bn\). Distinct initial lists have distinct first \(t\)
+gaps. In particular
+\[
+ \wt{k}{t}{a}\le\wt{bn}{jn}{a}\le e^{(qb+1)n}.
+\]
+The injection acts on the lists themselves, before the final
+doublings are appended.
+
+For instance \(M=10,\ k=137\) gives \(n=13,\ b=15\).
+Weights 27 and 118 round up to 39 and 130 respectively. A single
+target of 130 would require adding 103 gaps to the first list, beyond
+the allowance of 13. The point of the finite grid is to keep the number of added gaps small
+whatever the original weight.
+
+Summing the \(k+1\) bounds and using \(n/k\le1/M\) gives
+\begin{equation}\label{upperend}
+ \frac1k\log\leaf{k}{a}
+ \le q+\frac{5q+1}{M}+\frac{\log(k+1)}k .
+\end{equation}
+For a prescribed error first make the middle term small by fixing
+\(M\), then take \(k\) large enough for all the thresholds and the
+last term. No estimate uniform in an infinite family of ratios is
+required.
+
+\subsection{Repetition with a common time budget}\label{repeatproof}
+Fix \(0<\delta<4q\) and choose \(r,K,B\) as in \eqref{L}.
+Write \(k=tK+s\) with \(0\le s<K\). At the starting root choose
+one of \(B\) legal blocks. Continue at its actual endpoint and
+repeat, making \(t\) choices in all. There are at least \(B^t\) lists.
+Indeed, cutting after every \(r\) gaps recovers the choices uniquely,
+irrespective of how many steps each block took.
+
+\panel{\label{repeat}Three blocks with the same gap count. The unused
+portions of the three allowances and the remainder \(s\) are all
+spent at the end. Widths illustrate step counts.}{
+\begin{tikzpicture}[x=.85cm]
+\foreach \x in {0,4,8}{\draw (\x,1) rectangle ++(4,.6);
+\node at (\x+2,1.3){\(K\)};}
+\draw[dashed] (12,1) rectangle ++(1,.6);\node at (12.5,1.3){\(s\)};
+\foreach \x/\y in {0/3,3/6.7,6.7/9.3}{\draw[band] (\x,0) rectangle node{\(r\) gaps}(\y,.6);}
+\draw (9.3,0) rectangle node{doublings}(13,.6);
+\end{tikzpicture}}
+
+The lists cost at most \(tK\le k\), so completion by doublings gives
+\[
+ \frac1k\log\leaf{k}{a}
+ \ge \frac{\lfloor k/K\rfloor}k\log B
+ \ge \frac{4q-\delta}{4+\delta}-\frac{\log B}k .
+\]
+Here we used \(\log B/K\ge (4q-\delta)/(4+\delta)\). The loss
+from the incomplete final block tends to zero at fixed \(\delta\).
+
+\subsection{Uniform convergence of the logarithmic rates}
+Given \(\varepsilon>0\), choose \(M\) so that \((5q+1)/M<\varepsilon/2\)
+and \(\delta\) so that \((4q-\delta)/(4+\delta)>q-\varepsilon/2\).
+Use the larger of the two depth thresholds, including the conditions
+on the two remainder terms. Then
+\[
+ q-\varepsilon\le k^{-1}\log\leaf{k}{a}\le q+\varepsilon
+\]
+for every eligible \(a\). Exponentiation proves Theorem~\ref{main}
+subject only to U and L. The next two sections develop the common
+argument. For the lower bound one may proceed directly from
+\Sec{sharedsection} to \Sec{smooth}.

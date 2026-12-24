@@ -10,11 +10,12 @@ At depth $k$ count the integers $x$ with $T^k(x)=a$ whose entire path, including
 avoids multiples of three. A return counts again at its new depth.
 For example, at depth two both 1 and 4 reach 1, although only 4 reaches it for the first time.
 
-Let $m_k$ and $M_k$ be the minimum and maximum of this count over all signed integer roots $a$
+Write $N_k^*(a)$ for this leaf count in the pruned $3x+1$ tree.
+Let $N^-(k)$ and $N^+(k)$ be its minimum and maximum over all signed integer roots $a$
 with $3\nmid a$. The [formal proof](formal/) establishes
 
 $$
-\lim_{k\to\infty}m_k^{1/k}=\lim_{k\to\infty}M_k^{1/k}=\frac43.
+\lim_{k\to\infty}N^-(k)^{1/k}=\lim_{k\to\infty}N^+(k)^{1/k}=\frac43.
 $$
 
 This determines the exponential rate. A uniform constant-factor estimate and convergence of
@@ -24,4 +25,4 @@ The counting convention follows Applegate and Lagarias,
 [*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=7),
 §2, equations (5)–(7) and Conjecture C on page 7.
 
-[How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)
+[Preprint and index](conjecture-c/paper/) · [How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)

@@ -1,0 +1,174 @@
+\section{Sliding windows and entropy bounds}\label{windows}
+\subsection{Averages and conditional information}\label{infodetail}
+\begin{lemma}[Averages under an ergodic shift]\label{erglemma}
+For the two-sided ergodic shift of \Sec{sharedsection} and any
+integrable \(f\),
+\[
+ \E\left|K^{-1}\sum_{i=0}^{K-1}f\circ\theta^i-\E f\right|\to0 .
+\]
+\end{lemma}
+\begin{proof}
+On square integrable functions \(U f=f\circ\theta\) is unitary.
+The averages of \(g-Ug\) tend to zero in squared mean by telescoping.
+The orthogonal complement of these differences consists of invariant
+functions since \(U^*=U^{-1}\). Invariant functions are constant
+almost surely by applying ergodicity to their level sets.
+The averaging operators have norm at most one. Approximation by
+constants and finite sums of differences proves the assertion in
+squared mean, hence also in mean absolute error. Truncate an
+integrable \(f\) and use that averaging cannot increase the mean
+absolute truncation error.
+\end{proof}
+
+To verify \eqref{DK}, use the past-dependent probabilities of the
+countable word \(G^K\). At each past, the mutual information between
+this word and the whole unit is the entropy of the word there minus
+the expected entropy after also revealing the unit. This difference
+dominates \(D_K\). Indeed revealing only \(V_K(Z_0)\) already
+reduces the entropy by \(D_K\), since that prefix is a function
+of the word. Apply the chain rule before and after the additional
+observation. At time \(i\) the past together with the preceding
+\(i\) gaps is \(\past_i\). Given those gaps, \(Z_i\) and \(Z_0\)
+determine each other by \eqref{identity}. Thus the difference at
+time \(i\), averaged back to the initial past, is
+\(\E[f\circ\theta^i\mid\past_0]\) with \(f\) as in \Sec{sharedsection}.
+All terms are integrable since \(H<\infty\). Equivalently one can
+first reveal finitely many digits and use Lemma~\ref{fields}.
+This proves the upper bound used in \eqref{DK}.
+
+For its mean, \(\HH(G^K\mid\past_0)=Kh\) by stationarity. Adding
+the first \(K\) digits reduces this by exactly \(\E D_K\).
+At position \(i\) the conditional entropy becomes
+\(\HH(G_0\mid\past_0,V_{K-i}(Z_0))\) after shifting.
+These terms converge as \(K-i\to\infty\) to \(c\).
+Thus the mean after division by \(K\) tends to \(h-c\), as required.
+
+\subsection{Separation of translations and the exceptional tail}\label{separation}
+At fixed total \(S_n\), the integer
+\(F_n=\sum_{t=1}^n3^{t-1}2^{S_n-S_t}\) determines the gaps.
+The exponents strictly decrease. The smallest is the exponent
+of the largest power of two dividing the sum, since its coefficient
+is odd. Subtract that power times \(3^{n-1}\), then repeat with
+\(3^{n-2}\), continuing until every partial sum is known. Taking
+differences gives the gaps. Also
+\[
+ 0\le F_n\le 2^{S_n}\sum_{t=1}^n3^{t-1}<2^{S_n}3^n .
+\]
+For equal \(D=(U,S_n)\) the translations \(W\) thus differ by
+less than \(2^{S_n}\) in absolute value. When \(S_n\le a'n\)
+this is less than \(3^N\), so reduction does not identify any
+distinct translations.
+
+Let \(A_n=\{S_n>a'n\}\), \(v_n=\Prob(A_n)\).
+Lemma~\ref{erglemma} applied to \(G_0\) gives \(v_n\to0\).
+The event is known under \(D\). For \(v_n>0\), subadditivity
+of joint entropy, Lemma~\ref{geomlemma} and concavity of \(\log\)
+give
+\begin{align*}
+ v_n\HH(G^n\mid A_n)
+ &\le v_n\sum_{i=0}^{n-1}(1+\log\E[G_i\mid A_n])\\
+ &\le nv_n(1+\log(u/v_n))=o(n).
+\end{align*}
+Here conditioning on an event means the law restricted to that event
+and normalized. On its complement \(W_*,D\) determine the word.
+Hence \(\HH(G^n\mid W_*,D)=o(n)\). Now
+\(\HH(S_n)\le1+\log(nu)\), so
+\(\HH(G^n\mid D)=R_n+O(\log n)\). This proves the second estimate
+in \eqref{inputs}.
+
+For the other estimates put \(Q_j=\HH(V_j(Z_0))\).
+Before conditioning on \(S_n\) the high \(N\) digits of \(Z_0\)
+above \(U\) have entropy \(Q_{N+n}-Q_n\) given \(U\).
+Conditioning on \(S_n\) reduces this by at most \(1+\log(nu)\).
+The known multiplier leaves the resulting entropy unchanged.
+Further,
+\begin{align*}
+ \I(W_*;Y_*\mid D)&\le\I(G^n;Z_0\mid D)\\
+ &=\I(G^n;Z_0\mid U)-\I(S_n;Z_0\mid U).
+\end{align*}
+The inequality follows by replacing functions by their arguments
+in the chain rule. The equality uses that \(S_n\) is known from
+\(G^n\). This verifies the small information bound without an
+independence assumption.
+
+\subsection{A uniform bound over offsets}\label{offset}
+In \eqref{overlap}, expand each of
+\(\HH(Y_*\mid D),\HH(W_*\mid D),\HH(Y_*,W_*\mid D)\)
+in order of the windows. The joint expansion uses \(\low_i\)
+in every term. Giving the individual expansions the other lower
+digits as well subtracts the last two information terms of
+\eqref{overlap}. Subtracting the joint expansion from the modified
+individual expansions gives its first term. This identity holds
+for any deterministic partition, so its error bound is independent
+of the chosen offset.
+
+To see the conditional transformation explicitly, iterate
+\eqref{identity} from position \(n\) for \(i\) steps. Write \(s_i\)
+for the sum of those \(i\) gaps and \(f_i\) for their integer
+in that formula. Given \(\past_{n+i}\), the quantities \(D,W,s_i,f_i\)
+and \(V_i(Y)\) are fixed. In fact \(G^{n+i}\) determines
+\(V_{n+i}(Z_0)\), and hence \(V_i(Y)\). Modulo \(3^K\),
+\[
+ Z_{n+i}\equiv 2^{s_i}Y_J+
+ \frac{2^{s_i}(V_i(Y)+W)-f_i}{3^i}.
+\]
+The constant term is integral, and the coefficient is a unit.
+Thus the conditional entropy of \(Y_J\) under this past is exactly
+\(D_K\circ\theta^{n+i}\). Taking the coarser observation \(\low_i\)
+and using concavity gives \(d_i\ge b_i\).
+
+Let \(M\) be the number of full windows of the chosen offset,
+so \(0\le N-MK<2K\), and set \(\eta_K=\E|D_K/K-s|\).
+By contraction under conditional expectation,
+\(\E|b_i/K-s|\le\eta_K\). Also
+\[
+ 0\le\sum_{\rm full}\E(d_i-b_i)
+ \le sN+o(n)-M\E D_K
+ \le 2K\ell+MK\eta_K+o(n).
+\]
+The first upper bound drops end pieces of nonnegative entropy.
+Consequently
+\[
+ \limsup_{n\to\infty}\ \max_{\rm offsets}
+ \frac1M\sum_{\rm full}\Prob(d_i>s'K)
+ \le \frac{2\eta_K}{s'-s}.
+\]
+Indeed bound the expected absolute deviation by the sum of the
+two preceding errors and apply Markov's inequality. By \eqref{DK}
+we can make the right side smaller than \(c/(8C\ell)\). Taking
+\(n\) large with this \(K\) fixed absorbs the incomplete ends and
+leaves the lower bound \(cn/(4\ell K)\) used in the proof.
+
+\subsection{The gain and the order of limits}\label{gain}
+On the finite set of pairs of residues modulo \(3^K\), let
+\(A,B\) denote the two coordinates. Restrict to joint laws for which
+\(\HH(A)\le s'K\) and \(\HH(V_1(B))\ge\tau\). These inequalities
+give a compact subset of the probability simplex. Both mutual
+information and the difference \(\HH(A+B)-\HH(A)\) are continuous
+there, taking the sum modulo \(3^K\). Zero mutual information means
+independence by strict concavity of entropy applied to the conditional
+laws. On that closed subset the difference is strictly positive by
+the translation argument in \Sec{sharedsection}. It therefore has
+a positive minimum. By compactness, half this minimum, say \(\xi\),
+still works whenever mutual information is at most some \(\lambda>0\).
+Otherwise a converging sequence with information tending to zero
+would contradict the minimum.
+
+At arbitrary joint laws the lower bound
+\[
+ \HH(A+B)\ge\HH(A+B\mid B)=\HH(A)-\I(A;B)
+\]
+holds. Apply both bounds in each law conditional on the realized
+\(\low_i\). The expected mutual information summed over windows
+is \(o(n)\) by \eqref{overlap}. Thus the sum of probabilities
+where it exceeds \(\lambda\) is \(o(n)/\lambda\).
+The end pieces obey the arbitrary-law inequality too. Since
+\(\low_i\) determines the lower digits of the sum and the carry,
+summing these estimates gives the asserted gain over
+\(\sum_J\HH(Y_J\mid\low_i)\).
+
+The constants \(C,s',\tau\) are chosen first. Choose \(K\) by
+\eqref{DK} and \Sec{offset} before fixing \(\xi,\lambda\).
+Only then send \(n\) to infinity. The offset may depend on \(n\)
+but is chosen from probabilities, independently of the realized
+digits. No uniform gain as \(K\) grows is needed.

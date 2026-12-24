@@ -1,0 +1,119 @@
+\section{Upper bound at a fixed time per gap}\label{upperproof}
+We prove the upper estimate \eqref{U}. Recall that \(q=\log(4/3)\)
+is the desired rate per step. If the mean gap is \(u\), the
+corresponding rate per gap is \(qu\). We shall compare it with
+\(c\), the entropy per gap that remains when the root is known.
+
+\subsection{Sampling a family of paths}
+Suppose U fails for fixed \(j,b\). Then for arbitrarily large
+\(n\) we can find a root \(a_n\) and a family of \(M_n\) legal
+words there, each with \(t=jn\) gaps in at most \(bn\) steps, such
+that
+\[
+  \frac{\log M_n}{t}>\frac{qb+1}{j}
+   =q\,\frac bj+\frac1j .
+\]
+All these words give the same first \(t\) digits of \(a_n\).
+Choosing a word uniformly thus leaves its entire entropy
+\(\log M_n\) intact when those digits are revealed. We need to
+retain this advantage in a stationary law.
+
+\entry{cycle}{Cyclic sample}{\mu_n}{uniform word and uniform position in its repetition}{residual}{}
+Choose a word uniformly from this family, repeat it in both directions
+and put position zero at a uniformly chosen place in one period,
+independently of the word. The resulting law \(\mu_n\) is stationary.
+Its mean is at most \(bn/t=b/j\). The repeated word need not be legal
+at \(a_n\). Only windows crossing the join between copies can
+lose the connection with the original root.
+
+\panel{\label{cyclic}A length-three window in a cyclic sample of a
+word of length six. The second window straddles the join between
+successive copies.}{
+\begin{tikzpicture}[x=1.04cm]
+\foreach \x/\v in {0/1,1/3,2/2,3/4,4/1,5/2,6/1,7/3,8/2}{
+ \node at (\x,0){\(\v\)};}
+\draw[ink,thick] (.5,.35) rectangle (3.5,-.35);
+\draw[ink,dashed,thick] (4.5,.35) rectangle (7.5,-.35);
+\draw (5.5,-.64)--(5.5,.64);
+\node at (2,.76){inside};\node at (6,.91){across the cut};
+\end{tikzpicture}}
+
+\subsection{The cost of crossing the join}
+For fixed \(n\) the entropy rate of \(\mu_n\) is zero, since there
+are only \(tM_n\) possible choices of a word and an origin. We
+therefore fix the window length \(k\) and let \(n\) grow first.
+For the residual entropy \(R_k\) of \eqref{rates} we claim that,
+whenever \(k\le t\),
+\begin{equation}\label{retain}
+ tR_k(\mu_n)\ge k\log M_n-k(k-1)\ell .
+\end{equation}
+
+
+To see this, reveal the position and all
+preceding gaps of the chosen word. For a window contained in the word,
+this determines the unit at the
+start of the window from \(a_n\). Its low \(k\) digits were precisely
+the observation defining \(R_k\). Therefore the remaining uncertainty
+about the window is at least its entropy conditional on the preceding
+gaps. Summing these latter entropies counts the uncertainty of each
+interior gap \(k\) times by the chain rule. For a crossing window the root
+argument fails, but the observation has only \(k\) digits. Thus it can
+cost at most \(k\ell\) of the entropy of the selected positions.
+There are \(k-1\) such windows. See \Sec{boundary} for the full count.
+
+\entry{pressure}{Difference of rates}{c-qu}{residual rate less the time charge}{residual q}{}
+The error in \eqref{retain}, divided by \(kt\), tends to zero
+at fixed \(k\). We can now compare \(c-qu\) with the original
+advantage of \(1/j\).
+By \Sec{compactness} a subsequence converges on each finite word to a
+stationary law \(\mu\) with mean \(u\le b/j\). The inequality allows for rare large gaps whose contribution to the mean disappears in the limit. At each fixed \(k\) the entropy
+\(R_k\) is continuous under this mean bound. Thus
+\[
+ R_k(\mu)/k\ge(qb+1)/j\quad\text{for every }k,\qquad
+ c(\mu)-qu\ge 1/j.
+\]
+The order of the limits matters. To see this even without a
+residue observation, choose a uniform word of length \(t\) on
+\(\{1,2\}\) and repeat it periodically. A window of \(k\) letters
+has entropy \(\min(k,t)\log2\). Its entropy per letter tends to
+zero if \(k\to\infty\) first, and to \(\log2\) if \(t\to\infty\)
+first. Inequality~\eqref{retain} allows the latter order here.
+
+\subsection{An extreme maximizer and the geometric bound}
+For a stationary law of finite mean consider the difference \(c-qu\).
+The limit law just constructed need not be extreme. Nor would the
+constraint \(u\le b/j\) allow us to identify every extreme point
+of that constrained set with an extreme stationary law. Instead
+maximize the difference over \emph{all} stationary laws of finite mean.
+
+Two properties make this possible. First, the rate is an infimum
+of finite-word quantities. Subadditivity \(R_{k+l}\le R_k+R_l\) follows by first revealing
+the \(k\) gaps. With them the observed \(k+l\) digits determine
+the next \(l\) digits at the new starting unit. Thus
+\(c=\inf_k R_k/k\). Under a common mean bound a limit cannot have
+a smaller \(c\) than the upper limit of the rates, and the negative
+mean term has the same direction. Also \(c\le H\le 1+\log u\)
+by Lemma~\ref{geomlemma}. The charge \(qu\) therefore excludes
+arbitrarily large means from a maximizing sequence.
+
+Second, in a mixture of two laws, revealing which law was used
+changes \(R_k\) by at most \(\log2\), independently of \(k\).
+Consequently \(c\) is affine. Section~\ref{maximizer} gives the
+short compactness argument selecting an extreme maximizer.
+
+\entry{geometricupper}{Geometric comparison law}{p_g}{probabilities \(e^{-qg}/3\), \(g\ge1\)}{ratesh q}{}
+Compare the one-gap law of the maximizer with the geometric law
+\(p_g=(1/4)(3/4)^{g-1}=e^{-qg}/3\), \(g\ge1\). Its mean is four.
+Lemma~\ref{geomlemma} gives the tangent inequality
+\[
+ H\le \E[-\log p_{G_0}]=\ell+qu .
+\]
+Indeed the largest entropy at mean \(u>1\) is
+\(u\log u-(u-1)\log(u-1)\), whose derivative at four is \(q\).
+For \(u=1\) the gap is identically one and \(c=0\).
+For every other mean, Theorem~\ref{shared} gives
+\[
+ c\le\max(0,H-\ell)\le qu.
+\]
+The maximum is thus nonpositive. This contradicts the strictly
+positive difference obtained from the finite families, proving U.

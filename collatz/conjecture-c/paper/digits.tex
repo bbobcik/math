@@ -1,0 +1,170 @@
+\section{Digit estimates and total gap length}\label{digits}
+\subsection{Entropy of a single digit}
+\begin{lemma}[Bounds in terms of digit bias]\label{scalar}
+For any law \(P\) on three digits, \eqref{digitbound} holds.
+\end{lemma}
+\begin{proof}
+The upper bound follows by summing
+\(P_j\log(3P_j)\le P_j(3P_j-1)\).
+For the lower bound put \(v=\sqrt{D(P)}\),
+\(A=(1+2v)/3\) and \(B=(1-v)/3\). Each \(P_j\le A\) since
+the sum of squares of the other two is at least
+\((1-P_j)^2/2\). The vectors \(P\) and \((A,B,B)\) have the
+same sum and sum of squares.
+
+For \(0<v<1\) take the quadratic polynomial interpolating \(x\log x\)
+at \(A,B\) and matching its derivative at \(B\). The error, function
+minus polynomial, is nonnegative on \([0,A]\). Indeed for positive
+\(x\) distinct from the nodes it is
+\((x-A)(x-B)^2(-1/\xi^2)/6\) for an intermediate \(\xi>0\),
+by subtracting a multiple of the cubic product and applying Rolle's
+theorem three times. Extend to zero by continuity. The sum of the
+quadratic values agrees for the two vectors. Thus
+\[
+ \ell-\HH(P)\ge R(v):=A\log(3A)+2B\log(3B).
+\]
+The polynomial \(\alpha v^2\), with \(\alpha=4\log 2/3\), agrees
+with \(R\) in value and derivative at both \(0\) and \(1/2\).
+Indeed \(R'(v)=(2/3)\log((1+2v)/(1-v))\).
+Also
+\[
+ R^{(4)}(v)=\tfrac43\big((1/2+v)^{-3}+(1-v)^{-3}\big)>0.
+\]
+The same Rolle argument with \(v^2(v-1/2)^2\) now gives
+\(R(v)\ge\alpha v^2\). Continuity at the endpoints completes the proof.
+\end{proof}
+
+\subsection{Entropy available in a finite sum}\label{budgetproof}
+We prove \eqref{budget} with the notation of \Sec{smooth}.
+In the ordinary real absolute value the partial sums \(A_m\) are
+bounded almost surely. Indeed \(S_t/t\to4\) almost surely. One
+elementary proof uses Chebyshev's inequality at \(t=j^2\).
+The probabilities of any fixed positive deviation in the averages
+sum to a finite number there since the variance of a gap is 12.
+The probability of any deviation after index \(J\) on this subsequence
+is bounded by the tail sum. Intersecting over rational tolerances
+and using monotonicity of \(S_t\) between squares proves the assertion.
+Eventually \(S_t\ge 3t\), and the terms of \(A_m\) are then bounded
+by a convergent geometric series.
+
+Fix \(\varepsilon>0\) and put
+\(L_m=\lceil(1+\beta+\varepsilon)m\rceil\).
+The integer \(F_m=2^{S_m}A_m\) is nonnegative and
+\[
+ \Prob(F_m\ge3^{L_m})\longrightarrow0
+\]
+since \(4\log2=(1+\beta)\ell\). On the complementary event, given
+\(S_m\), the residue \(V_{L_m}(A_m)\) determines this integer by
+multiplication modulo \(3^{L_m}\). The recovery in \Sec{separation}
+therefore gives all \(m\) gaps.
+
+Recording which event occurred costs at most \(\log2\).
+If \(F_m\ge3^{L_m}\), at fixed \(S_m\) there are at most \(2^{S_m}\)
+words since each word gives a subset of positions. By the
+Cauchy--Schwarz inequality, the remaining entropy cost is at most
+\[
+ (\log2)\sqrt{\E S_m^2}\sqrt{\Prob(F_m\ge3^{L_m})}=o(m).
+\]
+Here \(\E S_m^2=16m^2+12m\). Revealing \(S_m\) itself costs at most
+\(1+\log(4m)\) by Lemma~\ref{geomlemma}. Since \(\HH(G^m)=m\gamma\),
+\[
+ \HH(V_{L_m}(A_m)\mid S_m)\ge m\gamma-o(m).
+\]
+Discard all digits after the first \(m+\lceil \beta m\rceil\),
+losing at most \((\varepsilon m+1)\ell\).
+Use the chain rule on what remains. The first \(m\) digits contribute
+at most \(m\ell\). Each subsequent digit contributes at most
+\(\ell-\alpha e_{m,i}\) by Lemma~\ref{scalar}. Rearranging, dividing
+by \(m\), taking the upper limit and then letting \(\varepsilon\)
+decrease to zero proves \eqref{budget}.
+
+\subsection{Averaging ratios over scales}\label{scales}
+\entry{scale}{Logarithmic average}{\langle f\rangle_N}{integration with weight \(dt/t\), normalized}{signals}{}
+If any \(d_i=0\) then \eqref{contract} gives zero at all later
+positions. Otherwise let \(r_{m,i}=d_{m+i}/d_i\in(0,1]\).
+Suppose there are arbitrarily large \(N\) with
+\(d_N\ge N^{-\kappa}\), where \(\kappa=1.01\). Along this sequence
+fix \(K>2+\beta\), put \(m=\lfloor t\rfloor\) and use the average
+\[
+ \langle f\rangle_N=\frac{1}{\log(N/K)}
+       \int_1^{N/K} f(t)\,\frac{dt}t .
+\]
+For \(0<\eta<x<\beta\) and all sufficiently large \(t\), monotonicity
+gives
+\[
+ r_{m,\lfloor xm\rfloor}\ge
+ \frac{d_{\lfloor(1+x)t\rfloor}}{d_{\lfloor(x-\eta)t\rfloor}} .
+\]
+Indeed \(m+\lfloor xm\rfloor\le\lfloor(1+x)t\rfloor\), whereas
+\(xm\ge (x-\eta)t\) once \(\eta t\ge x\).
+
+Set \(F(t)=\log d_{\lfloor t\rfloor}\), \(a=1+x,\ b=x-\eta\).
+Changing variables yields
+\[
+ \int_1^{N/K}(F(at)-F(bt))\,\frac{dt}t
+ =\int_{bN/K}^{aN/K}F(y)\,\frac{dy}y-
+   \int_b^a F(y)\,\frac{dy}y .
+\]
+The first term is at least \(-\kappa\log N\log(a/b)\) by
+monotonicity, and the second integral is nonpositive. The fixed
+initial interval where the rounding inequality might fail gives
+a bounded error before normalization. Jensen's inequality for
+the exponential now shows that the lower limit of
+\(\langle r_{m,\lfloor xm\rfloor}\rangle_N\) is at least
+\((b/a)^\kappa\). Let \(\eta\downarrow0\).
+Integrating in \(x\) and using Fatou's lemma gives
+\[
+ \liminf_N\left\langle m^{-1}\sum_{0\le i<\beta m}r_{m,i}\right\rangle_N
+ \ge \int_0^\beta (x/(1+x))^\kappa\,dx.
+\]
+The last fractional interval changes the average by at most
+\(\langle1/m\rangle_N\to0\). By \eqref{contract} we can replace
+each ratio on the left by the larger \(e_{m,i}\). The upper limit
+of that average is at most the right side of \eqref{budget} divided
+by \(\alpha\), since a bounded initial interval has vanishing weight.
+
+For an explicit check of \eqref{slack}, \(y^{1.01}\ge y-0.01\)
+on \([0,1]\), by \(y|\log y|\le1\). Hence the integral is at least
+\(\beta-\log(1+\beta)-0.01\beta\). The following coarse bounds suffice.
+\[
+ 1.5237<\beta<1.5238,\quad \log(1+\beta)<0.926 ,
+\]
+\[
+ \alpha>0.924,\qquad (1+\beta)\ell-\gamma<0.524 .
+\]
+To verify the bounds, set \(z=(x-1)/(x+1)\) for each of the three arguments \(x=2,3,2.5238\) and
+sum \(2\sum_{j=0}^{11}z^{2j+1}/(2j+1)\).
+The error in \(\log x\) is between zero and
+\(2z^{25}/(25(1-z^2))\) by integrating the geometric series.
+This gives \(0.693147<\log2<0.693148\) and
+\(1.098612<\ell<1.098613\) and the displayed bounds.
+The lower bound times \(\alpha\) exceeds \(0.538\), giving the
+contradiction. Thus \(\sum_i d_i<\infty\).
+
+\subsection{Uniform replacement and the length estimate}\label{sumdistance}
+Let \(p\) denote the true \(n\)-digit probabilities and \(r\)
+those after uniform replacement above \(l\) digits. For \(n>l\),
+\[
+ \mathrm{KL}(p\Vert r)
+ =(n-l)\ell-\HH(V_n(Z)\mid V_l(Z))\le2\sum_{i\ge l}d_i .
+\]
+Indeed the log likelihood ratio cancels the shared prefix law,
+then the chain rule gives the sum of deficits. Applying
+\(-\log t\ge1-t\) to \(\sqrt{r_x/p_x}\) on \(p_x>0\) gives
+\(\sum_x(\sqrt{p_x}-\sqrt{r_x})^2\le\mathrm{KL}(p\Vert r)\).
+Factoring \(p_x-r_x\) and using Cauchy--Schwarz bounds the sum
+of absolute differences by \(2\sqrt{\mathrm{KL}(p\Vert r)}\).
+This tends to zero uniformly in \(n>l\), proving Lemma~\ref{replace}.
+
+For the length bound the generating function
+\(\E t^{G_0}=t/(4-3t)\) has first and second derivatives 4 and 24
+at one. Thus \(\E G_0^2=28\), and independence gives
+\(\mathrm{Var}(S_m)=12m\). Chebyshev's inequality gives the stated
+bound on atypical lengths in Lemma~\ref{rare}.
+
+Finally, 2 generates the units modulo every \(3^l\).
+It has order two modulo three, and \(2^2=1+3\).
+Cubing \(1+3^i b\) with \(i\ge1,\ 3\nmid b\) gives
+\(1+3^{i+1}b'\) with \(b'\equiv b\bmod3\). Hence the order
+triples at each increase of precision, reaching the full size
+\(2\cdot3^{l-1}\). This justifies transporting the uniform extensions.

@@ -1,16 +1,17 @@
-# Why both growth rates equal 4/3
+# Uniform growth of pruned 3x+1 trees
 
-[Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
+[Preprint](paper/) · [Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
 
 A root with few branches today might have many tomorrow. To control the two extremes
 we need an upper estimate that no root can beat and a lower estimate that every root
 can sustain. Averaging over roots would miss both difficulties.
 
-Read a branch backwards. Group each run of doublings with the odd inverse step that
+Read a branch backwards. Give a doubling edge weight zero and an edge to an odd predecessor weight one.
+The sum along a path is its leaf weight. Group each run of doublings with the odd inverse step that
 ends it. Call its length a *gap*, counting the odd step itself. Once the gaps are
-fixed, the unused ticks at the end must be doublings. Thus the number of leaves at
-depth $k$ is the sum over $0\le r\le k$ of the counts of legal lists of $r$ gaps
-costing at most $k$ ticks. The empty list contributes one leaf.
+fixed, the unused steps at the end must be doublings. Thus the number $w_j^k(a)$ of leaves of weight
+$j$ counts legal lists of $j$ gaps within $k$ steps. The total is
+$N_k^*(a)=\sum_{j=0}^k w_j^k(a)$. The empty list contributes one leaf.
 See [depth](../formal/Collatz/InverseTree.lean).
 
 Write $q=\log(4/3)$ using natural logarithms. The following reduction uses two
@@ -20,21 +21,21 @@ substantive results about gap lists. The links identify their proofs.
 
 For a stationary law of gaps, let $u$ be the mean gap, $H$ its one-gap entropy
 and $c$ the residual entropy rate after observing the ternary information.
-Charge $q$ per tick. The key inequality is $c-qu\le 0$.
+Charge $q$ per step. The key inequality is $c-qu\le 0$.
 
 1. [The maximum of this difference](../formal/Collatz/StationaryPressure.lean)
    is attained at an extreme stationary law. This step matters because the next
    estimate is only available for extreme laws.
 2. [The entropy argument](../formal/Collatz/ExtremeEntropy.lean) gives
    $c\le\max(0,H-\log 3)$. If the residual rate is positive, the ternary
-   observations carry at least $\log 3$ nats per gap. The joint rate is at most $H$.
+   observations have entropy rate $\log 3$ per gap. The joint rate is at most $H$.
 3. At mean $u>1$, the geometric entropy bound and its
    [tangent at four](../formal/Collatz/GapEntropy.lean) give $H\le qu+\log 3$.
    At $u=1$ the only gap is one and its entropy is zero.
    Thus even the maximizing law has $c\le qu$.
 
 Fix integers $1\le j\le b$. If at arbitrarily large scales $n$ some root had
-more than $\exp((qb+1)n)$ lists of $jn$ gaps costing at most $bn$ ticks,
+more than $\exp((qb+1)n)$ lists of $jn$ gaps costing at most $bn$ steps,
 [finite transfer](../formal/Collatz/BlockRates.lean) would give a stationary law with
 
 $$
@@ -44,13 +45,13 @@ $$
 This contradiction works even if the root changes with $n$.
 [Growth.totalUpper](../formal/Collatz/Growth.lean) rounds to finitely many
 ratios for each tolerance and absorbs the $k+1$ possible gap counts.
-The extra nat per scale costs only $1/b$ per tick, with $b$ chosen arbitrarily large.
+The extra $n$ in the exponent costs only $1/b$ per step, with $b$ chosen arbitrarily large.
 
 ## Lower bound
 
 For any $\delta>0$, [flexible](../formal/Collatz/ConjectureCProof.lean) supplies
 common integers $r>0,K,B$ such that every root admits at least $B$ distinct lists
-of $r$ gaps within $K$ ticks, with
+of $r$ gaps within $K$ steps, with
 
 $$
 K\le(4+\delta)r,\qquad \log B\ge(4q-\delta)r.

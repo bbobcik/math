@@ -1,0 +1,359 @@
+\section{A lower bound for most residue classes}\label{smooth}
+We turn to the lower estimate \eqref{L}. Our aim is to find about
+\(e^{4qm}\) choices of \(m\) gaps in about \(4m\) steps at every
+root, where \(q=\log(4/3)\). We first allow a small exceptional
+set. In \Sec{lowerproof} we shall control how often a path visits it.
+
+\entry{exception}{Exceptional class}{\rho,m,D_m}{fewer than \(D_m\) legal blocks within \((4+2\rho)m\) steps}{legal q}{}
+Fix \(0<\rho<\min(1/4,q)\) and put \(D_m=\exp((4q-2\rho)m)\).
+A unit class modulo \(3^{m+1}\) is \emph{exceptional} if it admits
+fewer than \(D_m\) legal lists of \(m\) gaps in \((4+2\rho)m\)
+steps. For nonintegral budgets take the floor. Legality depends
+only on this class by \eqref{series}.
+\begin{lemma}[Few exceptional classes]\label{rare}
+For each of the initial digits \(1\) and \(2\), at most a fraction
+\(\rho^2\) of the \(3^m\) ways to choose the next \(m\) digits
+give exceptional classes, provided \(m\) is sufficiently large.
+\end{lemma}
+
+We separate the two initial digits because their probabilities in
+\Sec{lowerproof} need not agree.
+
+\subsection{Independent gaps of mean four}
+The factor \(4\) comes from the mean weight \(k/4\) in
+\Sec{weights}. To sample the words on this scale, return to
+the series \eqref{infinite} for \(Z=Z_0\).
+\entry{geometric}{Geometric gaps}{p_g,\gamma}{probability at \(g\) and entropy at mean four}{series q entropy}{StationaryWords.Quarter.mean_four}
+Take the \(G_i\) independent with the geometric distribution of
+parameter \(1/4\) on the positive integers. Thus
+\[
+ p_g=\Prob(G_i=g)=\tfrac14(3/4)^{g-1}=3^{-1}e^{-qg},
+ \quad \E G_i=4,\quad \gamma=\HH(G_i)=\ell+4q.
+\]
+A word of \(m\) gaps with total length \(S_m\)
+has probability \(3^{-m}e^{-qS_m}\). Most of the probability lies
+on words of length near \(4m\), each with probability about
+\(e^{-\gamma m}\) on a logarithmic scale. Distributing this mass
+among about \(3^m\) starting classes suggests \(e^{4qm}\) choices
+per class. To turn this into a count we must control the distribution
+of the digits of \(Z\).
+
+It suffices to retain the distribution of a fixed number of
+low digits and make all higher digits uniform, with an error
+independent of how many digits we use.
+\entry{smooth}{Replacement by uniform digits}{}{keep a prefix and resample higher digits}{prefix geometric}{}
+\begin{lemma}[Uniform replacement above a prefix]\label{replace}
+Let \(Z^{(l)}\) agree with \(Z\) in the first \(l\) digits and
+have independent uniform digits above them, independent of \(Z\).
+For every \(\varepsilon>0\) there is an \(l\ge1\) such that for
+all \(n>l\),
+\[
+ \sum_{v=0}^{3^n-1}
+ \big|\Prob(V_n(Z)=v)-\Prob(V_n(Z^{(l)})=v)\big|<\varepsilon .
+\]
+\end{lemma}
+
+For the analogue at mean two, see Tao \cite[Prop.~1.14]{tao}.
+
+\subsection{From probabilities to counts}\label{exceptional}
+\begin{proof}[Proof of Lemma~\ref{rare}]
+First use the smaller budget \((4+\rho)m\). Call a word typical when
+\(|S_m-4m|\le\rho m\). The probability of the complement is at most
+\(12/(\rho^2 m)\) by the variance calculation in \Sec{sumdistance}.
+Each typical word has probability at most
+\(\exp(-m\gamma+q\rho m)\). It is legal at the starting unit
+provided by its infinite continuation. Hence the probability under
+the actual law of \(Z\) of a class with fewer than \(D_m\) choices
+in the smaller budget is at most
+\[
+ 12/(\rho^2m)+3^{m+1}D_m e^{-m\gamma+q\rho m}
+ =12/(\rho^2m)+3e^{-(2-q)\rho m}.
+\]
+Thus a class with few choices is unlikely under the law of \(Z\).
+What we need, however, is to count such classes with equal weight.
+
+Choose \(l\) by Lemma~\ref{replace} with error \(\rho^2/2\), then
+take \(m\) large so the displayed bound is below \(\rho^2/2\).
+After replacement we have a weighted average over prefixes
+of length \(l\). Within each prefix every extension to \(m+1\)
+digits has equal weight. There is therefore at least one prefix \(v\) for which at
+most a fraction \(\rho^2\) of the extensions have too few choices.
+
+One such prefix suffices. We can transfer its count to any other
+prefix \(v'\) by a bounded number \(t\) of doublings.
+
+\panel{\label{extensions}Schematic extensions of a prefix \(v\).
+A filled dot means too few choices at the smaller budget. Multiplication
+by \(2^{-t}\) carries the extensions of \(v\) bijectively to
+those of \(v'\).}{
+\begin{tikzpicture}[x=1.05cm,y=.57cm]
+\node (v) at (0,0){\(v\)};
+\foreach \i in {-1,0,1}{
+ \node (n\i) at (2,2.1*\i){\the\numexpr\i+1\relax};
+ \draw[->] (v)--(n\i);
+ \foreach \j in {-1,0,1}{
+ \draw[ink] (n\i)--(4,2.1*\i+.6*\j) circle (.085cm);}}
+\fill (4,1.5) circle (.085cm);
+\draw[flow] (4.6,0)--node[above]{\(\times 2^{-t}\)}(6.7,0);
+\node[box] at (8.35,0){extensions\\of \(v'\)};
+\end{tikzpicture}}
+
+Choose \(0\le t<2\cdot3^{l-1}\) with
+\(2^t v'\equiv v\pmod{3^l}\) as in \Sec{sumdistance}.
+Multiplication by \(2^t\) maps the extensions of \(v'\) bijectively
+onto those of \(v\). Adding \(t\) to the first gap transfers
+distinct lists back to distinct lists. Since \(l\) is fixed,
+\(t\le\rho m\) for large \(m\). Thus the extra \(\rho m\) steps
+suffice for all but a fraction \(\rho^2\) above each \(v'\).
+\end{proof}
+
+\subsection{The bias of a single digit}
+We now prove Lemma~\ref{replace}.
+\entry{deficit}{Entropy deficit}{\ell-\HH(P)}{difference from uniform digit entropy}{trit}{}
+A digit of law \(P=(P_0,P_1,P_2)\) has entropy deficit
+\(\ell-\HH(P)\), where \(\ell=\log3\). We shall show that the
+expected deficits, each computed conditionally on the lower digits,
+have finite sum. A maximal entropy rate alone would only make
+their averages tend to zero.
+
+The series \eqref{infinite} splits into two parts which are
+independent conditional on \(S_m\). It is therefore useful to
+measure nonuniformity by a quantity that multiplies under
+independent addition.
+
+
+\entry{biasdigit}{Digit bias}{D(P),\omega}{squared modulus of a Fourier coefficient}{deficit}{}
+Let \(\omega=\exp(2\pi\mathrm i/3)\). The Fourier coefficient of
+\(P\) used here is the expectation of \(\omega^X\) for a digit \(X\)
+of law \(P\). Measure its bias by
+\[
+ D(P)=|P_0+\omega P_1+\omega^2P_2|^2
+      =\tfrac12(3\textstyle\sum_j P_j^2-1).
+\]
+This convex function is invariant under every digit permutation.
+For independent addition modulo three the coefficients multiply,
+and so do the biases. By Lemma~\ref{scalar}, with
+\(\alpha=4\log 2/3\),
+\begin{equation}\label{digitbound}
+ \alpha D(P)\le\ell-\HH(P)\le2D(P).
+\end{equation}
+
+\entry{signals}{Expected conditional bias}{d_i,e_{m,i}}{full series and finite sum respectively}{biasdigit geometric}{}
+Given the first \(i\) digits of \(Z\), form the conditional
+distribution of the next digit and evaluate \(D\) on it. Let
+\(d_i\) be the average of this bias over the observed prefixes.
+By \eqref{digitbound} it suffices to show \(\sum_i d_i<\infty\).
+
+
+\entry{finite}{Finite part of the series}{A_m}{first \(m\) terms for the independent gaps}{series geometric}{}
+Split
+\[
+ A_m=\sum_{t=1}^m3^{t-1}2^{-S_t},\qquad
+ Z=A_m+3^m2^{-S_m}Z',
+\]
+where \(Z'\) is an independent copy of \(Z\). For \(A_m\) take
+the bias of digit \(m+i\) conditional on \(S_m,V_{m+i}(A_m)\),
+and call its expectation \(e_{m,i}\). We have
+\begin{equation}\label{contract}
+ d_{m+i}\le e_{m,i}d_i .
+\end{equation}
+Indeed, reveal also \(S_m\) and the separate lower parts of the two
+summands, thereby fixing the carry. The finer observation can only
+increase the expected bias by convexity. At fixed \(S_m\) the two
+parts come from independent randomness. Multiplying \(Z'\) by
+\(2^{-S_m}\) permutes lower prefixes and then permutes the next
+digit for each prefix. Its expected conditional bias stays \(d_i\).
+This gives the product after averaging. In particular \(d_i\)
+is nonincreasing.
+
+\subsection{Summability of the biases}
+The factors \(e_{m,i}\) need not be small individually. It suffices
+to control their sum over a suitable range of \(i\). To find that
+range, note that the total length \(S_m\) is typically close to
+\(4m\). The integer \(F_m=2^{S_m}A_m\) in \eqref{identity} then
+has room for about \(4m\log2/\log3\) ternary digits.
+
+\entry{ratio}{Digit length ratio}{\beta,\kappa}{excess digits per gap and decay exponent in \S7}{signals}{}
+The first \(m\) digits precede the range in \eqref{contract}.
+For the remaining digits put \(\beta=4\log2/\ell-1>0\).
+We show in \Sec{budgetproof} that
+\begin{equation}\label{budget}
+ \limsup_{m\to\infty}\frac{\alpha}{m}\sum_{0\le i<\beta m}e_{m,i}
+ \le (1+\beta)\ell-\gamma.
+\end{equation}
+Indeed, given \(S_m\), the integer \(F_m\) determines the gaps
+by the binary reconstruction in \Sec{separation}. Typically \((1+\beta)m\)
+ternary digits, up to a small relative error, suffice to record
+this integer. Their entropy must account for almost \(m\gamma\).
+Even allowing the first \(m\) digits maximal entropy, the remaining
+ones therefore have a limited total deficit. The lower bound in
+\eqref{digitbound} converts that limit to \eqref{budget}.
+
+To see how a sum of contraction factors controls the decay of
+\(d_i\), imagine for a moment that \(d_i=i^{-\kappa}\) for \(i>0\).
+At \(i\) close to \(xm\) the ratio \(d_{m+i}/d_i\) would then be
+close to \((x/(1+x))^\kappa\). For \(\kappa=1.01\) this would
+already make the sum too large, since
+\begin{equation}\label{slack}
+ (1+\beta)\ell-\gamma
+ <\alpha\int_0^\beta \left(\frac{x}{1+x}\right)^\kappa\,dx.
+\end{equation}
+The same obstruction applies along a subsequence. Suppose \(d_N\ge N^{-\kappa}\) for
+arbitrarily large \(N\). Average \(d_{m+i}/d_i\) over \(i<\beta m\)
+and then over \(m\) on a logarithmic scale, that is, with equal
+weight on intervals whose endpoint ratios agree. At \(i\) near
+\(xm\) the lower bound on this averaged ratio is
+\((x/(1+x))^\kappa\) in the limit. The logarithms of successive
+ratios cancel except at the ends of the averaging range.
+Section~\ref{scales} proves this assertion, including the integer
+rounding. By \eqref{contract} the ratio is at most \(e_{m,i}\),
+contradicting \eqref{budget} and \eqref{slack}.
+
+Thus \(d_i=O(i^{-1.01})\). By \eqref{digitbound} the sum of expected
+deficits beyond position \(l-1\) is bounded by \(2\sum_{i\ge l}d_i\),
+which tends to zero independently of the final precision.
+Section~\ref{sumdistance} converts this bound to Lemma~\ref{replace}.
+
+\section{Uniform lower bound for gap counts}\label{lowerproof}
+Even if the exceptional classes are few, a path might return to
+them after every block. We shall choose blocks at random and bound
+the expected frequency of such returns, uniformly in the initial
+root. This will give enough paths with few exceptions to prove
+\eqref{L}.
+
+\subsection{Random selection of legal blocks}
+Choose \(m\) large enough for Lemma~\ref{rare} and \(D_m\ge2\).
+Keep it fixed while increasing the number of blocks.
+\entry{rule}{Random selection rule}{}{uniform choice among the retained lists at a unit}{exception}{InverseTree.rule_exists}
+At each unit choose uniformly from the following set of legal
+lists of \(m\) gaps, using fresh randomness at each selection.
+\begin{itemize}
+\item At a nonexceptional unit take all lists within
+\((4+2\rho)m\) steps. There are at least \(D_m=e^{(4q-2\rho)m}\).
+\item At an exceptional unit take the first two lists in lexicographic
+order within \(6m\) steps. The calculation modulo nine in
+\Sec{reduce} guarantees at least two such lists.
+\end{itemize}
+Even a long run of exceptional units therefore contributes at
+least \(\log2\) of entropy per block.
+
+\entry{state}{State and transition}{X_t,P}{unit before block \(t\) and transition operator}{rule}{}
+The state \(X_t\) is the unit before selection \(t\), starting with
+\(X_0=z\). The transition takes it to the last unit of the selected
+block. For bounded \(f\) write
+\(Pf(z)=\E[f(X_1)\mid X_0=z]\). Choosing the list requires only
+\(V_{m+1}(z)\). Computing \(V_{m+1}(X_1)\), on the other hand,
+can require \(2m+1\) input digits, since each gap divides by
+three. This is why the state retains the entire unit.
+
+\entry{visit}{Exceptional visit}{b(z),J_N}{indicator and count before \(N\) transitions}{state}{InverseTree.Rule.visits}
+Let \(b(z)\) be the indicator of an exceptional class and
+\(J_N=\sum_{t=0}^{N-1}b(X_t)\). We claim
+\begin{equation}\label{visits}
+ \limsup_{N\to\infty}\sup_{z\in\unit}\E_z[J_N/N]\le\rho^2 ,
+\end{equation}
+where the subscript specifies the initial state. This bounds an
+expectation for every start. Individual histories may have more
+exceptional visits.
+
+\subsection{From a stationary distribution of units to stationary gaps}
+\entry{invariant}{Stationary state law}{\nu}{unchanged by the block transition}{state}{}
+The rule advances one block at a time. To apply Theorem~\ref{shared}
+we need a stationary sequence indexed by individual gaps.
+
+A stationary state law \(\nu\) is a distribution unchanged by one
+transition. Among these laws take one maximizing \(\int b\,d\nu\)
+that is extreme in their convex set. Section~\ref{selection} proves
+existence and shows that this maximum bounds the left side of
+\eqref{visits}. The idea is to average the distributions of the
+successive states. Any limit is stationary because the first and
+last distributions are the only uncancelled terms after one transition.
+
+\entry{phase}{Phase}{}{position of the origin in a selected block}{invariant ergodic}{}
+Use this extreme state law to make a stationary two-sided sequence
+of states and blocks. Concatenate the blocks and choose the origin
+uniformly among the \(m\) positions in block zero. Its position is
+called the phase. The resulting output gaps form an extreme stationary
+gap law by \Sec{phaseproof}. They have finite mean since the possible
+blocks form a finite set. The unit at each gap equals the series
+\eqref{infinite} for its future gaps, by uniqueness.
+
+Even after revealing the starting unit \(Z_0\), the phase and the
+rest of the currently chosen block, each subsequent complete block
+has at least two equally likely choices given its state and past.
+The revealed unit is the actual current state within the block,
+so it supplies no advance knowledge of future random selections.
+By the chain rule,
+\[
+ \HH(G^n\mid Z_0)\ge
+ \max(0,\lfloor n/m\rfloor-1)\log 2.
+\]
+Indeed the subsequent complete blocks can be read from \(G^n\)
+once the phase is known. Thus \(c\ge(\log2)/m>0\) by \eqref{small}.
+Theorem~\ref{shared} gives \(s=\ell\).
+
+\subsection{Uniform digits at block boundaries}
+The conclusion \(s=\ell\) concerns a limit over long prefixes.
+Lemma~\ref{rare}, by contrast, counts classes at the fixed precision
+\(m+1\). Stationarity at the boundary between two blocks connects
+these scales.
+
+Conditioning on the phase loses at most \(\log m\) entropy. Each
+of the \(m\) conditional prefix entropies is at most \(n\ell\).
+Since their average is \(n\ell-o(n)\), every phase has this rate,
+in particular phase zero where the unit has law \(\nu\).
+
+\entry{increments}{Prefix entropy increments}{H_j,\Delta_j}{at block boundaries, starting with one digit}{invariant trit}{}
+Write \(H_j=\HH_\nu(V_{1+jm})\), the prefix entropy for a unit of
+law \(\nu\), and \(\Delta_j=H_{j+1}-H_j\). We claim
+\(\Delta_j\ge\Delta_{j+1}\). At the output of one transition compute
+the entropy of the next \(m\) digits given the first \(1+jm\).
+It is \(\Delta_j\) by stationarity. Now reveal the first
+\(1+(j+1)m\) input digits and the selected list. These determine
+the given output prefix. By \eqref{identity} the next \(m\) output
+digits are an invertible affine image of the next \(m\) input digits.
+The choice of list depends only on the already revealed input prefix,
+so the remaining conditional entropy is \(\Delta_{j+1}\).
+This gives the claimed inequality.
+
+The increments are at most \(m\ell\) and their averages tend to
+\(m\ell\). Being nonincreasing, they must all equal \(m\ell\).
+In particular, conditional on either initial digit of positive
+probability, the next \(m\) digits are uniform. Lemma~\ref{rare}
+now gives \(\int b\,d\nu\le\rho^2\), proving \eqref{visits}.
+
+\subsection{Counting histories with few exceptions}
+For all sufficiently large \(N\), uniformly in \(z\), the expected
+fraction is at most \(2\rho^2\). Markov's inequality retains
+probability at least \(1-\rho\) on histories with \(J_N\le2\rho N\).
+Each such history has probability at most
+\(D_m^{-(1-2\rho)N}\), by the choices at nonexceptional visits.
+The list of \(mN\) gaps determines the history at the fixed initial
+state. Thus the number of distinct lists is at least
+\begin{equation}\label{paths}
+ (1-\rho)D_m^{(1-2\rho)N}.
+\end{equation}
+
+\panel{\label{trace}Allowances along an illustrative history of five
+blocks. The exceptional selection contributes two choices. We can
+ignore this factor in the lower bound. Put \(A=(4+2\rho)m\).}{
+\begin{tabular}{lccccc}
+\toprule
+Block&1&2&3&4&5\\\midrule
+Exceptional&no&no&\textbf{yes}&no&no\\
+Step allowance&\(A\)&\(A\)&\(6m\)&\(A\)&\(A\)\\
+Choices at least&\(D_m\)&\(D_m\)&2&\(D_m\)&\(D_m\)\\\bottomrule
+\end{tabular}}
+
+Allow the usual time for every block and an additional \(6m\)
+steps for each exception. The total is bounded by
+\[
+ (4+2\rho)mN+6m(2\rho N)=(4+14\rho)mN.
+\] For the given \(\delta>0\) first take \(\rho\)
+small enough that \(14\rho<\delta\) and
+\((1-2\rho)(4q-2\rho)>4q-\delta\). Then fix \(m\) as above
+and take \(N\) sufficiently large. With \(r=mN\), the floor of
+the common budget for \(K\) and the ceiling of \eqref{paths} for
+\(B\), we obtain \eqref{L}. Section~\ref{allowance} details the
+rounding. This proves L for all eligible integer roots, and with U
+completes the proof of Theorem~\ref{main}.

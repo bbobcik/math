@@ -1,0 +1,140 @@
+\section{Compactness and finite families}\label{compact}
+\subsection{Mean bounds on a countable alphabet}
+\entry{relative}{Relative entropy}{\mathrm{KL}(p\Vert r)}{expected log likelihood ratio}{entropy}{}
+For discrete laws \(p,r\) on the same set, write
+\(\mathrm{KL}(p\Vert r)=\sum_{p_x>0}p_x\log(p_x/r_x)\) for relative
+entropy, with value \(+\infty\) if any such \(r_x\) vanishes.
+It is nonnegative by \(\log t\le t-1\) applied to \(r_x/p_x\).
+For a countable sum the negative terms have total magnitude at most
+\(\sum r_x\). In particular \(\HH(p)\le\sum p_x(-\log r_x)\)
+whenever the right side is finite, by summing the inequality first
+on finite sets and taking limits.
+
+\begin{lemma}[Entropy at a given mean]\label{geomlemma}
+If a positive integer \(X\) has finite mean \(v\), then
+\(\HH(X)\le 1+\log v\). More precisely, for \(v>1\) the maximum
+is \(v\log v-(v-1)\log(v-1)\).
+\end{lemma}
+\begin{proof}
+Compare with \(r_g=v^{-1}(1-1/v)^{g-1}\), \(g\ge1\). Its sum and
+mean follow from the geometric series and its derivative. The
+expected negative logarithm is
+\(\log v+(v-1)\log(1+1/(v-1))\le\log v+1\), with equality in the
+entropy comparison for \(p=r\). If \(v=1\), \(X=1\) almost surely.
+\end{proof}
+
+\entry{tail}{Entropy tail}{}{entropy lost on grouping large symbols}{conditional}{}
+Group all values above \(M\) into one new symbol, giving \(X_M\).
+For \(p=\Prob(X>M)>0\) the lost entropy satisfies
+\begin{equation}\label{tail}
+ \HH(X\mid X_M)=p\HH(X\mid X>M)\le p(1+\log(v/p)).
+\end{equation}
+For \(p=0\) use the limit zero. Under \(v\le A\) the bound tends
+uniformly to zero as \(M\to\infty\), since \(p\le A/M\).
+This also bounds the loss in conditional entropy with any additional
+observations, by the chain rule.
+
+\begin{lemma}[Increasing observations]\label{fields}
+For a discrete \(X\) of finite entropy and increasing information
+fields \(\mathcal F_n\), the entropies \(\HH(X\mid\mathcal F_n)\)
+decrease to \(\HH(X\mid\sigma(\bigcup_n\mathcal F_n))\).
+\end{lemma}
+\begin{proof}
+For a finite alphabet the conditional probabilities are orthogonal
+projections of indicator functions in the space of square integrable
+variables. Increasing closed subspaces give convergence in squared
+mean to projection onto the closure of their union, by the
+Pythagorean identity. Here the closure is the space for the generated
+field, by approximation with simple functions. Bounded continuity
+of finite entropy gives convergence of expectations. For a countable
+alphabet merge all but finitely many symbols. The entropy loss is
+at most the sum of \(-p_x\log p_x\) over the merged symbols,
+uniformly in the observation. This sum tends to zero.
+\end{proof}
+
+\subsection{Convergence of finite word probabilities}\label{compactness}
+\entry{compactness}{Convergence of gap laws}{}{convergence on every finite word}{stationary tail}{}
+Use convergence of all finite word probabilities as the topology on
+stationary laws. With means at most \(A<\infty\), any sequence has
+a subsequence converging in this sense. Indeed, diagonal selection
+gives limits for the countably many words. In a block of length
+\(k\) the mass outside \(\{1,\ldots,M\}^k\) is at most \(kA/M\).
+Thus the limiting probabilities sum to one and give consistent
+marginals by finite approximation, with stationarity preserved.
+
+For completeness, consistent probabilities here define a law on
+sequences by successively sampling coordinates in the order
+\(0,1,-1,2,-2,\ldots\). At each stage divide the specified joint
+probabilities by the probability of the preceding values, making
+an arbitrary choice on zero-probability histories. Independent
+uniform variables on \([0,1]\) implement these countable choices by
+interval lengths. The resulting finite distributions are the
+specified ones by induction. Truncating the mean at each finite
+height shows that the limiting mean is at most the lower limit of
+the original means.
+
+For each fixed \(k\), grouping large symbols coordinate by coordinate
+loses at most \(k\) times the uniform bound in \eqref{tail}.
+The grouped word probabilities converge by the same finite
+approximation. Thus the original block entropies converge. The
+residue \(V_k(Z_0)\) is a finite-valued function of the word and
+its probabilities also converge. Subtracting entropies proves
+continuity of \(R_k\).
+
+\subsection{Boundary loss in the cyclic sample}\label{boundary}
+In \Sec{upperproof} let \(A_i\), \(0\le i<t\), be the entropy of
+the gap at position \(i\) of the original random word given all
+earlier positions. Then \(\sum A_i=\log M_n\). For each window of
+length \(k\) wholly in the word, revealing its position and preceding
+gaps gives the sum of its \(A_i\) as conditional entropy.
+For a crossing window a fixed endpoint gap could have entropy
+growing with \(t\). A uniform bound per endpoint does not follow
+from the average mean. Instead add the window sums of \(A_i\)
+over all crossing windows too, taking positions modulo \(t\).
+This counts each term \(k\) times. We bound what the residue
+observation can cost on the added windows.
+
+Let \(B\) denote any cyclic window. Conditional on the position, the
+entropy of \(B\) is at least the sum of \(A_i\) over its positions. To see this,
+read that subset in increasing original order and condition on
+all earlier positions for each term. Even for a crossing window the
+residue observation loses at most \(k\ell\), since it takes at most
+\(3^k\) values. For noncrossing windows we have already seen that
+no loss is needed. There are \(k-1\) crossing positions. Consequently
+\[
+ t R_k(\mu_n)\ge k\log M_n-k(k-1)\ell .
+\]
+This proves \eqref{retain} simultaneously for every \(k\le t\).
+
+
+\subsection{Selection of an extreme maximizer}\label{maximizer}
+For a stationary law, split a word after \(k\) gaps. The first
+part given \(k+l\) digits costs at most \(R_k\). Given that part,
+the digits determine \(V_l(Z_k)\) by \eqref{identity}, so the second
+part costs at most \(R_l\). This proves subadditivity. Division
+with remainder by each fixed \(k\) gives \(c=\inf_k R_k/k\).
+Continuity of every \(R_k\) under bounded means therefore gives
+\[
+ \limsup_i(c(\mu_i)-q u(\mu_i))\le c(\mu)-q u(\mu)
+\]
+for a convergent sequence with that bound.
+
+\entry{face}{Maximizing face}{}{mixtures maximizing only with maximizing components}{extreme residual}{}
+Lemma~\ref{geomlemma} bounds the objective by \(1+\log u-qu\),
+which tends to minus infinity. A maximizing sequence thus has
+bounded means after dropping finitely many terms. Compactness
+and the preceding inequality give a nonempty compact set of
+maximizers. It is a face, meaning that if a nontrivial mixture
+belongs to it then both components do. Indeed given the mixture
+choice, \(R_k\) is the average of the two residual entropies.
+Forgetting that choice changes the conditional entropy by between
+zero and \(\log2\). On division by \(k\) and passage to the limit,
+\(c\) is affine, as is the mean.
+
+Enumerate the finite words and successively maximize the probability
+of each over the preceding compact face. Each step retains a nonempty
+compact face since these probabilities are continuous and affine.
+The intersection is nonempty by compactness, and any two of its
+laws agree on every word. Its sole law is extreme among all stationary
+laws since its finite mean would force finite means in any nontrivial
+decomposition. This proves the selection used in \Sec{upperproof}.

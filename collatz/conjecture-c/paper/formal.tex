@@ -1,0 +1,44 @@
+\section{Integer roots in the formal proof}\label{formal}
+\entry{lean}{Formalization in Lean}{A_k(a),L_k(y)}{forward level set and recursive leaf count}{conjecture}{TreeStatement.limits}
+In the Lean formalization \cite{lean} the extrema are taken over
+all integer roots, although only finitely many residue classes
+enter the proof. The passage from one description to the other
+is made explicit by the following equality of sets.
+
+Let \(A_k(a)\) be the set of integers in \eqref{level}, defined by
+forward iteration, and let \(L_k(y)\) be the leaf count obtained by
+the inverse recursion of \Sec{weights} at a nonnegative integer \(y\).
+For \(3\nmid a\) we have
+\[
+  \#A_k(a)=L_k(y)\qquad
+  \text{whenever }y\equiv a\pmod{3^{k+1}} .
+\]
+Taking the least nonnegative representative gives one inclusion
+in the equality
+\[
+ \{\,\#A_k(a):a\in\Z,\ 3\nmid a\,\}
+ =
+ \{\,L_k(y):0\le y<3^{k+1},\ 3\nmid y\,\}.
+\]
+For the converse, each representative is itself an integer root.
+Thus one may use a different representative at each depth.
+
+In \code{Collatz.TreeStatement}, the theorem \code{sizes_eq}
+establishes this equality and \code{limits} gives the two limits
+of Theorem~\ref{main}. The theorem \code{moving} gives the equivalent
+formulation
+\[
+ \leaf{k}{a_k}^{1/k}\longrightarrow\frac43
+ \qquad\text{for every sequence }(a_k)_{k\ge1}
+ \text{ with }3\nmid a_k .
+\]
+To recover the two extrema, one may take \(a_k\) to be a minimizing
+or a maximizing representative at each depth.
+
+For the entropy argument of \Sec{sharedsection} the two proofs
+use different descriptions of the residual rate. Here we identify
+it with
+\(\HH(G_0\mid\past_0,Z_0)\), conditioning on an infinite past
+and the entire unit. The formal proof works with the finite
+quantities \(R_n\) in \eqref{rates}, using consistent distributions
+on finite words.
