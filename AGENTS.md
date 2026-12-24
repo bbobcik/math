@@ -14,6 +14,16 @@ If [AGENTS.local.md](AGENTS.local.md) exists, read it for checkout-specific guid
 - Keep private material out of shared files.
   Confirm the target and authorization before publication or remote changes.
 
+## Commit subjects
+
+- Start every non-merge commit subject with `MATH-NNN`, a space and an imperative
+  summary. This includes documentation, releases and DOI updates.
+- Use the key assigned to the task or branch when present. Otherwise use the
+  next number after the highest `MATH-` prefix in the repository history,
+  padded to at least three digits. Ignore unnumbered commits when counting.
+- Check the number against local and remote-tracking history before committing.
+  Follow the [Git workflow](.agents/skills/house-git-workflow/SKILL.md) for staging and review.
+
 ## Project skills
 
 Read the linked instructions that apply to the requested work.

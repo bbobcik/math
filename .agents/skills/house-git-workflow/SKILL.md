@@ -8,9 +8,9 @@ description: "House rules for commits. Use when committing, branching or writing
 ## Subjects
 
 - Read the last 20 non-merge subjects and the branch name before writing a message.
-- With a ticket key, write the primary key, a space and an imperative summary: `PROJ-25 Harden upload error handling`.
-  Take the number from the branch or the task; when neither has one and the repository requires keys, ask instead of inventing one.
-- Without one, write a capitalized imperative summary: `Add the flow formatter`.
+- Follow the repository's [commit subject rules](../../../AGENTS.md#commit-subjects)
+  even when recent subjects omit the prefix. Check the highest numbered subject
+  with `git log --all --no-merges --format=%s | grep -E '^MATH-[0-9]+ ' | sort -Vr | head -1`.
 - Title pull and merge requests like a commit subject, because squash merges use the title as the subject.
 - Use Conventional Commit prefixes such as `feat(scope):` only where the repository contract adopts them.
 - Keep the subject short and specific, without a trailing period; put the reason, trade-offs and validation in body paragraphs when needed.
