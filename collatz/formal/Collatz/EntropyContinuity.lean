@@ -6,8 +6,7 @@ import Mathlib.Tactic.Ring
 
 /-! Continuity of entropy for distributions with bounded expected cost.
 On a tuple of gaps take the sum of the gaps as cost. The proof uses
-finite sums only for moment bounds, so it allows loss of mean in a limit.
-This is the continuity step used after (2) in inverse-maximum.md. -/
+finite sums only for moment bounds, so it allows loss of mean in a limit. -/
 
 @[expose] public section
 noncomputable section

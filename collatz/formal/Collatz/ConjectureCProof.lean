@@ -1,14 +1,14 @@
 module
 
 public import Collatz.FlexibleMenus
-public import Collatz.LowerBudget
+public import Collatz.Direct
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-! Applegate and Lagarias Conjecture C. The typical block estimate
-and the uniform visit theorem give flexible lower blocks. Appending
-short pairs restores the exact clock. Both estimates hold uniformly
-over the initial unit. -/
+and the uniform visit theorem give flexible lower blocks. Repeat each
+block at its own budget. The exact-clock version remains available
+as a separate consequence. -/
 
 @[expose] public section
 noncomputable section
@@ -35,6 +35,6 @@ theorem flexible : FlexibleBlocks := by
 theorem lowerBlocks : LowerBlocks := lower_of_flexible flexible
 
 /-- Conjecture C for the full pruned inverse tree on the single-tick clock. -/
-theorem conjectureC : ConjectureC := conjectureC_of_lower lowerBlocks
+theorem conjectureC : ConjectureC := directRate flexible
 
 end Collatz.InverseTree

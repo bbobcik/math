@@ -37,7 +37,7 @@ theorem tangent {a u : ℝ} (ha : 1 < a) (hu : 1 < u) :
   rw [log_div up.ne' um.ne']
   linarith [mul_le_mul_of_nonneg_left g am.le]
 
-/-- Piecewise proposed maximum rate per gap, from inverse-maximum.md (1). -/
+/-- Piecewise proposed maximum rate per gap. -/
 def envelope (a : ℝ) :=
   if a ≤ 3 then (a-1)*log (3/2) else geometric a - log 3
 
@@ -72,7 +72,7 @@ theorem price {a : ℝ} (ha : 1 ≤ a) : envelope a ≤ a*log (4/3) := by
 
 /-- For a stationary gap law of mean u, the proposed entropy theorem
 bounds residual entropy by max(0, geometric u - log 3). Charge each tick
-at the slope at v. This is the numerical part of inverse-maximum.md (3). -/
+at the slope at v. -/
 theorem charged {u v : ℝ} (hu : 1 ≤ u) (hv : 3 ≤ v) :
     max 0 (geometric u - log 3) - log (v/(v-1))*u ≤ log (v-1) - log 3 := by
   have vp : 0 < v-1 := by linarith

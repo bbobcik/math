@@ -4,7 +4,7 @@ public import Collatz.StationaryWords
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Maximize residual entropy minus the cost of time, inverse-maximum.md.
+/-! Maximize residual entropy minus the cost of time.
 We allow a general residual function bounded by single-symbol entropy.
 Affinity and upper semicontinuity of that function are explicit hypotheses.
 All rates and prices are in natural units. -/

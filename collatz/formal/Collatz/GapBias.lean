@@ -4,7 +4,7 @@ public import Mathlib.Data.Int.ModEq
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-/-! Integer separation in inverse-entropy.md (2) and (5).
+/-! Integer separation for the entropy estimate.
 Store gaps in reverse of the paper's order, with g encoding g+1 ticks.
 Thus the head is the last gap, and zero entries are legal one-tick gaps.
 All bounds here hold without a legality assumption on intermediate roots. -/

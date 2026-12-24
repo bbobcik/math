@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 
 /-! Selection by successively maximizing a countable separating family.
-The ambient space need not have vector operations. In inverse-maximum.md
+The ambient space need not have vector operations. In the stationary optimization
 the points are laws and the scores are cylinder probabilities. A splitting
 of a law is tested by its effect on the scores. -/
 

@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 
 /-! Applegate and Lagarias, On the Distribution of 3x+1 Trees, §2, pp. 6–8.
 The two inputs below are propositions, passed explicitly to the final theorem.
-Neither is assumed as an axiom. See research/terminal-populations/inverse-trees.md. -/
+Neither is assumed as an axiom. -/
 
 @[expose] public section
 namespace Collatz.InverseTree
@@ -29,7 +29,7 @@ theorem extendible : Growth.Extendible count 4 := by
   intro k m l r h z
   exact (extend k m r z.val z.property).trans (budgetMono h _ _ z.property)
 
-/-- Upper half of inverse-maximum.md (1), restricted to fixed rational
+/-- Upper bound for gap lists, restricted to fixed rational
 means b/j and multiples m = j*n. The budget b*n then needs no flooring.
 The error δ is measured per gap. -/
 def MaximumBound : Prop :=
@@ -37,7 +37,7 @@ def MaximumBound : Prop :=
     ∀ᶠ n : ℕ in atTop, ∀ z : Root,
       (count (b*n) (j*n) z : ℝ) ≤ exp ((envelope (b/j:ℝ) + δ)*j*n)
 
-/-- Lower half of inverse-counts.md (1) at mean four only, in natural
+/-- Lower bound for gap lists at mean four only, in natural
 logarithms. Counting up to the budget suffices for the depth identity. -/
 def MinimumBound : Prop :=
   ∀ δ : ℝ, 0 < δ → ∀ᶠ n : ℕ in atTop, ∀ z : Root,
@@ -119,7 +119,7 @@ theorem minimum_of_blocks (h : LowerBlocks) : MinimumBound := by
   rw [Nat.mul_assoc] at rep
   exact rep.trans pad
 
-/-- Variational estimate from inverse-maximum.md (2)–(3).
+/-- Variational estimate for the exponential rate per gap.
 At each positive price t an ergodic optimizer would supply the mean u.
 That mean need not equal the original budget per gap. The numerical
 bound alone is required here, with no assertion of an optimizer's existence. -/

@@ -5,7 +5,7 @@ public import Collatz.StationaryPressure
 import Mathlib.Tactic.Linarith
 
 /-! Connect the stationary-law argument to the concrete inverse-tree counts.
-The predicates below isolate the steps of inverse-maximum.md.
+The predicates below isolate the transfer and entropy estimates.
 They are explicit arguments, never axioms. Entropies are in natural units. -/
 
 @[expose] public section

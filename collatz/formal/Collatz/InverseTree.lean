@@ -56,7 +56,7 @@ theorem overBudget {k m : ℕ} (h : k < m) (z : ℕ) : gaps k m z = 0 := by
     | zero => omega
     | succ m => simp [gaps, ih (m := m+1) (by omega), ih (m := m) (by omega)]
 
-/-- Equation (2) of inverse-trees.md. Split off the zero-gap term,
+/-- Partition leaves by their number of odd steps. Split off the zero-gap term,
 then shift the gap index only on the odd branch. -/
 theorem depth (k z : ℕ) : leaves k z = ∑ m ∈ Finset.range (k+1), gaps k m z := by
   induction k generalizing z with
