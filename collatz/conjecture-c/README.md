@@ -1,6 +1,6 @@
 # Uniform growth of pruned 3x+1 trees
 
-[Preprint](paper/) · [Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
+[Research story](origins/) · [Illustrated proof sketch](synopsis/) · [Preprint](paper/) · [Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
 
 A root with few branches today might have many tomorrow. To control the two extremes
 we need an upper estimate that no root can beat and a lower estimate that every root

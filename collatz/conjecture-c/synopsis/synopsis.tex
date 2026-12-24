@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Counting backwards in Collatz trees}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Applegate--Lagarias Conjecture C\hfil\bfseries\thepage\ / 7}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{AN ILLUSTRATED PROOF SKETCH}{Counting backwards in Collatz trees}
+Start at the \emph{root}, 20. Both 40 and 13 lead to it in one step.
+Look back five steps and eight starting numbers survive our search.
+Start at 7 and only two survive.
+
+\sub{The rules of the search}
+Going forwards, halve an even number. For an odd number, multiply by
+three, add one and halve the result. Thus \(13\) goes to \(40/2=20\).
+Going backwards from \(z\), try these two candidates.
+\begin{fig}
+\node[tag,minimum width=4.8cm] at (0,0){even child \quad \(2z\)};
+\node[tag,fill=peach,text=rust,minimum width=6cm] at (6.2,0){odd child \quad \((2z-1)/3\)};
+\node at (0,-.68){always available};
+\node at (6.2,-.68){keep only an integer not divisible by 3};
+\end{fig}
+We start from any integer, positive or negative, that is not divisible
+by three. We also cut away every multiple of three we encounter.
+Backwards, such a number can only double, forever. The remaining
+branches form the \emph{pruned tree}.
+
+\begin{fig}
+\begin{scope}[x=2.28cm,y=.46cm]
+\foreach \x in {0,...,5}{\node[text=slate] at (\x,2.4){\x};}
+\node[anchor=east,text=slate] at (-.32,2.4){depth};
+\foreach \x/\y/\v/\parent in {0/0/7/0,1/0/14/7,2/0/28/14,3/0/56/28,4/1/112/56,5/1/224/112,4/-1/37/56,5/-1/74/37,0/-6.7/20/0,1/-4.3/40/20,2/-4.3/80/40,3/-3/160/80,4/-3/320/160,5/-3/640/320,3/-5.3/53/80,4/-4.4/106/53,5/-4.4/212/106,4/-6.5/35/53,5/-5.8/70/35,5/-7.2/23/35,1/-9.1/13/20,2/-9.1/26/13,3/-8.6/52/26,4/-8.6/104/52,5/-8.6/208/104,3/-10.8/17/26,4/-10/34/17,5/-10/68/34,4/-12.1/11/17,5/-11.4/22/11,5/-12.8/7/11}{
+\ifnum\x=5 \node[leaf] (v\v) at (\x,\y){\v};
+\else \node[font=\bfseries] (v\v) at (\x,\y){\v};\fi
+\ifnum\parent>0 \ifodd\v \draw[odd] (v\parent)--(v\v);\else\draw[go](v\parent)--(v\v);\fi\fi}
+\end{scope}
+\end{fig}
+\note{Orange arrows lead to odd children. The green labels are the \emph{leaves} at depth five.
+Count a returning label again if it occurs at a new depth.}
+\key{Even the sparsest and busiest trees share one long-run growth factor per step, \(4/3\).}
+
+\topic{01 \quad THE TARGET}{An average can hide an outlier}
+A tree with eight leaves after five steps has grown as much as if
+its size had been multiplied by \(8^{1/5}\), about \(1.52\), at every
+step. For two leaves the same calculation gives \(2^{1/5}\), about
+\(1.15\). This is the \emph{growth factor} we want to compare.
+\sub{A short calculation explains the number \(4/3\)}
+Divide a root by nine and keep the remainder. There are six possibilities
+once multiples of three are gone. Only two allow an odd child.
+\begin{fig}
+\foreach \i/\r/\t in {0/1/1,1/2/2,2/4/1,3/5/1,4/7/1,5/8/2}{
+\begin{scope}[shift={(\i*1.65,0)}]
+\node[tag,minimum width=8mm] (r) at (0,0){\r};
+\ifnum\t=2
+\draw[go](r)--(-.4,-.92);\draw[odd](r)--(.4,-.92);
+\fill[rust](.4,-1)circle(3pt);\fill[ink](-.4,-1)circle(3pt);
+\else\draw[go](r)--(0,-.92);\fill[ink](0,-1)circle(3pt);\fi
+\end{scope}}
+\node[anchor=east] at (-.65,0){remainder};
+\node[anchor=east] at (-.65,-1){children};
+\end{fig}
+For example, 5 would give the odd child 3, which we cut. Altogether
+there are eight children for six roots. That gives \(8/6=4/3\).
+
+In base three the digits are 0, 1 and 2. Just as the last two decimal
+digits give the remainder on division by 100, the last two base-three
+digits give the remainder on division by nine.
+
+For deeper searches we need more digits. At depth \(k\), the remainder
+on division by \(3^{k+1}\) determines the whole branching pattern.
+Doubling preserves precision and each odd step can use up one base-three
+digit. Averaging over all allowed remainders gives exactly \((4/3)^k\)
+leaves. Page 5 explains why the average multiplies so neatly.
+\sub{The extremes are the real test}
+\begin{fig}
+\begin{scope}[x=1.13cm,y=3.1cm]
+\foreach \v/\t in {1/1,1.33333/{4/3},2/2}{
+\draw[slate!28] (1,\v)--(10,\v);\node[left] at (.95,\v){\t};}
+\draw[sea,thick,dashed] (1,1.33333)--(10,1.33333);
+\foreach \k/\lo/\hi in {1/1/2,2/1/3,3/1/4,4/2/6,5/2/8,6/3/10,7/4/14,8/5/18,9/6/24,10/9/32}{
+\draw[slate!45,line width=2pt] (\k,{\lo^(1/\k)})--(\k,{\hi^(1/\k)});
+\fill[rust] (\k,{\hi^(1/\k)})circle(3pt);
+\fill[ink] (\k,{\lo^(1/\k)})circle(3pt);
+\node at (\k,.85){\k};}
+\node[left] at (.95,.85){depth};
+\node[right,text=rust] at (10.12,1.47){largest};
+\node[right] at (10.12,1.18){smallest};
+\end{scope}
+\end{fig}
+\note{Each bar spans the smallest and largest growth factors at that depth. The dashed line marks the growth factor of the mean count. The first ten depths are exact computations.}
+\key{Conjecture C says both ends approach \(4/3\). We must rule out even a single exceptional root, and the root can change with depth.}
+
+\topic{02 \quad ENCODING A PATH}{A path is a list of waiting times}
+A programmer could store a path as a sequence of instructions.
+Write \textbf{D} for doubling and \textcolor{rust}{\textbf{O}} for taking
+the odd child. Follow the branch from 20 to 70 on page 1.
+\begin{fig}
+\begin{scope}[x=2.23cm]
+\foreach \i/\v in {0/20,1/40,2/80,3/53,4/35,5/70}
+\node[tag,minimum width=1cm] (n\i) at (\i,0){\v};
+\foreach \a/\b in {0/1,1/2,4/5}\draw[go](n\a)--node[above]{D}(n\b);
+\foreach \a/\b in {2/3,3/4}\draw[odd](n\a)--node[above,text=rust]{O}(n\b);
+\foreach \a/\b/\t in {0/3/{gap of 3},3/4/{gap of 1},4/5/{padding}}
+\draw[sea,thick](\a+.03,-.52)--++(0,-.15)--node[below]{\t}(\b-.03,-.67)--++(0,.15);
+\end{scope}
+\end{fig}
+Cut after every O. The length of each complete piece is a \emph{gap},
+including the O itself. We can now store just \((3,1)\) and the target
+depth 5. The decoder expands 3 into DDO and 1 into O. It fills the
+one unused step with D.
+
+Every legal list that fits the depth gives exactly one leaf. Two different
+lists cannot finish at the same leaf at that depth, because running the
+ordinary forward rule recovers the whole path. Even the empty list works.
+It means double all the way.
+\sub{Each gap reveals a digit of the root}
+A gap of length \(g\) takes a label \(z\) to \((2^g z-1)/3\).
+For this to be an integer, \(2^g z\) must leave remainder 1 on division
+by three. So an odd gap demands a root with remainder 2, and an even
+gap demands remainder 1.
+
+Apply the same test twice and the two gaps together specify the
+remainder on division by nine. Here is a small example.
+\begin{fig}
+\foreach \x/\r/\w in {0/1/{(2,2)\quad(4,1)},4.3/2/{(1,2)\quad(3,1)},8.6/8/{(1,1)}}{
+\node at (\x,.66){\(\w\)};
+\draw[go] (\x,.34)--(\x,-.18);
+\node[tag,minimum width=3.55cm] at (\x,-.6){remainder \r};}
+\end{fig}
+\note{The arrows give necessary conditions. One more digit checks that the last child survives pruning.}
+At 20 both middle lists work. The gaps \((1,2)\) lead through 13 to
+17, while \((3,1)\) lead through 53 to 35. The remainder alone
+cannot tell us which route was taken.
+\key{A list of \(m\) gaps fixes \(m\) base-three digits of its root, starting at the units end. Many lists can still give the same digits.}
+
+\topic{03 \quad INFORMATION}{The choices left after a clue}
+Imagine someone picks one of four gap lists with equal chances.
+You need two yes-or-no answers to identify the list. Now they tell
+you the remainder of the root on division by nine.
+\begin{fig}
+\foreach \x/\w in {0/{2,2},2.1/{4,1},5.7/{1,2},7.8/{3,1}}{
+\node[tag,minimum width=1.65cm] at (\x,0){\((\w)\)};}
+\foreach \x/\r in {1.05/1,6.75/2}{
+\draw[go](\x,-1.02)--(\x-1.05,-.43);
+\draw[go](\x,-1.02)--(\x+1.05,-.43);
+\node at (\x,-1.35){remainder \r};}
+\node[text=sea,font=\bfseries] at (3.9,-2.16){2 bits to start \quad = \quad 1 bit revealed \quad + \quad 1 bit left};
+\end{fig}
+The clue halves the possibilities. One bit of uncertainty remains.
+For unequal chances, the measure of average uncertainty is called
+\emph{entropy}. A fair coin carries one bit. A coin that almost always
+lands heads carries less. A certain outcome carries none.
+
+A base-three digit can carry at most \(\log_2 3\), about 1.585 bits.
+The maximum occurs when 0, 1 and 2 are equally likely.
+\sub{The central result of the proof}
+Now imagine generating gaps forever. Each new gap fixes one more
+digit. The resulting infinite string plays the role of the root.
+We study a random process whose
+statistics stay the same as we slide along it. This is called a
+\emph{stationary} process. For the next result we need a finite average
+gap and a process that cannot be split into a mixture of simpler
+stationary processes.
+
+\textbf{If knowing the root still leaves a positive rate of uncertainty about
+the gaps, the root digits must carry the maximum possible information
+per digit in the limit.} A few early digits may still be biased.
+\sub{A small model of the argument}
+\begin{fig}
+\foreach \x/\t/\a/\b/\c in {0/{original}/.8/.1/.1,4.35/{shift by one}/.1/.8/.1,8.7/{equal mixture}/.45/.45/.1}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \i/\v in {0/\a,1/\b,2/\c}{
+\fill[sea] (\i*.83,0) rectangle ++(.57,1.52*\v);
+\node at (\i*.83+.285,-.27){\i};}
+\node at (1.12,-.79){\t};
+\end{scope}}
+\node at (3.3,.46){\Large \(+\)};\node at (7.68,.46){\Large \(\to\)};
+\end{fig}
+Mixing a biased digit with a shifted copy spreads its probability
+and raises entropy. The proof finds this effect in many groups of
+digits, controlling carries and dependence. Persistent bias together
+with hidden choices would then increase entropy faster than the
+stationary process allows. That contradiction is the hard step in \S5
+of the paper.
+
+\topic{04 \quad THE UPPER BOUND}{A limit on the busiest tree}
+First imagine choosing a root uniformly from the allowed remainders.
+A fixed instruction string with \(j\) odd steps survives with probability
+\(1/3^j\). Doubling just permutes the allowed remainders. An odd step
+keeps one third of them and, among survivors, gives each allowed
+remainder at the next lower precision equally often.
+\begin{fig}
+\foreach \x/\t/\w in {0/DD/1,3/DO/{1/3},6/OD/{1/3},9/OO/{1/9}}{
+\node[tag,minimum width=2.15cm] at (\x,.45){\t};
+\node at (\x,-.25){\(\w\)};}
+\node at (4.5,-1.04){mean at depth two \quad \(1+1/3+1/3+1/9=(4/3)^2\)};
+\end{fig}
+Each extra instruction therefore multiplies the sum by \(1+1/3\).
+That proves the average on page 2. Dividing these weights by their
+sum gives a useful random generator. At each step choose D with
+probability \(3/4\) and O with probability \(1/4\).
+\sub{Using the generator as a code}
+A specified gap of length \(g\) has probability
+\((3/4)^{g-1}(1/4)=(3/4)^g/3\). In information theory, an outcome
+of probability \(p\) has an ideal code length of \(-\log_2 p\) bits.
+The average length of this code bounds entropy from above, even
+when the real gaps follow a different distribution.
+\begin{fig}
+\fill[sea] (0,0) rectangle (5.8,.93);
+\fill[ink] (5.8,0) rectangle (11.88,.93);
+\node[white] at (2.9,.465){\(\log_2 3\) bits per gap};
+\node[white] at (8.84,.465){\(g\times\log_2(4/3)\) bits};
+\node[sea] at (2.9,-.42){revealed by the root};
+\node at (8.84,-.42){available for choices};
+\end{fig}
+\note{Budget for a gap of length four, drawn to scale. The split holds on average in the positive hidden-rate case of page 4.}
+\sub{From one tree to a stationary process}
+Suppose some trees beat \(4/3\) by a fixed factor at arbitrarily large
+depths. Group paths by their number of gaps. There are at most \(k+1\)
+groups at depth \(k\), so one group still has exponentially many extra
+paths. All its lists give the same root digits.
+
+Sample a list and inspect a short stretch at a random position. As
+lists get longer, the ends matter less. The paper proves that the
+excess survives in a stationary process and that we can maximize it
+in a process of the kind on page 4. The diagram then leaves only
+\(\log_2(4/3)\) bits per step. That rules out the supposed excess.
+
+For intuition, \(b\) bits distinguish \(2^b\) possibilities. At this rate,
+the number of possibilities grows like \((4/3)^k\) on the exponential scale.
+
+\topic{05 \quad THE LOWER BOUND}{Even the sparsest tree branches}
+Return to the random generator. An O occurs once every four steps
+on average. A block of \(m\) gaps usually takes close to \(4m\) steps.
+We would like about \((4/3)^{4m}\) legal blocks at every root, allowing
+a small error in the exponent.
+\sub{First count the roots with too few choices}
+Most lists we generate cost close to \(4m\) steps. By page 5, a
+specific list costing \(s\) steps has probability \((3/4)^s/3^m\). A root remainder with very few such lists
+can collect very little of that probability.
+
+There is a catch. The generator might hardly ever produce some
+remainders. The paper proves that after a fixed number of low digits,
+the higher digits can be replaced by uniform ones with small total
+error. A bounded number of doublings can then move between any
+two allowed patterns of low digits. Together these steps show that
+only a small fraction of remainders have too few choices, even when
+we count them all equally.
+\sub{Then count visits to those roots}
+A search starting in that small fraction might keep returning to it.
+To test this, choose a legal block at random, move to its endpoint
+and repeat. Each block contains exactly \(m\) gaps.
+\begin{fig}
+\foreach \x/\t/\n in {0/1/0,2.52/2/0,5.04/3/1,7.56/4/0,10.08/5/0}{
+\begin{scope}[shift={(\x,0)}]
+\node[text=slate] at (0,1.07){block \t};
+\ifnum\n=1
+\node[tag,fill=peach,text=rust,minimum width=2.1cm]at (0,.25){two};
+\node[text=rust] at (0,-.55){up to \(6m\)};
+\else
+\node[tag,minimum width=2.1cm]at (0,.25){many};
+\node at (0,-.55){about \(4m\)};
+\fi
+\end{scope}}
+\end{fig}
+\note{One possible history. The middle row shows the number of choices offered. The bottom row is the step budget. At a difficult root we keep just two legal blocks.}
+
+The two fallback choices matter. Even there, a fair choice supplies
+one fresh bit. From 7, for example, the first odd step can follow
+three doublings (giving 37) or five (giving 149).
+
+If some starting roots led to frequent difficult visits
+on average over arbitrarily long runs, we could extract a stationary
+process with that same problem.
+
+The fresh bits activate the result on page 4. A further argument
+using the way a block shifts the digits shows that at block boundaries,
+after the first digit, the next \(m\) digits are uniform in this process.
+So difficult visits must be rare on average. This contradiction works
+for every starting root.
+
+\topic{06 \quad PUTTING THE BOUNDS TOGETHER}{From blocks to a whole tree}
+Many random runs spend little time at difficult roots. Each such
+run has tiny probability because it usually draws from a large set
+of choices. A large share of the probability split into tiny pieces
+requires \emph{many distinct runs}.
+
+For example, if the runs we keep carry at least half the probability
+and each has probability at most \(1/1000\), we have at least 500 runs.
+This counting argument turns the random search into a guarantee.
+\sub{Repeat the guarantee from each new leaf}
+Group a long run into one larger block. The proof gives the same
+step budget \(K\) and at least \(B\) choices at \emph{every} root.
+The factor \(B^{1/K}\) can be made as close to \(4/3\) from below
+as we wish.
+\begin{fig}
+\begin{scope}[x=3cm,y=.46cm]
+\node[fill=ink,circle,inner sep=2.6pt] (a) at (0,0){};
+\foreach \i/\y in {0/3,1/0,2/-3}{
+\node[fill=sea,circle,inner sep=2.6pt](b\i)at (1,\y){};
+\draw[go](a)--(b\i);
+\foreach \j in {-1,0,1}{
+\draw[sea,thick](b\i)--(2,\y+\j);
+\fill[sea](2,\y+\j)circle(2.5pt);
+\draw[slate,dashed](2.04,\y+\j)--(2.97,\y+\j);
+\fill[ink](3,\y+\j)circle(2.5pt);}}
+\foreach \x/\t in {0/start,1/{3 choices},2/{9 histories},3/{9 leaves}}
+\node at (\x,5.15){\t};
+\node[slate] at (2.5,-5){final doublings};
+\end{scope}
+\end{fig}
+\note{Illustration with \(B=3\). Columns mark block boundaries. Blocks can take different numbers of steps. Only the last column has to be at the target depth.}
+Each block has the same number of gaps, so the list tells us where to
+split it. No two histories merge. At depth \(k\) we can fit at least
+\(\lfloor k/K\rfloor\) blocks and double to fill the remaining steps.
+The brackets mean round down. The fraction of steps outside these full
+budgets tends to zero.
+
+\textbf{Together the bounds give a growth factor tending to \(4/3\)
+even if we choose a different root at each depth.} The actual leaf
+counts can still differ. The argument leaves open whether every
+positive integer eventually reaches 1 going forwards.
+
+\vfill
+{\footnotesize\sffamily\color{slate}
+\href{https://github.com/bbobcik/math/tree/main/collatz/conjecture-c/paper}{\textbf{Full paper} \enspace Uniform growth of pruned \(3x+1\) trees}, §§2--8.
+\href{https://github.com/bbobcik/math/tree/main/collatz/formal}{Lean proofs}.
+Applegate and Lagarias (1995), \href{https://websites.umich.edu/lagarias/doc/applegateI.pdf}{Density Bounds I}, p.~9,
+and \href{https://websites.umich.edu/lagarias/doc/3x\%2B1trees.pdf}{On the Distribution of \(3x+1\) Trees}, §2, Fig.~2 and Table~1.\par
+This synopsis was drafted with AI. Under the author's direction, ChatGPT-6.3 Astra
+did most of the work on the arguments, Lean proofs and original manuscript.\par}
+\end{document}

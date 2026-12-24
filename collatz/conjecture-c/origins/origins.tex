@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=19mm,top=17mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},
+ pdftitle={From binary digits to Conjecture C}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Notes on Conjecture C\hfil\thepage}}
+\makeatother
+\pagestyle{story}
+\newcommand{\chapterhead}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
+\begin{document}
+\color{ink}
+\chapterhead{17--21 DECEMBER 2026 \quad / \quad BOLESLAV BOBČÍK}{From binary digits to Conjecture C}
+
+I came back to the Collatz problem with a programmer's picture in
+mind. Write a number as a row of bits. Multiplying it by three
+means adding a copy of the row shifted one place to the left.
+Adding one starts at the right edge. I wanted to know how long a
+stretch of zeros could keep two groups of bits from interfering
+with each other.
+
+That was the opening question on 17 December. Three days later,
+while that investigation continued, I asked Codex to try a small
+idea on the side. Keep the last few bits of a number and change
+everything to their left. Perhaps we could work out what happens
+to the short ending once and reuse the answer for every longer
+number with that ending.
+
+\sub{Four bits we could follow by hand}
+We tried the ending \texttt{0101}. On its own it represents 5.
+For this experiment we counted multiplication by three and addition
+of one as a single operation, and each halving separately.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{r@{\quad}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+\multicolumn{1}{r}{\small binary}&\multicolumn{11}{c}{\small five operations}\\
+\texttt{\color{sea}0101}&5&$\to$&16&$\to$&8&$\to$&4&$\to$&2&$\to$&1\\
+\texttt{1\color{sea}0101}&21&$\to$&64&$\to$&32&$\to$&16&$\to$&8&$\to$&4\\
+\texttt{10\color{sea}0101}&37&$\to$&112&$\to$&56&$\to$&28&$\to$&14&$\to$&7\\
+\texttt{11\color{sea}0101}&53&$\to$&160&$\to$&80&$\to$&40&$\to$&20&$\to$&10
+\end{tabular}
+\end{center}
+
+My proposed rule predicted that doubling the prefix from 1 to 2
+would double the answer from 4 to 8. We got 7. But look at the
+distances from 1 in the last column. They go \(0,3,6,9\).
+For these examples it was the distance from 1 that doubled.
+
+\sub{Turning the experiment around}
+We went on to hold the high bits fixed and vary the ending.
+Even endings that produce the same number of odd steps can leave
+different carries in the high bits. That gave us some control over
+which steps would be odd later on.
+
+On 21 December we tried to use this control in reverse. Instead
+of starting with a number and watching its odd steps, we could
+specify an endpoint and look for a path that packed many odd
+steps into a short time. We would eventually need to count such paths.
+
+\chapterhead{21--22 DECEMBER 2026 \quad / \quad TWO QUESTIONS}{Working back from a meeting point}
+
+In the main investigation I wanted to follow one fixed starting
+number until it dropped below its initial value or met the path
+of a smaller number. The second possibility explains why it
+mattered to work backwards from a \emph{particular} endpoint.
+
+Here is an illustration using 53 from the table. From here on we
+count the halving after \(3n+1\) as part of the same step. That is
+why 53 goes straight to 80.
+
+\begin{center}
+\begin{tikzpicture}[x=2.12cm,y=.75cm,>=stealth]
+\foreach \y/\a/\b/\c/\shade in {1/53/80/40/sea,-1/17/26/13/rust}{
+\foreach \x/\v in {0/\a,1/\b,2/\c}
+\node[text=\shade,font=\large\bfseries] (n\v) at (\x,\y){\v};
+\draw[->,\shade,thick](n\a)--(n\b);
+\draw[->,\shade,thick](n\b)--(n\c);}
+\node[fill=ink,text=white,rounded corners=3pt,font=\large] (z)at (3,0){20};
+\draw[->,sea,thick](n40)--(z);
+\draw[->,rust,thick](n13)--(z);
+\node (ten) at (4,0){10};
+\node (five) at (5,0){5};
+\draw[->,thick](z)--(ten);\draw[->,thick](ten)--(five);
+\end{tikzpicture}
+\end{center}
+Once 53 and 17 reach 20, their paths coincide. If we already
+know that all positive numbers below 53 reach 1, the case of 53
+is settled. A meeting of this kind for every start above 1 would
+prove the Collatz conjecture by induction.
+
+\sub{Counting the waits}
+Read the arrows backwards from 20, the \emph{root} of the tree.
+From any label \(z\) we can double to \(2z\). Sometimes we can
+also take the odd predecessor \((2z-1)/3\). We leave out multiples
+of three, since backwards they can only double forever.
+
+Call the wait for each odd predecessor a \emph{gap}, counting the
+step that takes us to it. On the upper path it takes three steps
+to reach 53. On the lower path we reach 13 immediately and
+then 17 two steps later. So the same three steps buy one gap
+on the upper path and two on the lower.
+
+\sub{A result for a typical root}
+Our note of 21 December credits
+\href{https://rstation.ai/problems/collatz/papers/383}{Cassian Mahler's work on minimum inverse cost}
+with prompting a useful question. Fix a large number of gaps.
+Find the path that completes them in the fewest steps.
+
+We first solved this for a root chosen at random. We picked its digits
+in base three, starting with 1 or 2 in the units place, then choosing
+independently and uniformly from 0, 1 and 2. The minimum
+cost settled at about \(1.642\) steps per gap as the number of gaps
+grew. The argument drew on a
+\href{https://arxiv.org/abs/1909.03562}{mixing result of Terence Tao}.
+
+The side investigation had given us an answer for a typical root.
+The meeting problem gave us no say in which root we had to use.
+
+\chapterhead{23 DECEMBER 2026 \quad / \quad THE EXCEPTIONAL ROOTS}{A second route from every root}
+
+On 23 December we were tracking the difference in the number
+of odd steps taken by two paths. We put a ceiling on that difference.
+In two experiments we changed the relation between the paths
+at an intermediate stage. All 2,228,224 continuations across the
+two tests still worked. Yet reaching either altered state from the
+original entrance would have required breaking the ceiling.
+
+We needed a bound on the cost of going backwards even from
+the most awkward root. Repeatedly choosing the cheapest hundred
+gaps might leave us at expensive roots again and again. We wanted
+some freedom to change the endpoint at low cost.
+
+\sub{Changing just the last gap}
+Look again at the single step back from 20 to 13. We could delay
+that odd step by doubling six times first.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node[font=\large] (z) at (0,0){20};
+\node[font=\large,text=sea] (a) at (8,.72){13};
+\node[font=\large,text=rust] (b) at (8,-.72){853};
+\node[font=\large,text=rust] (c) at (4,-.72){1280};
+\draw[->,thick,sea](z)--node[above,sloped,font=\small\sffamily]{take the odd predecessor}(a);
+\draw[->,thick,rust](z)--node[below,sloped,font=\small\sffamily]{double six times}(c);
+\draw[->,thick,rust](c)--node[below,font=\small\sffamily]{odd predecessor}(b);
+\node[right,font=\small\sffamily] at (8.75,.72){1 step};
+\node[right,font=\small\sffamily] at (8.75,-.72){7 steps};
+\end{tikzpicture}
+\end{center}
+
+This works for any last gap. If it ended at \(y\), lengthening it
+by six gives \(64y+21\), with the same remainder on division by
+three. Both endpoints survive pruning.
+
+Now we could use a fair coin. Heads, keep the cheapest path.
+Tails, extend its last gap by six. Over a hundred gaps the average
+surcharge is just three hundredths of a step per gap.
+
+\sub{What the random choice bought us}
+Even knowing the starting point and every earlier decision, we
+still had one fresh bit of uncertainty about the next endpoint.
+The hard part was showing that these independent choices forced
+the higher base-three digits to be evenly distributed in the
+long-run statistics of the search. That let us use our estimate
+for random roots.
+
+The worst root had the same limiting minimum cost as a typical
+one. And each sequence of coin tosses gave a distinct path. We
+had found a way to count paths while looking for just one.
+
+\chapterhead{23--24 DECEMBER 2026 \quad / \quad THE TURNING POINT}{How far apart, and how many}
+
+On 23 December we extended the cost argument to count the paths
+that fitted a given budget. Allow a little more time per gap than the
+worst-case minimum and even the least favourable root admits
+exponentially many paths. We used this guarantee to study possible
+histories of pairs of numbers.
+
+The next day we were still working on pairs. In one experiment we
+had 355 possible partners and eight ways to continue the search.
+Every one of the \(355\times8\) combinations worked. Once a group
+had reached the same state, any successful continuation from that
+state worked for the whole group.
+
+\sub{The gap in a distance estimate}
+We found a sharp bound on how far apart the starting values in
+such a group could be, subject to the restrictions of the search.
+But even a perfect bound on the distance left a question unanswered.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=1cm]
+\foreach \y in {0,1}{
+\draw[ink!40](0,\y)--(12,\y);
+\foreach \x in {0,...,12}\draw[ink!40](\x,\y-.08)--(\x,\y+.08);}
+\foreach \x in {0,12}\fill[rust](\x,1)circle(3pt);
+\foreach \x in {0,1,3,4,6,7,9,10,12}\fill[sea](\x,0)circle(3pt);
+\node[right] at (12.35,1){two};
+\node[right] at (12.35,0){nine};
+\end{tikzpicture}
+\end{center}
+{\small\itshape Two hypothetical groups span exactly the same distance.
+The dots mark the starts that actually qualify.\par}
+
+At 01:16 UTC on 24 December, Codex recorded the difficulty in the
+research conversation.
+
+\begin{quote}\itshape
+A wide interval might contain very few partners that actually merge.
+\end{quote}
+
+An upper bound on the number of possible pasts of a single endpoint
+would also bound the number that met our extra conditions. The
+next update, at 01:18, pointed out a consequence beyond the merger
+problem. Together with the previous day's lower bound, the proposed
+upper bound might settle Applegate and Lagarias's Conjecture~C.
+
+We still had to check that we were counting exactly what Applegate
+and Lagarias counted, and that our bound held at every depth
+large enough, no matter which root we chose.
+
+\chapterhead{24 DECEMBER 2026 \quad / \quad THE PROOF}{What the two counts gave us}
+
+\sub{The connection with Conjecture C}
+Applegate and Lagarias had asked about the number of leaves at
+a given depth in the pruned tree. We had been fixing the number
+of gaps. They fixed the number of steps. Our example makes the
+conversion easy to see.
+
+Look three steps back from 20. Alongside 53 and 17 we find 52,
+by way of 13 and 26, and 160, by doubling all the way.
+\[
+\begin{array}{c|ccc}
+\text{completed gaps}&0&1&2\\ \hline
+\text{leaves at depth three}&160&52,\ 53&17
+\end{array}
+\]
+Every legal list of gaps that fits the deadline has exactly one finish.
+Just double until time runs out. Counting the entries in the bottom row
+gives the number of leaves at depth three. The same trick works at
+any depth.
+
+\sub{The other half of the proof}
+The earlier count guaranteed many leaves even in the smallest tree. But a tree
+might contain far more paths than any rule we designed would find.
+We needed a bound on the largest tree too.
+
+The argument of 24 December extended the information calculation
+to choices that could depend on each other far into the future.
+Each gap reveals a base-three digit of the root. The proof puts
+a limit on how much freedom can remain in the path once those
+digits are known. That gave us the missing upper bound.
+
+Applegate and Lagarias already knew the average leaf count at
+depth \(k\) was \((4/3)^k\), averaging over the possible remainders
+modulo \(3^{k+1}\) prime to three. Both extremes turned out to
+have that same long-run growth factor per step,
+\(4/3\), even if we changed the root at each depth. This is
+\href{https://websites.umich.edu/lagarias/doc/applegateI.pdf\#page=9}{Applegate and Lagarias's Conjecture~C}.
+
+At 01:29 UTC, Codex reported the written argument ready for scrutiny.
+I then asked for a Lean formalization. Its first version still assumed two
+major results. By 04:53 the formal proof covered both limits, including
+negative roots and paths that return to a previous label.
+
+Counting the paths into 20 still leaves us with the original difficulty.
+Given a particular start, we need to find a meeting with a smaller
+one whenever the start exceeds 1. The Collatz problem remains open.
+
+\aside{\href{https://github.com/bbobcik/math/tree/main/collatz/conjecture-c/paper}{Full proof and Lean supplement}.
+This account draws on the research conversations and notes. The meeting at 20 is illustrative.
+AI helped draft it. Under my direction, ChatGPT-6.3 Astra did most of the
+work on the arguments, Lean proofs and manuscript.}
+\end{document}
