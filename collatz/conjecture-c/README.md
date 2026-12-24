@@ -74,3 +74,8 @@ The remaining half of the tolerance covers rounding down to whole blocks.
 
 Together these estimates give the same logarithmic rate $q$ uniformly over all
 roots. [Exponentiation](../formal/Collatz/TreeExtremes.lean) gives both limits.
+
+## Reproduce the checks
+
+Run `collatz/conjecture-c/verification/verify.sh` from the repository root.
+See [verification](verification/) for prerequisites, test ranges and expected results.

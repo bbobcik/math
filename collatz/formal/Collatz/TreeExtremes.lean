@@ -2,7 +2,7 @@ module
 
 public import Collatz.SignedInputs
 
-/-! The two limits in Applegate and Lagarias, section 2, page 8.
+/-! The two limits in Applegate and Lagarias, section 2, page 7.
 The extrema range over exactly the leaf counts attained by all integer
 roots prime to three. Each depth has its own witnesses. -/
 

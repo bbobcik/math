@@ -21,7 +21,7 @@ This determines the exponential rate. A uniform constant-factor estimate and con
 all positive forward orbits are separate questions.
 
 The counting convention follows Applegate and Lagarias,
-[*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=6),
-§2, equations (5)–(7).
+[*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=7),
+§2, equations (5)–(7) and Conjecture C on page 7.
 
 [How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)
