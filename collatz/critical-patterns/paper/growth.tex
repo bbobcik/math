@@ -1,0 +1,100 @@
+\clearpage
+\section{Pruned paths and sampling}\label{paths}
+An inverse tick at \(y\) has one of two forms,
+\[
+ 0:\ y\mapsto 2y,\qquad 1:\ y\mapsto(2y-1)/3 .
+\]
+The second requires \(2y-1\) divisible by three but not by nine.
+These are the inverse branches of the map sending even \(x\) to
+\(x/2\) and odd \(x\) to \((3x+1)/2\). The divisibility tests also
+define the tree on \(\unit\). A path is a legal word of exactly \(k\)
+ticks read from the root. Repeated visits count at their new depth.
+For an integer root the leaf determines its forward orbit and hence
+the path. Reversing all the test words gives the forward reading
+of the theorems, since \(B_p\) and \(J\) are invariant under reversal.
+
+Write \(m(b)\) for the number of ones of a path \(b\). Put
+\[
+ A_k(a,w)=\sum_{b}w^{m(b)},\qquad
+ \law(b)=\frac{w^{m(b)}}{A_k(a,w)},\qquad A_0(a,w)=1 .
+\]
+The all-zero path makes the denominator positive. The law samples
+complete paths. For instance, the first move at \(a=1\) must be a
+doubling whatever the weight.
+
+\subsection{Gaps and the last digit}\label{gaps}
+A gap of length \(g\ge1\) consists of \(g-1\) doublings and one odd
+inverse. For \(m\ge1\) successive gaps let \(s_i=g_1+\cdots+g_i\)
+and \(Y_m=\sum_{i=1}^m3^{i-1}2^{-s_i}\). Direct iteration gives
+the last quotient \(2^{s_m}(a-Y_m)/3^m\).
+Thus the list is integral exactly for \(a\equiv Y_m\bmod 3^m\).
+Reduction gives all earlier congruences, and an earlier multiple
+of three would make the next odd inverse impossible.
+To keep the final unit we must exclude \(a\equiv Y_m\bmod 3^{m+1}\).
+Append \(k-s_m\) doublings if \(s_m\le k\).
+
+For example, the word \(100\) requires \(a\equiv2\bmod3\).
+The three lifts \(2,5,8\bmod9\) give first quotients \(1,3,5\),
+so the middle lift is deleted. This extra digit is also why
+precision \(k+1\) suffices for the entire depth-\(k\) tree.
+
+Under uniform probability on the \(2\cdot3^k\) unit classes at that
+precision, two lifts out of \(2\cdot3^m\) survive at precision \(m+1\).
+Each word thus has probability \(3^{-m}\) of being legal, including
+the word with no ones. Summing over the positions of the ones gives
+\begin{equation}\label{mean}
+ \E_a A_k(a,w)=\sum_{m=0}^k\binom{k}{m}(w/3)^m=(1+w/3)^k.
+\end{equation}
+All extrema over these classes can be realized by positive integers.
+
+\clearpage
+\section{Growth at fixed tick depth}\label{growth}
+Let \(b_w=1+w/3\), \(M_k(w)=\max_a A_k(a,w)\) and
+\(L_k(w)=\min_a A_k(a,w)\). We need only the following consequences
+of the tilted and exact-total estimates.
+\begin{lemma}\label{rates}
+For each fixed \(w>0\), \(M_k(w)^{1/k}\to\max(b_w,w)\).
+For \(0<w\le C\), \(L_k(w)^{1/k}\to b_w\).
+\end{lemma}
+\begin{proof}
+The mean supplies \(M_k\ge b_w^k\ge L_k\). At \(a_k=3^{k+1}-1\),
+the successive labels
+\begin{equation}\label{spine}
+ y_j=2^j3^{k+1-j}-1\quad(0\le j\le k)
+\end{equation}
+are positive units with \(y_{j+1}=(2y_j-1)/3\) for \(j<k\).
+This gives \(M_k\ge w^k\).
+
+For the upper bound take independent gaps of probabilities
+\((1-z)z^{g-1}\), with \(z=1/b_w\) for \(w\le C\) and \(z=2/3\)
+otherwise. Since \(z\ge2/3\), \cite[Theorem~1.5]{extremal} bounds
+the largest probability of \(Y_m\bmod3^m\) by
+\(K_\eta 3^{-m}e^{\eta m}\) for each \(\eta>0\).
+Here \(K_\eta\ge1\) absorbs all small \(m\).
+Each list of total at most \(k\) costs at least
+\((1-z)^m z^{k-m}\) in that experiment. Dropping the last unit
+condition only increases the count. Hence
+\[
+ A_k(a,w)\le K_\eta z^{-k}\sum_{m=0}^k
+     e^{\eta m}\left(\frac{wz}{3(1-z)}\right)^m .
+\]
+The ratio inside parentheses is one below the threshold and \(w/C\)
+above it. Take \(k\)-th roots and let \(\eta\downarrow0\).
+
+For the lower bound fix \(w\le C\), put \(p=w/(3+w)\) and take
+\(m=\lfloor pk\rfloor\) gaps of total exactly \(k\). Then
+\(k/m\to1/p\ge3\). Write \(D(t)=t\log t-(t-1)\log(t-1)\).
+Since \(D(3)>\log3\) and \(D\) is increasing, the hypotheses of
+\cite[Theorem~5.1]{totals} hold. Take a positive odd representative
+of \(a\bmod3^{m+1}\), prescribe endpoint \(1\bmod6\), and take the
+real offset bound to be one. Fixed binary and ternary precisions
+satisfy the growth condition there. By \Sec{gaps} every resulting
+list stays legal at the original root. Uniformly there are at least
+\(e^{m\beta}\) lists for each \(0<\beta<D(1/p)-\log3\) eventually.
+Letting \(\beta\) increase to this bound yields
+\[
+ \liminf_k k^{-1}\log L_k(w)\ge
+ p\big(D(1/p)-\log3+\log w\big)=\log b_w .
+\]
+The last equality uses \(p/(1-p)=w/3\).
+\end{proof}

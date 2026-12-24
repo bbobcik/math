@@ -1,0 +1,144 @@
+\clearpage
+\section{Families of full exponential mass}\label{families}
+Throughout this section \(0<w\le C\), \(Q=\log b_w\) and
+\(p=w/(3+w)\). All logarithms are natural. Suppose that along
+depths tending to infinity we have path families at arbitrary roots
+with total mass \(\exp(kQ+o(k))\). Keep a layer of largest mass
+among those with a common odd count \(j\). This costs a factor of
+at most \(k+1\). Passing to a subsequence, write \(j/k\to x\).
+If \(N\) paths remain, then
+\begin{equation}\label{layer}
+ k^{-1}\log N\longrightarrow Q-x\log w,\qquad x>0 .
+\end{equation}
+Indeed, if \(x=0\) the binomial bound \(N\le\binom kj\) would give
+zero on the left, while \(Q>0\). The case \(x=1\) is allowed.
+
+Choose a path uniformly in this layer. Repeat its \(j\) complete
+gaps periodically in both directions and choose the origin uniformly
+among the \(j\) positions. The resulting stationary law \(\nu_k\)
+has mean at most \(k/j\). The omitted final doublings are determined
+by the gap list and \(k\).
+
+\subsection{Conditional entropy of a window}\label{windows}
+For a stationary law \(\nu\) of positive integer gaps with finite
+mean \(u\), put
+\[
+ R_n(\nu)=H(G_1,\ldots,G_n\mid Y_n\bmod3^n),\qquad
+ c(\nu)=\inf_{n\ge1}R_n(\nu)/n .
+\]
+Here \(H\) denotes Shannon entropy. The residue is formed from these
+same gaps as in \Sec{gaps}. After revealing the first block one can
+subtract its contribution and undo its scale to read the next block's
+digits. The chain rule therefore gives \(R_{n+m}\le R_n+R_m\), so
+\(c=\lim R_n/n\). Call \(c\) the residual entropy rate.
+
+For \(n\le j\), the cyclic estimate of \cite[Appendix~C.2]{depth} gives
+\begin{equation}\label{cyclic}
+ jR_n(\nu_k)\ge n\log N-n(n-1)\log3 .
+\end{equation}
+To see this, assign each gap its entropy conditional on the preceding
+gaps in the original order. Their sum is \(\log N\). Condition first
+on the position of the window. For a window that does not wrap, the
+root and all preceding gaps determine its residue. Conditioning on
+that past leaves the sum of the assigned entropies in the window.
+For a wrapping window, read its chosen positions in their original
+order. Their joint entropy is at least the sum assigned to them,
+and the residue costs at most \(n\log3\). Exactly \(n-1\) windows
+wrap and each gap occurs \(n\) times.
+
+\clearpage
+\subsection{Stationary laws at equality}\label{stationary}
+Take a subsequential cylinder limit \(\nu\). The compactness and
+continuity details are given below. Lower semicontinuity of the mean
+and \eqref{layer}--\eqref{cyclic} at every fixed \(n\) give
+\begin{equation}\label{squeeze}
+ u\le1/x,\qquad c(\nu)\ge Q/x-\log w.
+\end{equation}
+Let \(G\) be the independent geometric law with probabilities
+\(q_i=p(1-p)^{i-1}\), \(i\ge1\), and \(D_1\) the constant gap-one law.
+
+\begin{lemma}\label{face}
+Every stationary law of finite mean satisfies
+\(c-Qu\le-\log w\). Equality implies \(G\) for \(w<C\).
+For \(w=C\) it implies \(\lambda G+(1-\lambda)D_1\) for one
+\(0\le\lambda\le1\). In \eqref{squeeze} equality holds throughout.
+\end{lemma}
+\begin{proof}
+For an extreme stationary law, let \(h\) denote the entropy rate of
+the gaps. If \(c>0\), \cite[Theorem~5.1]{growth} gives \(c=h-\log3\).
+Relative entropy against \(q\) gives
+\[
+ h\le H(G_1)\le \E[-\log q_{G_1}]=\log3-\log w+Qu .
+\]
+Equality requires the geometric marginal and independence of every
+finite past, by monotonicity of conditional entropy. If \(c=0\),
+then \(c-Qu\le-Q\le-\log w\), with equality only if \(u=1\)
+and \(w=C\). This forces \(D_1\).
+
+For completeness, on any common mean bound \(M\), finite blocks are
+tight by Markov's inequality. Diagonal extraction preserves consistency
+and stationarity, and the mean is lower semicontinuous by truncation.
+Each \(R_n\) is continuous there. In one coordinate a discarded tail
+of mass \(v\) has entropy contribution at most
+\(-v\log v+v(1+\log(M/v))\) by geometric comparison after conditioning.
+This vanishes uniformly with the cutoff. The chain rule bounds the
+loss for a fixed block by the sum of these errors. The observed residue
+has finite range and its probabilities converge by tightness.
+
+Thus \(c-Qu\) is upper semicontinuous on these sets. Since
+\(c\le H(G_1)\le1+\log u\), upper level sets have bounded mean.
+The objective is affine since revealing a binary mixture label changes
+\(R_n\) by at most \(\log2\). Its maximizers form a compact face.
+Successively maximizing each cylinder on that face gives nested
+nonempty compact faces whose intersection is a single law, hence an
+extreme law. This proves the bound. The same selection can start by
+maximizing any continuous affine test on the equality face when nonempty.
+
+\clearpage
+For \(w<C\), testing each cylinder with both signs gives \(G\).
+At \(w=C\) put \(\lambda(\nu)=9\nu\{G_1=2\}/2\). This equals one
+on \(G\) and zero on \(D_1\). Maximization and minimization put
+\(\lambda\) in \([0,1]\). For every finite gap cylinder \(E\), test
+both signs of the continuous affine expression
+\[
+ \nu(E)-\lambda(\nu)G(E)-(1-\lambda(\nu))D_1(E).
+\]
+It vanishes at either possible extreme, hence everywhere on the face.
+Finally \eqref{squeeze} and \(Q>0\) force \(u=1/x\) and equality
+in the bound.
+\end{proof}
+
+\subsection{Changing from gaps to ticks}\label{ticks}
+A gap sampled uniformly among gaps represents a different fraction
+of the path according to its length. At criticality
+\(u=3\lambda+1-\lambda=1+2\lambda\). The proportions in tick time
+are consequently \(3\lambda/u\) and \(\alpha=(1-\lambda)/u\).
+
+\panel{Equal proportions of gaps from the two laws give three quarters
+of the ticks to the geometric component. The widths show mean costs.}{
+\begin{tikzpicture}[x=8cm,y=.85cm]
+\foreach \y/\q/\a/\b/\t in {1/.5/{1/2}/{1/2}/Gaps,0/.75/{3/4}/{1/4}/Ticks}{
+\node[left] at (0,\y+.34) {\t};
+\fill[ink] (0,\y) rectangle (\q,\y+.68);
+\fill[ink!15] (\q,\y) rectangle (1,\y+.68);
+\node[white] at (\q/2,\y+.34) {\(G\quad\a\)};
+\node at (.5+.5*\q,\y+.34) {\(D_1\quad\b\)};}
+\end{tikzpicture}}
+
+More precisely, take a word with \(h\ge1\) ones and successive
+zero runs \(z_0,\ldots,z_h\). Anchor a possible occurrence at its
+first one. The gap ending there must exceed \(z_0\), the next
+\(h-1\) gaps must equal \(z_i+1\), and the following gap must
+exceed \(z_h\). The first gap includes the initial zeros. Only the
+last \(h\) anchors can be affected by cyclic continuation. The tests
+are bounded cylinder events, so their probabilities pass to the limit.
+Under \(G\) their probability is \(B_p(u')/p\) for test word \(u'\).
+Under \(D_1\) it is \(J(u')\). Multiplying by
+\(j/(k-|u'|+1)\to x\) shows that the limiting expected vector is
+\[
+ B_p\quad(w<C),\qquad
+ \frac{3\lambda}{u}B+\frac{1-\lambda}{u}J\quad(w=C).
+\]
+All-zero words follow by subtracting the other words of that length
+from one. This calculation concerns the uniform law on the selected
+layer, where the path weights are equal.

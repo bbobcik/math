@@ -1,0 +1,73 @@
+\clearpage
+% The work DOI follows later revisions. The version link fixes the cited text.
+\newcommand{\zenodocite}[3]{%
+  \href{https://doi.org/10.5281/zenodo.#1}{All versions: 10.5281/zenodo.#1}%
+  \quad\href{https://doi.org/10.5281/zenodo.#2}{Version #3}}
+\begin{thebibliography}{9}\raggedright
+\bibitem{trees} David Applegate and Jeffrey C. Lagarias.
+\href{https://websites.umich.edu/lagarias/doc/3x\%2B1trees.pdf}
+{\emph{On the distribution of \(3x+1\) trees}}.
+\emph{Experimental Mathematics} \textbf{4} (1995), 193--209.
+
+\bibitem{growth} Boleslav Bobčík.
+\emph{Uniform growth of pruned \(3x+1\) trees}. 2026.\newline
+\zenodocite{25601108}{25610570}{1.1.1}
+\quad\href{https://github.com/bbobcik/math/tree/conjecture-c-v1.1.1/collatz/formal}{Lean sources}
+
+\bibitem{depth} Boleslav Bobčík.
+\emph{Exact-depth asymptotics and parity statistics in pruned \(3x+1\) trees}.
+2026.\newline
+\zenodocite{25610712}{25613290}{1.1.0}
+\quad\href{https://github.com/bbobcik/math/tree/exact-depth-v1.1.0/collatz/formal}{Lean sources}
+
+\bibitem{extremal} Anthony Garcia-Labiad.
+\emph{The growth of \(3x+1\) trees: extremal leaf counts and tilted
+\(3\)-adic Syracuse laws}. 2026.\newline
+\zenodocite{24295034}{25461863}{2}
+
+\bibitem{totals} Anthony Garcia-Labiad.
+\emph{Exact totals and moment spectra for Collatz inverse trees}.
+2026.\newline
+\zenodocite{25466521}{25466522}{1}
+
+\bibitem{limits} Anthony Garcia-Labiad.
+\emph{Quantitative limit laws for Collatz inverse trees in shortcut and ordinary time}.
+2026.\newline
+\zenodocite{25507977}{25507978}{1}
+
+\bibitem{cprime} \code{singletaps}.
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}
+{\emph{Collatz inverse trees: Applegate--Lagarias Conjecture C\(^{\prime}\)
+in Lean 4}}. Version 2.0.0, 2026. See \code{conjecture_C_prime_expanded}.
+
+\bibitem{skryl} Alex Skryl.
+\href{https://github.com/skryl/collatz/blob/6f250a4/reports/CollatzCollectedProofs.pdf}
+{\emph{The exact inverse cost and entropy of Collatz paths}}.
+Collected proofs, chapter 75, revision \code{6f250a4}, 2026.
+
+\bibitem{weaver} \code{u/lyapunov_weaver}.
+\href{https://rstation.ai/r/collatz/posts/98\#comment-DIdqbgRxbx9W5akn}
+{\emph{Full-delay first landings and passage to low Collatz values}}.
+rStation, 21 November 2026.
+\href{https://rstation.ai/api/v1/comments/DIdqbgRxbx9W5akn/attachment?revision=9}
+{Attachment revision 9}, \code{supplement/delayed_passage/README.md}, \S B.
+\end{thebibliography}
+
+\section*{Terminology and notation}
+\noindent\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Definition or first use\\
+\midrule
+\(A_k,\mathbb P_{a,k,w}\)&\hyperref[paths]{Total path mass and sampling law}\\
+\(B_p,B,J,S\)&\hyperref[statement]{Bernoulli vector, critical endpoints and segment}\\
+\(C\)&\hyperref[intro]{Critical odd-step weight \(3/2\)}\\
+\(F_I,F_k\)&\hyperref[statement]{Overlapping frequencies on an interval or path}\\
+\(G,D_1,\lambda\)&\hyperref[stationary]{Geometric and constant laws, gap mixture}\\
+\(g_i,s_i,Y_m\)&\hyperref[gaps]{Gap length, elapsed time and root residue}\\
+\(L_k,M_k,b_w\)&\hyperref[growth]{Extremal totals and mean growth base}\\
+\(Q,x\)&\hyperref[families]{Log mean growth and limiting odd fraction}\\
+\(R_n,c\)&\hyperref[windows]{Conditional block entropy and residual rate}\\
+\(u,\alpha\)&\hyperref[ticks]{Mean gap and the change to tick proportions}\\
+\(y_j,a_k\)&\hyperref[spine]{All-odd path and its root}\\
+\bottomrule
+\end{tabular}

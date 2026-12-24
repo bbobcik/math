@@ -1,0 +1,96 @@
+\clearpage
+\section{Exclusion and attainment}\label{exclude}
+\subsection{From expected frequencies to a uniform exception bound}
+Write \(K=\{B_p\}\) below the critical weight and \(K=S\) at it.
+Fix a tolerance \(\epsilon>0\). There is \(d>0\) such that at every
+eligible root the mass of paths with \(\dist(F_k,K)>\epsilon\)
+is at most \(e^{(Q-d)k}\) for all large \(k\).
+
+Indeed, otherwise choose depths increasing to infinity and offending
+families with log mass per tick at least \(Q-o(1)\). Lemma~\ref{rates}
+supplies the matching upper bound. An average over all offenders
+could conceal deviations on opposite sides. Partition the frequency
+cube into finitely many cells of sup diameter below \(\epsilon/2\)
+and keep the offending paths in a cell of greatest offending mass.
+This loses only a fixed factor. Every average of vectors retained
+lies within \(\epsilon/2\) of any one of them. Its distance from
+\(K\) is therefore at least \(\epsilon/2\), even after selecting
+the heaviest odd layer. This contradicts \Sec{ticks} along a
+convergent subsequence.
+
+For an interval of length \(n\ge\delta k\), cut before and after it.
+Each prefix determines the next root. Apply the mass bound there,
+then use the largest continuation mass after the interval. For each
+\(\eta>0\) and every length \(s\), Lemma~\ref{rates} gives
+\[
+ K_\eta^{-1}e^{(Q-\eta)s}\le L_s(w)\le M_s(w)
+       \le K_\eta e^{(Q+\eta)s}
+\]
+with a fixed \(K_\eta\ge1\). After division by the total mass the
+probability of a bad interval at a prescribed position and length
+is at most \(K_\eta^3 e^{2\eta k-dn}\). Choose \(2\eta<d\delta\)
+and sum over at most \(k^2\) intervals. This proves the first part
+of Theorem~\ref{main} and the subcritical part of Theorem~\ref{side}.
+
+\subsection{Every point on the segment}\label{attain}
+The construction for odd fractions above one third in \cite[\S B, (4)]{weaver}
+joins an all-odd prefix to a suffix chosen by averaging over roots.
+Here the same root must work for all mixtures, so we use a suffix
+estimate uniform in its starting label.
+Fix \(v=(1-\alpha)B+\alpha J\). At \(a_k\) require the first
+\(s=\lfloor\alpha k\rfloor\) moves of \eqref{spine}. If \(\alpha=1\)
+this alone gives probability at least \(C^k/M_k(C)\) for all large
+\(k\), with \(k\)-th root tending to one.
+
+For \(\alpha<1\) set \(n=k-s\). Fix \(w<C\) sufficiently close to
+\(C\) that \(\|B_p-B\|_\infty<\epsilon/4\). At \(y_s\) use the
+subcritical theorem just proved with tolerance \(\epsilon/4\) on
+the whole suffix. The good suffixes have total \(w\)-mass at least
+\(L_n(w)/2\) eventually, uniformly in \(y_s\).
+
+\clearpage
+For a word of length \(r\), at most \(r-1\) starts cross the join.
+Replacing the two separate denominators by lengths changes the
+full frequency by \(O(r/k)\), also when \(s=0\). Since the collection
+is finite, every selected path is within \(\epsilon\) of \(v\)
+eventually. Each suffix has at least its \(w\)-mass at \(C\).
+Consequently
+\[
+ \liminf_{k\to\infty}\mathbb P_{a_k,k,C}
+   \{\|F_k-v\|_\infty<\epsilon\}^{1/k}
+ \ \ge\ \lim_{k\to\infty}
+ \left(\frac{C^sL_n(w)}{2M_k(C)}\right)^{1/k}
+ =\left(\frac{b_w}{C}\right)^{1-\alpha}.
+\]
+Let \(w\uparrow C\) after taking the lower limit in \(k\). The
+left side is independent of \(w\). This proves Theorem~\ref{main}.
+
+\panel{A prefix of odd moves can have any prescribed limiting proportion.
+Only starts near the join can sample both parts of the path.}{
+\begin{tikzpicture}[x=.48cm,y=.8cm]
+\fill[ink!15] (0,0) rectangle (8,1);
+\fill[ink!5] (8,0) rectangle (22,1);
+\foreach \x in {0,...,7}{\node at (\x+.5,.5) {\ttfamily 1};}
+\node at (15,.5) {good suffix at weight \(w<C\)};
+\draw[ink,thick] (8,-.25)--(8,1.3);
+\draw[<->] (0,-.4)--(8,-.4) node[midway,below] {\(s\) ticks};
+\draw[<->] (8,-.4)--(22,-.4) node[midway,below] {\(k-s\) ticks};
+\end{tikzpicture}}
+
+\section{Above the critical weight}\label{above}
+Write \(E=k-m\) for the number of doublings. For \(w>C\) and
+\(\eta>0\), on \(E\ge\eta k\) one has
+\(w^m=C^m(w/C)^m\le C^m(w/C)^{(1-\eta)k}\). Therefore
+\[
+ \mathbb P_{a,k,w}\{E\ge\eta k\}\le
+ \left(\frac Cw\right)^{\eta k}
+ \frac{M_k(C)}{C^k}\frac{w^k}{A_k(a,w)} .
+\]
+Along a sequence as in Theorem~\ref{side} the last two factors have
+\(k\)-th root tending to one. The estimate is exponential.
+For any interval of length \(n\ge\delta k\), at most \(rE\) of
+the \(n-r+1\) starts of length \(r\) see a zero. For large \(k\)
+this bounds the error from \(J\) by \(2rE/(\delta k)\).
+Taking \(\eta<\epsilon\delta/(2\max_{u\in\mathcal U}|u|)\)
+proves the remaining assertion. The roots in \eqref{spine} qualify
+by Lemma~\ref{rates} and their all-odd path.

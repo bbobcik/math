@@ -1,0 +1,179 @@
+\begin{abstract}
+Give a depth-\(k\) path in a pruned \(3x+1\) tree mass \(w^m\),
+where \(m\) counts its odd steps. At \(w=3/2\) we determine which
+vectors of empirical word frequencies can occur without exponential
+loss of probability. They form the segment joining the Bernoulli
+law of parameter \(1/3\) to the constant sequence of ones.
+The exclusion estimate holds uniformly over roots and simultaneously
+on all intervals of length at least \(\delta k\), for each fixed
+\(\delta>0\). One sequence of positive integer roots realizes the whole
+segment on full paths. The two endpoints come from distinct equality
+cases in a bound for the entropy of stationary gaps.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+Starting at \(728\), take five successive odd predecessors under the
+shortcut \(3x+1\) map. This gives
+\[
+ 728\longrightarrow485\longrightarrow323\longrightarrow215
+ \longrightarrow143\longrightarrow95.
+\]
+Each arrow sends \(y\) to \((2y-1)/3\). A second possible move is
+doubling. Keep only integer labels prime to three, including at the
+last step. The resulting tree has seven paths of length five.
+If each odd move doubles the mass of a path, the displayed path
+alone carries \(32\) of the \(65\) units of mass. The average total
+mass over roots at this depth is only \((5/3)^5\).
+
+\panel{Each strip partitions the probability among the same seven leaves.
+The inverse parity word records an odd predecessor as \(1\).
+The rightmost leaf has probability \(1/7\) above and \(32/65\) below.}{
+\begin{tikzpicture}[x=1.55cm,y=1cm]
+\foreach \x/\word in {0/00000,1/00001,2/10000,3/11000,4/11100,5/11110,6/11111}{
+\node[font=\ttfamily\small] at (\x+.5,1.08) {\word};
+\draw[fill=ink!15,draw=white] (\x,.34) rectangle ++(1,.48);}
+\fill[ink] (6,.34) rectangle (7,.82);
+\foreach \x/\n in {0/1,1/2,3/2,5/4,9/8,17/16,33/32}{
+\draw[fill=ink!30,draw=white] (7*\x/65,-.36) rectangle (7*\x/65+7*\n/65,.12);}
+\fill[ink] (231/65,-.36) rectangle (7,.12);
+\node[white] at (5.27,-.12) {\(32/65\)};
+\node[left] at (0,.58) {\(w=1\)};
+\node[left] at (0,-.12) {\(w=2\)};
+\end{tikzpicture}}
+
+More generally, an odd predecessor contributes a factor \(w>0\).
+The mean total at depth \(k\) is \((1+w/3)^k\), whereas a single
+all-odd path contributes \(w^k\). The two bases agree at
+\(\crit=3/2\). At this value the number of odd steps alone gives
+an incomplete picture. Consider paths on which two thirds of the steps
+are odd. Independent bits at that bias would give adjacent ones with
+frequency \(4/9\). We shall see why only one pair frequency avoids exponential loss at this odd fraction, namely \(5/9\).
+
+\clearpage
+\subsection{The critical segment}\label{statement}
+Fix a finite nonempty collection \(\mathcal U\) of nonempty binary
+words. For an interval \(I\) of \(n\) successive steps let
+\(\freq_I(u)\) be the number of occurrences of \(u\) wholly in \(I\),
+including overlaps, divided by \(n-r+1\) for \(r=|u|\le n\).
+Set it to zero for \(r>n\). Write \(\freq_I\) for the vector and
+\(\freq_k\) for the vector on the whole path. For a word with \(h\) ones put
+\[
+ B_p(u)=p^h(1-p)^{r-h},\qquad B=B_{1/3},\qquad J(u)=\ind_{\{h=r\}},
+ \qquad S=\{(1-\alpha)B+\alpha J:0\le\alpha\le1\}.
+\]
+Let \(\law\) be the law obtained by normalizing the path masses
+at root \(a\). An eligible root is a \(3\)-adic unit, including any
+integer prime to three. Section~\ref{paths} gives the finite definition.
+
+\begin{theorem}[Critical frequencies]\label{main}
+At \(w=C\) the following hold for every such collection.
+\begin{enumerate}
+\item For every \(\epsilon>0\) and \(0<\delta\le1\) there are
+\(c>0,k_0\) such that for every \(k\ge k_0\) and eligible root \(a\),
+\[
+ \mathbb P_{a,k,C}\{\exists I,\ |I|\ge\delta k,\
+                  \dist(\freq_I,S)>\epsilon\}\le e^{-ck}.
+\]
+\item Set \(a_k=3^{k+1}-1\). For every \(v\in S\) and \(\epsilon>0\),
+\[
+ \lim_{k\to\infty}\mathbb P_{a_k,k,C}
+       \{\|\freq_k-v\|_\infty<\epsilon\}^{1/k}=1 .
+\]
+\end{enumerate}
+\end{theorem}
+The distance is the least sup norm distance to a point of the segment.
+One coefficient serves every word on a given interval. It may change
+with the interval. The second assertion concerns open neighbourhoods
+of fixed radius and allows probabilities tending to zero.
+
+For example, at \(a_k\) fix \(\tau>0\) and condition on
+\(|F_k(1)-2/3|<\tau/4\). The conditional probability of
+\(|F_k(11)-5/9|>\tau\) is exponentially small for large \(k\).
+Indeed the segment in Figure~2 has slope \(4/3\). A vector within
+\(\tau/4\) of it satisfying the conditioning event has pair error at
+most \(\tau/4+(4/3)(\tau/2)<\tau\). Part~1 bounds the numerator
+and part~2 gives the denominator exponential rate one. This argument
+does not condition on an exact odd count.
+
+\panel{The two coordinates \(1,11\). Every fixed neighbourhood on the solid
+segment has probability of exponential rate one at \(a_k\).
+The dashed curve gives independent bits with the indicated odd fraction.}{
+\begin{tikzpicture}[x=8cm,y=3.45cm]
+\draw[->] (.28,0)--(1.09,0) node[right] {\(F(1)\)};
+\draw[->] (.3,0)--(.3,1.12) node[above] {\(F(11)\)};
+\draw[ink,very thick] (1/3,1/9)--(1,1);
+\draw[dashed,domain=.33333:1,samples=60] plot (\x,{\x*\x});
+\draw[thin,gray] (2/3,0)--(2/3,5/9);
+\foreach \x/\t in {0.33333/{1/3},0.66667/{2/3},1/1}
+\node[below] at (\x,0) {\(\t\)};
+\fill[ink] (2/3,5/9) circle (2pt) node[above left] {\(5/9\)};
+\fill (2/3,4/9) circle (1.7pt) node[below right] {\(4/9\)};
+\fill[ink] (1/3,1/9) circle (2pt) node[above,xshift=-1pt,yshift=2pt] {\(B\)};
+\fill[ink] (1,1) circle (2pt) node[above] {\(J\)};
+\end{tikzpicture}}
+
+\clearpage
+\subsection{The two sides of the transition}\label{sides}
+\begin{theorem}\label{side}
+Fix \(w>0\) and take \(\mathcal U,\epsilon,\delta\) as above.
+For \(w<C\) the first assertion of Theorem~\ref{main} holds with
+\(S\) replaced by \(\{B_p\}\), where \(p=w/(3+w)\), under \(\law\).
+For \(w>C\) the same estimate holds with \(\{J\}\) along every
+sequence \(a_k\) with \(A_k(a_k,w)^{1/k}\to w\), in particular
+\(a_k=3^{k+1}-1\). Here \(A_k\) is the total path mass and the
+starting depth may depend on the sequence.
+\end{theorem}
+At the boundary no estimate uniform over roots can replace \(S\)
+by \(\{B\}\) for the word \(1\). Already the all-odd path gives a
+counterexample at tolerance \(1/2\) on the full interval.
+Nothing in this example decides convergence in probability at a
+specified positive integer.
+
+\subsection{Earlier results and proof strategy}
+We use the pruned trees of Applegate and Lagarias \cite{trees}.
+For \(w=1\), uniform growth at base \(4/3\) was proved in
+\cite[Theorem~1.3]{extremal} and \cite[Theorem~1.1]{growth}.
+The stronger constant-factor estimates appear in \cite{cprime}.
+The unweighted pattern law is \cite[Theorem~1.3]{depth}.
+Its Lean supplement already gives the subcritical implication
+from a uniform lower bound for \(A_k\), in
+\code{weighted_patterns_of_lower}. We obtain the lower bound from
+Garcia-Labiad's prescribed endpoint theorem \cite[Theorem~5.1]{totals}.
+\code{lyapunov_weaver} \cite[\S B, (1), (4)]{weaver} gives the same maximum growth
+base for unpruned trees and the maximum count exponent at a given odd
+fraction, using the tilted law of Garcia-Labiad. See also
+\cite[\S9]{totals}. We use Garcia-Labiad's tilted spectrum
+\cite[Theorem~1.5]{extremal} for the upper bound.
+Skryl \cite[Chapter~75, Theorems~1--2]{skryl} treats optimal inverse
+cost and pressure at fixed odd depth. Garcia-Labiad's individual-depth
+limits \cite[Theorems~1.1--1.2]{limits} include terminal parities
+at almost every root. Here the sample is weighted at a fixed tick
+depth and we examine all long intervals.
+
+The central step is to identify every stationary gap law that can
+arise from a family carrying full exponential mass. In the proof of
+\cite[Appendix~C.1]{depth} only the geometric law survives. At the
+critical price a second possibility has zero entropy. We determine
+their common mixing coefficient from one cylinder and then change
+from sampling gaps to sampling ticks.
+
+For the main argument read \Sec{paths} and \Sec{families}--\Sec{attain},
+using the growth bounds of \Sec{growth}. The details of the entropy
+argument are in \Sec{stationary}. Section~\ref{formal} records the
+scope of the Lean proof. Generative AI assisted this work as described
+in the \hyperref[ai]{author's statement}.
+
+\panel{The mean base \(1+w/3\) and the all-odd base \(w\).
+The larger gives the maximum growth base. All trees have
+the mean base throughout the shaded range by Lemma~\ref{rates}.}{
+\begin{tikzpicture}[x=3cm,y=1.55cm]
+\fill[ink!7] (0,0) rectangle (1.5,2.4);
+\draw[->] (0,0)--(2.85,0) node[right] {\(w\)};
+\draw[->] (0,0)--(0,2.55) node[above] {base};
+\draw[dotted] (1.5,0)--(1.5,1.5);
+\draw[ink,very thick] (0,1)--(2.55,1.85) node[right] {\(1+w/3\)};
+\draw[dashed,thick] (0,0)--(2.4,2.4) node[right] {\(w\)};
+\fill[ink] (1.5,1.5) circle (2pt);
+\node[left] at (0,1) {\(1\)};
+\node[below] at (1.5,0) {\(3/2\)};
+\end{tikzpicture}}

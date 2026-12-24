@@ -34,3 +34,10 @@ of the value of the expression at depth zero.
 The same library exports the [exact-depth results](Collatz/ExactDepth.lean).
 The [paper and verification guide](../exact-depth/) maps the theorems to
 their declarations and gives the finite checks and replay commands.
+
+## Critical parity statistics
+
+[CriticalPressure](Collatz/CriticalPressure.lean) proves the stationary
+equality case and its consequences for gap cylinders at weight $3/2$.
+The [verification guide](../critical-patterns/) distinguishes this result
+from the written proof for finite paths and long intervals.

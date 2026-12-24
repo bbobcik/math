@@ -2,9 +2,13 @@ module
 
 public import Collatz.TreeStatement
 public import Collatz.ExactDepth
+public import Collatz.CriticalPressure
 
 /-!
 # Growth and statistics of pruned inverse trees
+
+For the critical weighted equality case see `StationaryWords.Critical.identify`
+and `tick_segment`. They concern limiting gap laws.
 
 For exact-depth asymptotics start with `Collatz.InverseTree.exact_depth`.
 See `leaf_patterns` for uniformity in the root and `extremes_iff_density`

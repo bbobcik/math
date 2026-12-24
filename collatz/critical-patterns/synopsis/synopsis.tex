@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={When the odds change (v\releaseversion)},
+ pdfsubject={Critical parity statistics, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Critical parity statistics\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / 5}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{AN ILLUSTRATED PROOF SKETCH}{When the odds change}
+Start at 728. Your program can double the current number, or try
+subtracting one from its double and dividing by three. Keep a result
+only if it is an integer prime to three. These are the two ways to
+run a shortcut Collatz step backwards in a pruned tree.
+
+\sub{A five-bit address for each leaf}
+Write 0 for doubling and 1 for the other move. At 728 both moves
+work. At 1456 only doubling works. After five moves just seven of
+the 32 possible bit strings remain.
+
+\begin{fig}
+\foreach \x/\y/\a in {0/0/728,1/0/485,2/-1/323,3/-2/215,4/-3/143,5/-4/95,
+1/1/1456,2/1/2912,3/1/5824,4/1/11648,5/1/23296,5/2/7765,
+2/0/970,3/0/1940,4/0/3880,5/0/7760,3/-1/646,4/-1/1292,5/-1/2584,
+4/-2/430,5/-2/860,5/-3/286}{
+\node[leaf,fill=sea] (a\a) at (2.16*\x,.85*\y) {\a};}
+\foreach \a/\b in {728/1456,1456/2912,2912/5824,5824/11648,11648/23296,
+485/970,970/1940,1940/3880,3880/7760,323/646,646/1292,1292/2584,
+215/430,430/860,143/286}{\draw[go] (a\a)--(a\b);}
+\foreach \a/\b in {728/485,485/323,323/215,215/143,143/95,11648/7765}{
+\draw[odd] (a\a)--(a\b);}
+\end{fig}
+\note{Grey arrows encode 0. Red arrows encode 1. Follow the red path to reach 95, the leaf with address 11111.}
+
+\sub{Check a discarded edge}
+From 2912 the odd candidate is 1941. It is an integer, but its
+digits sum to 15, so it is divisible by three. We discard it even
+if the next tick would have been the last.
+
+\sub{Give each 1 a multiplier}
+Choose a leaf by giving it one ticket for a word of zeros and
+doubling its tickets for each 1. The seven ticket counts are
+\(1,2,2,4,8,16,32\). Leaf 95 takes 32 out of 65 tickets.
+The choice is made among whole paths, after assigning the tickets.
+
+\key{Changing a single multiplier can make one path competitive with
+an entire tree. Where does this start to happen?}
+
+\topic{2 \quad / \quad COUNTING}{When one path catches the average}
+Call the multiplier \(w\). Fractions are allowed since we divide
+each mass by the total to obtain a probability. A path with \(m\)
+ones has mass \(w^m\).
+
+\sub{Why a factor of three appears}
+Try a single 1 at each possible starting remainder modulo nine.
+We start only at numbers prime to three.
+
+\begin{fig}
+\foreach \i/\a/\b/\c in {0/1/--/wash,1/2/1/peach,2/4/--/wash,3/5/3/wash,4/7/--/wash,5/8/5/peach}{
+\node[tag,minimum width=14mm,fill=\c] at (1.7*\i,1.3) {\a};
+\draw[go] (1.7*\i,.9)--(1.7*\i,.45);
+\node at (1.7*\i,0) {\b};}
+\draw[rust,thick] (4.9,-.2)--(5.3,.2);
+\end{fig}
+Only two of the six starts survive. The quotient 3 fails the last
+unit test. In a longer word each extra 1 requires another ternary
+digit of the root. A fixed word with \(m\) ones survives at a
+fraction \(3^{-m}\) of roots. This is a count across roots.
+
+\sub{Two growth bases}
+Averaging a word gives \(w/3\) per 1 and one per 0. Summing over
+all bit strings gives \((1+w/3)^k\) at depth \(k\). An all-ones
+path, when available, has mass \(w^k\).
+
+\begin{fig}
+\draw[go] (0,0)--(10,0) node[right] {\(w\)};
+\draw[go] (0,0)--(0,4) node[above] {base};
+\draw[sea,very thick] (0,1.5)--(9,2.7) node[right]{mean};
+\draw[rust,very thick] (0,0)--(9,3.6) node[right]{all ones};
+\draw[dotted] (5.625,0)--(5.625,2.25);
+\fill (5.625,2.25) circle(2pt);
+\node[below] at (5.625,0) {\(3/2\)};
+\end{fig}
+
+\key{At \(w=3/2\) both bases are \(3/2\). The paper proves that
+even the largest tree has this same exponential growth base.}
+
+\topic{3 \quad / \quad MEASUREMENT}{Count the neighbours too}
+Slide a two-bit window one place at a time. In 1110 the pair 11
+occurs twice among the three possible starts. Overlap counts.
+
+\begin{fig}
+\foreach \y/\p in {2/0,1/1,0/2}{
+\fill[wash] (\p-.45,\y-.36) rectangle (\p+1.45,\y+.36);
+\foreach \x/\b in {0/1,1/1,2/1,3/0}{\node at (\x,\y) {\large\ttfamily\b};}
+\draw[sea,thick] (\p-.45,\y-.36) rectangle (\p+1.45,\y+.36);}
+\node[right] at (4,2) {match};\node[right] at (4,1) {match};
+\node[right] at (4,0) {miss};
+\end{fig}
+
+\sub{Two ways to get two thirds ones}
+Independent bits with probability \(2/3\) of a 1 give neighbouring
+ones with probability \(4/9\). Now split a very long string in half.
+Fill the first half with ones and the second with independent bits
+of bias \(1/3\). The expected fraction of ones is still \(2/3\).
+
+\begin{fig}
+\foreach \i/\b in {0/1,1/1,2/1,3/1,4/1,5/1,6/1,7/1,8/1,9/0,10/0,11/1,12/0,13/0,14/0,15/1,16/0,17/0}{
+\ifnum\i<9 \node[fill=peach] at (.6*\i,0) {\ttfamily\b};
+\else \node[fill=wash] at (.6*\i,0) {\ttfamily\b};\fi}
+\node at (2.4,-.8) {all ones};\node at (7.8,-.8) {one possible sample};
+\end{fig}
+
+Only one pair crosses the join. As the lengths grow, the expected
+pair frequency approaches
+\[
+ \tfrac12\cdot1+\tfrac12\cdot(1/3)^2=5/9 .
+\]
+This illustration uses unconstrained bits. It explains the arithmetic
+of mixing. We still have to prove which patterns a Collatz tree permits
+at appreciable exponential scale.
+
+\sub{Why test more than one word?}
+A counter of set bits cannot tell these two experiments apart at
+the level of their limiting fraction of ones. A second counter,
+incremented only when both the current and previous bits are set,
+can. Both counters need just one scan of the path.
+
+\key{At the critical weight the paper selects \(5/9\) when the
+odd fraction approaches \(2/3\) without exponential loss.}
+
+\topic{4 \quad / \quad PROOF IDEA}{Which strings can compete?}
+A probability has no exponential penalty if its \(k\)-th root tends
+to one. Even \(1/k\) passes this test. By contrast \(2^{-k}\)
+has \(k\)-th root \(1/2\).
+
+\sub{Compress the path into gaps}
+Cut after each 1. A gap counts the steps up to and including that 1.
+The final zeros can be recovered from the total length.
+
+\begin{fig}
+\foreach \x/\w/\g in {0/001/3,2/1/1,4/01/2,6/0001/4}{
+\node[tag,minimum width=17mm] at (\x,1) {\ttfamily\w};
+\draw[go] (\x,.55)--(\x,.1);\node at (\x,-.25) {\g};}
+\node at (8,1) {\ttfamily 00};\node at (8,-.25) {tail};
+\end{fig}
+
+\sub{What the entropy bound measures}
+Entropy measures the information needed to specify the next choices.
+Some of this information is already supplied by the root. The proof
+counts how much choice remains after those ternary digits are known.
+It also charges for the number of ticks taken by each gap.
+
+For a family to retain the best exponential rate, it has to attain
+equality in that calculation. The hard step uses the earlier theorem
+on the entropy of the root. It leaves two basic possibilities.
+
+\begin{fig}
+\node[draw=sea,rounded corners,align=center,text width=5cm,minimum height=2cm] at (0,0)
+{Independent gaps\\chance \(1/3\) of ending\\at each tick};
+\node[draw=rust,rounded corners,align=center,text width=5cm,minimum height=2cm] at (5.8,0)
+{Always end immediately\\every gap costs one tick\\every bit is 1};
+\end{fig}
+
+Every limiting law at equality mixes these two. A geometric gap
+costs three ticks on average, so half of the gaps from each source
+means three quarters of the ticks from the first source.
+
+\key{The same mixture in tick time must explain every tested word,
+including longer words and words of zeros.}
+
+\topic{5 \quad / \quad THE RESULT}{A line of possible answers}
+Measure the fraction \(x\) of ones and the fraction \(y\) of pairs
+11. At weight \(3/2\), the two basic possibilities give the endpoints
+of a straight segment.
+
+\begin{fig}
+\draw[go] (0,0)--(9,0) node[right] {\(x\)};
+\draw[go] (0,0)--(0,5) node[above] {\(y\)};
+\draw[sea,very thick] (8/3,0.5)--(8,4.5);
+\draw[rust,dashed,domain=.3333:1] plot ({8*\x},{4.5*\x*\x});
+\fill[sea] (8/3,.5) circle (2pt) node[above left] {\((1/3,1/9)\)};
+\fill[sea] (8,4.5) circle (2pt) node[right] {\((1,1)\)};
+\fill[sea] (16/3,2.5) circle (2pt) node[above left] {\(5/9\)};
+\fill[rust] (16/3,2) circle (2pt) node[below right] {\(4/9\)};
+\draw[dotted] (16/3,0)--(16/3,2.5);
+\node[below] at (16/3,0) {\(2/3\)};
+\end{fig}
+\note{The solid segment has \(y=(4x-1)/3\). The dashed curve \(y=x^2\)
+describes independent bits.}
+
+\sub{What is ruled out}
+Fix a distance from the segment. At every root the chance of being
+farther away decreases exponentially. Even searching every interval
+at least half as long as the path preserves exponential decay.
+
+\sub{What can be built}
+At depth \(k\) start at \(3^{k+1}-1\). Take a chosen fraction of
+odd moves first. For the rest, use paths typical at a weight just
+below \(3/2\). Moving that weight closer to the boundary makes the
+exponential cost arbitrarily small. This reaches every fixed
+neighbourhood along the segment on whole paths.
+
+\key{We still do not know how probability spreads along the line.
+The example changes the root as the path grows.}
+\note{Boleslav Bobčík \quad\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}.
+Under the author's direction OpenAI Codex developed the arguments and
+drafted this guide. The author takes responsibility for the text.}
+\end{document}
