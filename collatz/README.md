@@ -1,0 +1,25 @@
+# Collatz
+
+## Uniform growth of pruned inverse trees
+
+How fast does a backward tree grow if we can choose a different root at each depth?
+For Applegate–Lagarias Conjecture C, even the smallest and largest trees have the same exponential growth rate.
+
+Use the map $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers.
+At depth $k$ count the integers $x$ with $T^k(x)=a$ whose entire path, including both endpoints,
+avoids multiples of three. A return counts again at its new depth.
+For example, at depth two both 1 and 4 reach 1, although only 4 reaches it for the first time.
+
+Let $m_k$ and $M_k$ be the minimum and maximum of this count over all signed integer roots $a$
+with $3\nmid a$. The [formal proof](formal/) establishes
+
+$$
+\lim_{k\to\infty}m_k^{1/k}=\lim_{k\to\infty}M_k^{1/k}=\frac43.
+$$
+
+This determines the exponential rate. A uniform constant-factor estimate and convergence of
+all positive forward orbits are separate questions.
+
+The counting convention follows Applegate and Lagarias,
+[*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=6),
+§2, equations (5)–(7).
