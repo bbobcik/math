@@ -9,7 +9,7 @@ the law on \(U\) of the series
 \end{equation}
 Specifying the first \(n\) terms fixes the residue modulo \(3^n\).
 Thus the sum is well defined and lies in \(U\).
-This is the tilted Syracuse law with parameter \(1/4\).
+This is the tilted Syracuse law with parameter \(1/4\) of \cite{leen}.
 The first digit is \(1\) if \(G_1\) is even and \(2\) otherwise.
 The even probability is \(pq/(1-q^2)=3/7\).
 
@@ -32,22 +32,35 @@ Use zero for earlier times. Each \(X_{i,s}\) has mean zero on every
 precision-\(i\) cylinder, called its parent. Define
 \begin{equation}\label{energy}
  e_{i,s}=\int \frac{X_{i,s}^2}{a_{i,s}}\,d\eta,\qquad
- \kappa=1.0106,\qquad \rho=(\kappa-1)/2.
+ \rho=(\kappa-1)/2.
 \end{equation}
-Throughout, a quotient of this kind is zero where both entries vanish.
-The parent mass is zero only when all child masses vanish.
+Use zero for \(0/0\) here and below. A zero parent mass forces
+all child masses to vanish. For \(1<\kappa<3/2\) consider the digit estimate
+\begin{equation}\label{decay}
+ \sum_s e_{i,s}\ll (1+i)^{-\kappa}\qquad(i\ge0).
+\end{equation}
 
-\begin{lemma}[Digit estimate]\label{digit}
-For \(i\ge0\), \(\sum_s e_{i,s}\ll(1+i)^{-\kappa}\).
+\begin{lemma}[Digit estimates]\label{digit}
+Condition \eqref{decay} holds for \(\kappa=21/20\) by the linear
+entropy bound and for \(\kappa=27/25\) by the entropy envelope.
 \end{lemma}
 For \(i\ge1\) let \(v\) be the conditional law of digit \(i\)
 given the lower digits and \(S_{i+1}=s\). On the three children
 the increment is \(a_{i,s}(3v_d-1)\), \(0\le d\le2\).
-Consequently the sum in the lemma is the expected value of
+Consequently the sum in \eqref{decay} is the expected value of
 \(3\sum_d v_d^2-1\). At \(i=0\) the time fixes the first digit and
 the sum is one. Appendix~\ref{bias} proves the required decay.
 The crucial point is that the estimate holds with the elapsed
 time retained in the conditioning.
+
+\begin{theorem}[Transfer of digit decay]\label{transferthm}
+Assume \eqref{decay} with \(1<\kappa<3/2\). Then the conclusions
+of Theorems~\ref{main}, \ref{binomial} and~\ref{jointthm} hold
+for every \(0<u<\rho\).
+\end{theorem}
+We prove this implication in the rest of \Sec{stationary} and
+in Sections~\ref{depth}--\ref{joint}, assuming \eqref{decay}
+throughout. Taking \(\kappa=27/25\) gives the stated theorems.
 
 \subsection{Existence and positivity of the density}\label{positive}
 Put \(f_i=P_i\mu\). For \(n>l\ge1\), the relative entropy of the
@@ -173,9 +186,10 @@ Take \(l=\lfloor K/8\rfloor\) for \(K\ge8\). Since \(P_{2K}D_{k,j}
 The last sum has exponentially small integral by \eqref{couple}
 and the binomial tail bound. By Lemma~\ref{maximal} and
 \eqref{stationarytail} the integral of the maximum is
-\(O(\log^4(2K)K^{-\rho})\). Here \(\rho=0.0053>1/189\).
-This proves the assertion in mean. By Markov's inequality the
-probabilities of exceeding \((2K)^{-1/189}\) are summable over
+\(O(\log^4(2K)K^{-\rho})\). Fix \(0<u<\rho\).
+Absorbing the logarithm into \(K^{\rho-u}\) proves the assertion
+in mean. By Markov's inequality the
+probabilities of exceeding \((2K)^{-u}\) are summable over
 \(K=2^n\). The Borel--Cantelli lemma gives the assertion at every
 sufficiently large depth for almost every fixed root.
 \end{proof}

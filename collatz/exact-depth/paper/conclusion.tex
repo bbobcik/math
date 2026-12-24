@@ -11,9 +11,9 @@ declarations give the main statements.
 \toprule
 Declaration & Mathematical content\\
 \midrule
-\code{exact_depth} & Theorems \ref{main}, \ref{binomial} and \ref{jointthm} with one density\\
+\code{exact_depth} & One density, exponents \(1/189\) and \(1/191\)\\
 \code{grid_depth_rates} & All positive exponents below \(53/10000\) and \(53/10106\)\\
-\code{observed_total_rates} & Conditional rates in \Sec{joint} given the observed digit bound\\
+\code{observed_total_rates} & Conditional transfer via Appendix~\ref{cutoff}\\
 \code{joint_counts} & Expression for \(E_k\) in terms of \(w_j^k\)\\
 \code{odd_count_events} & Error for arbitrary sets of weights\\
 \code{ternary_patterns} & Theorem~\ref{patterns} on \(U\)\\
@@ -24,6 +24,9 @@ Declaration & Mathematical content\\
 \end{tabular}
 \end{center}
 
+Lean verifies the statements in the table by a different route.
+The full range \(0<u<1/25\) in Theorems~\ref{main},
+\ref{binomial} and~\ref{jointthm} is proved on paper.
 The sum in \code{oddDistance} is twice the total variation
 distance. The formal proof obtains the unweighted limits separately
 before proving the joint estimate. Here we have used the maximal
@@ -36,9 +39,13 @@ refinement in Appendix~\ref{refined} are outside the formalization.
 \section{Conclusion and further directions}\label{conclusion}
 The two limiting procedures in \eqref{limits} give the same answer.
 For almost every root the number of leaves is asymptotic to
-\(f(a)(4/3)^k\). The same density multiplies the binomial probabilities in the joint
+\(f(a)(4/3)^k\). The same density multiplies the binomial
+probabilities in the joint
 estimate of Theorem~\ref{jointthm}.
-After division by the total, it cancels.
+After division by the total, it cancels. Comparing the digit
+increments before taking absolute values gives the same range
+\(0<u<1/25\) for all three errors. The logarithmic factors in
+the dyadic bounds leave the endpoint open.
 
 At the integer root \(1\) we still have the uniform pattern theorem.
 For example, outside an exponentially small fraction of the leaves,
@@ -50,6 +57,7 @@ settle the question.
 
 The Lean statement \code{conjecture_C_prime_expanded} in
 \cite{cprime} gives the first condition of Theorem~\ref{criterionthm}.
+We rebuilt that proof and replayed it locally with the Lean kernel.
 Combined with \cite[Theorem~7.2]{extremal}, it implies the Limit
 Function Conjecture. The functions converging uniformly there
 are the cylinder averages \(P_n f\). The individual tree counts

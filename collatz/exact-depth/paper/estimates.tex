@@ -21,7 +21,7 @@ for digit \(i\) of \(Z\) conditional on the lower \(i\) digits and
 zero mass on the third digit. Then \(d_0=1\) and for \(i\ge1\)
 the quantity in Lemma~\ref{digit} is \(2d_i\).
 
-Write \(V_n\) for reduction modulo \(3^n\). Let \(A_m\) be the
+Write \(V_n\) for reduction modulo \(3^n\). Let \(A_m\) be the sum of the
 first \(m\) summands in \eqref{series} and let \(u_{m,i}\) be the
 expected bias \(D\) of digit \(m+i\) of \(A_m\) conditional on
 \(S_m,V_{m+i}(A_m)\). We claim
@@ -40,7 +40,7 @@ bias of the tail with its own time retained is therefore \(d_i\)
 for every \(S_m\). Conditional convolution and averaging prove
 \eqref{multiply}.
 
-\subsection{The available entropy}
+\subsection{The available entropy}\label{budgetsec}
 Use natural logarithms and put
 \[
  L=\log3,\quad \beta=4\log2/L-1,\quad
@@ -62,7 +62,7 @@ the last instruction is needed. The strong law gives
 at most \(\exp(4m\log2+o(m))\), since \(3<2^4\).
 For every fixed \(\epsilon>0\), its first
 \(\lceil(1+\beta+\epsilon)m\rceil\) ternary digits suffice
-except on an event of probability \(o(1)\). On this event at most
+except on an event of probability \(o(1)\). On the exceptional event at most
 \(2^{S_m}\) words are possible at fixed \(S_m\), so the remaining
 entropy is \(o(m)\) by Cauchy--Schwarz and \(\E S_m^2=O(m^2)\).
 The time itself has entropy \(O(\log m)\) by comparison with the
@@ -73,7 +73,7 @@ in \cite[Appendix C.1]{growth}. The chain rule and then
 \(\epsilon\downarrow0\) give \eqref{budget}.
 
 \subsection{The exponent}
-By \eqref{multiply} the \(d_i\) decrease. If one vanishes the
+Set \(\kappa=21/20\). By \eqref{multiply} the \(d_i\) decrease. If one vanishes the
 assertion follows. Otherwise suppose \(d_N\ge N^{-\kappa}\) for
 arbitrarily large \(N\). Take \(C>2+\beta\) and average in \(t\)
 on \([1,N/C]\) with probability measure \(dt/(t\log(N/C))\).
@@ -100,42 +100,46 @@ Fatou's lemma, \eqref{multiply} and \eqref{budget} imply
 \]
 Indeed the integral of the step function of ratios is bounded by
 \(m^{-1}\sum_{i<\beta m}u_{m,i}\).
-For \(0\le v\le1\), \(v^\kappa\ge v-0.0106\) by
-\(-v\log v\le1\). The left side is therefore at least
-\(\alpha(\beta-\log(1+\beta)-0.0106\beta)>0.537\),
-whereas the right side is below \(0.524\). These inequalities
-follow already from \(1.5237<\beta<1.5238\),
-\(\log(1+\beta)<0.926\), \(\alpha>0.924\) and the logarithm
-bounds in \cite[Appendix C.3]{growth}.
-This contradiction proves Lemma~\ref{digit}.
+For \(0<v\le1\), the tangent inequality for the exponential gives
+\[
+ v^\kappa\ge v+(\kappa-1)v\log v\ge v-(\kappa-1)/e .
+\]
+The second inequality uses the maximum of \(-v\log v\) at \(1/e\).
+The bound extends to zero by continuity. Hence the left side is
+at least \(\alpha(\beta-\log(1+\beta)-\beta/(20e))>0.526\).
+Indeed \(1.5237<\beta<1.5238\), \(\log(1+\beta)<0.926\),
+\(\alpha>0.924\) and \(1/e<0.368\), by the logarithm bounds in
+\cite[Appendix C.3]{growth} and the series for \(e\).
+The right side equals \(3\log3-4\log2=\log(27/16)<0.524\).
+This contradiction proves the first assertion of Lemma~\ref{digit}.
 
 \subsection{The observed-total exponent of Garcia-Labiad}\label{envelope}
 We give a second derivation of \cite[Lemma~3.1]{limits} using
 the same averaging argument. Replace the linear price \(\alpha v\)
-by \(Q(v)=L-\mathcal E(v)\), where \(\mathcal E\) is the concave
+by \(\Psi(v)=L-\mathcal E(v)\), where \(\mathcal E\) is the concave
 entropy envelope of \cite[Lemma~2.4]{leen}. Explicitly,
 \[
- Q(v)=\begin{cases}
+ \Psi(v)=\begin{cases}
  \alpha v,&0\le v\le1/4,\\
  L+a\log a+2b\log b,&1/4<v\le1,
  \end{cases}\qquad
  a=(1+2\sqrt v)/3,\quad b=(1-\sqrt v)/3.
 \]
-Use \(0\log0=0\). The function \(Q\) is continuous, increasing
+Use \(0\log0=0\). The function \(\Psi\) is continuous, increasing
 and convex. The conditional entropy of the prefix digit averaged
-over its histories is at most \(L-Q(u_{m,i})\), by the envelope
+over its histories is at most \(L-\Psi(u_{m,i})\), by the envelope
 inequality and Jensen. Thus the proof of \eqref{budget} gives
 \[
- \limsup_{m\to\infty}\frac1m\sum_{0\le i<\beta m}Q(u_{m,i})
+ \limsup_{m\to\infty}\frac1m\sum_{0\le i<\beta m}\Psi(u_{m,i})
  \le (1+\beta)L-\gamma .
 \]
 This change affects only the prefix. The observed total in the
 tail is still present in \eqref{multiply}.
 
 Take \(\kappa=27/25\) in the preceding contradiction argument.
-At each \(x\), apply Jensen once more to \(Q\) of the ratio.
-Monotonicity and continuity of \(Q\) give lower limiting average
-at least \(Q((x/(1+x))^\kappa)\). Fatou's lemma now gives
+At each \(x\), apply Jensen once more to \(\Psi\) of the ratio.
+Monotonicity and continuity of \(\Psi\) give lower limiting average
+at least \(\Psi((x/(1+x))^\kappa)\). Fatou's lemma now gives
 \[
  \gamma-L\le\int_1^{1+\beta}\mathcal E(((t-1)/t)^\kappa)\,dt .
 \]
@@ -232,7 +236,7 @@ where the blocks in the maximum are aligned and end before \(2K\).
 Use zero for an empty maximum. Squaring costs another logarithm.
 At each scale bound the squared maximum by the sum of squares
 and apply \eqref{digitmax} to disjoint time blocks. Summation over
-scales and Lemma~\ref{digit} give
+scales and \eqref{decay} give
 \[
  \int Z_l^2\,d\eta\ll \log^4(2K)\sum_{i\ge l,s}e_{i,s}
  \ll\log^4(2K)(1+l)^{-2\rho}.
@@ -245,86 +249,91 @@ Lemma~\ref{maximal}. In particular the estimate does not require
 the uniform upper bound in Conjecture~C\(^{\prime}\).
 
 \subsection{Comparing the weights one digit at a time}\label{refined}
-The single cutoff in \Sec{joint} costs a factor \(1/\kappa\) in
-the exponent. We can avoid this loss by comparing the weight laws
-while the digit increments still have zero parent mean.
-
-\begin{lemma}
-Suppose Lemma~\ref{digit} holds with \(1<\kappa<3/2\), and set
-\(\rho=(\kappa-1)/2\). For all sufficiently large dyadic \(K\),
-\[
- \int\max_{K\le k<2K} E_k\,d\eta
- \ll \log^4(2K) K^{-\rho}.
-\]
-\end{lemma}
-\begin{proof}
-Put \(L=K/16\). Removing all digits \(i\ge L\) from both sides
-costs at most \(\int H_L\,d\eta+\|f-P_L f\|_1\), which has the
-required order. At precision zero both weight vectors are \(b_k\).
-We compare their increments from precision zero to \(L\).
-
-For each \(0\le i<L\) keep the times
-\[
- G_i=\{i+1\le s\le K/2:\ |i+1-ps|\le\sqrt{s}\log K\}.
-\]
-Uniformly in \(i\), \(\Prob(S_{i+1}\notin G_i)\ll_A K^{-A}\)
-for every \(A>0\). Indeed, fewer than \(L\) successes by \(K/2\)
+\begin{proof}[Proof of Lemma~\ref{compare}]
+Use the cutoff and elapsed times of \Sec{common}.
+Uniformly in \(i\), \(\Prob(S_{i+1}\notin \mathcal S_i)\ll_A K^{-A}\)
+for every \(A>0\). Indeed, fewer than \(m\) successes by \(K/2\)
 has exponentially small probability. At each earlier time the
 success count is binomial, so Hoeffding's inequality and a union
-bound give the other assertion. On \(G_i\) we have
+bound give the other assertion. On \(\mathcal S_i\) we have
 \(s\ll i+1+\log^2 K\), by absorbing half of \(ps\) in
 \(ps\le i+1+\sqrt s\log K\).
 
-Write
-\[
- c_{i,s,j}=b_{K-s,j-i-1}-b_{K,j},\qquad
- T_{i,j}=\sum_{s\in G_i}c_{i,s,j}X_{i,s}.
-\]
-By \eqref{split} and \(\Delta_i f=\sum_s X_{i,s}\), the retained
-part of \(\Delta_i(D_{k,j}-b_{k,j}f)\) is the convolution of
-\(T_{i,\cdot}\) with \(b_{k-K}\). Its kernel is the same for every
-\(i\). For the discarded terms, each of \(\|X_{i,s}\|_1\) and
+Write \(c_{i,s,j}=b_{K-s,j-i-1}-b_{K,j}\).
+For the discarded terms, each of \(\|X_{i,s}\|_1\) and
 \(\|Y_{i,s}\|_1\) is at most \(2\Prob(S_{i+1}=s)\).
 The auxiliary success at \(k+1\) is always discarded and costs
 at most the additional factor \(p^{-1}\). Thus even summing over
 all \(i,k\) gives \(O_A(K^{2-A})\) in integrated sum distance.
-By contraction of convolution it remains to estimate
-\(\int\sum_j|\sum_{i<L}T_{i,j}|\,d\eta\) at the single depth \(K\).
+Since \(A\) is arbitrary this proves the discarded-time bound.
+It remains to estimate
+\(\int\sum_j|\sum_{i<m}U_{i,j}|\,d\eta\) at the single depth \(K\).
 
 Use the parent denominators
 \[
  B_{i,j}=P_iD_{K,j}+b_{K,j}P_i f,\qquad
- B_j^*=\max_{i<L}B_{i,j}.
+ B_j^*=\max_{i<m}B_{i,j}.
 \]
-They dominate \(\sum_{s\in G_i}|c_{i,s,j}|a_{i,s}\) by the two
+They dominate \(\sum_{s\in \mathcal S_i}|c_{i,s,j}|a_{i,s}\) by the two
 positive decompositions before differencing.
 Weighted Cauchy--Schwarz and the proof of \eqref{ortho} give
 \[
- \sum_j\int\frac{|\sum_{i<L}T_{i,j}|^2}{B_j^*}\,d\eta
- \le\sum_{i<L}\sum_{s\in G_i} e_{i,s}\sum_j|c_{i,s,j}|.
+ \sum_j\int\frac{|\sum_{i<m}U_{i,j}|^2}{B_j^*}\,d\eta
+ \le\sum_{i<m}\sum_{s\in \mathcal S_i} e_{i,s}\sum_j|c_{i,s,j}|.
 \]
 Indeed the proof needs only parent measurability of \(B_{i,j}\)
-and zero parent mean of \(T_{i,j}\). A vanishing denominator
+and zero parent mean of \(U_{i,j}\). A vanishing denominator
 forces a vanishing numerator at that digit.
 
 By \eqref{shift} with \(t=s\) and \(r=i+1\), the last sum over
 \(j\) is \(O(K^{-1/2}\sqrt s\log K)\). The right side is at most
 \[
  C K^{-1/2}\log K
- \sum_{i<L}(1+i)^{-\kappa}(\sqrt{1+i}+\log K)
+ \sum_{i<m}(1+i)^{-\kappa}(\sqrt{1+i}+\log K)
  \ll K^{1-\kappa}\log^2 K ,
 \]
 where the last inequality uses \(1<\kappa<3/2\).
-Finally \(\sum_j B_j^*\le R+\max_{i<L}P_i f\).
+Finally \(\sum_j B_j^*\le R+\max_{i<m}P_i f\).
 The second term is at most
-\(R+\sum_{i<L}|P_i(f-W_K)|\), whose additional sum has exponentially
+\(R+\sum_{i<m}|P_i(f-W_K)|\), whose additional sum has exponentially
 small integral by \eqref{couple}. Hence
 \(\int\sum_j B_j^*\,d\eta\ll\log^4(2K)\) by the bound on \(R\)
 above. Cauchy--Schwarz now gives \(O(K^{-\rho}\log^3 K)\)
-for the retained part. Restoring the higher digits proves the claim.
+for the retained part. This proves the lemma.
 \end{proof}
 
-The same dyadic summation as in \Sec{joint} gives every positive
-exponent below \(\rho\) for the joint estimate and the almost-sure
-total variation bound. With Lemma~\ref{digit} this includes \(1/189\).
-Using \cite[Lemma~3.1]{limits} it gives every exponent below \(1/25\).
+\subsection{A single cutoff for the initial trials}\label{cutoff}
+There is a shorter argument at the cost of replacing \(\rho\)
+by \(\rho/\kappa\). This is the rate used by the Lean transfer.
+For a large power of two \(K\), put \(l=\lfloor K^{1/\kappa}\rfloor\)
+and \(t=8l\). Eventually \(t\le K/2\). Take \(K\le k<2K\).
+Let \(r\) count successes in the first \(t\) trials. Keep the prefixes with \(|r-tp|\le\sqrt t\log(2K)\).
+For large \(K\) they have \(r\ge l\), so each fixes the first
+\(l\) digits both in the finite construction and in \(Z\).
+On each cylinder the two contributions from such a prefix
+therefore have the same total mass. Their weight distributions
+differ by at most \eqref{shift}. The sum of the retained prefix
+densities at that precision is at most \(P_l f\).
+The discarded prefixes have probability \(O(K^{-A})\) for any
+fixed \(A>0\), by the exponential bound for sums of independent
+bounded variables. For each depth the discarded mass on each
+side integrates to this probability. Even summing over the \(K\)
+depths gives, with \(A=4\),
+\[
+ \int\max_{K\le k<2K}\sum_j|P_lD_{k,j}-b_{k,j}P_lf|\,d\eta
+ \ll \sqrt{l/K}\log(2K)+K^{-3}.
+\]
+It remains to remove \(P_l\) from both terms. The cost in the
+integral of the maximum is at most
+\(\int H_l\,d\eta+\|P_l f-f\|_1\).
+Thus
+\[
+ \int\max_{K\le k<2K}E_k\,d\eta
+ \ll \log^4(2K)\big(l^{-\rho}+\sqrt{l/K}\big)
+ \ll \log^4(2K)K^{-\rho/\kappa}.
+\]
+The two powers agree by the choice of \(l\).
+The dyadic argument in \Sec{joint} now gives every exponent
+below \(\rho/\kappa\) for the joint estimate and almost-sure
+total variation. At \(\kappa=1.0106\) the threshold is
+\(53/10106\), and at \(\kappa=27/25\) it is \(1/27\).

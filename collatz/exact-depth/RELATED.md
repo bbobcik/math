@@ -62,7 +62,7 @@ of the normalized function gives uniform convergence of the averages
 to a strictly positive continuous function. This last argument is a
 written proof. It makes no claim that $W_k(1)$ converges.
 
-## The observed-time estimate
+## The elapsed-time estimate
 
 [Leen, §3 and Corollary 4.1](https://doi.org/10.5281/zenodo.23268832)
 uses a prefix conditioned on its own total. In *Quantitative limit laws*,
@@ -81,18 +81,20 @@ This leaves a margin greater than $6/10000$ against $4\log(4/3)$.
 Appendix A gives the observed-total argument with the convex entropy
 deficit. The exact numerical check does not formalize that argument.
 
-| Estimate | Tree-size exponent | Joint and total-variation exponent |
+| Proof | Tree size | Joint error and total variation |
 |---|---|---|
-| Lean, unconditional | below $53/10000$ | below $53/10106$ |
-| Lean, assuming the observed-time bound | below $1/25$ | below $1/27$ |
-| Written refinement in Appendix B with that bound | below $1/25$ | below $1/25$ |
+| Written, Appendices A.3 and B.3 | $1/25$ | $1/25$ |
+| Written, Appendices A.2 and B.3 | $1/40$ | $1/40$ |
+| Written, Lean digit bound and Appendix B.3 | $53/10000$ | $53/10000$ |
+| Lean, unconditional | $53/10000$ | $53/10106$ |
+| Lean, assuming the elapsed-time estimate in Garcia-Labiad’s Lemma 3.1 | $1/25$ | $1/27$ |
 
-All ranges are for positive exponents. The formal gap is the estimate
+Entries are strict upper endpoints for positive exponents. The formal gap is the estimate
 on the mean chi-square divergence in *Quantitative limit laws*, Lemma 3.1.
 [ObservedTotal](../formal/Collatz/ObservedTotal.lean) checks its normalization.
 The grid proof uses the linear entropy price $8/9$ and cannot just substitute
 $27/25$ in the existing certificate. The sharper proof uses the nonlinear
-envelope and a finer entropy row. The additional comparison in Appendix B
+envelope and a finer entropy row. The additional comparison in Appendix B.3
 also needs a separate formal proof.
 
 ## Search coverage and distinctions

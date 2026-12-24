@@ -42,7 +42,9 @@ Indeed, divisibility of \(a-A_j\) by \(3^j\) implies all earlier
 divisibilities by reduction. The next digit after each earlier
 division is nonzero because the next summand has unit coefficient.
 The two choices impose this last condition also at the end.
-For \(j=0\) they give both unit classes.
+For \(j=0\) they give both unit classes. The factor \(2^{-(k+1)}\)
+makes the plus sign agree with the next summand of \eqref{series}
+when success \(j+1\) occurs at time \(k+1\).
 
 Each word is therefore legal on a set of measure \(3^{-j}\).
 Every legal word specifies one leaf and the forward orbit of the
@@ -81,16 +83,16 @@ Consider the sum of errors over the weight classes
 We shall identify \(f\) in \Sec{stationary} and prove the following
 estimate in \Sec{joint}.
 \begin{theorem}[Joint estimate]\label{jointthm}
-For the density in Theorem~\ref{main},
+For the density in Theorem~\ref{main} and every \(0<u<1/25\),
 \[
- \int E_k\,d\eta=O(k^{-1/191}),\qquad
- E_k(a)=O(k^{-1/191})\quad\text{for almost every }a.
+ \int E_k\,d\eta=O(k^{-u}),\qquad
+ E_k(a)=O(k^{-u})\quad\text{for almost every }a.
 \]
 \end{theorem}
 
 Summing inside the absolute value gives \(|W_k-f|\le E_k\).
-We prove the slightly stronger exponent \(1/189\) for this difference
-in \Sec{depth}. In the opposite direction, conditioning on the root
+Section~\ref{depth} also proves the tree-size estimate directly.
+In the opposite direction, conditioning on the root
 costs a factor \(1/W_k(a)\). Indeed the all-doubling path ensures
 \(W_k(a)>0\), and
 \begin{align*}

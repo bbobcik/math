@@ -1,5 +1,17 @@
 # Changelog
 
+## [Exact-depth v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0) · 2026-12-24
+
+### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
+
+- Stated the written bounds for every positive exponent below $1/25$
+  for normalized tree size, joint error over odd counts and almost-sure
+  total variation. Theorem 4.2 gives the transfer from digit decay.
+- Moved the comparison by digit into §6. Appendix B.4 gives the simpler
+  cutoff proof used for the Lean rates. The Lean statements are unchanged.
+- Strengthened the elementary digit estimate to $21/20$, clarified the
+  attribution of the uniform bounds and added links to the cited revisions.
+
 ## [Exact-depth v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) · 2026-12-24
 
 ### Exact-depth asymptotics and parity statistics in pruned 3x+1 trees

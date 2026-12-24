@@ -6,7 +6,7 @@ We specify its observation and the equality case needed here.
 \subsection{Stationary gap laws}
 Let \(\nu\) be a shift-invariant law of a doubly infinite sequence
 of positive integer gaps with finite mean \(u\). Write \(H\) for
-Shannon entropy using natural logarithms and \(h\) for the limit
+Shannon entropy using natural logarithms and \(\mathsf h\) for the limit
 of the entropy of \(n\) successive gaps divided by \(n\). Let \(R_n\)
 be the conditional entropy of these gaps given the first \(n\)
 digits of the series \eqref{series} formed from them. Those digits
@@ -17,16 +17,16 @@ first \(m\) digits for the remaining gaps. Thus \(R_n/n\to c\).
 
 For an extreme stationary law, meaning one admitting no nontrivial
 mixture into distinct stationary laws, the cited theorem gives
-\(c=\max(0,h-\log3)\). Write \(Q=\log(4/3)\) as in \Sec{parity}.
+\(c=\max(0,\mathsf h-\log3)\). Write \(Q=\log(4/3)\) as in \Sec{parity}.
 Comparison of the one-gap distribution with
 \(r_g=e^{-Qg}/3=pq^{g-1}\) gives
 \[
- h\le H(G_1)\le \log3+Qu .
+ \mathsf h\le H(G_1)\le \log3+Qu .
 \]
 The second inequality is nonnegativity of relative entropy, with
 equality only for the distribution \(r\). Equality in the first
 requires independence, since the conditional entropies given
-successively longer pasts decrease to \(h\). Hence for extreme
+successively longer pasts decrease to \(\mathsf h\). Hence for extreme
 laws \(c-Qu\le0\), with equality possible only for independent gaps
 of law \(r\). The alternative \(c=0\) gives a strict inequality.
 

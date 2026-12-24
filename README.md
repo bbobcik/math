@@ -33,15 +33,16 @@ Conjecture C. Whether every positive orbit reaches 1 remains open.
 
 | Document | PDF | TeX |
 |---|---|---|
-| Exact-depth asymptotics and parity statistics in pruned 3x+1 trees | [Preprint · 19 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-v1.0.0.pdf) | [Source](collatz/exact-depth/paper/exact-depth.tex) |
-| The odds in a Collatz tree | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-synopsis-v1.0.0.pdf) | [Source](collatz/exact-depth/synopsis/synopsis.tex) |
-| How the depth entered the proof | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.0.0/exact-depth-origins-v1.0.0.pdf) | [Source](collatz/exact-depth/origins/origins.tex) |
+| Exact-depth asymptotics and parity statistics in pruned 3x+1 trees | [Preprint · 20 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.1.0/exact-depth-v1.1.0.pdf) | [Source](collatz/exact-depth/paper/exact-depth.tex) |
+| The odds in a Collatz tree | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.1.0/exact-depth-synopsis-v1.1.0.pdf) | [Source](collatz/exact-depth/synopsis/synopsis.tex) |
+| How the depth entered the proof | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/exact-depth-v1.1.0/exact-depth-origins-v1.1.0.pdf) | [Source](collatz/exact-depth/origins/origins.tex) |
 
-[Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.0.0) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
+[Zenodo · all versions · 10.5281/zenodo.25610712](https://doi.org/10.5281/zenodo.25610712) · [Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/exact-depth-v1.1.0) · [Lean statements](collatz/formal/Collatz/ExactDepth.lean)
 
 How many odd steps occur on a path to a uniformly chosen leaf at depth $k$?
 For almost every 3-adic unit root, the distribution approaches
-$\mathrm{Bin}(k,1/4)$ in total variation. The theorem on parity patterns
+$\mathrm{Bin}(k,1/4)$ in total variation with error $O_a(k^{-u})$
+for every $0<u<1/25$. The theorem on parity patterns
 along long intervals holds for every eligible root, including 1.
 
 [Proof overview](collatz/exact-depth/) · [Verification guide](collatz/exact-depth/README.md#verify-the-supplement)

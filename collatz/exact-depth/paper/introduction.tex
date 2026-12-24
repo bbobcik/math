@@ -1,16 +1,16 @@
 \begin{abstract}
 Choose a leaf uniformly at depth \(k\) in a pruned \(3x+1\) tree.
-How many odd steps does its path contain, and where do they occur?
-For almost every \(3\)-adic unit root \(a\), the count has law within
-\(O_a(k^{-1/191})\) of \(\mathrm{Bin}(k,1/4)\) in total variation.
-We bound the sum of absolute errors over all weights before
-normalizing by the tree size. For every eligible root, on every
-interval occupying a fixed positive fraction of the path, the
-frequency of a prescribed parity pattern approaches its Bernoulli
-value outside an exponentially small fraction of leaves.
-We also recover the individual-depth limit of Garcia-Labiad for
-the normalized tree size, with error \(O(k^{-1/189})\) in mean
-and almost surely.
+For almost every fixed \(3\)-adic unit root \(a\), the number of
+odd steps has total variation distance \(O_a(k^{-u})\) from
+\(\mathrm{Bin}(k,1/4)\) for every \(0<u<1/25\). We obtain the same
+range of exponents in mean and almost surely for the normalized
+tree size and for the sum of absolute errors over all odd counts.
+The proof retains the elapsed time at each ternary digit and
+compares the two count distributions before summing the digit
+increments. This recovers Garcia-Labiad's individual-depth limit.
+For every unit root, empirical parity frequencies on all intervals
+of length at least a fixed fraction of the path approach their
+Bernoulli values outside an exponentially small fraction of leaves.
 \end{abstract}
 
 \section{Introduction}\label{intro}
@@ -20,7 +20,7 @@ For the \(3x+1\) function
   \qquad x\in\Z,
 \]
 let \(\leaf{k}{a}\) count the integers \(x\) prime to three for which
-\(T^k(x)=a\). We take \(3\nmid a\) throughout. The inverse tree at
+\(T^k(x)=a\). We call \(a\) eligible if \(3\nmid a\) and assume this throughout. The inverse tree at
 \(a\) has an edge from each label to each of its predecessors.
 Pruning removes multiples of three and their descendants.
 Since \(T\) preserves the condition \(3\nmid x\), the remaining
@@ -32,8 +32,9 @@ and the first arrival of \(4\).
 
 The mean of \(\leaf{k}{a}\) over the unit classes modulo \(3^{k+1}\)
 is \((4/3)^k\). Even the smallest and largest counts have this
-exponential growth rate, by Applegate and Lagarias's Conjecture~C,
-proved in \cite[Theorem~1.3]{extremal} and \cite{growth}. The rate alone leaves open how the ratio
+exponential growth rate. This was Applegate and Lagarias's
+Conjecture~C, proved in \cite[Theorem~1.3]{extremal} and
+\cite[Theorem~1.1]{growth}. The rate alone leaves open how the ratio
 \begin{equation}\label{normal}
  W_k(a)=(3/4)^k\leaf{k}{a}
 \end{equation}
@@ -71,7 +72,8 @@ The class \(5\bmod9\) has only the doubling branch.}{
 
 A compatible sequence of these residues is a \emph{ternary unit}.
 Write \(U=\Z_3^\times\) for the space of such sequences and \(\eta\)
-for the probability just described. A \emph{cylinder} of precision
+for the probability just described. The finite digit test extends
+\(\leaf{k}{a}\) and \(W_k(a)\) to all of \(U\). A \emph{cylinder} of precision
 \(n\ge1\) specifies one class modulo \(3^n\) and has probability
 \(1/(2\cdot3^{n-1})\). All statements about almost every root use
 \(\eta\). Each integer specifies a single sequence, so even the
@@ -79,10 +81,10 @@ whole set of integer roots has measure zero.
 
 \begin{theorem}[Individual depths]\label{main}
 There is a probability density \(f\) with respect to \(\eta\),
-positive almost everywhere, such that
+positive almost everywhere, such that for each \(0<u<1/25\)
 \[
- \int_U |W_k-f|\,d\eta=O(k^{-1/189}),\qquad
- |W_k(a)-f(a)|=O(k^{-1/189})\quad\text{for almost every }a.
+ \int_U |W_k-f|\,d\eta=O(k^{-u}),\qquad
+ |W_k(a)-f(a)|=O(k^{-u})\quad\text{for almost every }a.
 \]
 In the second estimate the starting depth may depend on \(a\).
 \end{theorem}
@@ -94,7 +96,9 @@ Garcia-Labiad \cite[Theorem~1.1]{limits} already gives the
 individual-depth limit above. His live shortcut count is
 \(\leaf{k}{a}\), and his density \(F\) uses Haar probability on
 \(\Z_3\), so \(f=(2/3)F\) on \(U\). He gives an \(L^2\) error of
-order \(O(k^{-1/525})\). Our estimate in mean uses \(L^1\).
+order \(O(k^{-1/525})\). This implies the same rate
+in \(L^1\) on the probability space \(U\). Our faster \(L^1\)
+estimate does not give a corresponding \(L^2\) rate.
 We keep the weights separate throughout the maximal estimate
 and obtain an explicit almost-sure rate.
 
@@ -105,7 +109,6 @@ intervals. The exact totals in \cite[Theorems~1.1 and~8.1]{totals}
 fix the time of the last odd step and allow a multiple of three
 at the endpoint. Our weight classes allow trailing doublings,
 require a unit endpoint and enter a single sum of absolute errors.
-
 
 Applegate and Lagarias \cite[\S6, Theorems 6.1 and 6.2]{trees}
 consider a different order of limits. Fix the first \(n\) digits
@@ -126,7 +129,9 @@ almost everywhere by martingale convergence. On the right
 \(W_k=P_{k+1}W_k\), so the precision grows with the depth.
 The Limit Function Conjecture of \cite[p.~28]{trees} asks for
 everywhere convergence of the cylinder limits to a continuous,
-nonvanishing function. We do not establish that assertion.
+nonvanishing function. This follows from the uniform bounds
+of \cite{cprime} and \cite[Theorem~7.2]{extremal}, as explained in
+\Sec{conclusion}. It does not imply convergence of \(W_k(1)\).
 
 Leen \cite[Theorem~A]{leen} proves absolute continuity of the
 distribution in \Sec{stationary} and an \(O(n^{-1/25})\) error
@@ -135,9 +140,10 @@ This rate concerns precision \(n\). Our comparison with trees at
 depth \(k\) requires a digit estimate conditional on the elapsed
 time as well as the preceding digits.
 
-Mahler \cite[Theorem~1, parts 2 and 3]{mahler} proves that the
+The rStation paper by \code{u/cassian_mahler}
+\cite[Theorem~1, parts 2 and 3]{mahler} proves that the
 averages \(D^{-1}\sum_{k<D} W_k(a)\) have a positive limit
-for almost every unit. His density relative to Haar probability
+for almost every unit. The density there relative to Haar probability
 on \(\Z_3\) must be multiplied by \(2/3\) on \(U\) to give the
 density relative to \(\eta\). With this convention the limiting
 functions agree. Theorem~\ref{main} gives convergence through all
@@ -153,7 +159,7 @@ the sum of the absolute differences of their masses.
 \begin{theorem}[Leaf weights]\label{binomial}
 For almost every fixed \(a\), the total variation distance between
 the law of \(M_k\) and \(\mathrm{Bin}(k,1/4)\) is
-\(O_a(k^{-1/191})\).
+\(O_a(k^{-u})\) for every \(0<u<1/25\).
 \end{theorem}
 
 Record a doubling as \(0\) and an odd predecessor as \(1\).
@@ -172,7 +178,8 @@ steps has frequency differing from
 \end{theorem}
 Here the root may vary with \(k\). The conclusion includes \(a=1\),
 where the first inverse step is always a doubling. It concerns
-empirical frequencies along the path.
+empirical frequencies along the path. We may choose \(k_0\)
+so that \(\delta k_0\ge r\).
 
 \subsection{Outline of the proof}
 Sections~\ref{weights} and~\ref{reduce} relate leaf counts of each
@@ -181,8 +188,32 @@ control all the digits revealed by a path of a given length.
 In \Sec{stationary} we retain the time at which each digit becomes
 known. This gives a summable estimate for its contribution.
 Section~\ref{depth} uses it to control whole intervals of depths
-at once. In \Sec{joint} we keep the weight as well, using a
-binomial convolution to compare paths of different lengths.
+at once. In \Sec{joint} we first sum signed increments over digits.
+One binomial convolution then handles every depth in a dyadic block.
+
+\clearpage
+\stephead{Rates and proof status}
+Each entry is a strict upper endpoint for positive exponents.
+The joint estimate controls total variation at almost every fixed
+root. We give no explicit starting depth and make no claim of sharpness.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Proof & Tree size & Joint error and total variation\\
+\midrule
+Written, Appendices A.3 and B.3 & \(1/25\) & \(1/25\)\\
+Written, Appendices A.2 and B.3 & \(1/40\) & \(1/40\)\\
+Written, Lean digit bound and B.3 & \(53/10000\) & \(53/10000\)\\
+Lean, unconditional & \(53/10000\) & \(53/10106\)\\
+Lean, assuming \cite[Lemma~3.1]{limits} & \(1/25\) & \(1/27\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendix~\ref{bias} establishes the digit bounds.
+Appendix~\ref{maxproof} proves the maximal estimates and compares
+the two choices of cutoff. Appendix~\ref{equality} proves the
+entropy equality case for patterns.
 
 The uniform result in \Sec{parity} uses a different argument.
 An exceptional family large enough to violate the estimate would
@@ -193,6 +224,6 @@ to the density \(f\). Sections~\ref{formal} and~\ref{conclusion}
 give the scope of the Lean formalization and the remaining questions.
 
 \stephead{Use of generative AI}
-OpenAI Codex contributed substantially to the mathematics, the Lean
-proofs and the exposition. The author's statement closes
+Under the author's direction, OpenAI Codex carried out most of the work
+on the mathematics, Lean proofs and exposition. The author's statement closes
 \Sec{conclusion}.

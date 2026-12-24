@@ -35,9 +35,10 @@ to a positive limit as $k$ runs through all depths.
 
 The weight of a leaf counts the odd steps on its path to the root. For almost
 every such root, the weight distribution of a uniformly chosen leaf approaches
-$\mathrm{Bin}(k,1/4)$ in total variation. The result on parity patterns has a
+$\mathrm{Bin}(k,1/4)$ in total variation with error $O_a(k^{-u})$ for each $0<u<1/25$.
+The result on parity patterns has a
 different scope. For every eligible root, all but an exponentially small
 fraction of leaves have the expected pattern frequencies to within any fixed
 tolerance on every interval occupying a fixed positive fraction of the path.
 
-[Preprint · v1.0.0](https://doi.org/10.5281/zenodo.25610713) · [Proof overview](exact-depth/) · [Lean statements](formal/Collatz/ExactDepth.lean) · [Verification guide](exact-depth/README.md#verify-the-supplement)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25610712) · [Proof overview](exact-depth/) · [Lean statements](formal/Collatz/ExactDepth.lean) · [Verification guide](exact-depth/README.md#verify-the-supplement)

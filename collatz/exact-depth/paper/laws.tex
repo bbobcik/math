@@ -1,11 +1,12 @@
 \section{The distribution of leaf weights}\label{joint}
-The coupling \eqref{couple} uses a positive fraction of the available
-steps. If we also ask for the weight, those steps already contribute
-a random part of the count. We therefore shorten the initial segment.
+The two distributions in \(E_k\) agree in each weight class at precision zero.
+At each subsequent digit their increments have mean zero on
+the parent. To use this cancellation we keep the differences signed
+until we have added them over the digits. We then take absolute
+values separately for each odd count.
 
-\begin{proof}[Proof of Theorem~\ref{jointthm}]
-For a large power of two \(K\), put \(l=\lfloor K^{1/\kappa}\rfloor\)
-and \(t=8l\). Eventually \(t\le K/2\). Take \(K\le k<2K\).
+\subsection{The cost of a shift}\label{shiftcost}
+Let \(K\le k<2K\), \(K\) a power of two, and \(0\le t\le K/2\).
 Given a prefix of \(t\) trials containing \(r\) successes, the
 weight has law \(r+\mathrm{Bin}(k-t,p)\). Its sum distance from
 \(b_k=(b_{k,j})_j\) is at most
@@ -20,74 +21,82 @@ Compare translation by \(r\) with translation by an independent
 \(R\sim\mathrm{Bin}(t,p)\), using
 \(\E|R-tp|\le\sqrt{tpq}\).
 
-Keep the prefixes with \(|r-tp|\le\sqrt t\log(2K)\).
-For large \(K\) they have \(r\ge l\), so each fixes the first
-\(l\) digits both in the finite construction and in \(Z\).
-On each cylinder the two contributions from such a prefix
-therefore have the same total mass. Their weight distributions
-differ by at most \eqref{shift}. The sum of the retained prefix
-densities at that precision is at most \(P_l f\).
-The discarded prefixes have probability \(O(K^{-A})\) for any
-fixed \(A>0\), by the exponential bound for sums of independent
-bounded variables. For each depth the discarded mass on each
-side integrates to this probability. Even summing over the \(K\)
-depths gives, with \(A=4\),
+\subsection{A common convolution}\label{common}
+Take \(m=K/16\) for \(K\ge16\). Removing digits \(i\ge m\)
+from both distributions costs at most
+\(\int H_m\,d\eta+\|f-P_m f\|_1\) in the integrated maximum
+over the block. This is \(O(\log^4(2K)K^{-\rho})\) by
+Lemma~\ref{maximal} and \eqref{stationarytail}.
+For each \(i<m\) retain the elapsed times
 \[
- \int\max_{K\le k<2K}\sum_j|P_lD_{k,j}-b_{k,j}P_lf|\,d\eta
- \ll \sqrt{l/K}\log(2K)+K^{-3}.
+ \mathcal S_i=\{i+1\le s\le K/2:\ |i+1-ps|\le\sqrt s\log K\}.
 \]
-It remains to remove \(P_l\) from both terms. The cost in the
-integral of the maximum is at most
-\(\int H_l\,d\eta+\|P_l f-f\|_1\).
-Thus
+At depth \(K\) the retained difference for digit \(i\) and count
+\(j\) is
+\begin{equation}\label{retained}
+ U_{i,j}=\sum_{s\in\mathcal S_i}
+ \big(b_{K-s,j-i-1}-b_{K,j}\big)X_{i,s}.
+\end{equation}
+Indeed, by \eqref{split} the first law has \(i+1\) successes at
+time \(s\) and a binomial remainder. For the second law
+\(\Delta_i f=\sum_s X_{i,s}\) and the count has law \(b_K\)
+independently of the time.
+
+At depth \(k\) both binomial vectors in \eqref{retained} acquire
+the same additional \(k-K\) trials. Thus the retained difference
+summed over the first \(m\) digits is
 \[
- \int\max_{K\le k<2K}E_k\,d\eta
- \ll \log^4(2K)\big(l^{-\rho}+\sqrt{l/K}\big)
- \ll \log^4(2K)K^{-\rho/\kappa}.
+ b_{k-K}*\left(\sum_{i<m} U_{i,\cdot}\right).
 \]
-The two powers agree by the choice of \(l\).
-Since \(\rho/\kappa=53/10106>1/191\), Markov's inequality and
-summation over powers of two give the result as in \Sec{depth}.
+Its sum of absolute values is bounded by that of the vector in
+parentheses, simultaneously for every \(k\) in the block. We only
+need one estimate at depth \(K\). For example, when \(K=64\) and
+\(k=80\), the same sixteen extra trials apply whether the first
+success occurred at tick two or the fourth at tick seventeen.
+
+\begin{lemma}[Comparison by digit]\label{compare}
+Under \eqref{decay}, for all sufficiently large dyadic \(K\),
+\[
+ \int\sum_j\left|\sum_{i<m}U_{i,j}\right|\,d\eta
+ \ll K^{-\rho}\log^3 K .
+\]
+The discarded times in the first \(m\) digits contribute
+\(O_A(K^{-A})\) to the integrated maximum of the sum distance
+for every fixed \(A>0\).
+\end{lemma}
+Appendix~\ref{refined} proves the lemma. The factor that makes
+the estimate possible is the shift cost \eqref{shift} at time
+\(s\), before the different times are combined.
+
+\begin{proof}[Proof of Theorem~\ref{jointthm} and completion of
+Theorem~\ref{transferthm}]
+Restoring the discarded terms and the higher digits gives
+\[
+ \int\max_{K\le k<2K}E_k\,d\eta\ll K^{-\rho}\log^4(2K).
+\]
+For \(0<u<\rho\) this gives the estimate in mean. By Markov's
+inequality the probability that the maximum exceeds \((2K)^{-u}\)
+is \(O(K^{u-\rho}\log^4(2K))\), summable over dyadic \(K\).
+Borel--Cantelli gives the almost-sure bound. The division in
+\Sec{reduce} gives the same exponent for total variation.
+One full-measure set suffices for all \(u\) by taking a countable
+sequence increasing to \(\rho\).
 \end{proof}
+For instance, evaluating the binomial polynomial at \(-1\)
+gives probability \((1+2^{-k})/2+O_a(k^{-u})\) of an even count
+at almost every root for each \(0<u<1/25\). This event separates
+adjacent counts throughout the range. A weak limit for the
+rescaled count alone would not give this conclusion.
 
-For example, the probability of an even weight differs from
-\((1+2^{-k})/2\) by \(O_a(k^{-1/191})\) at almost every fixed
-root, by evaluating the binomial polynomial at \(-1\).
-This event distinguishes adjacent weights throughout the range.
-A limit law for the rescaled weight alone would not give this conclusion.
-
-\stephead{Rates using a stronger digit estimate}
-The Lean supplement verifies the following implication with
-the digit bound as an explicit hypothesis. In \cite[Lemma~3.1]{limits} take shortcut time and
-\(h=i+1\). The partial sum there agrees with \(Z\) modulo
-\(3^{i+1}\) and the observed total is \(S_{i+1}\). For \(i\ge1\)
-the conditional chi-square divergence from the uniform law on
-three symbols therefore has mean \(\sum_s e_{i,s}\) by \eqref{energy}.
-At \(i=0\) our reference law has two children and the energy is one.
-Thus that lemma supplies \(\kappa=27/25\) in Lemma~\ref{digit}.
-Appendix~\ref{envelope} derives it using Leen's entropy envelope.
-
-With this input the energy tail is \(O(l^{-2/25})\).
-The proof of Lemma~\ref{maximal} takes its square root, giving
-\(\rho=1/25\). For \(K\le k<2K\), the integrals of the maxima
-of \(|W_k-f|\) and \(E_k\) are consequently bounded by
-\[
- O(\log^4(2K)K^{-1/25})\quad\text{and}\quad
- O(\log^4(2K)K^{-1/27}),
-\]
-respectively, using \(l=\lfloor K/8\rfloor\) and
-\(l=\lfloor K^{25/27}\rfloor\). For either exponent \(b\)
-and \(0<u<b\), the probability of exceeding \((2K)^{-u}\)
-is \(O(\log^4(2K)K^{u-b})\), summable over dyadic \(K\).
-This gives every smaller exponent in mean and almost surely.
-Division as in \Sec{reduce} gives the same almost-sure improvement
-for total variation. The endpoint powers without logarithms do
-not follow from this estimate.
-
-Appendix~\ref{refined} gives a second, written argument. It compares
-the weight vectors at each digit before summing over the digits.
-This gives every positive exponent below \(1/25\) for the joint
-estimate using the same external input.
+\stephead{The elapsed-time estimate}
+For shortcut time put \(h=i+1\) in \cite[Lemma~3.1]{limits}.
+The partial sum there agrees with \(Z\) modulo \(3^{i+1}\) and
+the observed total is \(S_{i+1}\). For \(i\ge1\) the expected
+conditional chi-square divergence from the uniform law on three
+symbols is exactly the sum in \eqref{decay}. At \(i=0\) the
+two-child energy is one. This gives another route to
+\(\kappa=27/25\). The Lean implication assumes this digit bound
+and uses the simpler cutoff in Appendix~\ref{cutoff}.
 
 \section{Parity patterns at every eligible root}\label{parity}
 The previous estimates allow a null set of roots. We now use the
@@ -125,7 +134,9 @@ Write \(Q=\log(4/3)\). First consider the full path.
 If the number of paths with a deviation exceeding \(\epsilon\)
 did not admit a uniform upper bound \(C e^{(Q-d)k}\) for some
 \(d>0\), we could select depths tending to infinity and roots
-with at least \(\exp((Q-o(1))k)\) such paths. The corresponding
+with at least \(\exp((Q-o(1))k)\) such paths. Indeed, take
+\(C=n\), \(d=1/n\) and choose a violating depth for each \(n\).
+The bound \(2^k\) on the number of paths excludes bounded depths. The corresponding
 upper rate is \(Q\) by \cite{growth}. Retain the more frequent
 direction of deviation and then the most frequent weight.
 This divides the count by at most \(2(k+1)\). Pass to a subsequence
@@ -154,6 +165,9 @@ Theorem~\ref{main} gives \(0<\inf_k W_k(a)\le\sup_k W_k(a)<\infty\)
 for almost every root. The finitely many early terms are positive
 by the doubling path. Conjecture~C\(^{\prime}\)
 \cite[p.~11]{density} asks for constants independent of the root.
+The Lean proof of \cite{cprime} supplies these bounds, so all
+three conditions below hold. Our proof of their equivalence is
+independent of that result.
 
 Garcia-Labiad \cite[Proposition~7.1]{extremal} proves the
 equivalence of the first two conditions below. We include the
