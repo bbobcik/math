@@ -25,4 +25,4 @@ The counting convention follows Applegate and Lagarias,
 [*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=7),
 §2, equations (5)–(7) and Conjecture C on page 7.
 
-[Preprint on Zenodo](https://doi.org/10.5281/zenodo.25601109) · [Manuscript and index](conjecture-c/paper/) · [How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)
+[Preprint on Zenodo](https://doi.org/10.5281/zenodo.25601108) · [Manuscript and index](conjecture-c/paper/) · [How the two bounds meet](conjecture-c/) · [Lean declarations](formal/Collatz/TreeStatement.lean)

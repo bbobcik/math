@@ -1,6 +1,6 @@
 # Uniform growth of pruned 3x+1 trees
 
-[Preprint and companions on Zenodo · v1.1.0](https://doi.org/10.5281/zenodo.25601109)
+[Latest preprint on Zenodo](https://doi.org/10.5281/zenodo.25601108)
 
 [Research story](origins/) · [Illustrated proof sketch](synopsis/) · [Preprint](paper/) · [Statement and conventions](../) · [Lean proof](../formal/Collatz/Direct.lean)
 

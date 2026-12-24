@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## [Conjecture C v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · 2026-12-24
 
 ### Uniform growth of pruned 3x+1 trees
 
+- Cited Garcia-Labiad’s proof of Conjecture C and the stronger constant-factor
+  bounds formalized by singletaps. The published v1.1.0 files are unchanged.
 - §1 explains why the exact-depth preimage count equals the leaf count even
   for roots on cycles. It also distinguishes the earlier bounds for every
   3-adic unit root from the almost-sure growth rate.

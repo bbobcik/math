@@ -126,9 +126,12 @@ realizing successive extrema need not even agree in their first digit.
 \entry{stronger}{Conjecture C′}{}{constant factors for the extreme leaf counts}{conjecture}{}
 The stronger Conjecture~C\(^{\prime}\) of Applegate and Lagarias
 \cite[p.~11]{density} asks for absolute upper and positive lower
-bounds on \(\leaf{k}{a}/(4/3)^k\). Theorem~\ref{main} leaves this
-question open, as well as that of convergence to the cycle of \(1\)
-under forward iteration on the positive integers.
+bounds on \(\leaf{k}{a}/(4/3)^k\). Garcia-Labiad
+\cite[Theorem~1.3]{extremal} also proves Conjecture~C.
+The Lean development of \cite{cprime} gives the stronger
+constant-factor bounds for signed integer roots. Our proof of
+Theorem~\ref{main} uses neither result. The question of convergence
+to the cycle of \(1\) under forward iteration remains open.
 
 \subsection{Outline of the proof}
 Fix the root and the depth of an inverse path. To specify the

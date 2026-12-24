@@ -9,7 +9,7 @@ Build in this directory with Python 3 and Tectonic.
 python3 ../paper/build.py origins
 ~~~
 
-The output is `build/conjecture-c-origins-v1.1.0.pdf`. The build reads the shared
+The output is `build/conjecture-c-origins-v1.1.1.pdf`. The build reads the shared
 [release version](../paper/version.tex).
 
 ## Sources for the chronology

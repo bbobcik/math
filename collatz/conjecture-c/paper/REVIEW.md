@@ -27,7 +27,7 @@ new version label and separator on page 1. The build and checks covered
 the examples, index, links, Lean names and version labels. The preprint
 byline and both companion footers were inspected visually.
 
-## Unreleased clarifications
+## Clarifications after v1.1.0
 
 The manuscript fingerprint after the changes to §§1 and 9 is
 `852b129f5f2d85b7e9127277be63b4b8676a69f5c20e9013c28b11893b88ff91`.
@@ -35,6 +35,14 @@ The formal fingerprint is unchanged from v1.1.0. The Lean build passed.
 The 33-page preprint passed the example, link, index and version checks,
 and all 26 Lean names resolved. Visual inspection covered the revised
 passages on pages 1, 3 and 19.
+
+## Version 1.1.1
+
+After the prior-work update, the manuscript fingerprint is
+`57d1729ad330ba963c20db3f51b36aa8ea426bf155aae768f7a83f2c98e5e48d`.
+The formal fingerprint matches v1.1.0. The isolated Lean build and statement
+checks passed. The preprint has 33 pages, 348 internal links and 26 resolved
+Lean names. The synopsis and origins account have seven and five pages.
 
 ## Definitions and conventions
 
