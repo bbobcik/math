@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Collatz.TreeStatement",
+  "theorem_names": ["Collatz.TreeStatement.finite_level", "Collatz.TreeStatement.limits", "Collatz.TreeStatement.moving"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

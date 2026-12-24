@@ -1,0 +1,41 @@
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Set.Card
+import Mathlib.Order.ConditionallyCompleteLattice.Finset
+
+/-!
+# Comparator challenge for Applegate and Lagarias, Conjecture C
+
+The target statements use only the forward map and Mathlib. The holes are the
+questions posed to Comparator. This file is never imported into the solution.
+-/
+noncomputable section
+namespace Collatz.TreeStatement
+open Filter Topology
+
+/-- Count a single halving on the odd branch. -/
+def T (n : ℤ) := if 2 ∣ n then n / 2 else (3 * n + 1) / 2
+
+/-- Count exact-depth preimages, including returns. Test every time from 0 to k. -/
+def level (k : ℕ) (root : ℤ) : Set ℤ :=
+  {n | T^[k] n = root ∧ ∀ t ≤ k, ¬ 3 ∣ T^[t] n}
+
+/-- Size of the surviving level at this root. -/
+def Nstar (k : ℕ) (root : ℤ) := (level k root).ncard
+
+/-- All sizes over signed roots prime to three, chosen separately at each depth. -/
+def sizes (k : ℕ) : Set ℕ := {Nstar k root | (root : ℤ) (_ : ¬ 3 ∣ root)}
+
+/-- Exclude the zero convention for the cardinality of an infinite set. -/
+theorem finite_level (k : ℕ) {root : ℤ} (h : ¬ 3 ∣ root) : (level k root).Finite := by sorry
+
+/-- Both extreme growth rates must converge to four thirds. -/
+theorem limits :
+    Tendsto (fun n : ℕ => ((sInf (sizes n) : ℕ) : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 (4 / 3 : ℝ)) ∧
+    Tendsto (fun n : ℕ => ((sSup (sizes n) : ℕ) : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 (4 / 3 : ℝ)) := by sorry
+
+/-- The same rate must hold along every sequence of eligible roots. -/
+theorem moving (r : ℕ → ℤ) (hr : ∀ n, ¬ 3 ∣ r n) :
+    Tendsto (fun n : ℕ => ((level n (r n)).ncard : ℝ) ^ (n : ℝ)⁻¹) atTop (𝓝 (4 / 3 : ℝ)) := by
+  sorry
+
+end Collatz.TreeStatement

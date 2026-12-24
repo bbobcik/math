@@ -1,5 +1,7 @@
 # Verify Conjecture C
 
+For a full independent rebuild on Linux or WSL 2, follow the [second-machine plan](reproduction/SECOND-MACHINE.txt).
+
 Use a clean checkout with Bash, Python 3.8 or later, Git and Elan.
 From the repository root run
 

@@ -1,0 +1,165 @@
+Conjecture C on a second physical computer
+==========================================
+
+Instruction for Codex
+----------------------
+Execute this plan on the local computer. Work in Linux, using WSL 2 on
+Windows. Report each result and the evidence directory. Keep the checkout
+unchanged. Do not push results, change system security settings or install
+a new operating system. If one check is blocked, continue independent checks
+and report the exact gap. Preserve failed attempts.
+
+The reference is the formalization in ab0429f462ec38a8ba493b9762024c681d7ce120.
+Use the revision containing this plan and record its full Git ID. A match
+requires the same source inputs. A second build tests reproducibility.
+A separate reader must still compare the statement with Applegate and
+Lagarias, Density Bounds I, p. 9 and On the Distribution of 3x+1 Trees,
+§2 including footnote 2. See ../../paper/REVIEW.md for the source links.
+
+1. Establish the environment
+----------------------------
+Confirm the physical host and local execution. In Windows use wsl.exe -l -v
+to confirm version 2 for the selected distribution. Record the OS, kernel,
+architecture, free disk and memory, UTC time and tool versions. Use Linux
+Git, Bash, Python 3, Elan, tar, sha256sum and bubblewrap. Check that the
+pinned Linux toolchain provides all checkers. Test sandbox availability
+with bwrap --ro-bind / / --unshare-user -- /bin/true. Keep sandboxing on.
+
+Use a fresh private directory on the Linux filesystem, outside /mnt.
+Follow local scratch rules. From the repository root set out to its absolute
+path. Run the Bash blocks in one shell, capturing commands, exit codes and
+stderr in private logs. Strip the four-space indent before execution. On errors diagnose before resuming. Never import
+another host's .lake directory, compiled project files or proof exports.
+
+    set -euo pipefail
+    : "${out:?Set out to a new private Linux directory}"
+    git rev-parse HEAD > "$out/revision"
+    git archive HEAD collatz | tar -xf - -C "$out"
+    cd "$out/collatz/formal"
+    formal=$PWD
+    ref=$out/collatz/conjecture-c/verification/reproduction
+    test ! -e .lake
+    sha256sum -c "$ref/source-checksums.txt" > "$out/inputs.log"
+    lean --version
+    lake --version
+
+Require 110 matching files and Lean 4.37.1. Check for extra Lean files
+(106 under formal plus Check.lean in verification). Resolve any source
+mismatch before attributing results to the reference.
+
+2. Rebuild and replay the proof
+-------------------------------
+Use the pinned manifest without updating dependencies. Obtain the upstream
+mathlib cache on this computer, recording its use.
+
+    mapfile -t modules < <(awk '/^(public )?import Mathlib\./ {print $NF}' Collatz/*.lean | sort -u)
+    lake exe cache get "${modules[@]}"
+    while read -r name rev; do
+      dep=.lake/packages/$name
+      test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+      test -z "$(git -C "$dep" status --porcelain)"
+      echo "$name $rev"
+    done < "$ref/dependencies.txt" > "$out/pins.log"
+    diff -u "$ref/dependencies.txt" "$out/pins.log"
+    bash ../conjecture-c/verification/verify.sh > "$out/verify.log" 2>&1
+    sha256sum -c "$ref/source-checksums.txt" > "$out/after.log"
+
+Expect nine dependency revisions, signed enumeration through depth 7,
+118,098 eligible classes with extrema 9 and 32 at depth 10, seven checked
+axiom lists and 106 replayed modules. Inspect warnings. Only propext,
+Classical.choice and Quot.sound are permitted throughout the solution.
+
+3. Compare a standalone statement against a fresh source build
+--------------------------------------------------------------
+Read Challenge.lean.in. It uses signed roots, forbids multiples of three
+at every step and counts returns at their respective depths. Its three
+holes are questions for Comparator only. Keep them outside the solution.
+
+    cd "$formal"
+    mkdir "$out/judge"
+    cp -r Collatz Collatz.lean lakefile.toml lake-manifest.json lean-toolchain "$out/judge/"
+    cp -a --reflink=auto .lake/packages "$out/judge/deps"
+    cd "$out/judge"
+    test ! -e .lake
+    cp "$ref/Challenge.lean.in" Challenge.lean
+    cp "$ref/comparator.json" .
+    sed -i '1a packagesDir = "deps"' lakefile.toml
+    printf '\n[[lean_lib]]\nname = "Challenge"\n' >> lakefile.toml
+    python3 - <<'PY'
+    import json, pathlib
+    path = pathlib.Path("lake-manifest.json")
+    data = json.loads(path.read_text())
+    data["packagesDir"] = "deps"
+    path.write_text(json.dumps(data))
+    PY
+    lake comparator --paranoid --json > "$out/comparator.json" 2> "$out/comparator.err"
+
+Require sandboxed true, judgement accepted and successful statement comparison for finite_level,
+limits and moving together. Require success for Lean default, Lean paranoid,
+con-leche, con-ron, Nanoda and lean4lean in both paranoid reports.
+
+4. Recreate the positive and negative controls
+----------------------------------------------
+Use the original build for exports. Include the primitives needed by the
+comparison tool. Keep the deliberately false question separate.
+
+    cd "$formal"
+    cp "$ref/comparator.json" .
+    cp "$ref/Challenge.lean.in" Challenge.lean
+    sed 's@4 / 3@5 / 3@g' Challenge.lean > WrongRate.lean
+    targets=(Quot Quot.mk Quot.lift Quot.ind Collatz.TreeStatement.finite_level
+      Collatz.TreeStatement.limits Collatz.TreeStatement.moving propext
+      Classical.choice Quot.sound Nat.zero Nat.succ Nat.add Nat.sub Nat.mul
+      Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor
+      Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce
+      Nat String String.mk Char optParam autoParam semiOutParam outParam)
+    lake env leanexport Collatz.TreeStatement -- "${targets[@]}" > "$out/solution.ndjson"
+    for m in Challenge WrongRate; do
+      lake env lean -o ".lake/build/lib/lean/$m.olean" "$m.lean" > "$out/$m.log"
+      lake env leanexport "$m" -- "${targets[@]}" > "$out/$m.ndjson"
+      rc=0
+      lake comparator --json --challenge-from-export="$out/$m.ndjson" \
+        --solution-from-export="$out/solution.ndjson" > "$out/$m.json" || rc=$?
+      echo "$m exit $rc"
+    done
+
+Require acceptance of Challenge and explicit rejection of WrongRate for
+a statement mismatch at Collatz.TreeStatement.limits. A crash, sandbox
+failure or unrelated error cannot serve as the negative control.
+
+5. Check the entire logical library
+-----------------------------------
+    cd "$formal"
+    cp "$ref/Logical.lean.in" Logical.lean
+    lake env lean --run Logical.lean > "$out/logical.ndjson" 2> "$out/logical.log"
+    lake check --paranoid --json --from-export="$out/logical.ndjson" > "$out/kernels.json"
+    cp "$ref/strict.json" "$out/"
+    prefix=$(lean --print-prefix)
+    (cd "$out" && "$prefix/bin/nanoda_bin" strict.json > strict.log 2>&1)
+
+Expect 1,738 logical declarations from 105 defining modules and 32,916
+declarations including dependencies in strict Nanoda. The umbrella module
+only imports the others. Audit the excluded helpers separately.
+
+    sed 's/ && !ci.isPartial//' Logical.lean > Inventory.lean
+    lake env lean --run Inventory.lean > /dev/null 2> "$out/inventory.log"
+    export LC_ALL=C
+    sort "$out/logical.log" > "$out/logical.sorted"
+    sort "$out/inventory.log" > "$out/inventory.sorted"
+    comm -13 "$out/logical.sorted" "$out/inventory.sorted" > "$out/excluded.txt"
+    diff -u <(sort "$ref/excluded.txt") "$out/excluded.txt"
+
+Expect exactly 18 generated helpers
+ending in ._unsafe_rec. The reference run found that Nanoda, con-ron and
+con-leche reject partial definitions. Keep this diagnostic distinct from
+the logical export. Investigate every discrepancy before declaring success.
+
+6. Deliver a local report
+-------------------------
+Record each check as passed, failed or blocked, with tool versions, counts,
+the exact Git revision and any differences from the reference. Include the
+two sandboxed reports, control reports, inventories, logs, configurations
+and new exports. Hash the evidence with SHA-256 and verify the checksums.
+Keep it private and omit dependency trees and build caches from the bundle.
+Report the path and remaining limitations. A missing checker or disabled
+sandbox leaves the full reproduction incomplete.
