@@ -29,7 +29,7 @@ The counting convention follows Applegate and Lagarias,
 
 ## Exact-depth asymptotics and parity statistics
 
-[Preprint and verification](exact-depth/) · [Main Lean statement](formal/Collatz/ExactDepth.lean)
+[Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Preprint and verification](exact-depth/) · [Main Lean statement](formal/Collatz/ExactDepth.lean)
 
 For almost every ternary unit the normalized counts converge through all depths,
 and leaf weights approach a binomial law. Uniform parity-pattern frequencies hold

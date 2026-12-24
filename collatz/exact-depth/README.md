@@ -1,6 +1,6 @@
 # Exact-depth asymptotics and parity statistics in pruned 3x+1 trees
 
-**Boleslav Bobčík** · [Preprint](paper/exact-depth.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/ExactDepth.lean)
+**Boleslav Bobčík** · [Zenodo DOI 10.5281/zenodo.25610713](https://doi.org/10.5281/zenodo.25610713) · [Preprint](paper/exact-depth.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/ExactDepth.lean)
 
 For almost every ternary unit root the weight of a uniformly chosen leaf approaches the binomial law with parameters $k$ and $1/4$ in total variation. The proof estimates the errors jointly over all weights. A separate pattern theorem applies to every eligible root, including 1.
 
