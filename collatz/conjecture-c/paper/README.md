@@ -6,10 +6,10 @@ The paper proves Applegate and Lagarias's Conjecture C for signed integer roots
 prime to three. It concerns counts at exact depth, including repeated labels.
 The constant-factor bounds and convergence of positive forward orbits are separate questions.
 
-## Published citation for v1.1.0
+## Published citation for v1.1.1
 
-Bobčík, B. (2026). *Uniform growth of pruned 3x+1 trees* (Version 1.1.0) [Preprint].
-Zenodo. [https://doi.org/10.5281/zenodo.25601109](https://doi.org/10.5281/zenodo.25601109)
+Bobčík, B. (2026). *Uniform growth of pruned 3x+1 trees* (Version 1.1.1) [Preprint].
+Zenodo. [https://doi.org/10.5281/zenodo.25610570](https://doi.org/10.5281/zenodo.25610570)
 
 ## Build the reader copy
 
