@@ -1,6 +1,6 @@
 # Verification record for the preprint
 
-This record identifies the local reader copy by content. Run [the build](README.md)
+This record identifies the reviewed reader copy by content. Run [the build](README.md)
 to compare the two source fingerprints. The manuscript fingerprint covers all
 TeX inputs and the index generator. The formal fingerprint covers the library,
 toolchain, Lake configuration and manifest, and [Check.lean](../verification/Check.lean).
@@ -9,6 +9,13 @@ toolchain, Lake configuration and manifest, and [Check.lean](../verification/Che
 |---|---|
 | Manuscript | `5ba5995262e73bdb7818a0e73b18f0fabf1a4a9c34298d5f297283a7d3aa5eea` |
 | Formal sources | `ac2a1b66473a35e476aed971d94db3b90b224dbb8954b669a624e902521e7e1f` |
+
+The subsequent contact and repository update has manuscript fingerprint
+`77a607b3f1bc6c6b3252dbf6bf37c0bb53984d59d467770b662b90104e9890ae`.
+The formal fingerprint is unchanged. The revised build passed the example,
+internal link and index checks. Visual inspection of this update covered the
+byline on p. 1 and reference [5] on p. 30. The full review below applies to
+the earlier copy.
 
 ## Definitions and conventions
 

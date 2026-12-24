@@ -79,6 +79,11 @@ def check_links(rows):
     pdf = pymupdf.open(OUT / (MAIN + ".pdf"))
     destinations = pdf.resolve_names()
     require(pdf.metadata["author"] == "Boleslav Bobčík", "byline")
+    contact = "mailto:bolek@bobcik.com"
+    repository = "https://github.com/bbobcik/math"
+    require(any(link.get("uri") == contact for link in pdf[0].get_links()), "author email")
+    require(any(link.get("uri") == repository for page in pdf for link in page.get_links()),
+            "source repository")
     start = int(re.search(r"\\newlabel{index}{{[^}]*}{(\d+)}", aux)[1])
     count = 0
     for page in pdf:
@@ -86,7 +91,7 @@ def check_links(rows):
         require(body.strip() and "??" not in body and "\ufffd" not in body, page.number)
         for link in page.get_links():
             if "uri" in link:
-                require(link["uri"].startswith("https://"), link)
+                require(link["uri"].startswith("https://") or link["uri"] == contact, link)
                 continue
             count += 1
             name = link["nameddest"]
