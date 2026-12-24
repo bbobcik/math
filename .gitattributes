@@ -1,0 +1,19 @@
+# Normalize text across platforms.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Use section headings in diff context.
+*.md text diff=markdown
+*.tex text diff=tex
+
+# Manuscripts, figures and compressed data
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.gz binary

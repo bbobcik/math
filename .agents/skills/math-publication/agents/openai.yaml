@@ -1,0 +1,6 @@
+interface:
+  display_name: "Preprint readiness"
+  short_description: "Check a preprint and its supporting materials"
+  default_prompt: "Use $math-publication to review this revision for publication readiness."
+policy:
+  allow_implicit_invocation: true

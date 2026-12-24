@@ -1,0 +1,29 @@
+# Private workspace and local configuration
+/.local/
+/.machine_env/
+/.codex/config.toml
+*.local.md
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# Lean and Lake build products
+.lake/
+*.olean
+*.ilean
+
+# TeX intermediates
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.toc

@@ -1,0 +1,6 @@
+interface:
+  display_name: "House Git Workflow"
+  short_description: "Commit subjects, granularity and branches"
+  default_prompt: "Use $house-git-workflow to prepare this commit in the house style."
+policy:
+  allow_implicit_invocation: true

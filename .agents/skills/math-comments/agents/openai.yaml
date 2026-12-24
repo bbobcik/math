@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mathematical code comments"
+  short_description: "Explain proof strategies and numerical conventions"
+  default_prompt: "Use $math-comments to review the explanations in this proof module."
+policy:
+  allow_implicit_invocation: true

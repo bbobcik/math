@@ -1,0 +1,30 @@
+# Mathematical preprints and Lean sources
+
+Read the [repository overview](README.md) and any guidance scoped to the affected files.
+If [AGENTS.local.md](AGENTS.local.md) exists, read it for checkout-specific guidance.
+
+- Preserve the exact claim and attribution when editing.
+  Flag mathematical changes separately.
+- Distinguish conjectures, finite evidence, conditional results and proofs.
+  Never hide a gap with a placeholder, an added axiom or a weaker statement.
+- Report the checks performed, what they establish and what remains open.
+  Point to the relevant passage or declaration for discrepancies.
+- Treat archived prompts as historical context.
+  Repository maintenance does not resume a research project.
+- Keep private material out of shared files.
+  Confirm the target and authorization before publication or remote changes.
+
+## Project skills
+
+Read the linked instructions that apply to the requested work.
+
+| Task | Skill |
+|---|---|
+| Draft or edit mathematical exposition | [math-writing](.agents/skills/math-writing/SKILL.md) |
+| Check an argument or computational certificate | [math-audit](.agents/skills/math-audit/SKILL.md) |
+| Formalize or verify a Lean result | [math-lean](.agents/skills/math-lean/SKILL.md) |
+| Review explanations in retained mathematical code | [math-comments](.agents/skills/math-comments/SKILL.md) |
+| Assess a preprint revision for publication | [math-publication](.agents/skills/math-publication/SKILL.md) |
+| Review engineering changes or diagnose repeated failures | [house-review](.agents/skills/house-review/SKILL.md) |
+| Prepare commits, branches or pull requests | [house-git-workflow](.agents/skills/house-git-workflow/SKILL.md) |
+| Maintain agent instructions and skills | [house-agent-guidance](.agents/skills/house-agent-guidance/SKILL.md) |

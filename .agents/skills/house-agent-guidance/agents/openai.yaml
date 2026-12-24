@@ -1,0 +1,6 @@
+interface:
+  display_name: "House Agent Guidance"
+  short_description: "AGENTS.md, CLAUDE.md and project skills"
+  default_prompt: "Use $house-agent-guidance to keep project skills and instructions portable."
+policy:
+  allow_implicit_invocation: true

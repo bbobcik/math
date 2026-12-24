@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review and diagnosis"
+  short_description: "Review scope, evidence and recurring failures"
+  default_prompt: "Use $house-review for this task."
+policy:
+  allow_implicit_invocation: true

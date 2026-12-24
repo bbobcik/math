@@ -1,0 +1,6 @@
+interface:
+  display_name: "Lean formalization"
+  short_description: "Compare Lean declarations with mathematical claims"
+  default_prompt: "Use $math-lean to check this Lean theorem against the manuscript."
+policy:
+  allow_implicit_invocation: true

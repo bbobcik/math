@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mathematical writing"
+  short_description: "Edit mathematical exposition and notation"
+  default_prompt: "Use $math-writing to clarify this argument while preserving its hypotheses."
+policy:
+  allow_implicit_invocation: true
