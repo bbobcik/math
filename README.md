@@ -8,7 +8,13 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 
 ### Uniform growth of pruned 3x+1 trees
 
-[Download the PDF](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.0.0/conjecture-c.pdf) · [Signed release](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.0.0) · [TeX sources](collatz/conjecture-c/paper/) · [Lean proof](collatz/formal/)
+| Document | PDF | TeX |
+|---|---|---|
+| Uniform growth of pruned 3x+1 trees | [Preprint · 33 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.0/conjecture-c-v1.1.0.pdf) | [Source](collatz/conjecture-c/paper/) |
+| Counting backwards in Collatz trees | [Illustrated proof sketch · 7 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.0/conjecture-c-synopsis-v1.1.0.pdf) | [Source](collatz/conjecture-c/synopsis/) |
+| From binary digits to Conjecture C | [Research story · 5 pages](https://github.com/bbobcik/math/releases/download/conjecture-c-v1.1.0/conjecture-c-origins-v1.1.0.pdf) | [Source](collatz/conjecture-c/origins/) |
+
+[Signed release v1.1.0](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.0) · [Lean proof](collatz/formal/)
 
 The preprint proves Applegate–Lagarias Conjecture C. The smallest and largest
 pruned inverse trees have the same exponential growth rate, $4/3$, even when
@@ -19,7 +25,7 @@ reaches 1 remains open.
 
 ### Verify the release
 
-Extract the source archive for the same tag. Put the PDF, its signature,
+Extract the source archive for the same tag. Put all three PDFs, their signatures,
 `SHA256SUMS` and `SHA256SUMS.asc` in the extracted repository root.
 Check the [public key](bbobcik.asc) fingerprint against an independently
 trusted copy before relying on the signatures.
@@ -29,6 +35,8 @@ gpg --show-keys --fingerprint bbobcik.asc
 # D474 A836 70D9 09FD 9221  C014 20FF F260 D3D8 F6EC
 gpg --import bbobcik.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS
-gpg --verify conjecture-c.pdf.asc conjecture-c.pdf
+for pdf in conjecture-c*-v1.1.0.pdf; do
+  gpg --verify "$pdf.asc" "$pdf" || exit 1
+done
 sha256sum -c SHA256SUMS
 ```

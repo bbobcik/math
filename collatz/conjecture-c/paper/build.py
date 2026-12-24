@@ -1,5 +1,6 @@
 """Build the paper, its two indexes and a source register for review."""
 
+import argparse
 import csv
 import hashlib
 import re
@@ -9,6 +10,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "build"
 MAIN = "conjecture-c"
+version_match = re.fullmatch(
+    r"\\newcommand\{\\releaseversion\}\{(\d+\.\d+\.\d+)\}",
+    (HERE / "version.tex").read_text(encoding="utf-8").strip(),
+)
+if not version_match:
+    raise ValueError("Expected a numeric release version in version.tex")
+VERSION = version_match[1]
+COMPANIONS = ("synopsis", "origins")
 FORMAL = HERE.parents[1] / "formal"
 # Keys are stable definition anchors. Alternative spellings point to the same entry.
 ALIASES = {
@@ -158,17 +167,32 @@ def fingerprint(files):
     return digest.hexdigest()
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    rows = register()
-    make_index(rows)
+def pdf_path(name):
+    directory = HERE if name == MAIN else HERE.parent / name
+    stem = MAIN if name == MAIN else f"{MAIN}-{name}"
+    return directory / "build" / f"{stem}-v{VERSION}.pdf"
+
+
+def typeset(name):
+    target = pdf_path(name)
+    out = target.parent
+    out.mkdir(exist_ok=True)
     subprocess.run(["tectonic", "--keep-logs", "--keep-intermediates", "--outdir", "build",
-                    MAIN + ".tex"], cwd=HERE, check=True)
-    log = (OUT / (MAIN + ".log")).read_text(encoding="utf-8")
+                    name + ".tex"], cwd=out.parent, check=True)
+    log = (out / (name + ".log")).read_text(encoding="utf-8")
     errors = [s for s in log.splitlines() if re.search(
         r"undefined|multiply defined|Missing character|Overfull|Token not allowed|Rerun to get", s)]
     if errors:
         raise ValueError("\n".join(errors))
+    (out / (name + ".pdf")).replace(target)
+    print("Built", target.name)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    rows = register()
+    make_index(rows)
+    typeset(MAIN)
     print("Manuscript", fingerprint([*HERE.glob("*.tex"), HERE / "build.py"]))
     if (FORMAL / "lean-toolchain").is_file():
         print("Formal sources", fingerprint([*(FORMAL / "Collatz").glob("*.lean"),
@@ -178,4 +202,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("document", nargs="?", choices=(MAIN, *COMPANIONS, "all"), default=MAIN)
+    document = parser.parse_args().document
+    if document in (MAIN, "all"):
+        main()
+    for name in COMPANIONS:
+        if document in (name, "all"):
+            typeset(name)

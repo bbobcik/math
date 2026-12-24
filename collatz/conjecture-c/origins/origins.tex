@@ -4,14 +4,16 @@
 \definecolor{ink}{HTML}{172F42}
 \definecolor{sea}{HTML}{006964}
 \definecolor{rust}{HTML}{AB431D}
+\input{../paper/version.tex}
 \usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},
- pdftitle={From binary digits to Conjecture C}]{hyperref}
+ pdftitle={From binary digits to Conjecture C (v\releaseversion)},
+ pdfsubject={Applegate--Lagarias Conjecture C, version \releaseversion}]{hyperref}
 \setlength\parindent{0pt}
 \setlength\parskip{6pt}
 \linespread{1.07}
 \raggedbottom
 \makeatletter
-\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Notes on Conjecture C\hfil\thepage}}
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Notes on Conjecture C\enspace\textperiodcentered\enspace v\releaseversion\hfil\thepage}}
 \makeatother
 \pagestyle{story}
 \newcommand{\chapterhead}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}

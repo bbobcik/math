@@ -7,13 +7,15 @@
 \definecolor{wash}{HTML}{E0F2EF}
 \definecolor{peach}{HTML}{FBE7D9}
 \definecolor{slate}{HTML}{445F70}
-\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Counting backwards in Collatz trees}]{hyperref}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Counting backwards in Collatz trees (v\releaseversion)},
+ pdfsubject={Applegate--Lagarias Conjecture C, version \releaseversion}]{hyperref}
 \setlength\parindent{0pt}
 \setlength\parskip{6pt}
 \linespread{1.1}
 \raggedbottom
 \makeatletter
-\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Applegate--Lagarias Conjecture C\hfil\bfseries\thepage\ / 7}}
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Applegate--Lagarias Conjecture C\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / 7}}
 \makeatother
 \pagestyle{guide}
 \newcommand{\topic}[2]{\clearpage

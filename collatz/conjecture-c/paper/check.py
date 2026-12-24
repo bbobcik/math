@@ -1,5 +1,6 @@
 """Check a freshly built reader copy. Requires PyMuPDF and the pinned Lean project."""
 
+import argparse
 import csv
 import re
 import subprocess
@@ -9,7 +10,7 @@ from itertools import product
 
 import pymupdf
 
-from build import ALIASES, FORMAL, MAIN, OUT, main
+from build import ALIASES, COMPANIONS, FORMAL, MAIN, OUT, VERSION, main, pdf_path, typeset
 
 
 def require(condition, message):
@@ -76,9 +77,8 @@ def check_links(rows):
     terms = {row["term"]: row["label"] for row in rows}
     terms.update(ALIASES)
     symbols = [row["label"] for row in rows if row["symbol"]]
-    pdf = pymupdf.open(OUT / (MAIN + ".pdf"))
+    pdf = pymupdf.open(pdf_path(MAIN))
     destinations = pdf.resolve_names()
-    require(pdf.metadata["author"] == "Boleslav Bobčík", "byline")
     contact = "mailto:bolek@bobcik.com"
     repository = "https://github.com/bbobcik/math"
     require(any(link.get("uri") == contact for link in pdf[0].get_links()), "author email")
@@ -116,10 +116,30 @@ def check_links(rows):
           sum(bool(row["symbol"]) for row in rows), "notation lookups")
 
 
+def check_version(name):
+    with pymupdf.open(pdf_path(name)) as pdf:
+        require(pdf.metadata["author"] == "Boleslav Bobčík", "byline")
+        require(pdf.metadata["title"].endswith(f" (v{VERSION})"), name)
+        require(pdf.metadata["subject"].endswith(f"version {VERSION}"), name)
+        if name == MAIN:
+            require(f"Version {VERSION}" in pdf[0].get_text(), name)
+        else:
+            require(all(f"v{VERSION}" in page.get_text() for page in pdf), name)
+        print(pdf_path(name).name, len(pdf), "pages, version verified")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all", action="store_true", help="Also build and check both companions")
+    args = parser.parse_args()
     main()
+    check_version(MAIN)
     with (OUT / "register.tsv").open(encoding="utf-8") as register:
         records = list(csv.DictReader(register, delimiter="\t"))
     examples()
     check_links(records)
     lean_names(records)
+    if args.all:
+        for name in COMPANIONS:
+            typeset(name)
+            check_version(name)

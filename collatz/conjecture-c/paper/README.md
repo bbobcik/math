@@ -9,15 +9,22 @@ The constant-factor bounds and convergence of positive forward orbits are separa
 ## Build the reader copy
 
 Run `python3 build.py` in this directory with Tectonic on the executable path.
-The first build may download TeX packages. The output is `build/conjecture-c.pdf`.
+The first build may download TeX packages. The output is `build/conjecture-c-v1.1.0.pdf`.
 All drawings, citations and definitions are in the TeX sources. To build the paper
 separately, copy all TeX source files and [build.py](build.py) together.
 The generated files in `build/` are ignored by Git.
+
+Run `python3 build.py all` to build the preprint and both companions.
+Each PDF goes into its document's `build/` directory. The shared
+[release version](version.tex) supplies the filenames, PDF titles and
+subjects, and printed version labels.
 
 For the additional checks, first [verify the Lean project](../verification/).
 With PyMuPDF installed for the same Python interpreter, run `python3 -B check.py`.
 This rebuilds the PDF, checks the examples against the map, inspects internal links
 and printed index pages, and asks Lean to resolve the recorded declarations.
+Use `python3 -B check.py --all` to include both companions and check the
+metadata and printed version against the versioned filenames.
 The review used Python 3.14.4, Tectonic 0.17.0 and PyMuPDF 2.3.
 
 ## Reading order

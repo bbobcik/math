@@ -3,12 +3,14 @@
 An informal account of the research behind the [paper](../paper/).
 The [illustrated synopsis](../synopsis/) follows the argument in its final form.
 
-Build in this directory with Tectonic.
+Build in this directory with Python 3 and Tectonic.
 
 ~~~sh
-mkdir -p build
-tectonic -o build origins.tex
+python3 ../paper/build.py origins
 ~~~
+
+The output is `build/conjecture-c-origins-v1.1.0.pdf`. The build reads the shared
+[release version](../paper/version.tex).
 
 ## Sources for the chronology
 

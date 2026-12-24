@@ -17,6 +17,16 @@ internal link and index checks. Visual inspection of this update covered the
 byline on p. 1 and reference [5] on p. 30. The full review below applies to
 the earlier copy.
 
+## Version 1.1.0
+
+The versioned manuscript fingerprint is
+`dbb028f2f0eb1038e7148b963112aac39de8f873814d4e42e20aaa85eadd0e6f`.
+The formal fingerprint is unchanged. Comparing the extracted text of all
+33 pages against the v1.0.0 release, ignoring whitespace, found only the
+new version label and separator on page 1. The build and checks covered
+the examples, index, links, Lean names and version labels. The preprint
+byline and both companion footers were inspected visually.
+
 ## Definitions and conventions
 
 The locators below use the authors' manuscripts. [The bibliography](references.tex)
