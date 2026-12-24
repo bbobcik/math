@@ -53,4 +53,4 @@ At $-1$ every point of the segment is attainable on whole paths without
 exponential loss. At Haar-almost every unit root only the Bernoulli endpoint
 survives at this scale.
 
-[Draft and build instructions](critical-patterns/README.md#build-the-documents) · [Proof overview](critical-patterns/) · [Verification guide](critical-patterns/README.md#verify-the-supplement) · [Lean statements](formal/Collatz/CriticalPressure.lean)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25614404) · [v1.0.0](https://doi.org/10.5281/zenodo.25614405) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · [Proof overview](critical-patterns/) · [Verification guide](critical-patterns/README.md#verify-the-supplement) · [Lean statements](formal/Collatz/CriticalPressure.lean)

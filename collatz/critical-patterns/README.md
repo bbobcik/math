@@ -1,6 +1,6 @@
 # Critical parity statistics in weighted pruned 3x+1 trees
 
-**Boleslav Bobčík** · Draft v1.0.0
+**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25614404](https://doi.org/10.5281/zenodo.25614404) · [v1.0.0](https://doi.org/10.5281/zenodo.25614405) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0)
 
 Choose a path of length $k$ with probability proportional to $(3/2)^m$,
 where $m$ counts odd moves. Which combinations of pattern frequencies

@@ -8,7 +8,7 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 
 ## Collatz
 
-For each published paper, the all-versions DOI opens the latest Zenodo record.
+For each paper, the all-versions DOI opens the latest Zenodo record.
 The version link opens the exact preprint listed below. The signed GitHub release also includes
 the illustrated synopsis, the research story and the files needed to
 [verify the release](#verify-a-release).
@@ -50,13 +50,13 @@ along long intervals holds for every eligible root, including 1.
 
 ### Critical parity statistics in weighted pruned 3x+1 trees
 
-| Document | Draft | TeX |
+| Document | PDF | TeX |
 |---|---|---|
-| Critical parity statistics in weighted pruned 3x+1 trees | Preprint · 13 pages | [Source](collatz/critical-patterns/paper/critical-patterns.tex) |
-| When the odds change | Illustrated synopsis · 5 pages | [Source](collatz/critical-patterns/synopsis/synopsis.tex) |
-| The second equality case | Research story · 3 pages | [Source](collatz/critical-patterns/origins/origins.tex) |
+| Critical parity statistics in weighted pruned 3x+1 trees | [Preprint · 13 pages](https://github.com/bbobcik/math/releases/download/critical-patterns-v1.0.0/critical-patterns-v1.0.0.pdf) | [Source](collatz/critical-patterns/paper/critical-patterns.tex) |
+| When the odds change | [Illustrated synopsis · 5 pages](https://github.com/bbobcik/math/releases/download/critical-patterns-v1.0.0/critical-patterns-synopsis-v1.0.0.pdf) | [Source](collatz/critical-patterns/synopsis/synopsis.tex) |
+| The second equality case | [Research story · 3 pages](https://github.com/bbobcik/math/releases/download/critical-patterns-v1.0.0/critical-patterns-origins-v1.0.0.pdf) | [Source](collatz/critical-patterns/origins/origins.tex) |
 
-[Build the three PDFs](collatz/critical-patterns/README.md#build-the-documents) · [Lean statements](collatz/formal/Collatz/CriticalPressure.lean)
+[Zenodo · all versions · 10.5281/zenodo.25614404](https://doi.org/10.5281/zenodo.25614404) · [v1.0.0](https://doi.org/10.5281/zenodo.25614405) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · [Lean statements](collatz/formal/Collatz/CriticalPressure.lean)
 
 Give a path with $m$ odd moves mass $(3/2)^m$. At the fixed root $-1$,
 the joint frequencies of parity patterns attainable without exponential
