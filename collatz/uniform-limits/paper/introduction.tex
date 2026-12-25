@@ -2,8 +2,9 @@
 Let \(N_k^*(x)\) count the pruned predecessors of \(x\) after exactly
 \(k\) shortcut steps. We prove that \((3/4)^kN_k^*(x)\) converges
 uniformly on the integer roots prime to three, with error
-\(O(\exp(-c\log^2(2+k)))\). This gives the Extremal Limit Conjecture
-of Applegate and Lagarias. For a uniform leaf the number of odd steps
+\(O(\exp(-c\log^2(2+k)))\) for some \(c>0\). This proves the
+Extremal Limit Conjecture of Applegate and Lagarias. At root \(1\)
+the fraction of first visits tends to \(7/16\). For a uniform leaf the number of odd steps
 has a binomial law to first order. We identify the first signed
 correction and the sharp uniform order \(k^{-1/2}\) in total variation.
 One can also couple the running counts to sums of independent trials
@@ -68,12 +69,12 @@ has measure \(1/(2\cdot3^{n-1})\). We write
  \rho_c(t)=\exp\{-c\log^2(2+t)\}\quad(t\ge0).
 \]
 Logarithms are natural. We abbreviate \(\rho_c\) to \(\rho\) when
-some absolute \(c>0\) suffices. It may decrease at later occurrences.
+some absolute \(c>0\) suffices. The constant \(c\) may decrease later.
 The constants in all three theorems are independent of the root.
 
 \begin{theorem}[Uniform level sizes]\label{profile}
-There is a continuous \(f:U\to(0,\infty)\), bounded above and away
-from zero, with \(\int_U f\,d\mu=1\), such that
+There is a continuous \(f:U\to(0,\infty)\) with
+\(\int_U f\,d\mu=1\) such that
 \begin{equation}\label{mainlevel}
  q^k N_k^*(x)=f(x)+O(\rho(k)).
 \end{equation}
@@ -81,7 +82,8 @@ The oscillation of \(f\) on any class modulo \(3^n\) is \(O(\rho(n))\).
 The normalized minimum and maximum of \(N_k^*\) converge to
 \(\min_U f\) and \(\max_U f\), respectively. These are also the
 limits of the corresponding extrema of the Applegate--Lagarias
-class means \(W_n\) in \eqref{classmean}. Moreover
+class means \(W_n\) in \eqref{classmean}. Their one-digit means
+\cite[manuscript, (34)]{trees} give
 \[
   0<\min_U f\le 6/7<8/7\le\max_U f .
 \]
@@ -111,12 +113,14 @@ For \(k\ge1\),
 \begin{equation}\label{distance}
   \TV(\Law(M_k),\pi_k)=\frac{|h(x)|}{\sqrt{2\pi vk}}+O(k^{-1}).
 \end{equation}
-The order \(k^{-1/2}\) is attained at a fixed root in \(\{1,2\}\).
+For every \(x\equiv1\bmod3\), \(h(2x)-h(x)=1/4\). Thus at
+least one fixed root in each pair \(x,2x\) attains order \(k^{-1/2}\).
 \end{theorem}
 
 The correction in \eqref{bins} is a signed measure. Its support
-can include \(k+1\). The identity \(h(2)-h(1)=1/4\) proves
-sharpness without determining whether \(h(1)\) vanishes.
+can include \(k+1\). In particular one of \(1,2\) witnesses sharpness. We also
+show that \(\mu\{|h|\ge1/8\}\ge1/2\) and that both signs occur
+at integer roots (\Sec{gap} and \Sec{classbias}).
 
 \begin{theorem}[Running counts]\label{coupling}
 For every \(x,k\) there is a joint law of the uniform path and
@@ -142,7 +146,8 @@ Applegate and Lagarias \cite[\S6]{trees} average over a class of
 roots, take a depth limit, then refine the class. Their Limit Function
 Conjecture concerns the resulting \(W_n\). Garcia-Labiad
 \cite[Theorem~7.2]{extremal} proved its equivalence to the two-sided
-constant bounds of Conjecture~C\(^{\prime}\). The Lean proof of
+constant bounds of Conjecture~C\(^{\prime}\), called
+C\(^{\#}\) in the authors' manuscript. The Lean proof of
 C\(^{\prime}\) by \textup{singletaps} \cite{cprime} therefore already
 gives the Limit Function Conjecture. Uniform convergence of the
 class means can also be recovered directly from the source of
@@ -151,13 +156,23 @@ with extrema of the individual levels is the \emph{Extremal Limit
 Conjecture} of Applegate and Lagarias. We prove the comparison with ordinary limits on both
 sides (\Sec{extrema}).
 
+One can pinpoint the missing estimate. Given convergence at each
+fixed precision and \(W_n\to f\) uniformly, uniform convergence of the
+normalized levels to \(f\) is equivalent to their equicontinuity on
+\(U\). Indeed, equicontinuity makes each level uniformly close to
+its averages on sufficiently fine classes. There are only finitely
+many such classes at a fixed precision. Conversely, each level is
+locally constant and uniform convergence to a continuous limit gives
+equicontinuity. The two-sided size bounds alone give no control of
+oscillation within a class.
+
 For the common exponential rate see \cite[Theorem~1.3]{extremal}
 and \cite[Theorem~1.1]{growth}. Mahler \cite[Theorem~1]{mahler}
 gives almost-everywhere growth and normalized Cesàro limits.
 Garcia-Labiad \cite[Theorems~1.1 and~1.2]{limits} proves
 individual-depth convergence almost everywhere and in \(L^2\),
 for both shortcut and ordinary time, and studies terminal digits and
-short parity words. In the shortcut case his live limit
+short parity words. The live shortcut limit there
 \((2/3)F\) equals our \(f\) almost everywhere. Our earlier paper
 \cite[Theorems~1.1--1.3]{depth} gives almost-everywhere estimates
 for levels and total variation with each exponent below \(1/25\)

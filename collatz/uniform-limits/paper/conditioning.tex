@@ -14,7 +14,7 @@ take a tree prefix of length \(t\) followed provisionally by \(k-t\)
 trials and restrict the total to \(m\). On prefixes the resulting
 measure and its mass are
 \[
- \Lambda_t(w)=D_t(w)\pi_{k-t}(m-M_t(w)),\qquad Z_t=\sum_w\Lambda_t(w).
+ \Lambda_t(w)=D_t(w)\pi_{k-t}(m-M_t(w)),\qquad \mathcal Z_t=\sum_w\Lambda_t(w).
 \]
 Here \(D_t(w)\) denotes the mass of one word. We use these measures
 for all \(t\), even off the grid. At \(t=k\), normalization gives
@@ -22,39 +22,41 @@ exactly the desired tree law. At earlier cuts the conditional law
 of an actual depth-\(k\) tree prefix could be different.
 
 \stephead{Uniform denominators}
+Recall \(T_0=\lfloor k^{1/4}\rfloor\) and the tail exponent \(c_3>0\)
+for terms after \(T_0\) in \Sec{relative}.
 For all \(0\le t\le k\),
 \begin{equation}\label{completion}
-                 Z_t\asymp\pi_k(m).
+                 \mathcal Z_t\asymp\pi_k(m).
 \end{equation}
 For \(t\le T_0\), \eqref{falling} gives a ratio \(1+o(1)\)
 uniformly over the prefix counts. Use \eqref{cprime}. For
 \(t>T_0\), \eqref{defects} gives
 \[
- |Z_k-Z_t|\le\sum_{j>t}\|a_j\|_1
+ |\mathcal Z_k-\mathcal Z_t|\le\sum_{j>t}\|a_j\|_1
              =O(\exp(-c_3\log^2 k)).
 \]
 Divide by \eqref{lower} and use Theorem~\ref{window} at \(k\)
 to get \eqref{completion}.
 
 \stephead{A new proposed block}
-Suppose \(t=r+lb\) and \(s=t+b\le k\). Starting with
-\(\Lambda_t/Z_t\), append the first \(b\) bits of a uniform
+Suppose \(t=r+lb\) and \(t'=t+b\le k\). Starting with
+\(\Lambda_t/\mathcal Z_t\), append the first \(b\) bits of a uniform
 completion of the remaining \(k-t\) places to total \(m\).
-The resulting probability of a word \(w\) of length \(s\) is
+The resulting probability of a word \(w\) of length \(t'\) is
 \[
-  \frac{(D_t\star P_b)(w)\pi_{k-s}(m-M_s(w))}{Z_t}.
+  \frac{(D_t\star P_b)(w)\pi_{k-t'}(m-M_{t'}(w))}{\mathcal Z_t}.
 \]
 This follows by cancellation of the old binomial completion factor.
 Any infeasible prefix has zero mass. Compare with
-\(\Lambda_s/Z_s\) on the grid history. Applying \eqref{gridmass}
+\(\Lambda_{t'}/\mathcal Z_{t'}\) on the grid history. Applying \eqref{gridmass}
 to a test multiplied by the new completion factor costs at most
 \[
- C\rho(t)\max_{0\le i\le s}\pi_{k-s}(m-i)
+ C\rho(t)\max_{0\le i\le t'}\pi_{k-t'}(m-i)
 \]
-before normalization, since \(M_s\) is recorded. The constant test
-gives the same bound on \(|Z_s-Z_t|\). Divide by \eqref{completion}.
-If \(s\le T_0\), \eqref{falling} bounds the additional ratio by a
-constant. If \(s>T_0\), then \(t>T_0-b\), so for all sufficiently
+before normalization, since \(M_{t'}\) is recorded. The constant test
+gives the same bound on \(|\mathcal Z_{t'}-\mathcal Z_t|\). Divide by \eqref{completion}.
+If \(t'\le T_0\), \eqref{falling} bounds the additional ratio by a
+constant. If \(t'>T_0\), then \(t>T_0-b\), so for all sufficiently
 large \(k\), \(\log(2+t)\ge(\log k)/5\). Bound the maximum by one.
 After decreasing \(\gamma\), \eqref{lower} absorbs at most half
 the squared-log exponent in \(\rho(t)\). In both cases the
@@ -62,7 +64,7 @@ normalized label distance is \(O(\rho(t))\).
 
 \stephead{Keeping both totals feasible}
 Start the two length-\(r\) prefixes with their required marginals,
-\(\Lambda_r/Z_r\) and the prefix of a uniform word of total \(m\).
+\(\Lambda_r/\mathcal Z_r\) and the prefix of a uniform word of total \(m\).
 At a subsequent cut use a fresh uniform permutation of the
 remaining \(k-t\) slots on both sides. For each side mark the
 first \(m-i\) slots in this permutation, where \(i\) is its own
@@ -82,10 +84,10 @@ the proportions of the three types of slots in the nested sets.
 The remaining sets are again uniform and nested.
 
 Apply the label matching of \Sec{match} to the joint proposal
-and \(\Lambda_s/Z_s\), retaining the second proposed word.
+and \(\Lambda_{t'}/\mathcal Z_{t'}\), retaining the second proposed word.
 On success the old grid discrepancies are preserved and the
-new one is no larger in modulus. A failure at \(s\) costs at
-most \(s\), with probability \(O(\rho(t))\). The union bound of
+new one is no larger in modulus. A failure at \(t'\) costs at
+most \(t'\), with probability \(O(\rho(t))\). The union bound of
 \Sec{late} gives \eqref{tail}. Equal increments in all late blocks
 are unnecessary here. Even a successful update can reduce a
 nonzero discrepancy as the prescribed total approaches.

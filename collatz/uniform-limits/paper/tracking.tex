@@ -57,16 +57,16 @@ On a match, every old grid discrepancy \(M_j-S_j\) is preserved,
 and the discrepancy at the new cut equals the one at \(t\). If a
 match fails, every discrepancy up to the new horizon is at most
 \(t+b\) in absolute value. Thus if every mismatch ends by time
-\(v_0\ge b\), all grid discrepancies at the final horizon have
-modulus at most \(v_0\). Also every complete block ending later
-than \(v_0\) has equal increments on both sides. A later successful
+\(\tau\ge b\), all grid discrepancies at the final horizon have
+modulus at most \(\tau\). Also every complete block ending later
+than \(\tau\) has equal increments on both sides. A later successful
 update preserves this equality, since it preserves both bounding
 counts of every earlier block.
 
 Between a time and the next cut the two counts can grow by amounts
 in the same interval \([0,b]\). The discrepancy changes by at most
 \(b\), including on the initial short interval. For \(u\ge2b\)
-take \(v_0=u-b\). A union bound therefore gives
+take \(\tau=u-b\). A union bound therefore gives
 \begin{equation}\label{latebound}
  \PP\left(
   \begin{array}{c}
@@ -84,8 +84,10 @@ The argument uses no independence between matching failures.
 \subsection{One infinite path}\label{infinite}
 For an infinite experiment from \(x\), choose each legal child \(y\)
 of \(z\) with probability \(q f(y)/f(z)\). By \eqref{stationary}
-these probabilities sum to one. In general this law on the first
-\(t\) bits differs from \(\nu_t\).
+these probabilities sum to one. At a fixed depth \(\nu_t\) weights the
+leaves equally. Here their weights are proportional to \(f\) at
+the leaf. At root \(1\) the words \(00\) and \(01\) have limiting
+probabilities \(7/16\) and \(9/16\), respectively, instead of \(1/2\) each.
 
 \begin{corollary}\label{infinitecor}
 There is a coupling of this infinite path and an infinite sequence
@@ -116,5 +118,27 @@ in \eqref{latebound} restricted to that set depends on finitely
 many bits. Pass to the limit there, then increase the set to all
 times and blocks. This proves the tail bound. Letting \(u\)
 increase shows that the probability of unequal block totals
-arbitrarily late is zero.
+arbitrarily late is zero. In particular \(M_{lb}-S_{lb}\)
+is eventually constant almost surely.
 \end{proof}
+
+\subsection{Consequences for fluctuations}\label{fluctuations}
+For the infinite path, \(\sup_j|M_j-S_j|<\infty\) almost surely.
+The Hartman--Wintner law of the iterated logarithm \cite{lil}
+for the centered trials therefore gives, almost surely,
+\[
+ \limsup_{j\to\infty}\frac{M_j-jp}{\sqrt{2vj\log\log j}}=1,\qquad
+ \liminf_{j\to\infty}\frac{M_j-jp}{\sqrt{2vj\log\log j}}=-1 .
+\]
+
+For either the infinite path or a uniform leaf at depth \(k\),
+interpolate the points \((j/k,(M_j-jp)/\sqrt{kv})\),
+\(0\le j\le k\), linearly. The resulting paths converge in law
+in \(C[0,1]\) to standard Brownian motion, uniformly in the root.
+Indeed the sup norm distance to the corresponding trial path has
+expectation \(O(k^{-1/2})\) by Theorem~\ref{coupling} or
+Corollary~\ref{infinitecor}. This also bounds the difference of
+expectations for any test of Lipschitz constant at most one.
+Donsker's invariance principle \cite{donsker} for the trials now
+gives the assertion in bounded Lipschitz distance. The finite-level
+claim allows the root to change with \(k\).

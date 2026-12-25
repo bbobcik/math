@@ -5,12 +5,12 @@ For conditioning on a near-central total in Appendix~\ref{bridge}
 we will need the separate relative estimate in \Sec{relative}.
 
 \subsection{Fixed orders}\label{series}
-Write \(D_k(z)=\sum_m D_k[m]z^m\) and \(P(z)=q+pz\) for the
+Write \(D_k(z)=\sum_m D_k[m]z^m\) and \(\phi(z)=q+pz\) for the
 generating polynomials of the count measures. Multiplication by
-\(P(z)\) on measures is dual to applying \(P\) to tests. With
-\(a_0=1\) and \(a_t=D_t-PD_{t-1}\) for \(t\ge1\),
+\(\phi(z)\) on measures is dual to applying \(\smoothop\) to tests. With
+\(a_0=1\) and \(a_t=D_t-\phi D_{t-1}\) for \(t\ge1\),
 \begin{equation}\label{defects}
- D_k=\sum_{t=0}^k a_t P^{k-t},\qquad \|a_t\|_1\le C\rho(t),
+ D_k=\sum_{t=0}^k a_t \phi^{k-t},\qquad \|a_t\|_1\le C\rho(t),
 \end{equation}
 where the norm is the sum of absolute coefficients.
 
@@ -25,7 +25,7 @@ A difference in \(i\) multiplies the generating series by \(w\).
 One trial multiplies it by \(1+pw\). Consequently
 \begin{equation}\label{basis}
  \Delta Q_{t,j+1}=Q_{t,j},\qquad
- P Q_{t+1,j}=Q_{t,j},\qquad
+ \smoothop Q_{t+1,j}=Q_{t,j},\qquad
  \E Q_{t,j}(S_t)=\ind_{\{j=0\}} .
 \end{equation}
 For \(j>0\), compare each value on \(0,\ldots,t\) with its
@@ -41,7 +41,7 @@ on such classes. We have \(f_0=f\) and \(f_1=J=fh\).
 \begin{theorem}\label{orders}
 For every fixed integer \(s\ge0\), uniformly in unit roots,
 \[
- D_k(z)=P(z)^k\sum_{j=0}^s f_j(x)(z-1)^j+\mathcal R_{k,s}(z),
+ D_k(z)=\phi(z)^k\sum_{j=0}^s f_j(x)(z-1)^j+\mathcal R_{k,s}(z),
 \]
 where the sum norm of the coefficients of \(\mathcal R_{k,s}\) is
 \(O_s((k+1)^{-(s+1)/2})\) and their maximum absolute value is
@@ -49,28 +49,28 @@ where the sum norm of the coefficients of \(\mathcal R_{k,s}\) is
 \end{theorem}
 
 \begin{proof}
-Repeat \Sec{taylor} with \(F_t=P^{k-t}Z\) and
+Repeat \Sec{taylor} with \(\Phi_t=\smoothop^{k-t}Z\) and
 \[
- E_t(i)=F_t(i)-\sum_{j=0}^s Q_{t,j}(i)\,\Delta^jP^kZ(0).
+ E_t(i)=\Phi_t(i)-\sum_{j=0}^s Q_{t,j}(i)\,\Delta^j\smoothop^kZ(0).
 \]
-By \eqref{basis}, \(P E_t=E_{t-1}\) and
+By \eqref{basis}, \(\smoothop E_t=E_{t-1}\) and
 \(\E\Delta^l E_t(S_t)=0\) for \(0\le l\le s\). Indeed only the
 term \(j=l\) survives in the average of the subtracted part.
-Also \(\Delta^{s+1}E_t=\Delta^{s+1}F_t\).
+Also \(\Delta^{s+1}E_t=\Delta^{s+1}\Phi_t\).
 Comparing to the zero averages successively gives
 \[
  \max_{i\le t}|E_t(i)|\le(2t)^{s+1}
-                   \|\Delta^{s+1}P^{k-t}Z\|_\infty .
+                   \|\Delta^{s+1}\smoothop^{k-t}Z\|_\infty .
 \]
 At \(t=0\) we have \(E_0(0)=0\). Telescope as in \eqref{affine}.
-For \(m=s+1\) on bounded tests and \(m=s+2\) on singletons,
+For \(\kappa=s+1\) on bounded tests and \(\kappa=s+2\) on singletons,
 \eqref{smoothing} bounds the error after multiplication by
-\((k+1)^{m/2}\) by
-\(C_s\sum_{t\ge1}t^{s+1}(t+1)^m\rho(t-1)<\infty\).
+\((k+1)^{\kappa/2}\) by
+\(C_s\sum_{t\ge1}t^{s+1}(t+1)^\kappa\rho(t-1)<\infty\).
 
 This gives the assertion with \(f_{k,j}\), since
-\(\Delta^j P^k Z(0)\) integrates \(Z\) against the coefficients
-of \(P(z)^k(z-1)^j\). Their sum norm is at most \(2^j\), so
+\(\Delta^j \smoothop^k Z(0)\) integrates \(Z\) against the coefficients
+of \(\phi(z)^k(z-1)^j\). Their sum norm is at most \(2^j\), so
 replacing \(f_{k,j}\) by \(f_j\) costs \(O_s(\rho(k))\).
 Use \eqref{duality} through bin \(k+s\) for the sum norm.
 \end{proof}
@@ -85,7 +85,7 @@ formal logarithm through order \(j\). Its coefficient at
 \(\theta^j\), multiplied by \(j!\), is the difference of the
 two cumulants. The series before the logarithm has constant
 term one. Each required coefficient is a polynomial in the
-normalized inputs, which are bounded because \(L_k\ge a\).
+normalized inputs, which are bounded because \(L_k\ge a_*\).
 Replacing those inputs by their limits therefore preserves the
 rapid error bound. For example
 \[
@@ -133,7 +133,7 @@ Stirling's formula on a fixed neighborhood of \(p\) gives
 \begin{equation}\label{lower}
  \pi_k(m)\ge c_2 k^{-1/2}\exp(-C_2\gamma^2\log^2 k).
 \end{equation}
-Indeed \(s\log(s/p)+(1-s)\log((1-s)/q)\) and its first
+Indeed \(z\log(z/p)+(1-z)\log((1-z)/q)\) and its first
 derivative vanish at \(p\), with bounded second derivative there.
 The sum norm of the omitted \(t>T_0\) terms in \eqref{defects}
 is \(O(\exp(-c_3\log^2 k))\) for some \(c_3>0\).

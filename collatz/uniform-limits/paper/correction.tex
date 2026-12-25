@@ -5,10 +5,10 @@ after subtracting it.
 
 \subsection{Center before dividing}\label{center}
 For this section view \(D_k\) as a measure on the total count.
-Use \(PZ(i)=qZ(i)+pZ(i+1)\) as in \Sec{prefix}. Define the defect
+Use \(\smoothop Z(i)=qZ(i)+pZ(i+1)\) as in \Sec{prefix}. Define the defect
 at time \(t\ge1\) and the centered first moment by
 \[
-  a_t(Z)=D_t(Z)-D_{t-1}(PZ),\qquad
+  a_t(Z)=D_t(Z)-D_{t-1}(\smoothop Z),\qquad
   J_t(x)=D_t(i\mapsto i-tp).
 \]
 By Lemma~\ref{onestep}, \(\|a_t\|_1\le C\rho(t-1)\).
@@ -28,23 +28,23 @@ This proves \eqref{mean} and the required continuity.
 
 \subsection{Differences of smoothed tests}\label{smooth}
 Write \(\Delta Z(i)=Z(i+1)-Z(i)\). If \(S_n\) is the sum of
-\(n\) independent trials, \(P^n Z(i)=\E Z(i+S_n)\).
-Translation, differences and \(P\) commute. The elementary identity
+\(n\) independent trials, \(\smoothop^n Z(i)=\E Z(i+S_n)\).
+Translation, differences and \(\smoothop\) commute. The elementary identity
 \begin{equation}\label{covariance}
  \E[(S_{n+1}-(n+1)p)Z(i+S_{n+1})]
-              =(n+1)v\,\Delta P^n Z(i)
+              =(n+1)v\,\Delta \smoothop^n Z(i)
 \end{equation}
 follows by summing the contributions of the \(n+1\) centered bits.
 For a single bit, condition on all the others. The two coefficients
 are \(p(1-p)\) and \(-qp\), producing the difference.
 
 By Cauchy--Schwarz and \(\mathrm{Var}(S_{n+1})=(n+1)v\),
-\(\|\Delta P^n Z\|_\infty\le 3(n+1)^{-1/2}\|Z\|_\infty\).
+\(\|\Delta \smoothop^n Z\|_\infty\le 3(n+1)^{-1/2}\|Z\|_\infty\).
 For each fixed positive integer \(s\), split the trials into \(s\)
 parts as equal as possible. Apply one difference to each part,
 allowing an empty part. We obtain
 \begin{equation}\label{smoothing}
- \|\Delta^s P^n Z\|_\infty
+ \|\Delta^s \smoothop^n Z\|_\infty
           \le C_s(n+1)^{-s/2}\|Z\|_\infty .
 \end{equation}
 Indeed each part of length \(l\) satisfies \(l+1\ge(n+1)/s\).
@@ -54,29 +54,29 @@ additional power of \((n+1)^{-1/2}\), uniformly in \(m\).
 \subsection{Subtracting a common affine function}\label{taylor}
 Fix the horizon \(k\) and test \(Z\), \(|Z|\le1\). On the first
 \(t\) ticks use the actual tree. For later ticks use trials. With
-\(F_t=P^{k-t}Z\), define
+\(\Phi_t=\smoothop^{k-t}Z\), define
 \[
- A=P^k Z(0),\qquad B=\Delta P^k Z(0),\qquad
- E_t(i)=F_t(i)-A-B(i-tp).
+ \alpha_k=\smoothop^k Z(0),\qquad \beta_k=\Delta \smoothop^k Z(0),\qquad
+ E_t(i)=\Phi_t(i)-\alpha_k-\beta_k(i-tp).
 \]
-The two coefficients are independent of \(t\), and \(P E_t=E_{t-1}\).
+The two coefficients are independent of \(t\), and \(\smoothop E_t=E_{t-1}\).
 Also \(E_0(0)=0\). Successive subtraction gives the exact identity
 \begin{equation}\label{affine}
-  D_k(Z)-L_k A-J_k B=\sum_{t=1}^k a_t(E_t).
+  D_k(Z)-L_k\alpha_k-J_k\beta_k=\sum_{t=1}^k a_t(E_t).
 \end{equation}
 To see why the right side is small, put
-\(M=\|\Delta^2 F_t\|_\infty\). For \(0\le i\le t\), summing
+\(\eta_t=\|\Delta^2 \Phi_t\|_\infty\). For \(0\le i\le t\), summing
 successive differences twice gives
 \[
- |F_t(i)-F_t(0)-i\Delta F_t(0)|\le t^2M,\qquad
- |\Delta F_t(i)-\Delta F_t(0)|\le tM .
+ |\Phi_t(i)-\Phi_t(0)-i\Delta \Phi_t(0)|\le t^2\eta_t,\qquad
+ |\Delta \Phi_t(i)-\Delta \Phi_t(0)|\le t\eta_t .
 \]
-Average both bounds at \(i=S_t\). The first compares \(A\)
-with \(F_t(0)+tp\Delta F_t(0)\), and the second compares \(B\)
-with \(\Delta F_t(0)\). Hence \(|E_t(i)|\le3t^2M\) on the support
+Average both bounds at \(i=S_t\). The first compares \(\alpha_k\)
+with \(\Phi_t(0)+tp\Delta \Phi_t(0)\), and the second compares \(\beta_k\)
+with \(\Delta \Phi_t(0)\). Hence \(|E_t(i)|\le3t^2\eta_t\) on the support
 of \(a_t\).
 
-By \eqref{smoothing}, \(M\le C(k-t+1)^{-s/2}\), with \(s=2\)
+By \eqref{smoothing}, \(\eta_t\le C(k-t+1)^{-s/2}\), with \(s=2\)
 for arbitrary bounded tests and \(s=3\) for singleton indicators.
 Even the last few cuts are harmless, since
 \(\sqrt{k+1}\le(t+1)\sqrt{k-t+1}\). Multiplying the absolute
@@ -84,8 +84,8 @@ right side of \eqref{affine} by \((k+1)^{s/2}\) gives a bound
 \[
              C\sum_{t\ge1}t^2(t+1)^s\rho(t-1)<\infty .
 \]
-Divide by \(L_k\) and use \eqref{shift}, with \(|B|\le2\). The
-functional \(B\) integrates \(Z\) against the masses
+Divide by \(L_k\) and use \eqref{shift}, with \(|\beta_k|\le2\). The
+functional \(\beta_k\) integrates \(Z\) against the masses
 \(\pi_k(m-1)-\pi_k(m)\). Singletons now give the local bound,
 and \eqref{duality} on \(0,\ldots,k+1\) gives the sum bound.
 This proves \eqref{bins}--\eqref{binbounds}.
@@ -120,15 +120,28 @@ Comparison at the adjacent multiples of four gives
 The weaker error \(O(k^{-1})\) verified in Lean suffices for
 \eqref{distance}.
 
-\subsection{What the short cycle determines}\label{gap}
-The first inverse tick at \(1\) is forced to be zero. After it the
-remaining \(k\) ticks of a uniform path of length \(k+1\) have
-exactly the uniform law at \(2\). Taking the difference of the
-centered means gives \(h(2)-h(1)=p\). Consequently one of these
-fixed roots has \(|h|\ge1/8\), completing Theorem~\ref{law}.
+\subsection{Sharpness under doubling}\label{gap}
+For \(x\equiv1\bmod3\) the first bit is forced to be zero.
+Deleting it maps the uniform path of length \(k+1\) at \(x\)
+to the uniform path of length \(k\) at \(2x\), preserving its
+odd count. Subtract the two means in \eqref{mean} and let
+\(k\to\infty\). This gives
+\[
+  h(2x)-h(x)=p,\qquad
+  \max\{|h(x)|,|h(2x)|\}\ge1/8 .
+\]
+By \eqref{distance} a single depth threshold works for every pair
+to give a lower bound \(1/(16\sqrt{2\pi vk})\) at the chosen root.
+This completes Theorem~\ref{law}.
 
-For two ticks the prefixes \(01\) and \(00\) end at \(1\) and
-\(4\). The limiting probabilities are \(9/16\) and \(7/16\)
+By continuity the identity holds on the whole class \(1\bmod3\)
+in \(U\). Doubling preserves Haar measure and carries that class
+bijectively to the other unit class. Integrating the sum of the two
+indicators of \(|h|\ge1/8\) over the first class therefore gives
+\(\mu\{|h|\ge1/8\}\ge1/2\).
+
+\stephead{The short cycle at \(1\)}
+The two-tick prefixes \(01\) and \(00\) end at \(1\) and \(4\). The limiting probabilities are \(9/16\) and \(7/16\)
 by \eqref{first}. Subtracting the two ticks of centering gives
 \[
  h(1)=\tfrac9{16}(h(1)+1)+\tfrac7{16}h(4)-2p,
@@ -139,3 +152,49 @@ has the law at \(4\) and depth \(k-2\). Its mean is therefore
 \(kp+h(1)-9/14+O(\rho(k))\). This effect persists as \(k\)
 grows, even though its size relative to the standard deviation
 tends to zero.
+
+\subsection{Averages of the correction}\label{classbias}
+Averaging \(D_k\) over the root gives the trial law word by word
+(\Sec{haar}). Thus \(\int_U J_k\,d\mu=0\) at every depth.
+Uniform convergence gives \(\int_U J\,d\mu=0\), where \(J=fh\).
+If \(g\) is the integral of \(J\) on \(1\bmod3\), the integral on
+\(2\bmod3\) is \((4/3)(g+p\cdot3/7)\) by doubling. Consequently
+the two integrals are \(-3/49,3/49\). Dividing by the respective
+masses \(3/7,4/7\) gives the \(f\)-weighted means \(-1/7,3/28\)
+of \(h\). Both signs occur on open sets, hence at integer roots.
+
+Finer classes give stronger bounds. Write \(u_n(a),g_n(a)\) for
+the integrals of \(f,J\) over \(C_n(a)\), with \(u_0=1,g_0=0\)
+on the single class at precision zero. At positive precision set
+both integrals to zero on nonunit classes. For a unit \(a\), write
+\(u',g'\) for the corresponding integrals at precision \(n-1\)
+on \((2a-1)/3\) if \(a\equiv2\bmod3\), and zero otherwise. Then
+\begin{align}
+ u_n(a)&=q u_n(2a)+p u',\notag\\
+ g_n(a)&=q g_n(2a)-pq u_n(2a)+p g'+pq u'.\label{signedclass}
+\end{align}
+Indeed a first bit \(i\) contributes \(i-p\) to the centered
+count. Split \(J_{k+1}\) at that bit and take uniform limits.
+The two child contributions are \(q(J-pf)\) at \(2x\) and,
+when legal, \(q(J+qf)\) at \((2x-1)/3\). Integrating the second
+over the parent class uses \(x=(3y+1)/2\), which scales measure
+on unit subsets by \(1/3\), so its factor becomes \(q/3=p\).
+The same substitution in \eqref{stationary} gives the first line.
+
+At each precision solve first for \(u_n\), then for \(g_n\).
+For either unknown \(w(a)=q w(2a)+r(a)\), put \(d=2\cdot3^{n-1}\).
+Since \(2^d\equiv1\bmod 3^n\),
+\[
+   w(a)=\frac{\sum_{j=0}^{d-1} q^j r(2^j a)}{1-q^d}.
+\]
+Starting at precision zero, the first three rounds give, in particular,
+\[
+ \frac{g_2(7)}{u_2(7)}=-\frac{7741}{13468},\qquad
+ \frac{g_3(25)}{u_3(25)}
+ =-\frac{142152552859515501}{188022759297470188}<-0.756 .
+\]
+In the other direction \(g_3(26)/u_3(26)>0.447\). These weighted
+averages imply \(\min_U h<-0.756\) and \(\max_U h>0.447\).
+The \href{https://github.com/bbobcik/math/blob/\proofcommit/collatz/uniform-limits/verification/deductions.py}{exact calculation}
+also checks that the integrals on each set of lifts sum to the
+integral on its parent class.

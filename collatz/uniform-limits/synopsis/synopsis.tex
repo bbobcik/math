@@ -57,7 +57,7 @@ is called pruning. For example, a 1 from 5 gives 3 and is discarded.
 \node[slate] at (9.1,2.88) {word};
 \node[slate] at (10.7,2.88) {ones};
 \end{fig}
-\note{Grey arrows encode 0. Red arrows encode 1. The repeated 1 in the
+\note{Gray arrows encode 0. Orange arrows encode 1. The repeated 1 in the
 lower branch records a return after two ticks. We count leaves on the right.}
 
 \sub{Choose a leaf uniformly}
@@ -119,7 +119,7 @@ a word is now
 These are exactly the probabilities of independent bits with chance
 \(1/4\) of a 1. We first averaged counts, then divided by their sum.
 
-\key{This calculation can hide the behaviour at any one root, including
+\key{This calculation can hide the behavior at any one root, including
 1. The rest of the proof keeps the root fixed.}
 
 \topic{3 \quad / \quad CANCELLATION}{Add first, then take absolute values}
@@ -160,7 +160,7 @@ information about the number of ones.
 \sub{What survives on a long path}
 Cut a trial word into equal blocks. Keep the running count at
 each block end. A deep estimate from the work of
-\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}{singletaps}
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212}{singletaps}
 allows these records to survive the calculation. For each new
 division in a late block, even the sum of absolute contributions
 after grouping by the \emph{whole record} becomes small.
@@ -298,7 +298,7 @@ to 14. We combined its last five entries.}
 At a late depth the next histogram is close to the result of adding
 one independent trial. The tiny errors at these depths add very
 little. Errors from the early ticks can still shift the mean. Later
-trials smooth their effect over many neighbouring counts.
+trials smooth their effect over many neighboring counts.
 
 The paper proves that the mean at root \(x\) is \(k/4+h(x)\) up to
 a vanishing error. To correct the trial histogram, shift a copy one
@@ -306,13 +306,13 @@ place to the right, subtract the original and multiply the difference
 by \(h(x)\). Add that signed correction to the original. The sum of
 the remaining absolute errors is at most a constant times \(1/k\).
 
-\sub{Why some root needs the correction}
-At 1 the first bit must be 0. Remove it and the remaining path is
-uniform at 2. The mean is unchanged, while the number of ticks has
-fallen by one. Subtracting a quarter per tick therefore gives
-\(h(2)-h(1)=1/4\).
+\sub{Why the correction is needed}
+At 1 the first bit must be 0. Deleting it gives a uniform path at 2.
+The mean number of ones is unchanged, but there is one fewer tick.
+Hence \(h(2)-h(1)=1/4\). The same argument works for every pair
+\(x,2x\) when \(x\) leaves remainder 1 on division by 3.
 
-\key{At least one of these two roots has a shift of size at least
+\key{Each such pair has a root with a shift of size at least
 \(1/8\). There the uncorrected histogram error is of order
 \(1/\sqrt{k}\). We still do not know the sign of \(h(1)\).}
 
@@ -359,6 +359,6 @@ obey arithmetic rules. One joint experiment can track their counts
 at every tick without forcing the individual bits to agree.}
 \note{Boleslav Bobčík \quad\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}.
 Under the author's direction OpenAI Codex (GPT-6.3 Astra) developed most of the
-arguments and drafted this guide. The author takes responsibility for it.}
+arguments and drafted this guide. Claude reviewed it. The author takes responsibility for it.}
 \label{guideend}
 \end{document}

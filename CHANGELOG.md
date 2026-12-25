@@ -11,6 +11,9 @@
   sharp uniform order in total variation. Coupled the running counts
   to independent trials, with extensions to infinite paths and to
   conditioning on a near-central total.
+- Extended sharpness to every pair $x,2x$ with $x\equiv1\bmod3$.
+  Computed signed class averages and derived a Brownian limit and
+  the law of the iterated logarithm from the couplings.
 - Added the [illustrated synopsis and research story](collatz/uniform-limits/),
   a [Lean 4.36 package](collatz/marked/) using singletaps’ C′ proof,
   [verification instructions](collatz/uniform-limits/verification/)

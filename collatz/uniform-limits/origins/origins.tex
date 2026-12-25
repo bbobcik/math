@@ -42,8 +42,8 @@ yet could not apply the formula at 1.
 Take the two starts 5 and 16. In the shortcut convention we
 halve once per tick, first applying \(3x+1\) if the input is odd.
 Both starts arrive at 1 after four ticks. So do 4 and 1, which
-have time to go around the short cycle. This example was chosen
-for the exposition. Its four starts belong to one level of the
+have time to go around the short cycle. The curved arrow takes 1
+back to 2. I use this example to illustrate the count. Its four starts belong to one level of the
 pruned tree at 1. Pruning excludes multiples of three.
 
 \sub{From bits to time}
@@ -102,7 +102,7 @@ Ask the first two questions uniformly, including the smallest
 and largest levels at each depth. The first is then Conjecture C
 of Applegate and Lagarias. The second is called C\(^{\prime}\) in
 the Lean work of
-\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}{singletaps}.
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212}{singletaps}.
 Checking other work changed the starting point. That proof
 already supplied both constants, uniformly in the integer root,
 for the very same tree.
@@ -198,6 +198,6 @@ turned out to be useful all the way to the last theorem.
 
 \aside{Under my direction, OpenAI Codex developed most of the mathematics
 and Lean proofs. GPT-6.3 Astra in Codex drafted this account from the
-research record. I take responsibility for the text. The question
+research record. Claude reviewed it. I take responsibility for the text. The question
 whether every positive orbit reaches 1 remains open.}
 \end{document}

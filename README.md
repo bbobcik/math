@@ -67,9 +67,9 @@ Bernoulli endpoint of bias $1/3$ remains.
 
 ### Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
 
-| Document | Draft PDF | TeX |
+| Document | Format and length | TeX |
 |---|---|---|
-| Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees | Preprint · 21 pages | [Source](collatz/uniform-limits/paper/uniform-limits.tex) |
+| Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees | Preprint · 23 pages | [Source](collatz/uniform-limits/paper/uniform-limits.tex) |
 | Keeping count in a Collatz tree | Illustrated synopsis · 7 pages | [Source](collatz/uniform-limits/synopsis/synopsis.tex) |
 | The missing root | Research story · 4 pages | [Source](collatz/uniform-limits/origins/origins.tex) |
 

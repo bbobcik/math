@@ -68,7 +68,8 @@ With equal leaf weights, the first correction to the binomial law
 depends on the root. The error of the uncorrected law in total
 variation has sharp uniform order $1/\sqrt{k}$. The running count
 from the root can also be coupled to sums of independent trials with
-a bounded expected maximum discrepancy.
+a tail bound that controls every fixed positive moment of the maximum
+discrepancy uniformly in the depth and the root.
 
 This proof imports the Lean 4.36 development of singletaps in the
 [separate package](marked/). The earlier papers keep their own toolchain.

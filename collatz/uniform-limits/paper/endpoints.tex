@@ -38,7 +38,7 @@ of the very large implicit constants.
 
 \subsection{All successes detect a residue}\label{rotations}
 A run of \(b\) odd inverses is integral exactly when \(3^b\mid y+1\).
-Indeed an odd inverse multiplies the current label plus one by
+Indeed an odd inverse multiplies the current vertex plus one by
 \(2/3\). Relative to the trial probability \(p^b\), the difference
 in \eqref{excess} for \(g=\ind_{\{b\}}\) is therefore
 \[
@@ -47,50 +47,50 @@ in \eqref{excess} for \(g=\ind_{\{b\}}\) is therefore
 We need \(B_1\), since a single odd inverse is integral exactly at
 \(y\equiv-1\bmod3\).
 
-For every fixed integer \(r\ge0\), insert \(r\) complete blocks of
-zeros before the run of ones. Apply \eqref{excess} at \(k+rb\)
-with the old test times the indicator \(M_{k+rb}=M_k\). This
-event forces the intervening word, costs \(q^{rb}\), and takes
-\(y\) to \(U_0^r y\) with \(U_0=2^b\). Thus
+For every fixed integer \(u\ge0\), insert \(u\) complete blocks of
+zeros before the run of ones. Apply \eqref{excess} at \(k+ub\)
+with the old test times the indicator \(M_{k+ub}=M_k\). This
+event forces the intervening word, costs \(q^{ub}\), and takes
+\(y\) to \(\xi^u y\) with \(\xi=2^b\). Thus
 \begin{equation}\label{rotated}
-   |A_k(Z B_b(U_0^r y))|\le C_r\rho(k).
+   |A_k(Z B_b(\xi^u y))|\le C_u\rho(k)\qquad (Z=Z(V_k),\ |Z|\le1).
 \end{equation}
-Here the exponent in \(\rho\) is independent of \(r\).
+Here the exponent in \(\rho\) is independent of \(u\).
 
 For each \(n\ge1\) there is an \(i\ge1\) with
-\(U_0^i=1+3^n a\) and \(3\nmid a\). Indeed \(4=1+3\), and squaring
+\(\xi^i=1+3^n a\) and \(3\nmid a\). Indeed \(4=1+3\), and squaring
 a number \(1+3a\) with \(3\nmid a\) preserves the exact power
 of three in its difference from \(1\). This reaches \(2^{2^{60}}\).
 Each subsequent cubing raises the power by exactly one, by the
 binomial formula. In particular we use more than the evenness of
 the block length.
 
-Put \(V=U_0^i\). We have the pointwise identity
+Put \(\omega=\xi^i\). We have the pointwise identity
 \begin{equation}\label{three}
- B_n(z)=\tfrac13\big(B_{n+1}(z)+B_{n+1}(Vz)+B_{n+1}(V^2z)\big).
+ B_n(z)=\tfrac13\big(B_{n+1}(z)+B_{n+1}(\omega z)+B_{n+1}(\omega^2z)\big).
 \end{equation}
 If \(3^n\nmid z+1\), all three tests fail. Otherwise \(z\) is a unit.
-Modulo three the quotients \((V^jz+1)/3^n\), \(j=0,1,2\), are
+Modulo three the quotients \((\omega^jz+1)/3^n\), \(j=0,1,2\), are
 \((z+1)/3^n+jaz\). Precisely one is zero.
 
-\panel{\label{fig:lift}One descent step at \(n=1\) with \(V\equiv4\bmod9\).
+\panel{\label{fig:lift}One descent step at \(n=1\) with \(\omega\equiv4\bmod9\).
 The three rotations of \(z=2\) exhaust the lifts modulo nine.
 Only \(8\) passes the test at precision two. Averaging the three
 values \(-1,8,-1\) gives \(B_1(2)=2\).}{%
 \begin{tikzpicture}[x=1.28cm,y=.73cm]
 \node[box] (a) at (0,0) {\(2\bmod3\)};
-\foreach \x/\r/\t in {-2.6/2/z,0/8/Vz,2.6/5/{V^2z}}{
+\foreach \x/\r/\t in {-2.6/2/z,0/8/\omega z,2.6/5/{\omega^2z}}{
   \node[box] (b\r) at (\x,-1.85) {\(\t\equiv\r\bmod9\)};
   \draw[flow] (a)--(b\r);
 }
 \end{tikzpicture}}
 
-Apply \eqref{three} to \(z=U_0^r y\). Bounds at precision \(n+1\)
-for rotations \(r,r+i,r+2i\) give the bound at precision \(n\)
-for rotation \(r\). Descending finitely from \eqref{rotated} to
-\(n=1\), then taking \(r=0\), yields
+Apply \eqref{three} to \(z=\xi^u y\). Bounds at precision \(n+1\)
+for rotations \(u,u+i,u+2i\) give the bound at precision \(n\)
+for rotation \(u\). Descending finitely from \eqref{rotated} to
+\(n=1\), then taking \(u=0\), yields
 \begin{equation}\label{trit}
-   |A_k(Z B_1(y))|\le C\rho(k).
+   |A_k(Z B_1(y))|\le C\rho(k)\qquad (Z=Z(V_k),\ |Z|\le1).
 \end{equation}
 Only finitely many rotation constants enter this final bound, all
 independent of depth.
@@ -107,16 +107,16 @@ The availability of the signed estimate at nonunit roots is useful
 here.
 
 \begin{proof}[Proof of Lemma~\ref{onestep}]
-Put \((PZ)(i)=qZ(i)+pZ(i+1)\). Append one inverse step to the
+Put \((\smoothop Z)(i)=qZ(i)+pZ(i+1)\). Append one inverse step to the
 unpruned word. The zero branch has weight \(q\). The one branch
 has weight \(q\ind_{\{3\mid y+1\}}\). Its excess over \(p\) is
 \(p B_1(y)\). Hence
 \[
- A_{k+1}(Z(M_{k+1}))-A_k((PZ)(M_k))
+ A_{k+1}(Z(M_{k+1}))-A_k((\smoothop Z)(M_k))
        =p A_k(Z(M_k+1) B_1(y)).
 \]
 Apply \eqref{trit} and use \eqref{pruneeq} at the two depths.
-The earlier test \(PZ\) is still bounded by one.
+The earlier test \(\smoothop Z\) is still bounded by one.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{gridlemma}]
@@ -125,10 +125,10 @@ a fresh trial block at \(k\). The latter depends only on \(V_k\).
 Equation~\eqref{rawblock} between these comparisons gives
 \eqref{gridmass}. Taking \(G=1\) bounds \(|L_{k+b}-L_k|\) by
 the same error. At unit roots the constant bounds of
-\cite[\code{countStar_bounds}]{cprime} give absolute \(a,A>0\) with
+\upstream{CPrime}{12}{countStar_bounds} in \cite{cprime} give absolute \(a_*,A_*>0\) with
 \begin{equation}\label{cprime}
-                 a\le L_k(x)\le A .
+                 a_*\le L_k(x)\le A_* .
 \end{equation}
 After division, the error is at most twice that in \eqref{gridmass}
-divided by \(a\), since the normalized averages have modulus at most one.
+divided by \(a_*\), since the normalized averages have modulus at most one.
 \end{proof}

@@ -12,7 +12,8 @@ defines \(L_k\) on \(U\) by representatives. Each successive
 difference has the same bound there, so \(f\) extends continuously
 by uniform convergence. Two roots agreeing to \(n\ge1\) trits have
 identical \(L_{n-1}\), proving the modulus of continuity by two
-applications of \eqref{mainlevel}. The first-edge recursion gives
+applications of \eqref{mainlevel}. The first-edge recursion gives the
+equation anticipated in \cite[manuscript, (48)]{trees},
 \begin{equation}\label{stationary}
  f(x)=q f(2x)+
  \begin{cases}
@@ -24,7 +25,7 @@ applications of \eqref{mainlevel}. The first-edge recursion gives
 \subsection{Identifying the density}\label{haar}
 For \(n\ge1\) and \(x\in U\), let \(C_n(x)\) be its residue
 class modulo \(3^n\). With \(a\) any integer representative, the
-Applegate--Lagarias limit \cite[(6.10)]{trees} is
+Applegate--Lagarias limit \cite[manuscript, Theorem~6.1, (26)]{trees} is
 \begin{align}
  W_n(x)
  &=\lim_{k\to\infty}
@@ -39,8 +40,9 @@ A word with \(m\) ones survives pruning just when \(3^m\) divides
 \(x-Y_k\) but \(3^{m+1}\) does not. These roots are units, even
 for \(m=0\). Their measure is \((2/3)3^{-m}\) among all ternary
 integers and \(3^{-m}\) among units. Integrating the word's mass
-gives its trial probability \(q^k3^{-m}\). Thus
-\(\int_U L_k\,d\mu=1\) and \(\int_U f\,d\mu=1\).
+gives its trial probability \(q^k3^{-m}\). Summing gives \(\int_U L_k\,d\mu=1\) and
+\(\int_U f\,d\mu=1\), as in \cite[manuscript, (27), (47)]{trees}.
+The same word calculation works with any test of the odd count.
 
 In infinite trials the gaps \(s_1,s_2-s_1,\ldots\) are independent
 geometric variables of mean four. Thus \(Y=\sum_{i\ge1}3^{i-1}2^{-s_i}\)
@@ -53,7 +55,14 @@ Haar probability is \(3f/2\) on \(U\) and zero elsewhere.
 
 Since \(Y\equiv2^{-s_1}\bmod3\) and \(s_1\) is even with probability
 \(pq/(1-q^2)=3/7\), the class means \(W_1\) are \(6/7\) on \(1\bmod3\)
-and \(8/7\) on \(2\bmod3\).
+and \(8/7\) on \(2\bmod3\), recovering \cite[manuscript, (34)]{trees}.
+At precision two, (38) there gives the sharper bounds
+\(\min f\le1944/3367\) and \(\max f\ge4608/3367\).
+Table~4 there reports the extreme class means at precision eleven
+as \(0.491\) and \(1.721\), rounded. Each class mean lies between the
+extrema of \(f\). Moreover \(f(2x)=4f(x)/3\) for \(x\equiv1\bmod3\)
+by \eqref{stationary}. Doubling maps this class onto \(2\bmod3\),
+so minima occur only in the first class and maxima only in the second.
 
 \subsection{The Extremal Limit Conjecture}\label{extrema}
 The modulus of continuity and \eqref{classmean} give
@@ -74,8 +83,10 @@ It follows that
  \lim_{n\to\infty}\min W_n&=\min_U f
             =\lim_{k\to\infty} q^k\min_{3\nmid x}N_k^*(x).
 \end{align*}
-The upper and lower limits asked for in \cite[p.~208]{trees}
-are therefore limits. The one-trit means separate these endpoints,
+This gives both directions of the comparison in
+\cite[manuscript, Corollary~6.1, p.~24]{trees}. The upper and lower
+limits in the Extremal Limit Conjecture (manuscript, p.~25)
+are therefore ordinary limits. The one-trit means separate these endpoints,
 completing the proof of Theorem~\ref{profile}.
 
 \subsection{Removing returns to 1}\label{visits}
@@ -88,11 +99,10 @@ occur after a visit to \(1\). Hence
 \begin{equation}\label{first}
   F_{k+2}=N_{k+2}^*(1)-N_k^*(1)=N_k^*(4).
 \end{equation}
-For instance \(F_{14}=59-34=25\). The subtraction of one lap
-also appears for unrestricted counts in \cite[Theorem~1]{mahler}
-and for first arrivals weighted by the reciprocal of the start
-in \cite[\S5, C1697]{moving}. Here each pruned start counts once.
-By \eqref{mainlevel},
+For instance \(F_{14}=59-34=25\). For period subtraction see
+\cite[Theorem~1]{mahler} for unrestricted counts and
+\cite[\S5, C1697]{moving} for reciprocal weights. Here each
+pruned start counts once. By \eqref{mainlevel},
 \[
   q^k F_k\longrightarrow (1-q^2)f(1)=\tfrac7{16}f(1),
   \qquad

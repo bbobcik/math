@@ -22,7 +22,9 @@ with constants independent of the integer root $x$ prime to three.
    mean $k/4+h(x)$ up to a rapidly decreasing error. Its distance in
    total variation from $\mathrm{Bin}(k,1/4)$ is
    $|h(x)|/\sqrt{2\pi (3/16) k}+O(1/k)$. The sharp order $1/\sqrt{k}$
-   occurs at a fixed root in $\{1,2\}$.
+   occurs at a fixed member of each pair $x,2x$ with $x\equiv1\bmod3$.
+   The shift takes both signs on integer roots. Its absolute value is
+   at least $1/8$ on a set of Haar measure at least $1/2$.
 3. **Running counts.** Read the path from the root. One can pair it
    with a word of independent Bernoulli$(1/4)$ trials so that the
    largest discrepancy between the two running counts has every
@@ -30,7 +32,9 @@ with constants independent of the integer root $x$ prime to three.
 
 The paper also treats higher corrections, a specified near-central
 odd count and an infinite path with profile-weighted transition
-probabilities. The proof uses internal estimates from
+probabilities. The coupling gives a Brownian limit in both the finite
+and infinite experiments and a law of the iterated logarithm for the
+infinite path. The proof uses internal estimates from
 [singletaps’ proof of Conjecture C′](https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212/cprime).
 It gives no practical numerical threshold. Whether every positive
 orbit reaches 1 remains open.

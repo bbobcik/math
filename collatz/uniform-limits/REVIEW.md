@@ -24,9 +24,11 @@ same probability. In the running counts, position one is next to the root.
 | Claim | Decisive step | Where to test the statement |
 |---|---|---|
 | Uniform positive leading term and both extremal limits | Apply Lemma 2.1 to a constant, sum in depth, use C′ for positivity, then compare the depth and precision limits. | [§5](paper/limits.tex), [Extremes](../marked/Profile/Extremes.lean), [Haar](../marked/Profile/Haar.lean) |
-| Mean and first signed correction | Telescope against a smoothed test after removing its affine part. The initial forced doubling at 1 separates the shifts at 1 and 2. | [§6](paper/correction.tex), [Law](../marked/Profile/Law.lean), [Sharp](../marked/Profile/Sharp.lean) |
+| Mean and first signed correction | Telescope against a smoothed test after removing its affine part. A forced doubling separates the shifts at each pair of roots by a quarter. | [§6](paper/correction.tex), [Law](../marked/Profile/Law.lean), [Sharp](../marked/Profile/Sharp.lean) |
+| Signs and size of the correction | Integrate the centered mass over ternary classes, keeping the factor of one third on the odd branch. | [§6.6](paper/correction.tex), [first_equation](../marked/Profile/Mean.lean), [class_integrals](verification/deductions.py) |
 | A single joint law controls all running counts | Lemma 2.2 bounds the cost of replacing a proposed word while matching its count history. | [§7](paper/tracking.tex), [Coupling](../marked/Profile/Coupling.lean), [Table](../marked/Profile/Table.lean) |
 | Infinite path | Take finite horizons divisible by the block length. Pass to the limit first on cylinders, then over all late blocks. | [Corollary 7.1](paper/tracking.tex), [Infinite](../marked/Profile/Infinite.lean) |
+| Path limits | Compare interpolated paths in the sup norm. Only the infinite coupling asserts an almost sure bound for all times. | [§7.5](paper/tracking.tex), [consumer](verification/Check.lean) for the couplings |
 | All fixed orders and the central relative error | Higher differences give absolute errors. Separate control of small binomial probabilities gives relative errors. | [Appendix B](paper/orders.tex), [Higher](../marked/Profile/Higher.lean), [Relative](../marked/Profile/Relative.lean) |
 | Coupling with a prescribed total | Bound every intermediate normalizing constant and match histories after drawing two nested completions. | [Appendix C](paper/conditioning.tex), [WeightedGrid](../marked/Profile/WeightedGrid.lean), [ConditionalTable](../marked/Profile/ConditionalTable.lean) |
 
@@ -50,7 +52,7 @@ same probability. In the running counts, position one is next to the root.
    to see why evenness alone is insufficient for the second test.
    Finally, move the short initial segment back into the argument,
    including prefixes ending at nonunits.
-3. **Which limit?** Compare equation (6.10) of Applegate–Lagarias
+3. **Which limit?** Compare [Theorem 6.1, equation (26), p. 21 of the manuscript](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=21)
    with [class_limit](../marked/Profile/Cylinders.lean) and the literal
    expressions in [the consumer](verification/Check.lean). Check the
    factor $2/3$ between additive Haar density on the ternary integers
@@ -59,8 +61,9 @@ same probability. In the running counts, position one is next to the root.
    an almost-everywhere statement would not suffice.
 4. **Which signed law?** Test the right endpoint $k+1$ and the left
    endpoint zero. Check the factor of two between sum norm and total
-   variation, including tied modes. The witness is a fixed root in
-   $\{1,2\}$ chosen before the depth varies. The argument leaves the
+   variation, including tied modes. Check that one cutoff works for every
+   pair $x,2x$ with $x\equiv1\bmod3$. The choice of witness may depend
+   on the pair and must stay fixed across depths. The argument leaves the
    sign of $h(1)$ open. As a cross-check, removing returns at 1 gives
    the depth $k-2$ law at 4 and subtracts $9/14$ from the limiting shift.
 5. **How much is preserved?** In [the matching step](../marked/Profile/Matching.lean)
@@ -69,7 +72,12 @@ same probability. In the running counts, position one is next to the root.
    the second marginal, the one-block allowance between cuts and the
    quantifier order in [running, fixed_total and streams](verification/Check.lean).
    The infinite tree law uses the profile at the endpoint of the prefix.
-6. **Small denominators.** In Appendix C the prefix is completed by
+6. **Class averages.** Compare the integrals of $fh$ with those of $f$.
+   At precision one the odd child ranges over all units. At higher
+   precision the child may be a nonunit and the integral vanishes there.
+   Check the strict inequality at class 25 modulo 27 by exact arithmetic.
+   An average on a class does not determine the value at any named root.
+7. **Small denominators.** In Appendix C the prefix is completed by
    provisional trials. Its distribution at an intermediate cut may
    differ from the actual prefix of a conditioned tree path. Check
    that the whole sequence of denominators is controlled, especially
@@ -79,11 +87,19 @@ same probability. In the running counts, position one is next to the root.
 
 ## Closest comparisons checked through 25 December 2026
 
-- [Applegate and Lagarias, §6, pp. 26–29 of the authors' manuscript](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=26).
+- [Applegate and Lagarias, §6, pp. 21–28 of the authors' manuscript](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=21).
   The precision is held fixed in the depth limit defining the class
-  mean. The [Extremal Limit Conjecture](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=29)
+  mean. The [Extremal Limit Conjecture](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=25)
   asks for agreement with the upper limit of the maxima and the lower
   limit of the minima. Theorem 1.1 gives ordinary limits on both sides.
+  Equations (27), (34) and (38) already give the mean level size and
+  the first two sets of class means. See [Corollary 6.1](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=24)
+  for one direction of the extremal comparison, [Table 4](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=26)
+  for rounded data and [p. 28](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=28)
+  for the Limit Function Conjecture and (47)–(48). Their C♯ is C′ here.
+  In the journal edition see [equation (6.1), p. 204](https://emis.de/ft/51981#page=12),
+  [Extremal Limit Conjecture, p. 207](https://emis.de/ft/51981#page=15)
+  and [Limit Function Conjecture, p. 208](https://emis.de/ft/51981#page=16).
 - Garcia-Labiad, [Growth](https://doi.org/10.5281/zenodo.24295034),
   [v2, Theorems 1.3 and 7.2](https://doi.org/10.5281/zenodo.25461863),
   and [singletaps, v2.0.0](https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212/cprime).
@@ -101,7 +117,9 @@ same probability. In the running counts, position one is next to the root.
   telescope of §3.3. The $j=0$ term in block $l$ costs at most
   $2q^{lb}$ since it requires an initial run of $lb$ zeros. Thus the
   normalized **unpruned** sizes already converge uniformly on this
-  root class along block multiples. Can the earlier statements alone
+  root class along block multiples. Forced doubling transfers the
+  unpruned result to $2\bmod3$ at depths $lb-1$. Neither statement
+  supplies the equicontinuity in §1.2. Can the earlier statements alone
   also give the pruned limit at every depth or its rate? The argument
   in §4 uses tests of the new count to recover the pruning condition.
 - Leen, [Tilted 3-adic Syracuse laws](https://doi.org/10.5281/zenodo.23268831),

@@ -13,8 +13,11 @@ residue detect the last odd branch. This yields the comparison at
 one tick, while the comparison on the whole grid permits a coupling
 of running counts.
 
-Several quantitative questions remain. The proof gives neither a
-useful numerical value of \(f(1)\) nor the sign of \(h(1)\).
+The correction takes both signs among integer roots. Its sign at
+\(1\) remains open. At depth 40 the \(101690\) pruned leaves have
+\(1001915\) odd inputs in total, so \(L_{40}(1)\simeq1.0227\)
+and the mean minus \(10\) is about \(-0.1474\). These finite
+values give no certified error bounds for \(f(1)\) or \(h(1)\).
 The very large block size limits numerical applications of the
 coupling. At ordinary time \(d\) a word with \(m\) odd inputs
 uses \(d-m\) shortcut ticks when it consists of complete shortcut
@@ -29,5 +32,7 @@ Codex developed most of the mathematical arguments, the Lean proofs,
 the finite checks and the exposition. Work on this draft used
 GPT-6.3 Astra. This included adapting internal estimates from the
 proof by \textup{singletaps}, deriving the corrections and coupling,
-and comparing the claims with other work. I take responsibility
+and comparing the claims with other work. A review by Claude
+suggested the extension to pairs of roots, the signed class averages
+and the path limit consequences. I take responsibility
 for the paper and its supplements.

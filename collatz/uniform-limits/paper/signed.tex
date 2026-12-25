@@ -12,24 +12,24 @@ back to the estimates before those specializations.
 Fix \(b=2^{60}\), \(t=(l+1)b\), and the word of \(t\) trials.
 For brevity put \(I=I_{j,l}(x)\), \(R=\log^2(4+j+t)\),
 \(c_0=1/40000\) and \(\epsilon=1/640000\). A high interval
-\((a,d]\) has endpoints divisible by \(b\) and satisfies
+\((a,e]\) has endpoints divisible by \(b\) and satisfies
 \[
-  50(M_d-M_a)\ge13(d-a).
+  50(M_e-M_a)\ge13(e-a).
 \]
 At scale \(H\ge1\) consider ordered disjoint lists of such intervals
-of lengths \(s_i\ge H\). Let \(g_i\ge0\) be the length of the gap
+of lengths \(\ell_i\ge H\). Let \(g_i\ge0\) be the length of the gap
 immediately before interval \(i\), measured from the left endpoint
 of the region for the first gap. Put
 \[
- S=\sum_i s_i,\qquad
- \mathcal P=\sum_i\big(1+\log(1+s_i)+\log(1+g_i)\big).
+ S=\sum_i \ell_i,\qquad
+ \mathcal P=\sum_i\big(1+\log(1+\ell_i)+\log(1+g_i)\big).
 \]
 The remaining tail is free. A list is allowed if
-\(\mathcal P\le\epsilon S\). Let \(S_H\) be the largest allowed
+\(\mathcal P\le\epsilon S\). Let \(\mathcal C_H\) be the largest allowed
 coverage \(S\) on \((0,t]\), including the empty list. In a gap
 use the same rule with its own left endpoint. These are
 \upstream{GapInsertion}{141}{Allowed}, \upstream{GapInsertion}{223}{S} and \upstream{GapInsertion}{232}{high} in \code{GapInsertion}
-and \upstream{BridgeAverages}{93}{cover} in \code{BridgeAverages}. Every \(S_H\) is a
+and \upstream{BridgeAverages}{93}{cover} in \code{BridgeAverages}. Every \(\mathcal C_H\) is a
 function of \(V_t\).
 
 Here are two useful cost bounds. Over all possible lists, even
@@ -39,7 +39,7 @@ gap and interval is at most
 \(e^{-4}(\sum_{i\ge0}(1+i)^{-4})^2<1/2\), and one sums a
 geometric series over list sizes. Also
 \begin{equation}\label{covertail}
-     \PP(S_H\ge u)\le2e^{-c_0u/2}\qquad(u\ge0).
+     \PP(\mathcal C_H\ge u)\le2e^{-c_0u/2}\qquad(u\ge0).
 \end{equation}
 For a fixed list the high conditions require at least \(13S/50\)
 successes on its union, of mean \(S/4\). The elementary exponential
@@ -62,14 +62,14 @@ check these translations. The parameter pair \((b,48)\) satisfies
 \upstream{RawSettings}{13}{Settings} by \upstream{RawSettings}{67}{settings_scaled} in \code{RawSettings}.
 
 \stephead{Signed input}
-There are positive \(\sigma,C_0,c_1\), a real \(F\) and a threshold
+There are positive \(\sigma,C_0,c_1\), a real \(\beta\) and a threshold
 such that for each larger scale \(H\) there is a constant \(K_H'\)
 with the following property. For every \(j,l,x\) and \(|Z|\le1\)
 depending only on \(V_t\), some finite set \(\mathcal B\) of
 nonnegative integers satisfies
 \begin{align}
  |\E[ZI]|&\le K_H'e^{-c_1 R}
-    +\sum_{m\in\mathcal B} e^{Fm}\E[|Z|\ind_{\{S_H\ge\sigma m\}}],
+    +\sum_{m\in\mathcal B} e^{\beta m}\E[|Z|\ind_{\{\mathcal C_H\ge\sigma m\}}],
        \label{visible}\\
  R&\le 4 C_0 m\qquad (m\in\mathcal B).\notag
 \end{align}
@@ -90,51 +90,53 @@ one on changing to \(j\), hence at most to its square. This gives
 the factor four in \eqref{visible}, including at \(j=0\).
 
 \stephead{Separated intervals}
-Choose \(A=(|F|+1)/\sigma\). There is a positive \(K(H)\) for
-each sufficiently large \(H\). For any sufficiently large
-\(H'>H\) and a \emph{fixed} list \(\mathcal I\) of \(s\) intervals,
+Choose \(\lambda_*=(|\beta|+1)/\sigma\). There are fixed thresholds for \(H\)
+and \(H'\), independent of one another. Each \(H\) above its
+threshold supplies a positive \(K(H)\) valid for every \(H'>H\)
+above the second threshold. For a \emph{fixed} list \(\mathcal I\)
+of \(s\) intervals,
 write \(G_H(\mathcal I)\) for the sum of the scale-\(H\) coverages
 in its \(s+1\) gaps, including the final tail. Then
 \begin{equation}\label{sep}
  \E\!\left[\ind_{\{\mathcal I\ \mathrm{allowed\ at}\ H'\}}
-        e^{-A G_H(\mathcal I)}|I|\right]
+        e^{-\lambda_* G_H(\mathcal I)}|I|\right]
     \le 2 e^{-c_0 S} K(H)^{s+1}.
 \end{equation}
 The left side vanishes for a list which can never be allowed.
 For the other lists this is \upstream{IntervalMain}{75}{separated_of_sections} in
 \code{IntervalMain}. Its two hypotheses are supplied by
-\upstream{Joined}{14}{gaps_of_visible} in \code{Joined}, using \(A\sigma\ge F+1\)
+\upstream{Joined}{14}{gaps_of_visible} in \code{Joined}, using \(\lambda_*\sigma\ge \beta+1\)
 and the summable form of \eqref{visible}, and by
 \upstream{HighSections}{53}{high_sections_threshold}. The first supplies a factor \(K(H)\)
 for each gap with the exponential penalty. The second supplies
-\(e^{-c_0 s_i}\) for each high interval. Their combination
+\(e^{-c_0 \ell_i}\) for each high interval. Their combination
 \upstream{IntervalMain}{43}{through_layout} followed by \upstream{IntervalCost}{124}{through_flag} applies at
 arbitrary \(x,j\). No level asymptotic or lower bound for \(f\)
 is used.
 
 \subsection{One common event}\label{close}
-Take \(\delta=c_0/(8A)\) and a fixed positive integer \(L\) with
+Take \(\delta=c_0/(8\lambda_*)\) and a fixed positive integer \(N\) with
 \[
- F+1<(c_0/2)\sigma(1+\delta)^L .
+ \beta+1<(c_0/2)\sigma(1+\delta)^N .
 \]
-Choose increasing positive integer thresholds \(H_0,\ldots,H_L\)
+Choose increasing positive integer thresholds \(H_0,\ldots,H_{N}\)
 above both input thresholds, with
-\(\log K(H_i)\le c_0H_{i+1}/8\) for \(i<L\).
-This is possible successively. Take \(K'_{H_L}\) only after
+\(\log K(H_i)\le c_0H_{i+1}/8\) for \(i<N\).
+This is possible successively. Take \(K'_{H_{N}}\) only after
 choosing the last scale. These choices precede \(x,j,l,Z\).
-Set \(u=\sigma R/(4 C_0)\), and let \(E\) be the event
+Set \(u=\sigma R/(4 C_0)\), and let \(\mathcal E\) be the event
 \[
- S_{H_L}\ge u,\qquad
- S_{H_i}\le(1+\delta)S_{H_{i+1}}\quad\text{for some }i<L .
+ \mathcal C_{H_{N}}\ge u,\qquad
+ \mathcal C_{H_i}\le(1+\delta)\mathcal C_{H_{i+1}}\quad\text{for some }i<N .
 \]
 
 \stephead{On the complement}
-Apply \eqref{visible} at \(H_L\) to \(Z\ind_{E^c}\). The inserted
+Apply \eqref{visible} at \(H_{N}\) to \(Z\ind_{\mathcal E^c}\). The inserted
 indicator depends only on the count history
 (\upstream{ResetVisible}{85}{closeEvent_visible} in \code{ResetVisible}).
-For a contributing \(m\), \(S_{H_L}\ge\sigma m\ge u\).
-Outside \(E\) every successive inequality in its definition fails,
-so \(S_{H_0}\ge(1+\delta)^L\sigma m\). After dropping \(|Z|\)
+For a contributing \(m\), \(\mathcal C_{H_{N}}\ge\sigma m\ge u\).
+Outside \(\mathcal E\) every successive inequality in its definition fails,
+so \(\mathcal C_{H_0}\ge(1+\delta)^N\sigma m\). After dropping \(|Z|\)
 on the right, \eqref{covertail} bounds each summand by \(2e^{-m}\).
 The sum is \(O(e^{-R/(4C_0)})\). This is the use of
 \upstream{BridgeEnd}{26}{fee_bound} in our \ourproof{Marked/Estimates}{101}{outside}.
@@ -143,22 +145,22 @@ The sum is \(O(e^{-R/(4C_0)})\). This is the use of
 Take a witnessing \(i\) and an optimizing list at \(H_{i+1}\).
 Its coverage \(S\) is at least \(u\). Inserting optimal lists at
 \(H_i\) into its gaps gives
-\(S+G_{H_i}(\mathcal I)\le S_{H_i}\). Indeed all intervals are
+\(S+G_{H_i}(\mathcal I)\le \mathcal C_{H_i}\). Indeed all intervals are
 still long enough and the price is at most the sum of the prices,
 since a gap preceding an old interval can only shorten.
 Thus \(G_{H_i}(\mathcal I)\le\delta S\). For a fixed list satisfying
 these conditions, \eqref{sep} bounds the integral of \(|I|\)
 on the indicated event by
 \[
- 2e^{(-c_0+A\delta)S} K(H_i)^{s+1}
+ 2e^{(-c_0+\lambda_*\delta)S} K(H_i)^{s+1}
        \le 2 K(H_i)e^{-3c_0S/4},
 \]
 using \(s H_{i+1}\le S\). Sum over all lists with
 \(S\ge u\) and \(4\mathcal P\le c_0 S/4\) using the price bound of
 \Sec{covers}. This gives
 \[
-  \E[\ind_E |ZI|]\le\E[\ind_E |I|]
-      \le4\sum_{i<L}K(H_i)e^{-c_0u/2}.
+  \E[\ind_{\mathcal E} |ZI|]\le\E[\ind_{\mathcal E} |I|]
+      \le4\sum_{i<N}K(H_i)e^{-c_0u/2}.
 \]
 The fixed-list estimate is used before choosing a witness in the
 integral. Equivalently, the pointwise domination by the sum of
@@ -166,6 +168,6 @@ the nonnegative portions in \code{BridgeClose} absorbs \(|Z|\)
 before \upstream{BridgeClose}{87}{portion_pay} is applied. This is our \ourproof{Marked/Estimates}{152}{inside}.
 
 Combining the two contributions proves \eqref{markedbound}.
-The distinction between the two uses of the mark is essential.
-The complement requires a signed estimate for a restricted test.
-On \(E\) the underlying estimate already permits absolute values.
+On the complement we need cancellation of the signed increment
+against a restricted test. On \(\mathcal E\) the estimate already
+permits absolute values.

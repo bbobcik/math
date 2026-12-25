@@ -2,13 +2,16 @@
 \newcommand{\zenodocite}[3]{%
   \href{https://doi.org/10.5281/zenodo.#1}{All versions · 10.5281/zenodo.#1}%
   \quad\href{https://doi.org/10.5281/zenodo.#2}{Version #3}}
+\begingroup\small
 \begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{3pt}
 \bibitem{trees} David Applegate and Jeffrey C. Lagarias.
 \href{https://doi.org/10.1080/10586458.1995.10504321}
 {\emph{The distribution of \(3x+1\) trees}}.
 \emph{Experimental Mathematics} \textbf{4} (1995), 193--209.
 \href{https://websites.umich.edu/lagarias/doc/3x\%2B1trees.pdf}
-{Authors' manuscript}, \S6, pp.~26--29.
+{Authors' manuscript}, \S6, pp.~21--28. Equation and page
+references to this work use the manuscript.
 
 \bibitem{growth} Boleslav Bobčík.
 \emph{Uniform growth of pruned \(3x+1\) trees}. 2026.\newline
@@ -70,12 +73,21 @@ rStation, paper 422, version 1, 21 December 2026.
 Revision \code{356812b}, 2026.
 
 \bibitem{cprime} \code{singletaps}.
-\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212}
 {\emph{Uniform growth of Collatz inverse trees: Applegate--Lagarias
 Conjecture C\(^{\prime}\) in Lean 4}}. Version 2.0.0, 20 December 2026.
 \href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212/cprime}
 {Lean sources at \code{abebb36}}.
+
+\bibitem{lil} Philip Hartman and Aurel Wintner.
+\href{https://doi.org/10.2307/2371287}{\emph{On the law of the iterated logarithm}}.
+\emph{American Journal of Mathematics} \textbf{63} (1941), 169--176.
+
+\bibitem{donsker} Monroe D. Donsker.
+\emph{An invariance principle for certain probability limit theorems}.
+Memoirs of the American Mathematical Society, no.~6 (1951), 1--12.
 \end{thebibliography}
+\endgroup
 
 \section*{Terminology and notation}
 \noindent\small
@@ -96,12 +108,16 @@ Symbol or term & Definition or first use\\
 \(f,W_n,C_n\) & \hyperref[uniform]{Limiting profile} and \hyperref[haar]{mean on a root class}\\
 \(F_k\) & \hyperref[visits]{Pruned first visits to \(1\)}\\
 \(a_t,J_t,h\) & \hyperref[center]{One-tick defect, centered mass and mean shift}\\
-\(P,\Delta\) & \hyperref[smooth]{Smoothing and forward difference on tests}\\
+\(u_n,g_n\) & \hyperref[classbias]{Class integrals of the density and centered mass}\\
+\(\smoothop,\Delta\) & \hyperref[smooth]{Smoothing and forward difference on tests}\\
+\(\Phi_t,\alpha_k,\beta_k,\eta_t\) & \hyperref[taylor]{Smoothed test, affine coefficients and curvature bound}\\
 \(E_t,b_k\) & \hyperref[taylor]{Affine remainder} and \hyperref[peak]{binomial peak}\\
 Matching & \hyperref[match]{Coupling by the common mass of equal labels}\\
 Infinite path & \hyperref[infinite]{Transitions weighted by the profile}\\
-\(S_H,\mathcal P\) & \hyperref[covers]{Coverage and price of an interval list}\\
-\(Q_{t,j},f_{t,j},f_j\) & \hyperref[series]{Centered basis and higher coefficients}\\
-\(\Lambda_t,Z_t\) & \hyperref[bridge]{Prefix measure and mass for a prescribed total}\\
+Path limits & \hyperref[fluctuations]{Iterated logarithm and Brownian motion}\\
+\(S,\mathcal C_H,\mathcal P\) & \hyperref[covers]{List length covered, maximum coverage and price}\\
+\(\beta,\lambda_*,N,\mathcal E\) & \hyperref[imported]{Exponent and penalty}, \hyperref[close]{scale count and event}\\
+\(\phi,Q_{t,j},f_{t,j},f_j\) & \hyperref[series]{Trial polynomial, centered basis and coefficients}\\
+\(\Lambda_t,\mathcal Z_t\) & \hyperref[bridge]{Prefix measure and mass for a prescribed total}\\
 \bottomrule
 \end{tabular}
