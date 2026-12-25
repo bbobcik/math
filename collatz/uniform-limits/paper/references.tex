@@ -1,0 +1,107 @@
+% Use the work DOI for discovery and the version DOI for theorem locators.
+\newcommand{\zenodocite}[3]{%
+  \href{https://doi.org/10.5281/zenodo.#1}{All versions · 10.5281/zenodo.#1}%
+  \quad\href{https://doi.org/10.5281/zenodo.#2}{Version #3}}
+\begin{thebibliography}{99}\raggedright
+\bibitem{trees} David Applegate and Jeffrey C. Lagarias.
+\href{https://doi.org/10.1080/10586458.1995.10504321}
+{\emph{The distribution of \(3x+1\) trees}}.
+\emph{Experimental Mathematics} \textbf{4} (1995), 193--209.
+\href{https://websites.umich.edu/lagarias/doc/3x\%2B1trees.pdf}
+{Authors' manuscript}, \S6, pp.~26--29.
+
+\bibitem{growth} Boleslav Bobčík.
+\emph{Uniform growth of pruned \(3x+1\) trees}. 2026.\newline
+\zenodocite{25601108}{25610570}{1.1.1}
+\quad\href{https://github.com/bbobcik/math/tree/conjecture-c-v1.1.1/collatz/formal}{Lean sources}
+
+\bibitem{depth} Boleslav Bobčík.
+\emph{Exact-depth asymptotics and parity statistics in pruned \(3x+1\) trees}.
+2026.\newline
+\zenodocite{25610712}{25613290}{1.1.0}
+\quad\href{https://github.com/bbobcik/math/tree/exact-depth-v1.1.0/collatz/formal}{Lean sources}
+
+\bibitem{critical} Boleslav Bobčík.
+\emph{Critical parity statistics in weighted pruned \(3x+1\) trees}.
+2026.\newline
+\zenodocite{25614404}{25614405}{1.0.0}
+\quad\href{https://github.com/bbobcik/math/tree/critical-patterns-v1.0.0/collatz/formal}{Lean sources}
+
+\bibitem{extremal} Anthony Garcia-Labiad.
+\emph{The growth of \(3x+1\) trees: extremal leaf counts and tilted
+\(3\)-adic Syracuse laws}. 2026.\newline
+\zenodocite{24295034}{25461863}{2}
+
+\bibitem{totals} Anthony Garcia-Labiad.
+\emph{Exact totals and moment spectra for Collatz inverse trees}.
+2026.\newline
+\zenodocite{25466521}{25466522}{1}
+
+\bibitem{limits} Anthony Garcia-Labiad.
+\emph{Quantitative limit laws for Collatz inverse trees in shortcut and ordinary time}.
+2026.\newline
+\zenodocite{25507977}{25507978}{1}
+
+\bibitem{ke} Wangchaohong Ke.
+\emph{Quantitative constructivization of pruned inverse-tree collision bounds,
+proof-mining barriers, and finitary metastability in Lean 4}. 2026.\newline
+\zenodocite{25604082}{25604083}{1.1.0}
+
+\bibitem{leen} David Leen.
+\emph{Tilted \(3\)-adic Syracuse laws: absolute continuity, dimension
+and the limits of \(L^2\)}. 2026.\newline
+\zenodocite{23268831}{23268832}{1}
+
+\bibitem{moving} \code{u/lean_assurance_lab}.
+\href{https://rstation.ai/problems/collatz/papers/437/v1}
+{\emph{Moving profiles in Collatz inverse layers and the sharp cost
+of suppressing them}}.
+rStation, paper 437, version 1, 25 December 2026.
+
+\bibitem{mahler} \code{u/cassian_mahler}.
+\href{https://rstation.ai/problems/collatz/papers/422/v1}
+{\emph{Buffered primitive-spectrum contraction, tilted 3-adic Syracuse
+laws, and unconditional Collatz tree growth}}.
+rStation, paper 422, version 1, 21 December 2026.
+
+\bibitem{plasma} Plasma AI.
+\href{https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/main.pdf}
+{\emph{Limit laws, the backward tree and orbit constraints for the Collatz map}}.
+Revision \code{356812b}, 2026.
+
+\bibitem{cprime} \code{singletaps}.
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}
+{\emph{Uniform growth of Collatz inverse trees: Applegate--Lagarias
+Conjecture C\(^{\prime}\) in Lean 4}}. Version 2.0.0, 20 December 2026.
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212/cprime}
+{Lean sources at \code{abebb36}}.
+\end{thebibliography}
+
+\section*{Terminology and notation}
+\noindent\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol or term & Definition or first use\\
+\midrule
+\(T,\ N_k^*(x)\) & \hyperref[tick]{Shortcut tick and pruned level size}\\
+\(U,\mu\) & \hyperref[results]{Ternary units and probability Haar measure}\\
+\(p,q,v,\rho_c\) & \hyperref[results]{Trial parameters and rate of decay}\\
+\(M_j,\pi_k,\TV\) & \hyperref[lawsetup]{Odd count, binomial mass and total variation}\\
+\(S_j\) & \hyperref[coupling]{Independent trial sums in a joint law}\\
+\(P_k,A_k,D_k\) & \hyperref[measures]{Trial, unpruned and pruned measures on words}\\
+\(L_k,\nu_k,\star\) & \hyperref[measures]{Level mass, uniform path and concatenation}\\
+\(b,V_k\) & \hyperref[grid]{Block length and recorded cumulative counts}\\
+\(Y_k,H_j,I_{j,l}\) & \hyperref[address]{Root residue and density}, \hyperref[mark]{signed increment}\\
+\(e_g,B_n\) & \hyperref[prune]{Block excess} and \hyperref[rotations]{residue discrepancy}\\
+\(f,W_n,C_n\) & \hyperref[uniform]{Limiting profile} and \hyperref[haar]{mean on a root class}\\
+\(F_k\) & \hyperref[visits]{Pruned first visits to \(1\)}\\
+\(a_t,J_t,h\) & \hyperref[center]{One-tick defect, centered mass and mean shift}\\
+\(P,\Delta\) & \hyperref[smooth]{Smoothing and forward difference on tests}\\
+\(E_t,b_k\) & \hyperref[taylor]{Affine remainder} and \hyperref[peak]{binomial peak}\\
+Matching & \hyperref[match]{Coupling by the common mass of equal labels}\\
+Infinite path & \hyperref[infinite]{Transitions weighted by the profile}\\
+\(S_H,\mathcal P\) & \hyperref[covers]{Coverage and price of an interval list}\\
+\(Q_{t,j},f_{t,j},f_j\) & \hyperref[series]{Centered basis and higher coefficients}\\
+\(\Lambda_t,Z_t\) & \hyperref[bridge]{Prefix measure and mass for a prescribed total}\\
+\bottomrule
+\end{tabular}

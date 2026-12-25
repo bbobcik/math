@@ -1,0 +1,141 @@
+\section{The root-dependent correction}\label{correction}
+A change in the first few ticks can have a lasting effect on the
+mean. We first keep this effect exactly, then estimate what is left
+after subtracting it.
+
+\subsection{Center before dividing}\label{center}
+For this section view \(D_k\) as a measure on the total count.
+Use \(PZ(i)=qZ(i)+pZ(i+1)\) as in \Sec{prefix}. Define the defect
+at time \(t\ge1\) and the centered first moment by
+\[
+  a_t(Z)=D_t(Z)-D_{t-1}(PZ),\qquad
+  J_t(x)=D_t(i\mapsto i-tp).
+\]
+By Lemma~\ref{onestep}, \(\|a_t\|_1\le C\rho(t-1)\).
+The test \(i-tp\) averages in one trial to \(i-(t-1)p\).
+The defect is supported on \(0,\ldots,t\), so
+\[
+  |J_t-J_{t-1}|=|a_t(i\mapsto i-tp)|\le Ct\rho(t-1).
+\]
+In particular \(J_t\) converges uniformly to a bounded function \(J\)
+with error \(O(\rho(t))\). Both \(L_t\) and \(J_t\) depend on at
+most \(t+1\) trits, so \(J\) has the same continuity estimate as
+\(f\), possibly with new constants. By \eqref{cprime},
+\begin{equation}\label{shift}
+ h(x)=J(x)/f(x),\qquad J_k(x)/L_k(x)=h(x)+O(\rho(k)).
+\end{equation}
+This proves \eqref{mean} and the required continuity.
+
+\subsection{Differences of smoothed tests}\label{smooth}
+Write \(\Delta Z(i)=Z(i+1)-Z(i)\). If \(S_n\) is the sum of
+\(n\) independent trials, \(P^n Z(i)=\E Z(i+S_n)\).
+Translation, differences and \(P\) commute. The elementary identity
+\begin{equation}\label{covariance}
+ \E[(S_{n+1}-(n+1)p)Z(i+S_{n+1})]
+              =(n+1)v\,\Delta P^n Z(i)
+\end{equation}
+follows by summing the contributions of the \(n+1\) centered bits.
+For a single bit, condition on all the others. The two coefficients
+are \(p(1-p)\) and \(-qp\), producing the difference.
+
+By Cauchy--Schwarz and \(\mathrm{Var}(S_{n+1})=(n+1)v\),
+\(\|\Delta P^n Z\|_\infty\le 3(n+1)^{-1/2}\|Z\|_\infty\).
+For each fixed positive integer \(s\), split the trials into \(s\)
+parts as equal as possible. Apply one difference to each part,
+allowing an empty part. We obtain
+\begin{equation}\label{smoothing}
+ \|\Delta^s P^n Z\|_\infty
+          \le C_s(n+1)^{-s/2}\|Z\|_\infty .
+\end{equation}
+Indeed each part of length \(l\) satisfies \(l+1\ge(n+1)/s\).
+For \(Z(i)=\ind_{\{i=m\}}=\Delta\ind_{\{i>m\}}\) there is one
+additional power of \((n+1)^{-1/2}\), uniformly in \(m\).
+
+\subsection{Subtracting a common affine function}\label{taylor}
+Fix the horizon \(k\) and test \(Z\), \(|Z|\le1\). On the first
+\(t\) ticks use the actual tree. For later ticks use trials. With
+\(F_t=P^{k-t}Z\), define
+\[
+ A=P^k Z(0),\qquad B=\Delta P^k Z(0),\qquad
+ E_t(i)=F_t(i)-A-B(i-tp).
+\]
+The two coefficients are independent of \(t\), and \(P E_t=E_{t-1}\).
+Also \(E_0(0)=0\). Successive subtraction gives the exact identity
+\begin{equation}\label{affine}
+  D_k(Z)-L_k A-J_k B=\sum_{t=1}^k a_t(E_t).
+\end{equation}
+To see why the right side is small, put
+\(M=\|\Delta^2 F_t\|_\infty\). For \(0\le i\le t\), summing
+successive differences twice gives
+\[
+ |F_t(i)-F_t(0)-i\Delta F_t(0)|\le t^2M,\qquad
+ |\Delta F_t(i)-\Delta F_t(0)|\le tM .
+\]
+Average both bounds at \(i=S_t\). The first compares \(A\)
+with \(F_t(0)+tp\Delta F_t(0)\), and the second compares \(B\)
+with \(\Delta F_t(0)\). Hence \(|E_t(i)|\le3t^2M\) on the support
+of \(a_t\).
+
+By \eqref{smoothing}, \(M\le C(k-t+1)^{-s/2}\), with \(s=2\)
+for arbitrary bounded tests and \(s=3\) for singleton indicators.
+Even the last few cuts are harmless, since
+\(\sqrt{k+1}\le(t+1)\sqrt{k-t+1}\). Multiplying the absolute
+right side of \eqref{affine} by \((k+1)^{s/2}\) gives a bound
+\[
+             C\sum_{t\ge1}t^2(t+1)^s\rho(t-1)<\infty .
+\]
+Divide by \(L_k\) and use \eqref{shift}, with \(|B|\le2\). The
+functional \(B\) integrates \(Z\) against the masses
+\(\pi_k(m-1)-\pi_k(m)\). Singletons now give the local bound,
+and \eqref{duality} on \(0,\ldots,k+1\) gives the sum bound.
+This proves \eqref{bins}--\eqref{binbounds}.
+
+\subsection{The peak and the factor of two}\label{peak}
+Let \(m_k=\lfloor(k+1)p\rfloor\) and \(b_k=\pi_k(m_k)\). The
+binomial masses increase up to this mode and decrease afterward,
+by the ratio of successive masses. Ties cause no change. Starting
+and ending at zero therefore gives
+\[
+ \sum_m|\pi_k(m-1)-\pi_k(m)|=2b_k.
+\]
+Equivalently the threshold test equal to \(-1\) through \(m_k\)
+and \(1\) above it attains \(2b_k\) in \eqref{covariance} after
+division by \((k+1)v\). This is the form used in the formal proof.
+By the reverse triangle inequality,
+\(\TV(\Law(M_k),\pi_k)=|h(x)|b_k+O((k+1)^{-1})\).
+
+For completeness, at \(k=4n>0\) the factorials give
+\[
+ b_{4n}=\frac{1}{\sqrt{2\pi v\,4n}}\,
+       \frac{\exp(\epsilon_{4n})}{\exp(\epsilon_n+\epsilon_{3n})},
+ \qquad
+ j!=\sqrt{2\pi j}(j/e)^j\exp(\epsilon_j).
+\]
+The usual Stirling bound \(0\le\epsilon_j\le1/(12j)\) suffices.
+The formal proof sums the logarithmic difference bound in mathlib
+and uses the limit of Stirling's sequence. Each new trial averages
+two neighboring probabilities, so \(b_{k+1}\le b_k\).
+Comparison at the adjacent multiples of four gives
+\(b_k=(2\pi vk)^{-1/2}+O(k^{-3/2})\) for \(k\ge1\).
+The weaker error \(O(k^{-1})\) verified in Lean suffices for
+\eqref{distance}.
+
+\subsection{What the short cycle determines}\label{gap}
+The first inverse tick at \(1\) is forced to be zero. After it the
+remaining \(k\) ticks of a uniform path of length \(k+1\) have
+exactly the uniform law at \(2\). Taking the difference of the
+centered means gives \(h(2)-h(1)=p\). Consequently one of these
+fixed roots has \(|h|\ge1/8\), completing Theorem~\ref{law}.
+
+For two ticks the prefixes \(01\) and \(00\) end at \(1\) and
+\(4\). The limiting probabilities are \(9/16\) and \(7/16\)
+by \eqref{first}. Subtracting the two ticks of centering gives
+\[
+ h(1)=\tfrac9{16}(h(1)+1)+\tfrac7{16}h(4)-2p,
+       \qquad h(1)-h(4)=1/7.
+\]
+A first visit of length \(k\ge2\) must use \(00\). Its count
+has the law at \(4\) and depth \(k-2\). Its mean is therefore
+\(kp+h(1)-9/14+O(\rho(k))\). This effect persists as \(k\)
+grows, even though its size relative to the standard deviation
+tends to zero.

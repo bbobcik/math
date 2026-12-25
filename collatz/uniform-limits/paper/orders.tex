@@ -1,0 +1,148 @@
+\section{Higher corrections and individual totals}\label{higher}
+The same centering that gives the affine approximation works at
+every fixed order. The errors obtained in this way are absolute.
+For conditioning on a near-central total in Appendix~\ref{bridge}
+we will need the separate relative estimate in \Sec{relative}.
+
+\subsection{Fixed orders}\label{series}
+Write \(D_k(z)=\sum_m D_k[m]z^m\) and \(P(z)=q+pz\) for the
+generating polynomials of the count measures. Multiplication by
+\(P(z)\) on measures is dual to applying \(P\) to tests. With
+\(a_0=1\) and \(a_t=D_t-PD_{t-1}\) for \(t\ge1\),
+\begin{equation}\label{defects}
+ D_k=\sum_{t=0}^k a_t P^{k-t},\qquad \|a_t\|_1\le C\rho(t),
+\end{equation}
+where the norm is the sum of absolute coefficients.
+
+Use a formal variable \(w\) and define
+\[
+  Q_{t,j}(i)=[w^j]\frac{(1+w)^i}{(1+pw)^t},\qquad
+  f_{t,j}(x)=D_t(Q_{t,j}).
+\]
+Here \(D_t\) on a test again denotes integration. In particular
+\(Q_{t,0}=1\) and \(Q_{t,1}(i)=i-tp\).
+A difference in \(i\) multiplies the generating series by \(w\).
+One trial multiplies it by \(1+pw\). Consequently
+\begin{equation}\label{basis}
+ \Delta Q_{t,j+1}=Q_{t,j},\qquad
+ P Q_{t+1,j}=Q_{t,j},\qquad
+ \E Q_{t,j}(S_t)=\ind_{\{j=0\}} .
+\end{equation}
+For \(j>0\), compare each value on \(0,\ldots,t\) with its
+zero average. The oscillation is bounded by \(t\) times the
+largest first difference there. Iterating gives
+\(\max_{i\le t}|Q_{t,j}(i)|\le (2t)^j\) for \(t\ge1\).
+Thus \(f_{t,j}-f_{t-1,j}=a_t(Q_{t,j})\) is \(O_j(t^j\rho(t))\).
+For each fixed \(j\) we obtain a limit \(f_j\), uniformly with
+error \(O_j(\rho(t))\). Agreement to \(n\) trits fixes the terms
+through \(t=n-1\), so \(f_j\) has oscillation \(O_j(\rho(n))\)
+on such classes. We have \(f_0=f\) and \(f_1=J=fh\).
+
+\begin{theorem}\label{orders}
+For every fixed integer \(s\ge0\), uniformly in unit roots,
+\[
+ D_k(z)=P(z)^k\sum_{j=0}^s f_j(x)(z-1)^j+\mathcal R_{k,s}(z),
+\]
+where the sum norm of the coefficients of \(\mathcal R_{k,s}\) is
+\(O_s((k+1)^{-(s+1)/2})\) and their maximum absolute value is
+\(O_s((k+1)^{-(s+2)/2})\).
+\end{theorem}
+
+\begin{proof}
+Repeat \Sec{taylor} with \(F_t=P^{k-t}Z\) and
+\[
+ E_t(i)=F_t(i)-\sum_{j=0}^s Q_{t,j}(i)\,\Delta^jP^kZ(0).
+\]
+By \eqref{basis}, \(P E_t=E_{t-1}\) and
+\(\E\Delta^l E_t(S_t)=0\) for \(0\le l\le s\). Indeed only the
+term \(j=l\) survives in the average of the subtracted part.
+Also \(\Delta^{s+1}E_t=\Delta^{s+1}F_t\).
+Comparing to the zero averages successively gives
+\[
+ \max_{i\le t}|E_t(i)|\le(2t)^{s+1}
+                   \|\Delta^{s+1}P^{k-t}Z\|_\infty .
+\]
+At \(t=0\) we have \(E_0(0)=0\). Telescope as in \eqref{affine}.
+For \(m=s+1\) on bounded tests and \(m=s+2\) on singletons,
+\eqref{smoothing} bounds the error after multiplication by
+\((k+1)^{m/2}\) by
+\(C_s\sum_{t\ge1}t^{s+1}(t+1)^m\rho(t-1)<\infty\).
+
+This gives the assertion with \(f_{k,j}\), since
+\(\Delta^j P^k Z(0)\) integrates \(Z\) against the coefficients
+of \(P(z)^k(z-1)^j\). Their sum norm is at most \(2^j\), so
+replacing \(f_{k,j}\) by \(f_j\) costs \(O_s(\rho(k))\).
+Use \eqref{duality} through bin \(k+s\) for the sum norm.
+\end{proof}
+
+Each fixed cumulant of \(M_k\) equals the corresponding binomial
+cumulant plus a continuous function of \(x\), up to \(O_j(\rho(k))\)
+for cumulant order \(j\). To see the faster error here, use the
+\emph{exact} coefficients \(f_{k,l}\) of
+\(D_k(1+w)/(1+pw)^k\) for \(0\le l\le j\).
+Substitute \(w=e^\theta-1\), divide by \(L_k\), and take the
+formal logarithm through order \(j\). Its coefficient at
+\(\theta^j\), multiplied by \(j!\), is the difference of the
+two cumulants. The series before the logarithm has constant
+term one. Each required coefficient is a polynomial in the
+normalized inputs, which are bounded because \(L_k\ge a\).
+Replacing those inputs by their limits therefore preserves the
+rapid error bound. For example
+\[
+  2Q_{k,2}(i)=(i-kp)^2-(i-kp)-kv,\qquad
+  \operatorname{Var}(M_k)
+    =kv+h(x)+2f_2(x)/f(x)-h(x)^2+O(\rho(k)).
+\]
+No convergence of an infinite series in \(\theta\) is needed.
+
+\subsection{A relative estimate}\label{relative}
+\begin{theorem}\label{window}
+There is a \(\gamma>0\) such that uniformly over integer units \(x\)
+and integers \(m\) with \(|m-kp|\le\gamma\sqrt k\log k\), as
+\(k\to\infty\),
+\begin{equation}\label{relativeeq}
+ \frac{\PP_{\nu_k}(M_k=m)}{\pi_k(m)}
+ =1+h(x)\frac{m-kp}{kv}
+     +O\!\left(\frac1k+\frac{(m-kp)^2}{k^2}\right).
+\end{equation}
+In particular every such bin is occupied at every unit root for
+all sufficiently large \(k\).
+\end{theorem}
+
+\begin{proof}
+Write \(d=m-kp\), \(T_0=\lfloor k^{1/4}\rfloor\) and
+\((a)_l=a(a-1)\cdots(a-l+1)\), with \((a)_0=1\).
+For \(0\le i\le t\le T_0\) all shifted counts are feasible for
+large \(k\), and
+\begin{align}
+ \frac{\pi_{k-t}(m-i)}{\pi_k(m)}
+ &=\frac{(m)_i(k-m)_{t-i}}{(k)_t p^i q^{t-i}}\notag\\
+ &=1+(i-tp)\frac{d}{kv}
+          +O\!\left(t^2\left(\frac1k+\frac{d^2}{k^2}\right)\right).
+          \label{falling}
+\end{align}
+Indeed the logarithms of the numerator factors after normalization
+are \(\log(1+(d-j)/(kp))\) for \(0\le j<i\) and
+\(\log(1+(-d-j)/(kq))\) for \(0\le j<t-i\). Subtract the sum
+of \(\log(1-j/k)\) through \(j=t-1\). The integer offsets cost
+\(O(t^2/k)\). The linear term in \(d\) is as displayed and
+\(t|d|/k=o(1)\). The quadratic remainders and the error on
+exponentiation are bounded by the stated error.
+
+Stirling's formula on a fixed neighborhood of \(p\) gives
+\begin{equation}\label{lower}
+ \pi_k(m)\ge c_2 k^{-1/2}\exp(-C_2\gamma^2\log^2 k).
+\end{equation}
+Indeed \(s\log(s/p)+(1-s)\log((1-s)/q)\) and its first
+derivative vanish at \(p\), with bounded second derivative there.
+The sum norm of the omitted \(t>T_0\) terms in \eqref{defects}
+is \(O(\exp(-c_3\log^2 k))\) for some \(c_3>0\).
+Choose \(\gamma\) sufficiently small that division by
+\eqref{lower} leaves an error \(O(\rho(k))\). We may decrease
+\(\gamma\) further in Appendix~\ref{bridge}.
+
+Multiply \eqref{falling} by the coefficient of \(z^i\) in \(a_t\)
+and sum. The constant and linear coefficients give \(f\) and \(J\)
+up to rapidly decreasing tails, and \(\sum_t t^2\|a_t\|_1<\infty\).
+Finally divide by \(L_k=f+O(\rho(k))\) and use \eqref{shift}.
+\end{proof}

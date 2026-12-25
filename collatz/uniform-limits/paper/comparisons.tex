@@ -1,0 +1,97 @@
+\section{Two finite comparisons}\label{compare}
+A trial word consists of independent bits, with probability \(p\) of
+one. We use its law \(P_k\) on words of length \(k\) even when a word
+does not describe an integral inverse path. In particular its count
+law is \(\pi_k\). For any word \(w\) let \(M_j(w)\) be its number of
+ones up to and including position \(j\), with \(M_0=0\).
+
+\subsection{Measures on words}\label{measures}
+For the next three sections allow \emph{every} integer \(x\), including
+multiples of three. Give mass \(q^k\) to each integral inverse word
+of length \(k\) from \(x\), without pruning. Call this measure \(A_k^x\).
+Its restriction to unit endpoints is \(D_k^x\). The latter is zero
+for a nonunit root, since the only available inverse then doubles.
+For a unit root put
+\[
+  L_k(x)=D_k^x(1)=q^kN_k^*(x),\qquad \nu_k^x=D_k^x/L_k(x).
+\]
+Here \(\lambda(G)\) denotes the integral of a test \(G\) against a
+measure \(\lambda\), so \(1\) denotes the constant test. We write
+\(D_k^x[m]\) for the mass at total \(m\). We suppress the superscript
+when the root is fixed. For measures on two word spaces, \(\star\)
+means take their product and concatenate. For count measures it
+means convolution. All measures in this part have finite support.
+
+A useful fact about signed measures on a finite set is
+\begin{equation}\label{duality}
+  \|\lambda\|_1=\sum_s|\lambda(s)|
+     =\sup_{|G|\le1}|\lambda(G)|.
+\end{equation}
+Choose the sign at each \(s\) separately. If \(G\) reads only a
+statistic, this formula gives the norm \emph{after} grouping by that
+statistic. We will apply it to a count, and also to a vector of counts.
+
+\begin{lemma}[One tick]\label{onestep}
+Uniformly in \(x,k\) and in tests \(Z\) of the total with \(|Z|\le1\),
+\[
+ \left|D_{k+1}(Z(M_{k+1}))-
+    D_k\big(q Z(M_k)+p Z(M_k+1)\big)\right|\le C\rho(k).
+\]
+Equivalently the next histogram differs from the old histogram
+convolved with \(\pi_1\) by \(O(\rho(k))\) in sum norm.
+\end{lemma}
+
+Taking \(Z=1\) already makes the level masses a uniformly Cauchy
+sequence. For the distribution we will test the error on a function
+smoothed by the independent steps still to come. Retaining its linear
+part gives the mean shift.
+
+\subsection{The observation grid}\label{grid}
+Set \(b=2^{60}\). For \(k=r+nb\), \(0\le r<b\), record
+\[
+ V_k=(M_r,M_{r+b},\ldots,M_{r+nb}).
+\]
+For \(r=0\) the redundant initial zero may be omitted. This grid
+stays fixed on the old prefix when \(b\) new ticks are appended.
+
+\panel{\label{fig:grid}The cuts for \(k=2+2b\) and \(k+b\).
+Lengths are schematic. Given the counts at the dots, we know the
+increment on each intervening interval.}{%
+\begin{tikzpicture}[x=1.07cm,y=.8cm]
+\foreach \x/\lab in {0/0,1/2,4/{2+b},7/k,10/{k+b}}
+  \node at (\x,.67) {\(\lab\)};
+\foreach \y/\stop in {0/7,-1/10}{
+  \draw[band] (0,\y-.18) rectangle (1,\y+.18);
+  \draw[ink,thick] (1,\y)--(\stop,\y);
+  \foreach \x in {1,4,7} \fill[ink] (\x,\y) circle (2pt);
+}
+\fill[ink] (10,-1) circle (2pt);
+\draw[accent,very thick] (7,-1)--(10,-1);
+\node[accent] at (8.5,-1.56) {one new block};
+\node at (2.5,-1.56) {\(b\) ticks};
+\end{tikzpicture}}
+
+\begin{lemma}[One block]\label{gridlemma}
+Uniformly in \(x,k\) and in \(|G|\le1\) depending only on \(V_{k+b}\),
+\begin{equation}\label{gridmass}
+ |D_{k+b}(G)-(D_k\star P_b)(G)|\le C\rho(k).
+\end{equation}
+For a unit root the same estimate holds with \(\nu\) in place of \(D\).
+\end{lemma}
+
+An appended trial block can be illegal. The lemma compares the
+observed counts of two experiments. It makes no prediction about the
+next bit given a particular path. This distinction will allow us to
+replace the proposed word by a legal one while usually preserving
+every recorded count.
+
+\stephead{Error convention}\label{rate}
+Each fixed polynomial factor, each fixed shift of the argument and
+summation over later indices preserve the form of \(\rho\). For
+example, putting \(y=\log(2+k)\) gives
+\(my-cy^2\le m^2/(2c)-(c/2)y^2\).
+Also \(\rho_c(k+i)\le\rho_{c/2}(k)\rho_{c/2}(i)\) for \(i\ge0\),
+and the last factor is summable. Fixed shifts follow by comparing
+\(\log(2+k+s)\) with \(\log(2+k)+\log(2+s)\) for \(s\ge0\).
+These conventions allow constants depending on the fixed \(b\).
+They never allow a loss depending on the root or the test.

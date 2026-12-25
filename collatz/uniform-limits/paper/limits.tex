@@ -1,0 +1,104 @@
+\section{Individual levels and class means}\label{levels}
+\subsection{The uniform limit}\label{uniform}
+By Lemma~\ref{onestep} with \(Z=1\),
+\(|L_{k+1}-L_k|\le C\rho(k)\). Summing over future depths
+gives \eqref{mainlevel} on integer units. The bounds \eqref{cprime}
+pass to the limit.
+
+A word with \(m\) ones tests integrality modulo \(3^m\) and a unit
+endpoint modulo \(3^{m+1}\). Thus the entire pruned word set at
+depth \(k\) depends on at most \(k+1\) trits of the root. This
+defines \(L_k\) on \(U\) by representatives. Each successive
+difference has the same bound there, so \(f\) extends continuously
+by uniform convergence. Two roots agreeing to \(n\ge1\) trits have
+identical \(L_{n-1}\), proving the modulus of continuity by two
+applications of \eqref{mainlevel}. The first-edge recursion gives
+\begin{equation}\label{stationary}
+ f(x)=q f(2x)+
+ \begin{cases}
+  q f((2x-1)/3)&x\bmod9\in\{2,8\},\\
+  0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\subsection{Identifying the density}\label{haar}
+For \(n\ge1\) and \(x\in U\), let \(C_n(x)\) be its residue
+class modulo \(3^n\). With \(a\) any integer representative, the
+Applegate--Lagarias limit \cite[(6.10)]{trees} is
+\begin{align}
+ W_n(x)
+ &=\lim_{k\to\infty}
+   \frac{q^k}{3^{k+1-n}}\sum_{i=0}^{3^{k+1-n}-1}
+          N_k^*(a+i3^n) \notag\\
+ &=\frac{1}{\mu(C_n(x))}\int_{C_n(x)} f\,d\mu .\label{classmean}
+\end{align}
+For \(k\ge n-1\) the lifts run through one period. The second
+line follows by uniform convergence.
+
+A word with \(m\) ones survives pruning just when \(3^m\) divides
+\(x-Y_k\) but \(3^{m+1}\) does not. These roots are units, even
+for \(m=0\). Their measure is \((2/3)3^{-m}\) among all ternary
+integers and \(3^{-m}\) among units. Integrating the word's mass
+gives its trial probability \(q^k3^{-m}\). Thus
+\(\int_U L_k\,d\mu=1\) and \(\int_U f\,d\mu=1\).
+
+In infinite trials the gaps \(s_1,s_2-s_1,\ldots\) are independent
+geometric variables of mean four. Thus \(Y=\sum_{i\ge1}3^{i-1}2^{-s_i}\)
+converges in \(U\) with Leen's quarter law \cite[Theorem~A]{leen}.
+When \(M_k\ge n\), all eligible roots agree with \(Y\) modulo \(3^n\).
+For each class \(C_n\) the difference between \(\int_{C_n} L_k\,d\mu\)
+and \(\PP(Y\in C_n)\) is at most \(\PP_{P_k}(M_k<n)\to0\).
+The law is therefore \(f\,d\mu\). Its density relative to additive
+Haar probability is \(3f/2\) on \(U\) and zero elsewhere.
+
+Since \(Y\equiv2^{-s_1}\bmod3\) and \(s_1\) is even with probability
+\(pq/(1-q^2)=3/7\), the class means \(W_1\) are \(6/7\) on \(1\bmod3\)
+and \(8/7\) on \(2\bmod3\).
+
+\subsection{The Extremal Limit Conjecture}\label{extrema}
+The modulus of continuity and \eqref{classmean} give
+\(\|W_n-f\|_\infty=O(\rho(n))\). In fact
+\[
+ |q^kN_k^*(x)-W_n(x)|\le C\big(\rho(k)+\rho(n)\big)
+\]
+for integer units, with no restriction relating \(n\) to \(k\).
+The extrema of two bounded functions differ by at most their
+uniform distance, separately for the suprema and the infima.
+Here the finite-depth counts and the class means are locally
+constant, so their extrema occur on integer representatives.
+The continuous \(f\) attains its extrema on compact \(U\).
+It follows that
+\begin{align*}
+ \lim_{n\to\infty}\max W_n&=\max_U f
+            =\lim_{k\to\infty} q^k\max_{3\nmid x}N_k^*(x),\\
+ \lim_{n\to\infty}\min W_n&=\min_U f
+            =\lim_{k\to\infty} q^k\min_{3\nmid x}N_k^*(x).
+\end{align*}
+The upper and lower limits asked for in \cite[p.~208]{trees}
+are therefore limits. The one-trit means separate these endpoints,
+completing the proof of Theorem~\ref{profile}.
+
+\subsection{Removing returns to 1}\label{visits}
+Let \(F_k\) count the pruned starts that first reach \(1\) at tick
+\(k\), allowing time zero. Of the starts at \(1\) after \(k+2\)
+ticks, those that arrived earlier are exactly those already at \(1\)
+after \(k\) ticks. Indeed the orbit then stays on \(1\to2\to1\).
+The other possibility two ticks from the end is \(4\), which cannot
+occur after a visit to \(1\). Hence
+\begin{equation}\label{first}
+  F_{k+2}=N_{k+2}^*(1)-N_k^*(1)=N_k^*(4).
+\end{equation}
+For instance \(F_{14}=59-34=25\). The subtraction of one lap
+also appears for unrestricted counts in \cite[Theorem~1]{mahler}
+and for first arrivals weighted by the reciprocal of the start
+in \cite[\S5, C1697]{moving}. Here each pruned start counts once.
+By \eqref{mainlevel},
+\[
+  q^k F_k\longrightarrow (1-q^2)f(1)=\tfrac7{16}f(1),
+  \qquad
+  \frac{F_k}{N_k^*(1)}\longrightarrow\frac7{16},
+  \qquad \frac{F_{k+1}}{F_k}\longrightarrow\frac43 .
+\]
+The denominators are positive for all sufficiently large \(k\).
+In ordinary time an odd input costs an extra tick. The first-visit
+question for that clock in \cite[p.~3]{limits} is different.

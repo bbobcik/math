@@ -1,5 +1,21 @@
 # Changelog
 
+## [Uniform limits](collatz/uniform-limits/) · Unreleased
+
+### Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
+
+- Proved uniform convergence of the normalized pruned counts and the
+  two Applegate–Lagarias extremal limits. At 1 the limiting proportion
+  of first visitors is $7/16$ in shortcut time.
+- Identified the root-dependent correction to the binomial law and its
+  sharp uniform order in total variation. Coupled the running counts
+  to independent trials, with extensions to infinite paths and to
+  conditioning on a near-central total.
+- Added the [illustrated synopsis and research story](collatz/uniform-limits/),
+  a [Lean 4.36 package](collatz/marked/) using singletaps’ C′ proof,
+  [verification instructions](collatz/uniform-limits/verification/)
+  and a [guide for review](collatz/uniform-limits/REVIEW.md).
+
 ## [Critical patterns v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · 2026-12-24
 
 ### Critical parity statistics in weighted pruned 3x+1 trees

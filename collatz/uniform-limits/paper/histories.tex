@@ -1,0 +1,76 @@
+\section{Keeping the history of block counts}\label{marked}
+The weight \(q^k\) in the two tree measures has a useful origin.
+Each trial word with \(m\) ones has probability \(q^k3^{-m}\).
+The missing factor \(3^m\) is the density of a single residue
+class modulo \(3^m\), relative to the uniform law on all residues.
+
+\subsection{The residue selected by a word}\label{address}
+Let \(s_1<\cdots<s_m\) be the positions of the ones, starting at
+position one. Put
+\begin{equation}\label{density}
+ Y_k=\sum_{i=1}^{m}3^{i-1}2^{-s_i},\qquad
+ H_j(k,x)=3^j\ind_{\{x\equiv Y_k\bmod 3^j\}} .
+\end{equation}
+Powers of two in denominators are invertible modulo \(3^j\).
+The formal endpoint is \(2^k(x-Y_k)/3^m\), by induction on the
+word. If it is integral, reduction modulo each smaller power shows
+that all intermediate divisions were integral. Conversely an integral
+word clearly has an integral endpoint. Consequently
+\begin{equation}\label{tilt}
+ A_k(G)=\E_{P_k}\big[G H_{M_k}(k,x)\big].
+\end{equation}
+Here \(H_0=1\), and \(H_j\) is unchanged by appending bits once
+\(j\) ones have appeared.
+
+\subsection{One newly determined digit}\label{mark}
+For \(t=(l+1)b\), \(l,j\ge0\), write
+\[
+ I_{j,l}(x)=\ind_{\{M_{lb}\le j<M_t\}}
+             \big(H_{j+1}(t,x)-H_j(t,x)\big).
+\]
+The \((j+1)\)-st one lies in the last block exactly on the event in
+this formula. It can be the last bit of the block.
+
+\begin{lemma}[Signed history estimate]\label{signed}
+There exist \(K,c>0\) such that for every \(l,j\ge0\), \(x\in\mathbb Z\)
+and every real test \(G\) of \(V_t\) bounded in absolute value by one,
+\begin{equation}\label{markedbound}
+ |\E_{P_t}[G I_{j,l}(x)]|
+          \le K\exp\{-c\log^2(4+j+t)\}.
+\end{equation}
+\end{lemma}
+
+Appendix~\ref{input} derives this lemma from the internal estimates
+of \textup{singletaps} \cite{cprime}. Their proof already groups words
+by the counts and supplies the main cancellation. We keep the
+quantitative bound and the test through the final separation of
+events. The endpoint assertion C\(^{\prime}\) alone gives no such
+estimate on tests.
+
+\stephead{Example}
+For this calculation only, take a single block of two bits,
+\(x=1\), \(j=l=0\). The four words \(00,01,10,11\) have probabilities
+\(9,3,3,1\) in units of \(1/16\). Their increments are \(0,2,-1,-1\).
+Thus the signed masses grouped by total \(0,1,2\) are
+\((0,3,-1)/16\). A test that changes sign at the last bin attains
+\(4/16\). Taking absolute values before grouping would give \(10/16\).
+Taking the constant test would give only \(2/16\).
+
+\subsection{From digits to one unpruned block}\label{block}
+Subtract the two densities in \eqref{tilt} at depths \(lb\) and \(t\),
+reading the shorter word as a prefix of the longer one. Since earlier
+digits are unchanged,
+\[
+ H_{M_t}(t,x)-H_{M_{lb}}(lb,x)=\sum_{j=0}^{t-1} I_{j,l}(x).
+\]
+In the second term the suffix is still a fresh trial block. Multiply by
+\(G\), average, then use Lemma~\ref{signed} separately at each digit.
+The factor \(t\) is absorbed by the error convention in \Sec{rate}.
+For \(k=lb\) we have proved
+\begin{equation}\label{rawblock}
+ |A_{k+b}(G)-(A_k\star P_b)(G)|\le C\rho(k)
+ \qquad (G=G(V_{k+b}),\ |G|\le1).
+\end{equation}
+The number of possible histories has not entered the bound. The
+remaining task is to recover pruning, and then the effect of just
+one extra tick, from this whole-block comparison.

@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=19mm,top=17mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},
+ pdftitle={The missing root (v\releaseversion)},
+ pdfsubject={Uniform exact-depth limits, research story, review draft, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Uniform exact-depth limits\enspace\textperiodcentered\enspace v\releaseversion\hfil\thepage}}
+\makeatother
+\pagestyle{story}
+\newcommand{\chapterhead}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
+\begin{document}
+\color{ink}
+\chapterhead{RESEARCH STORY \quad / \quad REVIEW DRAFT}{The missing root}
+Our second paper on inverse trees ended with a question about
+the number of starts that arrive at 1 after exactly \(k\) ticks.
+We knew the rate of growth. We lacked the leading constant.
+We had proved a formula for it at almost every destination,
+yet could not apply the formula at 1.
+
+\begin{center}
+\begin{tikzpicture}[x=1.84cm,y=1cm]
+\foreach \x/\y/\v/\n in {0/1/5/a,0/0/16/b,1/0/8/c,2/0/4/d,3/0/2/e,4/0/1/f}{
+  \node[draw=sea,rounded corners,minimum width=10mm] (\n) at (\x,\y) {\v};}
+\foreach \u/\v in {a/c,b/c,c/d,d/e,e/f}
+  \draw[->,thick,sea] (\u)--(\v);
+\draw[->,thick,rust] (f.north) to[bend right=50] (e.north);
+\end{tikzpicture}
+\end{center}
+
+Take the two starts 5 and 16. In the shortcut convention we
+halve once per tick, first applying \(3x+1\) if the input is odd.
+Both starts arrive at 1 after four ticks. So do 4 and 1, which
+have time to go around the short cycle. This example was chosen
+for the exposition. Its four starts belong to one level of the
+pruned tree at 1. Pruning excludes multiples of three.
+
+\sub{From bits to time}
+On 17 December 2026 I proposed looking at the binary expansion
+of the input as a programmer would. Multiplication by three can
+be done with a shift and an addition. I wanted to know how far
+apart groups of bits could affect one another.
+
+The bits in the tree papers record something else. At each tick
+one bit says whether the input was odd. Reading backwards, it says
+which operation to undo. A string of \(k\) bits now represents a
+possible history over \(k\) ticks. To count the level we hold the
+destination fixed and keep every history that works.
+
+From this viewpoint the exceptional status of 1 in our estimate
+had a precise meaning. The probability measure on ternary roots
+assigns mass zero to each integer, even to all the integers
+together. An estimate valid with probability one could tell us
+nothing about the limit at 1.
+
+\aside{Boleslav Bobčík \quad\textperiodcentered\quad
+\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}\\
+\href{https://doi.org/10.5281/zenodo.25610712}{Exact-depth asymptotics and parity statistics}
+\quad\href{https://doi.org/10.5281/zenodo.25613290}{v1.1.0, Conclusion}
+\quad\href{https://github.com/bbobcik/math/tree/exact-depth-v1.1.0/collatz/formal}{Lean sources}.}
+
+\chapterhead{A CHECK ON THE CLAIM}{Three meanings of growth}
+On 24 December I asked for a close review of two conjectures
+about inverse trees. I also asked whether we had stated the
+stronger assertion in Lean. We had. Our proof of an equivalence
+explained what that assertion meant for a probability distribution.
+It still required a proof of one of the equivalent statements.
+I asked that we concentrate on the growth theorem we could prove.
+
+\sub{One sequence, three questions}
+Let \(N_k\) count a level and write \(L_k=N_k/(4/3)^k\).
+First ask whether the \(k\)-th root of \(N_k\) tends to \(4/3\).
+Next ask whether \(L_k\) stays between two positive constants.
+Finally ask whether \(L_k\) tends to a positive limit.
+
+For an illustration invented here, suppose a positive sequence
+alternates forever between 1 and 2. Its \(k\)-th root tends to 1.
+It stays between positive constants. It has no limit.
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=1.05cm]
+\foreach \y in {1,2}{
+  \draw[sea!35] (-.3,\y)--(10.3,\y);
+  \node[anchor=east] at (-.52,\y) {\(\y\)};}
+\foreach \x in {0,...,10}{
+  \fill[sea] (\x,{1+mod(\x,2)}) circle (2.5pt);}
+\node[anchor=east,text=rust] at (10.3,.44) {successive indices};
+\end{tikzpicture}
+\end{center}
+Ask the first two questions uniformly, including the smallest
+and largest levels at each depth. The first is then Conjecture C
+of Applegate and Lagarias. The second is called C\(^{\prime}\) in
+the Lean work of
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}{singletaps}.
+Checking other work changed the starting point. That proof
+already supplied both constants, uniformly in the integer root,
+for the very same tree.
+
+There was another distinction. Garcia-Labiad had related these
+bounds to convergence of averages over roots with specified
+ternary digits. For instance, average over the roots congruent
+to 1 modulo nine and let the depth increase. Repeat with 27,
+then 81, and so on. The limit of these averages is valuable.
+It still leaves the sequence of individual levels at 1 to study.
+
+\aside{The two comparisons use singletaps, version 2.0.0, and
+Garcia-Labiad, \href{https://doi.org/10.5281/zenodo.24295034}{The growth of
+\(3x+1\) trees}, \href{https://doi.org/10.5281/zenodo.25461863}{v2, Theorem 7.2}.
+The principal paper gives the precise statements.}
+
+\chapterhead{INSIDE THE EARLIER PROOF}{A record worth keeping}
+I asked for further comparisons that day, including one with
+\href{https://github.com/plasma-ai/collatz/blob/356812b5f350b4c518d42897b2b8d17495ff7754/paper/main.pdf}{Plasma AI's work on the backward tree}. A familiar growth base
+could occur with a different clock, or in a selected family of
+histories. For this paper we needed the full level at a given
+number of shortcut ticks.
+
+The decisive information came from looking inside the proof
+of C\(^{\prime}\). It divides a long string into blocks. At the end
+of each block, record how many ones have appeared so far. The
+calculation groups strings by this record. It also compares two
+successive tests of the ternary digits of the root. The change
+can have either sign.
+
+\sub{Why the sign mattered}
+Suppose two groups contribute \(+3\) and \(-1\), in the same
+units. Adding everything gives 2. If we are allowed to reverse
+the sign of the second group, we can see the full size 4.
+A bound for the original sum alone would tell us little about
+the size of that second quantity.
+
+The earlier proof already permitted a test on the record during
+a key intermediate estimate. The research notes of 24 December
+followed that test through the later steps. The first task in
+preparing this paper was to check the deduction in Lean. A sign
+chosen separately for each record could be retained, and so
+could a quantitative bound. This was enough information to
+study distributions as well as total counts.
+
+\sub{A shorter test for pruning}
+The first argument used two extra blocks. Among all their positions,
+allow exactly one odd operation. A multiple of three admits none.
+At a unit, exactly half the possible positions permit division.
+While preparing the formal proof, the calculation shortened to
+one block. All it needed was an even number of positions.
+The block length already supplied by the earlier proof is \(2^{60}\).
+
+\aside{The changes of sign describe a mathematical permission in a
+bound. The proof needs no enumeration of a block of this length.
+The small examples in the synopsis illustrate the identities.}
+
+\chapterhead{FROM A LEVEL TO A PATH}{A second use for the record}
+The notes also studied the remainders of the leaves at a growing
+number of ternary digits. For the proof of the next tick, much
+less information sufficed. If the current integer is \(y\), the
+odd predecessor \((2y-1)/3\) exists before pruning exactly when
+\(y\) has remainder 2 modulo three.
+
+Requiring a whole block of odd inverses asks for many more digits
+than this. Insert blocks of doublings first and combine three
+versions of the test. This removes one digit. Repeating the operation
+recovers precisely the one-digit test. We can now compare one
+level to the next. The errors are summable, giving the limit at 1
+and at every other eligible root.
+
+\sub{The first step leaves a trace}
+The number of ones on a uniform path has mean close to a quarter
+of the depth. Its limiting correction depends on the root. At 1
+the first step backwards must double. Deleting that step gives
+a uniform path at 2 with exactly the same number of ones.
+The expected count keeps its value, but its benchmark falls by
+a quarter. The two corrections must differ by a quarter.
+
+\sub{Keeping the intermediate totals}
+The first argument for following the path used probabilities
+conditioned on earlier counts. The formal proof grew a pair of
+words one block at a time. The same fresh block is added to both.
+The proposed tree word can be illegal. Replace it with a draw
+from the correct level, matching the old record wherever possible.
+
+The record that let us choose signs also controls how often a
+match must fail. It gives a bound for the largest difference of
+the two running counts. Even its expected value stays bounded
+as we make the path longer. The original question at 1 required
+only the sum over all the histories. Keeping them separate
+turned out to be useful all the way to the last theorem.
+
+\aside{Under my direction, OpenAI Codex developed most of the mathematics
+and Lean proofs. GPT-6.3 Astra in Codex drafted this account from the
+research record. I take responsibility for the text. The question
+whether every positive orbit reaches 1 remains open.}
+\end{document}

@@ -1,0 +1,84 @@
+\section{Correspondence with the formal proof}\label{formal}
+The \href{https://github.com/bbobcik/math/tree/\proofcommit/collatz/marked}{Lean supplement}
+uses Lean 4.36.0 and imports the pinned proof of \cite{cprime}.
+The public imports are \code{Marked} and \code{Profile}.
+The first two declarations in the table are in \code{Collatz.Marked}.
+The others are in \code{Collatz.Profile} and its subnamespaces.
+The \href{https://github.com/bbobcik/math/tree/\proofcommit/collatz/uniform-limits/verification}{consumer checks}
+restate the results and audit transitive axiom dependencies.
+Each declaration in the table links to the corresponding line
+of the proof.
+
+The separate \href{https://github.com/bbobcik/math/blob/\proofcommit/collatz/uniform-limits/verification/Prior.lean}{\code{Prior.lean}}
+imports only the earlier development and Lean's axiom inspector.
+It combines \upstream{BridgeCounts}{64}{relative_of_stopped} with
+\upstream{Ternary/SparseUniform}{63}{exists_uniform_limit} to recover
+uniform convergence of the class means on integer units. Here
+it is the precision of the mean that tends to infinity.
+
+The forward count is \upstream{Ternary/Statement}{31}{ApplegateLagarias.countStar}.
+The predicate \ourproof{Profile/Atoms}{21}{legal} tests every vertex in inverse order.
+The signed domain includes negative roots and the nonunits needed
+in intermediate estimates. The argument \(n\) of
+\upstream{Ternary/ExtremeRecursion}{22}{Ternary.Critical.W} denotes precision \(n+1\) in
+\eqref{classmean}. The formal proof of the integral identity sums
+the signed errors over child classes and uses the uniform error at
+arbitrarily fine precision. It obtains normalization from the two
+first-digit means. The identification with the random series \(Y\)
+in \Sec{haar} is a separate written calculation.
+
+The finite couplings are nonnegative tables with specified marginals
+and one tail bound for all real thresholds. The infinite coupling is
+a probability measure on pairs of bit sequences. The formal proof
+of \eqref{relativeeq} bounds successive ratios of binomial masses
+and propagates the linear approximation through single draws.
+It controls all intermediate normalizations at the same time.
+The deduction for general cumulants from the coefficient limits
+is written. The finite tests check examples and identities only.
+
+\medskip
+\noindent\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{55mm}>{\raggedright\arraybackslash}p{84mm}@{}}
+\toprule
+Claim & Principal declarations\\
+\midrule
+Lemma~\ref{signed} and the absolute sum over histories &
+ \ourproof{Marked}{14}{marked_estimate}, \ourproof{Marked}{63}{total_mass}\\[3pt]
+Unpruned comparison and tests of the endpoint &
+ \ourproof{Profile/Block}{154}{blocks}, \ourproof{Profile/Suffix}{102}{prune_small}, \ourproof{Profile/Residue}{76}{three_bias},
+ \ourproof{Profile/Residue}{137}{trit_small}\\[3pt]
+Lemmas~\ref{onestep} and~\ref{gridlemma} &
+ \ourproof{Profile/Step}{128}{one_step}, \ourproof{Profile/Grid}{147}{grid_mass}, \ourproof{Profile/Proposal}{58}{grid_bound}\\[3pt]
+Theorem~\ref{profile} on integer roots &
+ \ourproof{Profile/Limit}{75}{uniform_profile}, \ourproof{Profile/Limit}{89}{root_one},
+ \ourproof{Profile/Limit}{98}{trit_modulus}, \ourproof{Profile/Limit}{118}{profile_equation}\\[3pt]
+Class means and extremal limits &
+ \ourproof{Profile/Cylinders}{39}{class_limit}, \ourproof{Profile/Cylinders}{92}{diagonal}, \ourproof{Profile/Extremes}{43}{separated},
+ \ourproof{Profile/Extremes}{136}{extremal_limit}\\[3pt]
+Continuous extensions and Haar integrals on \(U\) &
+ \ourproof{Profile/Completion}{113}{continuous_profiles}, \ourproof{Profile/Completion}{122}{attained}, \ourproof{Profile/Haar}{53}{class_measure},
+ \ourproof{Profile/Haar}{111}{class_integral}, \ourproof{Profile/Haar}{145}{normalized_density}\\[3pt]
+Forward starts and first visits &
+ \ourproof{Profile/Forward}{105}{bin_bijection}, \ourproof{Profile/Forward}{129}{bin_forward},
+ \ourproof{Profile/Visits}{61}{visits_add}, \ourproof{Profile/Visits}{84}{first_fraction}, \ourproof{Profile/Visits}{96}{first_ratio}\\[3pt]
+Theorem~\ref{law}, means and bins &
+ \ourproof{Profile/Mean}{45}{mean_eq}, \ourproof{Profile/Mean}{87}{uniform_shift}, \ourproof{Profile/Continuity}{56}{correction_modulus},
+ \ourproof{Profile/Bins}{118}{sum_law}, \ourproof{Profile/Law}{123}{local_law}\\[3pt]
+Sharp variation and short cycle &
+ \ourproof{Profile/Sharp}{123}{sharp_law}, \ourproof{Profile/Sharp}{141}{sharp_witness}, \ourproof{Profile/Mean}{142}{correction_gap},
+ \ourproof{Profile/Cycle}{86}{cycle_correction}, \ourproof{Profile/Cycle}{114}{first_bin}, \ourproof{Profile/Cycle}{130}{first_mean}\\[3pt]
+Theorem~\ref{coupling} and \eqref{latebound} &
+ \ourproof{Profile/Matching}{137}{Finite.match_labels}, \ourproof{Profile/Coupling}{84}{grid_joint},
+ \ourproof{Profile/Coupling}{170}{late_agreement}, \ourproof{Profile/Table}{110}{path_table}, \ourproof{Profile/Moments}{110}{real_moments}\\[3pt]
+Corollary~\ref{infinitecor} on infinite paths &
+ \ourproof{Profile/Prefix}{27}{prefixMass}, \ourproof{Profile/Prefix}{68}{tree_prefix}, \ourproof{Profile/Windows}{96}{WindowLimit.any_time},
+ \ourproof{Profile/Infinite}{141}{infinite_coupling}\\[3pt]
+Theorem~\ref{orders} and variance &
+ \ourproof{Profile/Basis}{104}{basis_start}, \ourproof{Profile/Basis}{130}{basis_step}, \ourproof{Profile/Coefficients}{63}{coefficient_limit},
+ \ourproof{Profile/Coefficients}{89}{continuous_coefficient}, \ourproof{Profile/Higher}{133}{higher_law}, \ourproof{Profile/Variance}{109}{variance_law}\\[3pt]
+Theorems~\ref{window} and~\ref{conditioned} &
+ \ourproof{Profile/Interpolation}{125}{Given.Inputs.interpolate}, \ourproof{Profile/Relative}{135}{relative_law},
+ \ourproof{Profile/WeightedGrid}{74}{Given.Inputs.compare_grid}, \ourproof{Profile/ConditionalTable}{91}{conditional_table}\\
+\bottomrule
+\end{tabular}\par
+\normalsize

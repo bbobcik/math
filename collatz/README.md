@@ -18,8 +18,9 @@ $$
 \lim_{k\to\infty}N^-(k)^{1/k}=\lim_{k\to\infty}N^+(k)^{1/k}=\frac43.
 $$
 
-This determines the exponential rate. A uniform constant-factor estimate and convergence of
-all positive forward orbits are separate questions.
+This determines the exponential rate. The stronger constant-factor
+estimate was proved by [singletaps](https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212/cprime).
+Convergence of all positive forward orbits remains open.
 
 The counting convention follows Applegate and Lagarias,
 [*On the Distribution of 3x+1 Trees*](https://websites.umich.edu/lagarias/doc/3x%2B1trees.pdf#page=7),
@@ -54,3 +55,22 @@ exponential loss. At Haar-almost every unit root only the Bernoulli endpoint
 survives at this scale.
 
 [Preprint · all versions](https://doi.org/10.5281/zenodo.25614404) · [v1.0.0](https://doi.org/10.5281/zenodo.25614405) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/critical-patterns-v1.0.0) · [Proof overview](critical-patterns/) · [Verification guide](critical-patterns/README.md#verify-the-supplement) · [Lean statements](formal/Collatz/CriticalPressure.lean)
+
+## Uniform exact-depth limits and sharp parity laws
+
+The normalized count $(3/4)^k N_k^*(a)$ converges uniformly over all
+integer roots prime to three, including 1. Its limit is a positive
+continuous function of the ternary digits of the root. The extrema
+of this function give the limits of both the normalized level extrema
+and the extrema of the class means of Applegate and Lagarias.
+
+With equal leaf weights, the first correction to the binomial law
+depends on the root. The error of the uncorrected law in total
+variation has sharp uniform order $1/\sqrt{k}$. The running count
+from the root can also be coupled to sums of independent trials with
+a bounded expected maximum discrepancy.
+
+This proof imports the Lean 4.36 development of singletaps in the
+[separate package](marked/). The earlier papers keep their own toolchain.
+
+Review draft v1.0.0 · [Preprint and companions](uniform-limits/) · [Lean statements](marked/Profile.lean) · [Verification guide](uniform-limits/verification/) · [Review guide](uniform-limits/REVIEW.md)

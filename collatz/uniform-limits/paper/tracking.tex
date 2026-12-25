@@ -1,0 +1,120 @@
+\section{Following all the running counts}\label{paths}
+The single-tick estimate concerns a histogram. The block estimate
+retains a history, which lets us control every prefix on one
+probability space.
+
+\subsection{Matching equal labels}\label{match}
+Suppose two finite probability spaces have labels in a common
+finite set, with probabilities \(a_i,b_i\) for label \(i\).
+There is a coupling of the \emph{original samples} in which the
+label disagreement probability is
+\[
+  1-\sum_i\min(a_i,b_i)=\tfrac12\sum_i|a_i-b_i|.
+\]
+For each label with positive mass on both sides, use the product of
+the conditional laws with weight \(\min(a_i,b_i)\). The remaining
+two measures have the same mass and disjoint label supports. If
+that mass is positive, pair their normalizations independently
+with that weight. This construction keeps both original marginals,
+including all information beyond the labels.
+
+\subsection{Extending a pair of words}\label{adjust}
+Fix a final depth \(k=r+nb\), \(0\le r<b\). At the initial cut
+\(r\) take any coupling of \(\nu_r\) and \(P_r\). Suppose we have
+a pair of length \(t=r+lb\) with marginals \(\nu_t,P_t\).
+Append the \emph{same} fresh block of \(b\) trial bits to both
+words, independently of the old pair. Call this the proposal.
+
+Match the proposal, including its second word, to a word of law
+\(\nu_{t+b}\). The label on the proposal side is \(V_{t+b}\)
+of its first word. The other label is \(V_{t+b}\) of the new
+tree word. By Lemma~\ref{gridlemma} and \eqref{duality} the
+probability of a mismatch is at most \(C\rho(t)\). Keep the
+new tree word and the proposed second word. The latter has
+law \(P_{t+b}\). Even a successful match may replace the whole
+first word.
+
+\panel{\label{fig:adjust}One update. Matching uses the history of the
+proposed upper word. The lower word is retained as drawn, including
+the new block. On a match all old differences at cuts persist.}{%
+\begin{tikzpicture}[x=1.07cm,y=.78cm]
+\foreach \y/\w in {0/{tree word},-1.15/{trial word}} {
+  \draw[band] (0,\y-.32) rectangle (3.3,\y+.32);
+  \node at (1.65,\y) {\w};
+  \draw[draw=accent,fill=accent!9] (3.3,\y-.32) rectangle (4.8,\y+.32);
+  \node[accent] at (4.05,\y) {\(B\)};
+}
+\draw[flow] (4.98,0)--(7.23,0) node[midway,above] {match};
+\draw[flow] (4.98,-1.15)--(7.23,-1.15) node[midway,below] {retain};
+\node[box,text width=27mm] at (8.95,0) {uniform at \(t+b\)};
+\node[box,text width=27mm] at (8.95,-1.15) {trials at \(t+b\)};
+\node[anchor=east] at (3.12,.8) {old \(t\) bits};
+\node[accent] at (4.05,.8) {fresh};
+\end{tikzpicture}}
+
+\subsection{The cost of a late mismatch}\label{late}
+On a match, every old grid discrepancy \(M_j-S_j\) is preserved,
+and the discrepancy at the new cut equals the one at \(t\). If a
+match fails, every discrepancy up to the new horizon is at most
+\(t+b\) in absolute value. Thus if every mismatch ends by time
+\(v_0\ge b\), all grid discrepancies at the final horizon have
+modulus at most \(v_0\). Also every complete block ending later
+than \(v_0\) has equal increments on both sides. A later successful
+update preserves this equality, since it preserves both bounding
+counts of every earlier block.
+
+Between a time and the next cut the two counts can grow by amounts
+in the same interval \([0,b]\). The discrepancy changes by at most
+\(b\), including on the initial short interval. For \(u\ge2b\)
+take \(v_0=u-b\). A union bound therefore gives
+\begin{equation}\label{latebound}
+ \PP\left(
+  \begin{array}{c}
+   \max_{j\le k}|M_j-S_j|>u\ \text{or unequal increments}\\
+   \text{on some complete block ending after }u-b
+  \end{array}\right)
+ \le \sum_{\substack{t=r+lb<k\\t+b>u-b}} C\rho(t)
+ \le C'\rho_{c'}(u).
+\end{equation}
+For smaller \(u\) use the probability bound one and enlarge the
+constant in \eqref{tail}. The same construction works for every threshold. Summing the tail against any fixed polynomial
+gives the moment assertion and completes Theorem~\ref{coupling}.
+The argument uses no independence between matching failures.
+
+\subsection{One infinite path}\label{infinite}
+For an infinite experiment from \(x\), choose each legal child \(y\)
+of \(z\) with probability \(q f(y)/f(z)\). By \eqref{stationary}
+these probabilities sum to one. In general this law on the first
+\(t\) bits differs from \(\nu_t\).
+
+\begin{corollary}\label{infinitecor}
+There is a coupling of this infinite path and an infinite sequence
+of independent Bernoulli\((p)\) bits satisfying \eqref{tail} with
+the supremum over all times. Almost surely all sufficiently late
+blocks of length \(b\), starting with the grid \(0,b,2b,\ldots\),
+have equal numbers of ones in the two sequences.
+\end{corollary}
+
+\begin{proof}
+Take horizons \(k\to\infty\) divisible by \(b\). A fixed legal
+prefix of length \(t\) ending at \(y\) has probability
+\[
+ \frac{N_{k-t}^*(y)}{N_k^*(x)}
+     =q^t\frac{L_{k-t}(y)}{L_k(x)}
+      \longrightarrow q^t f(y)/f(x).
+\]
+This is the product of the stipulated transitions. Pad both words
+with zeros. The space of pairs of bit sequences is compact and
+metrizable, so a subsequence of the joint laws converges weakly.
+Every event determined by finite prefixes is both open and closed.
+Its probability passes to the limit. This gives both stated marginals.
+Each illegal prefix has probability zero, and there are only
+countably many such prefixes.
+
+For each fixed finite set of times and complete blocks the event
+in \eqref{latebound} restricted to that set depends on finitely
+many bits. Pass to the limit there, then increase the set to all
+times and blocks. This proves the tail bound. Letting \(u\)
+increase shows that the probability of unequal block totals
+arbitrarily late is zero.
+\end{proof}

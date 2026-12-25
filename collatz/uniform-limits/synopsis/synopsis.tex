@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Keeping count in a Collatz tree (v\releaseversion)},
+ pdfsubject={Uniform exact-depth limits, illustrated synopsis, review draft, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Uniform exact-depth limits\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / \pageref*{guideend}}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{ILLUSTRATED SYNOPSIS \quad / \quad REVIEW DRAFT}{Keeping count in a Collatz tree}
+Start with 5. If the number is odd, triple it and add one. Then
+halve it, whether or not you did the odd operation. Call that one
+tick. Four ticks take us through \(5,8,4,2,1\).
+
+Starting at 16 also works. So do 4 and 1, if we keep going after
+the first visit to 1. We will count all four starts.
+
+\sub{Run the program backwards}
+Start at 1 and write a bit for each inverse tick. Bit 0 doubles the
+current number \(y\). Bit 1 tries \((2y-1)/3\). Discard the branch
+if the result is fractional or divisible by three. This last rule
+is called pruning. For example, a 1 from 5 gives 3 and is discarded.
+
+\begin{fig}
+\foreach \x/\y/\i/\v in {0/0/a/1,1/0/b/2,2/1/c/4,2/-1/d/1,
+3/1/e/8,3/-1/f/2,4/1.65/g/16,4/.35/h/5,4/-.35/i/4,4/-1.65/j/1}{
+  \node[leaf] (\i) at (1.84*\x,\y*1.25) {\v};}
+\foreach \i/\j in {a/b,b/c,c/e,d/f,e/g,f/i}
+  \draw[go] (\i)--(\j);
+\foreach \i/\j in {b/d,e/h,f/j}
+  \draw[odd] (\i)--(\j);
+\foreach \y/\w/\c in {1.65/0000/0,.35/0001/1,-.35/0100/1,-1.65/0101/2}{
+  \node[font=\ttfamily] at (9.1,1.25*\y) {\w};
+  \node[tag,minimum height=6mm] at (10.7,1.25*\y) {\c};}
+\node[slate] at (7.36,2.88) {start};
+\node[slate] at (9.1,2.88) {word};
+\node[slate] at (10.7,2.88) {ones};
+\end{fig}
+\note{Grey arrows encode 0. Red arrows encode 1. The repeated 1 in the
+lower branch records a return after two ticks. We count leaves on the right.}
+
+\sub{Choose a leaf uniformly}
+Give each of the four words one ticket. The number of ones on a
+random ticket is 0, 1 or 2 with probabilities \(1/4,1/2,1/4\).
+The first bit is always zero. The average number of ones is 1.
+
+At greater depths, tossing a fair coin each time both arrows are
+available can give unequal chances to the leaves. From 2, the two
+branches may lead to different numbers of descendants. Giving a
+ticket to each leaf avoids this bias.
+
+\key{At a large depth \(k\), every eligible root has about \(k/4\)
+ones per ticket on average. The error stays bounded. Where does
+the quarter come from?}
+
+\topic{2 \quad / \quad AVERAGING OVER ROOTS}{One chance in three}
+Take a large list of roots. Keep only the integers that are not
+multiples of three. For one tick, all that matters is the remainder
+on division by nine.
+
+\begin{fig}
+\foreach \i/\a/\b/\c in {0/1/--/wash,1/2/1/peach,2/4/--/wash,3/5/3/wash,4/7/--/wash,5/8/5/peach}{
+  \node[tag,fill=\c,minimum width=12mm] at (1.38*\i,1.55) {\a};
+  \draw[go] (1.38*\i,1.13)--(1.38*\i,.43);
+  \node at (1.38*\i,0) {\b};}
+\draw[rust,thick] (3.89,-.23)--(4.39,.23);
+\node[anchor=east,slate] at (-1,1.55) {root};
+\node[anchor=east,slate] at (-1,0) {odd candidate};
+\end{fig}
+Two of the six roots admit a 1. Three candidates are fractional,
+and the crossed-out 3 fails the last pruning test. A 0 always works.
+
+\sub{Count the roots for an entire word}
+A word with \(m\) ones works at a fraction \(3^{-m}\) of eligible
+roots, counting one full period. Here is why. Each 1 asks for one
+division by three. Work out the endpoint without testing the divisions.
+It has the form \((2^k x-a)/3^m\), where \(x\) is the root and \(a\)
+depends on the word. Since powers of two are invertible modulo \(3^m\),
+an integer result fixes one remainder of \(x\) modulo \(3^m\).
+An earlier failed division could never be repaired, since its factor of
+three in the denominator would survive every later tick.
+
+There are three ways to add one more base-three digit to this remainder.
+They change the endpoint by multiples of \(2^k\), giving three different
+remainders modulo three. Exactly two survive pruning.
+
+For \(m>0\) the required remainder is already prime to three.
+There are \(2\cdot3^m\) eligible roots in the larger period, giving
+the fraction \(2/(2\cdot3^m)\). The all-zero word works everywhere.
+
+\sub{Turn the average into a probability}
+Summing \(3^{-m}\) over all \(k\)-bit words gives \((1+1/3)^k\).
+Divide each contribution by that sum. The probability assigned to
+a word is now
+\[
+  \frac{3^{-m}}{(4/3)^k}=(3/4)^{k-m}(1/4)^m.
+\]
+These are exactly the probabilities of independent bits with chance
+\(1/4\) of a 1. We first averaged counts, then divided by their sum.
+
+\key{This calculation can hide the behaviour at any one root, including
+1. The rest of the proof keeps the root fixed.}
+
+\topic{3 \quad / \quad CANCELLATION}{Add first, then take absolute values}
+Give each integral word weight \((3/4)^k\). For the moment allow
+multiples of three. A trial word with \(m\) ones needs a multiplier
+of \(3^m\) if its divisions work, and zero otherwise. Start at 1.
+Triple the multiplier at each valid division and set it to zero
+at the first invalid division.
+
+\sub{A two-bit experiment at 1}
+Look at just the first requested division. Write down the change
+from the initial multiplier 1. A successful division gives \(3-1=2\).
+A failed division gives \(0-1=-1\). With no request the change is zero.
+
+\begin{fig}
+\foreach \x/\h in {0/word,2.2/chances,4.6/change,7/product,10.05/{group by ones}}
+  \node[slate] at (\x,.82) {\h};
+\foreach \y/\w/\p/\d/\s in {0/00/9/0/0,-1/01/3/+2/+6,-2/10/3/-1/-3,-3/11/1/-1/-1}{
+  \node[tag,minimum width=11mm] at (0,\y) {\texttt{\w}};
+  \node at (2.2,\y) {\p};
+  \node at (4.6,\y) {\(\d\)};
+  \node at (7,\y) {\(\s\)};}
+\foreach \y/\s/\i in {0/0/0,-1.5/+3/1,-3/-1/2}{
+  \node[tag,minimum width=19mm] at (10.05,\y) {\(\s\)};
+  \node[slate,anchor=west] at (11.2,\y) {\(\i\)};}
+\foreach \y/\z in {0/0,-1/-1.5,-2/-1.5,-3/-3}
+  \draw[go] (7.55,\y)--(8.98,\z);
+\end{fig}
+\note{Chances and products are in sixteenths. The last column
+shows the number of ones. For 01, doubling takes us to 2, where
+the requested division succeeds. For 10 and 11 it fails immediately.}
+
+Taking absolute values in the product column gives \(10/16\) in
+total. Adding the signed entries within each group first leaves
+\(4/16\). Ignoring all the groups gives just \(2/16\) and loses
+information about the number of ones.
+
+\sub{What survives on a long path}
+Cut a trial word into equal blocks. Keep the running count at
+each block end. A deep estimate from the work of
+\href{https://github.com/singletaps/collatz-inverse-tree-growth/tree/v2.0.0}{singletaps}
+allows these records to survive the calculation. For each new
+division in a late block, even the sum of absolute contributions
+after grouping by the \emph{whole record} becomes small.
+
+\key{The two-bit example explains the order of addition. The actual
+estimate uses blocks of \(2^{60}\) ticks. It gives no practical
+depth at which the error becomes small.}
+
+\topic{4 \quad / \quad READING THE ENDPOINT}{Ask the next block}
+A record of counts forgets where the ones were. Even the current
+integer \(y\) can be unknown. But we can learn about it from the
+number of ways to continue. Keep allowing all integral divisions.
+Call \(y\) a unit if it is prime to three.
+
+\sub{One success detects a multiple of three}
+Ask for exactly one 1 in an even number of new ticks. At each
+possible position, all previous ticks in the block double. Modulo
+three they alternate between 1 and 2, unless they stay at 0.
+
+\begin{fig}
+\foreach \x in {0,...,5}{
+  \node[slate] at (1.16*\x,.84) {\the\numexpr\x+1\relax};
+  \node[tag,minimum width=9mm] at (1.16*\x,-1.05) {0};}
+\foreach \x/\v/\col in {0/1/wash,1/2/peach,2/1/wash,3/2/peach,4/1/wash,5/2/peach}
+  \node[tag,fill=\col,minimum width=9mm] at (1.16*\x,0) {\v};
+\node[anchor=east,slate] at (-.83,.84) {position};
+\node[anchor=east] at (-.83,0) {start at 1};
+\node[anchor=east] at (-.83,-1.05) {start at 3};
+\node[anchor=west,rust] at (6.6,0) {3 choices};
+\node[anchor=west,rust] at (6.6,-1.05) {0 choices};
+\end{fig}
+\note{Each entry is the remainder just before a proposed 1. Only a
+2 permits division. Starting from a remainder of 2 swaps the two columns
+in each consecutive pair of the upper row.}
+
+Half of the positions work for a unit, none for a multiple of three.
+Counting these continuations therefore detects precisely which old
+prefixes should survive pruning.
+
+\sub{All successes detect a particular remainder}
+An odd inverse multiplies \(y+1\) by \(2/3\). A whole block of
+\(b\) ones works exactly when \(3^b\) divides \(y+1\). We want
+the test for a single 1. Insert blocks of doublings first and
+combine the answers from three rotations at a time.
+
+\begin{fig}
+\foreach \x/\v in {0/2,1/8,2/5}{
+  \node[leaf] (n\x) at (3.15*\x,0) {\v};}
+\draw[go] (n0)--node[above]{\(\times4\)}(n1);
+\draw[go] (n1)--node[above]{\(\times4\)}(n2);
+\node[rust] at (3.15,-.72) {passes};
+\node[slate,anchor=west] at (7.2,0) {modulo nine};
+\end{fig}
+These three numbers all leave remainder 2 modulo three. Just one
+is \(-1\) modulo nine. The paper proves the corresponding rule
+at every precision for the chosen block length. Doubling a whole
+number of blocks changes the finer remainder while keeping the
+coarser one. The record tells us when we used only doublings.
+
+\key{Averaging three finer tests recovers a coarser one. Repeating
+this step lets a whole-block estimate predict one more tick.}
+
+\topic{5 \quad / \quad COUNTING LEVELS}{What settles down at 1}
+Write \(N_k\) for the number of leaves exactly \(k\) ticks from 1.
+The average across roots suggests dividing this count by
+\((4/3)^k\). Call the result \(L_k\).
+
+\begin{fig}
+\foreach \i/\k/\n/\v in {0/4/4/1.266,1/6/6/1.068,2/8/10/1.001,
+3/10/20/1.126,4/12/34/1.077,5/14/59/1.051}{
+  \node at (1.62*\i,1.8) {\k};
+  \node[tag,minimum width=14mm] at (1.62*\i,.9) {\n};
+  \node at (1.62*\i,0) {\v};}
+\node[anchor=east,slate] at (-1,1.8) {depth \(k\)};
+\node[anchor=east,slate] at (-1,.9) {leaves \(N_k\)};
+\node[anchor=east,slate] at (-1,0) {scaled \(L_k\)};
+\end{fig}
+\note{Even depths only. The last row is rounded to three decimal places.
+The fluctuations give no certified value for the eventual limit.}
+
+\sub{Sum the errors from now on}
+The signed changes on page 3 add up to the change in multiplier
+over a whole block. The two tests on page 4 recover pruning and
+one more tick. A short initial piece deals with depths that end
+between block boundaries.
+
+The resulting estimate makes \(|L_{k+1}-L_k|\) smaller than
+\(C\exp(-c\log^2(2+k))\) for fixed positive constants \(C,c\).
+Eventually this is smaller than \(1/k^2\). The sum of all future
+changes in absolute value tends to zero. That proves convergence.
+
+The same bound works at every integer root prime to three.
+The limit \(f(x)\) can depend on the root \(x\). The two-sided
+bounds of singletaps ensure it is positive. Even if we choose
+the smallest tree at each depth, the same error bound applies.
+Its scaled size approaches the lower endpoint of the range of
+\(f\). The largest trees approach the upper endpoint.
+
+\sub{Remove the returns}
+Look two ticks before arrival. Anyone who has already visited 1
+is on the cycle \(1,2,1\) and must be at 1 then. Everyone else is
+at 4. At depth 14, exactly \(59-34=25\) leaves are first visitors.
+In general the fraction of returns is
+\[
+  \frac{N_{k-2}}{N_k}
+       =\left(\frac34\right)^2\frac{L_{k-2}}{L_k}
+       \longrightarrow \frac9{16}.
+\]
+
+\key{The other \(7/16\) are the limiting share of first visits.
+The conclusion uses the same positive limit at two different depths.}
+
+\topic{6 \quad / \quad THE ODD COUNT}{A correction that cannot disappear}
+At depth 14 the 59 leaves at 1 give the green bars below. The
+orange marks show what 14 independent trials with chance \(1/4\)
+would predict. Each distribution has total mass one.
+
+\begin{fig}
+\foreach \y/\p in {0/0,1.35/10,2.7/20}{
+  \draw[slate!23] (-.5,\y)--(10.55,\y);
+  \node[slate,anchor=east] at (-.6,\y) {\p\%};}
+\foreach \x/\n/\p in {0/1/1.782,1/5/8.315,2/10/18.016,3/15/24.021,
+4/12/22.019,5/10/14.680,6/5/7.340,7/1/2.796,8/0/.816,9/0/.181,10/0/.034}{
+  \fill[sea] (\x-.32,0) rectangle (\x+.32,{13.5*\n/59});
+  \draw[rust,very thick] (\x-.39,.135*\p)--(\x+.39,.135*\p);
+  \node[slate] at (\x,-.4) {\x\ifnum\x=10+\fi};}
+\draw[slate] (-.5,0)--(10.55,0);
+\node[anchor=west] at (5.8,3.8) {number of ones};
+\end{fig}
+\note{The bars for 0 to 7 ones represent \(1,5,10,15,12,10,5,1\)
+leaves. No path has more than 7 ones. The trial distribution extends
+to 14. We combined its last five entries.}
+
+\sub{A small change to a broad distribution}
+At a late depth the next histogram is close to the result of adding
+one independent trial. The tiny errors at these depths add very
+little. Errors from the early ticks can still shift the mean. Later
+trials smooth their effect over many neighbouring counts.
+
+The paper proves that the mean at root \(x\) is \(k/4+h(x)\) up to
+a vanishing error. To correct the trial histogram, shift a copy one
+place to the right, subtract the original and multiply the difference
+by \(h(x)\). Add that signed correction to the original. The sum of
+the remaining absolute errors is at most a constant times \(1/k\).
+
+\sub{Why some root needs the correction}
+At 1 the first bit must be 0. Remove it and the remaining path is
+uniform at 2. The mean is unchanged, while the number of ticks has
+fallen by one. Subtracting a quarter per tick therefore gives
+\(h(2)-h(1)=1/4\).
+
+\key{At least one of these two roots has a shift of size at least
+\(1/8\). There the uncorrected histogram error is of order
+\(1/\sqrt{k}\). We still do not know the sign of \(h(1)\).}
+
+\topic{7 \quad / \quad THE WHOLE PATH}{Follow two running totals}
+A final total cannot tell us when the ones occurred. We can do
+better by pairing each random tree path with a random trial word.
+A pairing that preserves the required probabilities on both sides
+is called a coupling.
+
+\sub{One update of the pairing}
+Keep the running counts at the block boundaries. Append the same
+fresh trial block to both words. This preserves the difference
+of their totals. It can also make the tree word illegal.
+
+\begin{fig}
+\foreach \y/\txt/\u/\v/\w in {0/proposal/01/00/10,-1.08/replacement/01/00/01,-2.16/trials/10/00/10}{
+  \node[anchor=east] at (-.8,\y) {\txt};
+  \node[tag,minimum width=15mm] at (.3,\y) {\texttt{\u}};
+  \node[tag,minimum width=15mm] at (2.12,\y) {\texttt{\v}};
+  \node[tag,fill=peach,minimum width=15mm] at (3.94,\y) {\texttt{\w}};}
+\node[slate] at (3.94,.83) {new};
+\node[slate] at (7,.83) {record};
+\node at (7,0) {\(1,1,2\)};
+\node at (7,-1.08) {\(1,1,2\)};
+\node at (7,-2.16) {\(1,1,2\)};
+\end{fig}
+\note{Two-bit blocks at 1. The first four bits of the proposal lead
+to 4. A 1 here would give \(7/3\). Swapping the last two bits instead
+gives \(4,8,5\). Every recorded count is preserved.}
+
+Replace the proposed tree word with a legal word from the new
+uniform level. For each record, pair as much probability as possible
+with the same record. Pair any leftovers separately. Keep the trial
+word. The block estimate bounds the chance of a failed match.
+
+\sub{The last failure controls the cost}
+After the last failure, every match preserves all earlier differences
+at the cuts. Between cuts the difference can move by at most one
+block length. Late failures are sufficiently rare that even the
+expected \emph{largest} discrepancy stays bounded as depth grows.
+
+\key{The trial bits are independent of one another. The tree bits
+obey arithmetic rules. One joint experiment can track their counts
+at every tick without forcing the individual bits to agree.}
+\note{Boleslav Bobčík \quad\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}.
+Under the author's direction OpenAI Codex (GPT-6.3 Astra) developed most of the
+arguments and drafted this guide. The author takes responsibility for it.}
+\label{guideend}
+\end{document}

@@ -8,7 +8,7 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 
 ## Collatz
 
-For each paper, the all-versions DOI opens the latest Zenodo record.
+For each published paper, the all-versions DOI opens the latest Zenodo record.
 The version link opens the exact preprint listed below. The signed GitHub release also includes
 the illustrated synopsis, the research story and the files needed to
 [verify the release](#verify-a-release).
@@ -64,6 +64,24 @@ loss form a line segment. At almost every 3-adic unit root, only the
 Bernoulli endpoint of bias $1/3$ remains.
 
 [Proof overview](collatz/critical-patterns/) · [Verification guide](collatz/critical-patterns/README.md#verify-the-supplement)
+
+### Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
+
+| Document | Draft PDF | TeX |
+|---|---|---|
+| Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees | Preprint · 21 pages | [Source](collatz/uniform-limits/paper/uniform-limits.tex) |
+| Keeping count in a Collatz tree | Illustrated synopsis · 7 pages | [Source](collatz/uniform-limits/synopsis/synopsis.tex) |
+| The missing root | Research story · 4 pages | [Source](collatz/uniform-limits/origins/origins.tex) |
+
+Review draft v1.0.0 · [Build the three PDFs](collatz/uniform-limits/README.md#build-the-documents) · [Lean statements](collatz/marked/Profile.lean)
+
+The normalized size of a pruned level approaches a positive profile
+uniformly over integer roots prime to three, including 1. This gives
+the Applegate–Lagarias Extremal Limit Conjecture. For a uniform leaf,
+the paper identifies the first correction to the binomial law of the
+odd count and couples the running counts to sums of independent trials.
+
+[Proof overview](collatz/uniform-limits/) · [Verification guide](collatz/uniform-limits/verification/) · [Review guide](collatz/uniform-limits/REVIEW.md)
 
 ## Verify a release
 
