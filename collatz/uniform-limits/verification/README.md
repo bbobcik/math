@@ -81,6 +81,7 @@ From this directory the following need only the Python standard library.
 ```sh
 python3 -B counts.py
 python3 -B orders.py
+python3 -B deductions.py
 python3 -B coupling.py
 ```
 
@@ -92,6 +93,13 @@ python3 -B coupling.py
 - [orders.py](orders.py) divides the count polynomial at $z=1$,
   compares the coefficients with the centered recurrence through
   order five and checks cancellation of all retained moments.
+- [deductions.py](deductions.py) checks the written arguments in
+  [§5.2](../paper/limits.tex) and [§B.1](../paper/orders.tex). It sums
+  geometric gaps over a period to compute the exact series law through
+  five ternary digits and compares it with level integrals through
+  depth eight. It also checks the formal logarithm through order eight
+  against a recurrence for cumulants from the moments of actual levels
+  through depth 20.
 - [coupling.py](coupling.py) constructs exact rational tables, checking
   both marginals after each adjustment. It compares the two ways of
   drawing a common completion, tests all attainable totals in the

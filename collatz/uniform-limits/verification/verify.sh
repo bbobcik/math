@@ -6,6 +6,7 @@ cd "$(dirname "$0")/../../marked"
 checks=../uniform-limits/verification
 python3 -B "$checks/counts.py"
 python3 -B "$checks/orders.py"
+python3 -B "$checks/deductions.py"
 python3 -B "$checks/coupling.py"
 
 # Lake resolves imports in dependency order. A clean checkout must use
