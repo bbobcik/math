@@ -74,4 +74,4 @@ discrepancy uniformly in the depth and the root.
 This proof imports the Lean 4.36 development of singletaps in the
 [separate package](marked/). The earlier papers keep their own toolchain.
 
-[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0) · [Preprint and companions](uniform-limits/) · [Lean statements](marked/Profile.lean) · [Verification guide](uniform-limits/verification/) · [Review guide](uniform-limits/REVIEW.md)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25619199) · [v1.0.0](https://doi.org/10.5281/zenodo.25619200) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0) · [Preprint and companions](uniform-limits/) · [Lean statements](marked/Profile.lean) · [Verification guide](uniform-limits/verification/) · [Review guide](uniform-limits/REVIEW.md)

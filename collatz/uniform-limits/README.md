@@ -1,6 +1,6 @@
 # Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
 
-**Boleslav Bobčík** · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0)
+**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25619199](https://doi.org/10.5281/zenodo.25619199) · [v1.0.0](https://doi.org/10.5281/zenodo.25619200) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0)
 
 At depth four the pruned tree at 1 has four leaves. Two of them
 arrive at 1 for the first time. What happens to this fraction at
