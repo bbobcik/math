@@ -35,3 +35,19 @@ jobs:
           python3 -B ../critical-patterns/verification/forward.py
           lake env lean -DwarningAsError=true Collatz/CriticalPressure.lean
           lake env lean -DwarningAsError=true ../critical-patterns/verification/Check.lean
+
+  uniform-limits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+      - name: Fetch the mathlib imports of the separate Lean 4.36 package
+        run: collatz/uniform-limits/verification/cache.sh
+      - name: Check uniform limits, parity laws and running counts
+        run: collatz/uniform-limits/verification/verify.sh
+      - name: Replay selected results with three additional proof checkers
+        run: python3 -B collatz/uniform-limits/verification/kernels.py

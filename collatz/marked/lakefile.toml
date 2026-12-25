@@ -1,0 +1,17 @@
+name = "marked"
+defaultTargets = ["Marked", "Profile"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Marked"
+
+[[lean_lib]]
+name = "Profile"
+
+[[require]]
+name = "CPrimeOriginal"
+git = "https://github.com/singletaps/collatz-inverse-tree-growth.git"
+rev = "abebb367e66a9bc160b644778bf053689e194212"
+subDir = "cprime"

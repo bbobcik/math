@@ -39,3 +39,8 @@ notices when distributing copies or substantial portions of the software.
 
 Third-party works, quotations, fonts and software dependencies retain
 their own terms. These grants cover only rights the author can grant.
+
+The [signed estimate](collatz/marked/Marked/) adapts parts of
+[singletaps’ Lean proof of Conjecture C′](https://github.com/singletaps/collatz-inverse-tree-growth/tree/abebb367e66a9bc160b644778bf053689e194212/cprime).
+Retain the [upstream MIT notice](collatz/marked/LICENSE-singletaps)
+with the adapted code.
