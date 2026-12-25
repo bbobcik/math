@@ -10,8 +10,8 @@ before comparing them costs at most four, since the peak is at most
 one. The resulting bounded error is sufficient for an O(1/k) remainder
 in total variation.
 
-Finally the exact first step at 1 supplies a fixed witness to sharpness.
-The witness is chosen before the depth threshold.
+A forced first step supplies a fixed witness in each pair x, 2x
+with x congruent to 1 modulo 3. All pairs share one depth threshold.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -135,30 +135,44 @@ theorem sharp_law :
   field_simp
   nlinarith [congrArg (fun z => |correction x| * z) he]
 
-/-- The coefficient cannot vanish at both roots 1 and 2. Thus at one
-fixed positive root the error is bounded below by a positive multiple
-of k⁻¹ᐟ² at *every* sufficiently large depth. -/
-theorem sharp_witness :
-    ∃ x : ℤ, (x = 1 ∨ x = 2) ∧ ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
-      gaussian / 16 ≤ √(k:ℝ) * tv k x := by
-  -- Choose the witness before the depth threshold. This yields a single fixed
-  -- root at which the uniform order is attained for every large depth.
-  obtain ⟨x,hx,he⟩ : ∃ x : ℤ, (x = 1 ∨ x = 2) ∧ 1/8 ≤ |correction x| := by
-    rcases witness with h|h
-    · exact ⟨1, Or.inl rfl,h⟩
-    · exact ⟨2, Or.inr rfl,h⟩
+/-- A common cutoff for every pair. The witness y may depend on the pair
+but cannot depend on k. This makes the lower bound a statement about one
+fixed tree even when both members of the pair have a nonzero shift. -/
+theorem sharp_pairs :
+    ∃ N : ℕ, ∀ x : ℤ, x % 3 = 1 →
+      ∃ y : ℤ, (y = x ∨ y = 2*x) ∧ 1/8 ≤ |correction y| ∧
+        ∀ k : ℕ, N ≤ k → gaussian / 16 ≤ √(k:ℝ) * tv k y := by
+  -- The remainder is uniform in the root. Make it smaller than half
+  -- the guaranteed leading term before choosing any pair.
   obtain ⟨C,hC,h⟩ := scaled_variation
   have hp := gaussian_pos
   obtain ⟨N,hN⟩ := exists_nat_gt ((16*C/gaussian)^2)
-  refine ⟨x,hx,N,?_⟩
+  refine ⟨N,?_⟩
+  intro x hx
+  obtain ⟨y,hy,he⟩ : ∃ y : ℤ, (y = x ∨ y = 2*x) ∧ 1/8 ≤ |correction y| := by
+    rcases pair_witness x hx with h|h
+    · exact ⟨x, Or.inl rfl,h⟩
+    · exact ⟨2*x, Or.inr rfl,h⟩
+  refine ⟨y,hy,he,?_⟩
   intro k hk
+  -- Compare after scaling by k. This avoids dividing by the square
+  -- root of the depth until the cutoff has proved it is positive.
   have ht := hN.trans_le (Nat.cast_le.mpr hk)
   have hh : 16*C/gaussian < √(k:ℝ) := (Real.lt_sqrt (by positivity)).mpr ht
   have hs : 0 < √(k:ℝ) := lt_trans (by positivity) hh
   rw [div_lt_iff₀ hp] at hh
-  have hl := (abs_le.mp (h k x (by omega))).1
+  have hl := (abs_le.mp (h k y (by omega))).1
   apply le_of_mul_le_mul_left _ hs
-  rw [← mul_assoc _ _ (tv k x), ← sq, sq_sqrt (by positivity)]
+  rw [← mul_assoc _ _ (tv k y), ← sq, sq_sqrt (by positivity)]
   linarith only [hl,hh,mul_le_mul_of_nonneg_right he (mul_pos hp hs).le]
+
+/-- The original pair on the short cycle. Specializing the uniform
+result preserves the order of quantifiers in the earlier statement. -/
+theorem sharp_witness :
+    ∃ x : ℤ, (x = 1 ∨ x = 2) ∧ ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
+      gaussian / 16 ≤ √(k:ℝ) * tv k x := by
+  obtain ⟨N,h⟩ := sharp_pairs
+  obtain ⟨y,hy,_,he⟩ := h 1 (by decide)
+  exact ⟨y,hy,N,he⟩
 
 end Collatz.Profile

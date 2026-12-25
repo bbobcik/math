@@ -97,7 +97,7 @@ def visits(depth=18):
         assert before <= now and now - before == first[k].keys()
         assert first[k] == {z: sum(w) for z, w in level(4, k-2)}
     assert (len(level(1, 14)), len(level(1, 12)), len(first[14])) == (59, 34, 25)
-    print(f"First visits and their odd counts agree through depth {depth}, including 59 − 34 = 25")
+    print(f"First visits and their odd counts agree through depth {depth}, including 59 - 34 = 25")
 
 
 def densities(root, word):
@@ -229,6 +229,24 @@ def averages(depth=7):
     print(f"Root averages and pruning for {cases} words over complete ternary periods")
 
 
+def forced_pairs():
+    """Test full count histograms on both sides of zero, including depth zero."""
+    for x in range(-59, 61, 3):
+        for k in range(13):
+            longer = Counter(sum(w) for _, w in level(x, k+1))
+            shorter = Counter(sum(w) for _, w in level(2*x, k))
+            assert longer == shorter
+
+    # A finite example for the conclusion. Retain the exact counts so
+    # a reader can check both rounded decimals without estimating a limit.
+    counts = Counter(sum(w) for _, w in level(1, 40))
+    size = sum(counts.values())
+    odds = sum(i*c for i, c in counts.items())
+    assert round(Q0**40 * size, 4) == Q(10227, 10000)
+    assert round(Q(odds, size) - 10, 4) == Q(-1474, 10000)
+    print(f"520 forced pairs. Root 1 at depth 40: {size} leaves, {odds} odd inputs")
+
+
 def falling(n, t):
     return prod(range(n-t+1, n+1))
 
@@ -280,6 +298,7 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O so that all exact checks are enabled.")
     forward_check()
     visits()
+    forced_pairs()
     marked_blocks()
     probes()
     histograms()

@@ -1,4 +1,4 @@
-"""Finite checks for the two written deductions in §§5.2 and B.1.
+"""Finite checks for the written deductions in §§5.2, 6.6 and B.1.
 
 Use rational arithmetic throughout. For the random series, a geometric
 sum over a period gives the exact law on a finite ring. For cumulants,
@@ -37,7 +37,7 @@ def next_precision(previous, n):
     # n digits to determine, while a success uses one digit immediately.
     for x in law:
         y = 2*x % modulus
-        odd = previous[(y-1)//3] if y % 3 == 1 else 0
+        odd = previous.get((y-1)//3, 0) if y % 3 == 1 else 0
         assert x % 3 and law[x] == Q0 * law[y] + P * odd
     return law
 
@@ -70,6 +70,66 @@ def series(depth=8, precision=5):
             assert variation <= sum(binomial(k, j) for j in range(n))
             cases += 1
     print(f"Ternary series and level integrals, {cases} distributions through {precision} digits")
+
+
+def class_integrals():
+    """Solve for the two cylinder integrals, using only rational numbers.
+
+    At precision n the unknowns u satisfy u(a) = q u(2a) + r(a).
+    Doubling returns after 2*3^(n-1) steps. Unroll the equation once
+    around the orbit and divide by 1 - q^period. For the signed moment
+    the inhomogeneous term also uses the mass at the current precision.
+    """
+    mass, signed = {0: Q(1)}, {0: Q(0)}
+    for n in range(1, 4):
+        modulus, period = 3**n, 2 * 3**(n-1)
+        units = [a for a in range(modulus) if a % 3]
+
+        def solve(rhs):
+            result = {}
+            for a in units:
+                b, total = a, Q(0)
+                for j in range(period):
+                    total += Q0**j * rhs[b]
+                    b = 2*b % modulus
+                assert b == a
+                result[a] = total / (1 - Q0**period)
+            return result
+
+        # The odd preimage loses one ternary digit. When n=1 it
+        # covers all units. At greater precision it may be a nonunit,
+        # in which case both integrals on this branch vanish.
+        odd = {a: (2*a-1)//3 % (modulus//3) for a in units if a % 3 == 2}
+        source = {a: P * mass.get(odd.get(a), 0) for a in units}
+        current = solve(source)
+        assert current == next_precision(mass, n)
+        rhs = {a: -P * Q0 * current[2*a % modulus] + Q0 * source[a]
+               + P * signed.get(odd.get(a), 0) for a in units}
+        moment = solve(rhs)
+        assert sum(current.values()) == 1 and sum(moment.values()) == 0
+        for a in mass:
+            # Finer integrals must add back to the parent, including
+            # the full group at the very first step.
+            lifts = [b for b in units if b % (modulus//3) == a]
+            assert sum(current[b] for b in lifts) == mass[a]
+            assert sum(moment[b] for b in lifts) == signed[a]
+
+        means = {a: moment[a] / current[a] for a in units}
+        if n == 1:
+            assert moment == {1: Q(-3, 49), 2: Q(3, 49)}
+            assert means == {1: Q(-1, 7), 2: Q(3, 28)}
+        if n == 2:
+            assert period * min(current.values()) == Q(1944, 3367)
+            assert period * max(current.values()) == Q(4608, 3367)
+            assert means[7] == Q(-7741, 13468)
+        if n == 3:
+            assert means[25] == Q(-142152552859515501, 188022759297470188)
+            assert means[25] < Q(-756, 1000)
+            assert means[26] > Q(447, 1000)
+        low, high = min(means, key=means.get), max(means, key=means.get)
+        print(f"Mod {modulus}: least weighted shift {means[low]} at {low}, "
+              f"greatest {means[high]} at {high}")
+        mass, signed = current, moment
 
 
 def compose(outer, inner):
@@ -127,4 +187,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so that all exact checks are enabled.")
     series()
+    class_integrals()
     cumulants()

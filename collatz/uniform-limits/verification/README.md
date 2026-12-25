@@ -26,6 +26,12 @@ of local disk space on the first run. The separate Lake project
 Use this project for the checks, including the consumer files. The
 older preprints use a different Lean version.
 
+As a guide, allow about 10–15 minutes for `verify.sh` and 2–5 minutes
+for `kernels.py` on a Linux workstation with cached dependencies.
+The first figure includes the fresh kernel replay. Building the
+upstream proof from source and downloading mathlib can add
+considerable time on a new machine.
+
 [verify.sh](verify.sh) runs the finite checks below, builds both
 libraries, checks the upstream revision and copyright notice, and
 elaborates each local file and all three consumers with
@@ -40,7 +46,7 @@ This replays the imported environment in an empty kernel.
 A successful compilation alone omits this step.
 
 [kernels.py](kernels.py) performs a separate check on the proof terms
-of 50 explicitly named results and their dependencies. On Linux it
+of 53 explicitly named results and their dependencies. On Linux it
 uses `leanexport`, `nanoda_bin`, `con-leche` and `con-ron` from the
 pinned toolchain. It checks the export format, target records and axiom
 set, runs all three readers on the same file, and removes the temporary
@@ -60,6 +66,8 @@ theorem imports a check file.
 |---|---|
 | [check_target](../../marked/Check.lean) | All binary words, the first trit, an arbitrary signed integer root, and a bounded test chosen after the constants. |
 | [levels, cylinders, extremes, profiles](Check.lean) | Each forward vertex passes the pruning test. Both pairs of limits use ordinary convergence. `W n` fixes $n+1$ trits. The group is the units of the 3-adic integers with probability Haar measure. |
+| [oscillation, recursion](Check.lean) | Both continuity bounds use $n+1$ digits for depth $n$. The profile equation permits odd predecessors only at residues 2 and 8 modulo 9. |
+| [paired](Check.lean) | One depth cutoff works for every pair. The root witnessing sharpness can depend on the pair, but stays fixed as depth grows. |
 | [first_population](Check.lean) | The all-even path from $2^k$ first reaches 1 after exactly $k$ ticks. The first-visit count is positive even at depth zero. |
 | [signed_sum, single_bin, mean, sharp](Check.lean) | The histogram counts starting integers, with parities read before the ticks. The translated term has sign previous minus current. The sum includes bin $k+1$. Total variation uses the factor $1/2$. |
 | [orders, variance_term, relative](Check.lean) | The signed polynomial through order $s$ can reach bin $k+s$. The variance is centered at the actual mean. The central window uses one depth cutoff for all roots and totals. |
@@ -70,7 +78,10 @@ The paper identifies the law of a random ternary series by integrating
 over word classes. The Lean proof gets the required class integrals
 from consistency of the class means and uniform convergence. The
 extra series identification and the deduction for arbitrary cumulants
-by a formal logarithm are written arguments. The proof of the sharp
+by a formal logarithm are written arguments. Lean proves the two
+first-edge equations and the sharpness bound for each integer pair.
+The Haar measure bound, the signed class integrals and the probabilistic
+limit theorems deduced from the coupling are written consequences. The proof of the sharp
 variation law needs only an $O(k^{-1})$ error in the height of the
 binomial peak. The paper also records a sharper elementary estimate.
 
@@ -89,15 +100,19 @@ python3 -B coupling.py
   enumerations for signed roots through depth 11. It tests first visits
   to 1 through depth 18, the signed telescope, endpoint tests, lifting
   of residues, histogram identities, the illustrations and exact
-  averages over complete periods of the root.
+  averages over complete periods of the root. It also checks 520 forced
+  histograms and the finite mean at root 1 and depth 40.
 - [orders.py](orders.py) divides the count polynomial at $z=1$,
   compares the coefficients with the centered recurrence through
   order five and checks cancellation of all retained moments.
 - [deductions.py](deductions.py) checks the written arguments in
-  [§5.2](../paper/limits.tex) and [§B.1](../paper/orders.tex). It sums
+  [§5.2](../paper/limits.tex), [§6.6](../paper/correction.tex) and
+  [§B.1](../paper/orders.tex). It sums
   geometric gaps over a period to compute the exact series law through
   five ternary digits and compares it with level integrals through
-  depth eight. It also checks the formal logarithm through order eight
+  depth eight. It solves the two class recursions through modulus 27
+  and checks that finer integrals sum to the coarser ones. It checks
+  the formal logarithm through order eight
   against a recurrence for cumulants from the moments of actual levels
   through depth 20.
 - [coupling.py](coupling.py) constructs exact rational tables, checking

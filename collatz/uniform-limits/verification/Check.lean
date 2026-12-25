@@ -52,6 +52,27 @@ theorem levels :
   rw [show size k x = countStar k x from (countStar_pruned k x).symm]
   exact he k
 
+/-- Agreement in n+1 ternary digits is tested on signed representatives.
+Each bound has its own constants. The modulus may use depth n because
+the last digit is consumed by pruning, even when n is zero. -/
+theorem oscillation :
+    ∀ g ∈ [profile, correction], ∃ B c : ℝ, 0 < B ∧ 0 < c ∧
+      ∀ n : ℕ, ∀ x y : ℤ, ¬3 ∣ x → ¬3 ∣ y → (3:ℤ)^(n+1) ∣ y-x →
+      |g x - g y| ≤ B * exp (-c * (log (2 + (n:ℝ)))^2) := by
+  intro g hg
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hg
+  rcases hg with rfl | rfl
+  · exact trit_modulus
+  · exact correction_modulus
+
+/-- State the first-edge equation with an explicit pruning test.
+In particular residue five, though it permits division, has no odd
+child in the pruned tree. Both surviving branches pay 3/4. -/
+theorem recursion (x : ℤ) :
+    profile x = 3/4 * profile (2*x) +
+      if x%9 = 2 ∨ x%9 = 8 then 3/4 * profile ((2*x-1)/3) else 0 :=
+  profile_equation x
+
 /-- The start 2^k reaches 1 for the first time at k, even when k=0.
 Spell out both the witness and the population so that a convention
 excluding time zero or counting earlier visits would be visible. -/
@@ -186,6 +207,26 @@ theorem sharp :
   simp_rw [read_bin k x hx, show expected k = chance k from
     funext fun i => (binomial k i).symm]
   exact h k hk x hx
+
+/-- One cutoff for all pairs, then one fixed root per pair. The average
+is over the actual forward preimages. Writing out total variation here
+checks the factor of two in the lower bound as well as in the asymptotic. -/
+theorem paired :
+    ∃ N : ℕ, ∀ x : ℤ, x % 3 = 1 →
+      correction (2*x) - correction x = 1/4 ∧
+      ∃ y : ℤ, (y = x ∨ y = 2*x) ∧ 1/8 ≤ |correction y| ∧
+        ∀ k : ℕ, N ≤ k → (1 / √(2 * π * (3/16))) / 16 ≤
+          √(k:ℝ) * ((∑ i ∈ range (k+1), |observed k y i - expected k i|) / 2) := by
+  obtain ⟨N,h⟩ := sharp_pairs
+  refine ⟨N,?_⟩
+  intro x hx
+  obtain ⟨y,hy,hw,he⟩ := h x hx
+  refine ⟨(doubling_pair x hx).2,y,hy,hw,?_⟩
+  intro k hk
+  have hu : ¬3 ∣ y := by omega
+  simp_rw [read_bin k y hu, show expected k = chance k from
+    funext fun i => (binomial k i).symm]
+  exact he k hk
 
 /-- Unnormalized mass of one bin as a weighted integer count. -/
 def observedMass (k : ℕ) (x : ℤ) (i : ℕ) : ℝ :=
@@ -404,6 +445,9 @@ example : correction 2 - correction 1 = 1/4 := correction_gap
 #check uniform_shift
 #check local_law
 #check sharp_witness
+#check doubling_pair
+#check first_equation
+#check sharp_pairs
 #check path_table
 #check late_agreement
 -- The order bounds have two different quantifier patterns. All
@@ -424,6 +468,10 @@ example : correction 2 - correction 1 = 1/4 := correction_gap
 -- conversion between counts and probabilities would matter just
 -- as much as an assumption in the original library theorem.
 #print axioms levels
+#print axioms oscillation
+#print axioms recursion
+#print axioms paired
+#print axioms Collatz.Profile.first_equation
 #print axioms first_population
 #print axioms cylinders
 #print axioms extremes

@@ -30,6 +30,7 @@ TARGETS = (
     power_visit hits_pos visits_add first_fraction first_ratio bin_bijection bin_forward
     first_bin first_mean cycle_correction correction_gap correction_modulus
     mean_eq uniform_shift sum_law local_law sharp_law sharp_witness
+    doubling_pair first_equation sharp_pairs
     path_table late_agreement moments real_moments infinite_coupling
     basis_start basis_step first_coefficients coefficient_limit
     continuous_coefficient higher_law variance_law relative_law conditional_table

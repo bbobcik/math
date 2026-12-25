@@ -7,7 +7,7 @@ The quantity that converges before normalization is the centered
 first moment of the *measure*. Only after controlling it and the
 mass separately do we divide to get the mean of a uniform leaf.
 
-At 1 the first inverse step must double to 2. There is one fewer
+At every root congruent to 1 modulo 3 the first bit is zero. There is one fewer
 trial than in the comparison binomial, so the two shifts differ
 by exactly 1/4. This checks both the sign and the scale of the
 coefficient used in the distributional approximation.
@@ -119,37 +119,112 @@ theorem shift_limit (x : ℤ) (hx : ¬3 ∣ x) :
   exact squeeze_zero (fun _ => dist_nonneg)
     (fun k => (Real.dist_eq _ _).trans_le (h k x hx)) (by simpa using (rate_zero hc).const_mul B)
 
-/-- At root 1 the first bit is zero and the remaining uniform law
-is exactly the depth-k uniform law at 2. -/
-theorem forced (k : ℕ) (Z : ℕ → ℝ) :
-    hist (k+1) 1 Z = q * hist k 2 Z := by
+/-- A root in the first unit class admits only doubling. This holds
+for negative roots too. The factor q pays for the extra tick in the
+unnormalized histogram, while the initial zero adds no odd input. -/
+theorem forced_hist {x : ℤ} (hx : x % 3 = 1) (k : ℕ) (Z : ℕ → ℝ) :
+    hist (k+1) x Z = q * hist k (2*x) Z := by
   unfold hist
-  rw [pruned_succ, ite_eq_right (by decide : ¬ ((1:ℤ)%9 = 2 ∨ (1:ℤ)%9 = 8)),add_zero]
+  rw [pruned_succ, ite_eq_right (by omega : ¬ (x%9 = 2 ∨ x%9 = 8)), add_zero]
   rfl
 
-/-- Centering is performed at two different depths, even though the
-uncentered count is the same random variable. -/
-theorem forced_shift (k : ℕ) : shift k 2 - shift (k+1) 1 = 1/4 := by
-  -- Conditioning is unnecessary here. Every word starts with the same zero at 1,
-  -- and its remaining bits have exactly the uniform law at 2.
-  have h : uniform (k+1) 1 (fun i => (i:ℝ)) = uniform k 2 (fun i => (i:ℝ)) := by
+/-- At 1 this is the first step of the two-tick cycle decomposition. -/
+theorem forced (k : ℕ) (Z : ℕ → ℝ) :
+    hist (k+1) 1 Z = q * hist k 2 Z :=
+  forced_hist (x := 1) (by decide) k Z
+
+/-- The factor q cancels between numerator and denominator. Centering
+at two different depths then changes the shift by exactly one trial mean. -/
+theorem forced_shift_at {x : ℤ} (hx : x % 3 = 1) (k : ℕ) :
+    shift k (2*x) - shift (k+1) x = 1/4 := by
+  have h : uniform (k+1) x (fun i => (i:ℝ)) = uniform k (2*x) (fun i => (i:ℝ)) := by
     unfold uniform total
-    rw [forced, forced, mul_div_mul_left _ _ (by norm_num [q] : q ≠ 0)]
-  rw [mean_eq _ _ (by decide),mean_eq _ _ (by decide),Nat.cast_succ] at h
+    rw [forced_hist hx, forced_hist hx, mul_div_mul_left _ _ (by norm_num [q] : q ≠ 0)]
+  rw [mean_eq _ _ (by omega),mean_eq _ _ (by omega),Nat.cast_succ] at h
   linarith
 
-/-- A nonzero difference, independent of any numerical evaluation of h. -/
-theorem correction_gap : correction 2 - correction 1 = 1/4 := by
-  have ht := (shift_limit 2 (by decide)).sub
-    ((shift_limit 1 (by decide)).comp (tendsto_add_atTop_nat 1))
-  apply tendsto_nhds_unique ht
-  simp only [Function.comp_def,forced_shift]
-  exact tendsto_const_nhds
+/-- The original comparison between the roots 1 and 2 at finite depth. -/
+theorem forced_shift (k : ℕ) : shift k 2 - shift (k+1) 1 = 1/4 :=
+  forced_shift_at (x := 1) (by decide) k
 
-/-- One of these two fixed roots witnesses a nontrivial correction.
-This does not decide which one, nor claim a nonzero shift at 1 alone. -/
-theorem witness : 1/8 ≤ |correction 1| ∨ 1/8 ≤ |correction 2| := by
+/-- The two profiles transform differently under a forced doubling.
+The level size gains a factor of 4/3 and the shift gains an additive
+quarter. No assumption about a return to the original root is needed. -/
+theorem doubling_pair (x : ℤ) (hx : x % 3 = 1) :
+    profile (2*x) = 4/3 * profile x ∧ correction (2*x) - correction x = 1/4 := by
+  constructor
+  · have h := profile_equation x
+    rw [ite_eq_right (by omega : ¬ (x%9 = 2 ∨ x%9 = 8)), q] at h
+    linarith
+  · -- Align the two depths before taking the limit. The left root
+    -- has already used its first tick and so has one less trial.
+    have ht := (shift_limit (2*x) (by omega)).sub
+      ((shift_limit x (by omega)).comp (tendsto_add_atTop_nat 1))
+    apply tendsto_nhds_unique ht
+    simp only [Function.comp_def,forced_shift_at hx]
+    exact tendsto_const_nhds
+
+/-- The pair on the short cycle, used to identify the first-visit shift. -/
+theorem correction_gap : correction 2 - correction 1 = 1/4 :=
+  (doubling_pair 1 (by decide)).2
+
+/-- Two numbers a quarter apart cannot both lie strictly inside the
+interval from −1/8 to 1/8. This allows equality at either endpoint. -/
+theorem pair_witness (x : ℤ) (hx : x % 3 = 1) :
+    1/8 ≤ |correction x| ∨ 1/8 ≤ |correction (2*x)| := by
   by_contra! h
-  linarith only [correction_gap, (abs_lt.mp h.1).1, (abs_lt.mp h.2).2]
+  linarith only [(doubling_pair x hx).2, (abs_lt.mp h.1).1, (abs_lt.mp h.2).2]
+
+/-- At least one of the two positive roots witnesses a nonzero shift.
+This leaves the sign of the correction at 1 undecided. -/
+theorem witness : 1/8 ≤ |correction 1| ∨ 1/8 ≤ |correction 2| :=
+  pair_witness 1 (by decide)
+
+/-- Passing through a zero subtracts the mean of one trial. Passing
+through a one adds its complement. Work with the unnormalized first
+moment so both child terms still carry the same factor q. -/
+theorem centered_children (k : ℕ) (x : ℤ) :
+    centered (k+1) x = q * (centered k (2*x) - 1/4 * total k (2*x)) +
+      if x%9 = 2 ∨ x%9 = 8 then
+        q * (centered k ((2*x-1)/3) + q * total k ((2*x-1)/3)) else 0 := by
+  -- Use the count i of the remaining word in both child histograms.
+  have split : centered (k+1) x = q * hist k (2*x) (center (k+1)) +
+      if x%9 = 2 ∨ x%9 = 8 then
+        q * hist k ((2*x-1)/3) (fun i => center (k+1) (i+1)) else 0 := by
+    unfold centered hist
+    rw [pruned_succ]
+    rfl
+  have zero : center (k+1) = fun i => -(1/4) + 1 * center k i := by
+    funext i
+    simp only [center,Nat.cast_succ]
+    ring
+  have one : (fun i => center (k+1) (i+1)) = fun i => q + 1 * center k i := by
+    funext i
+    simp only [center,Nat.cast_succ,q]
+    ring
+  -- Rewrite the shifted test first, before replacing the bare one.
+  rw [split,one,zero,hist_affine,hist_affine]
+  split <;> ring
+
+/-- First-edge equation for the limit J = f h on integer units.
+The equation also holds at nonunits, whose levels carry no mass.
+It is the pointwise input to the calculation of signed class integrals. -/
+theorem first_equation (x : ℤ) :
+    first x = q * (first (2*x) - 1/4 * profile (2*x)) +
+      if x%9 = 2 ∨ x%9 = 8 then
+        q * (first ((2*x-1)/3) + q * profile ((2*x-1)/3)) else 0 := by
+  have lim (y : ℤ) : Tendsto (fun k => centered k y) atTop (𝓝 (first y)) := by
+    obtain ⟨B,c,_,hc,h⟩ := uniform_first
+    rw [tendsto_iff_dist_tendsto_zero]
+    exact squeeze_zero (fun _ => dist_nonneg)
+      (fun k => (Real.dist_eq _ _).trans_le (h k y)) (by simpa using (rate_zero hc).const_mul B)
+  -- The residue test is fixed as k varies. Consequently a blocked
+  -- odd branch contributes zero before and after passage to the limit.
+  apply tendsto_nhds_unique ((lim x).comp (tendsto_add_atTop_nat 1))
+  simp only [Function.comp_def,centered_children]
+  have even := ((lim (2*x)).sub ((total_limit (2*x)).const_mul (1/4:ℝ))).const_mul q
+  split
+  · exact even.add (((lim _).add ((total_limit _).const_mul q)).const_mul q)
+  · simpa only [add_zero] using even
 
 end Collatz.Profile

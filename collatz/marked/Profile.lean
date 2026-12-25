@@ -26,8 +26,10 @@ and the estimate `Collatz.Marked.marked_estimate`.
   `bin_forward` counts the same bin on forward integer orbits.
   `binomial` identifies the independent comparison. `sum_law` and
   `local_law` include the extra terminal bin of the signed correction.
-  `mean_eq`, `uniform_shift`, `sharp_law` and `sharp_witness` give the
-  mean and the sharp total variation statement. The relative bound
+  `first_equation` follows the signed first moment through both children.
+  `mean_eq`, `uniform_shift` and `sharp_law` give the mean and total
+  variation. `doubling_pair` and `sharp_pairs` supply a fixed witness
+  for every pair x, 2x with x congruent to 1 modulo 3. The relative bound
   and occupancy in the central window are in `relative_law`.
   For higher orders see `coefficient_limit`, `continuous_coefficient`,
   `higher_law` and `variance_law`.
