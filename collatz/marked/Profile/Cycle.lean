@@ -32,17 +32,17 @@ theorem first_at_four (k : ℕ) :
   simp only [Set.mem_sdiff,Set.mem_ofPred,show k+2 = 2+k by omega,iterate_add_apply,two]
   omega
 
-/-- The two last inputs on a first visit are 4 and 2, both even.
-This matters because the target 1 itself is odd. -/
+/-- For a first visit of length at least two the last inputs are
+4 and 2, both even. The odd target 1 is reached after the final input. -/
 theorem first_odd {k : ℕ} {z : ℤ} (hz : z ∈ visits (k+2)) :
     oddInputs (k+2) z = oddInputs k z := by
   rw [first_at_four] at hz
   simp only [oddInputs,sum_range_succ,iterate_succ_apply' T k,hz.1]
   norm_num [T,Int.even_iff]
 
-/-- At 1, every word starts with 00 or 01. The difference between
-these branches is exactly one odd tick. The two factors q account
-for the normalized weight of each two-bit prefix. -/
+/-- At 1, every legal word of length at least two starts with 00 or 01.
+The prefixes differ by exactly one odd tick. The two factors q
+account for the normalized weight of each two-bit prefix. -/
 theorem cycle_split (k : ℕ) (Z : ℕ → ℝ) :
     hist (k+2) 1 Z = q^2 * (hist k 4 Z + hist k 1 (fun i => Z (i+1))) := by
   rw [forced]
@@ -103,9 +103,9 @@ theorem cycle_correction : correction 1 - correction 4 = 1/7 := by
   field_simp
   linarith
 
-/-- Probability of the m-th bin among pruned first visits to 1. At
-depths below two the definition is still meaningful, but the use below
-is restricted to k+2, where the population is nonempty. -/
+/-- Probability of the m-th bin among pruned first visits to 1.
+`hits_pos` covers every depth. Only the reduction to root 4 needs
+two or more ticks, since it removes a specific two-bit prefix. -/
 def firstBin (k m : ℕ) : ℝ :=
   ({z : ℤ | z ∈ visits k ∧ oddInputs k z = m}.ncard : ℝ) / hits k
 

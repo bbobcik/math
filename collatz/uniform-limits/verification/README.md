@@ -40,7 +40,7 @@ This replays the imported environment in an empty kernel.
 A successful compilation alone omits this step.
 
 [kernels.py](kernels.py) performs a separate check on the proof terms
-of 48 explicitly named results and their dependencies. On Linux it
+of 50 explicitly named results and their dependencies. On Linux it
 uses `leanexport`, `nanoda_bin`, `con-leche` and `con-ron` from the
 pinned toolchain. It checks the export format, target records and axiom
 set, runs all three readers on the same file, and removes the temporary
@@ -60,6 +60,7 @@ theorem imports a check file.
 |---|---|
 | [check_target](../../marked/Check.lean) | All binary words, the first trit, an arbitrary signed integer root, and a bounded test chosen after the constants. |
 | [levels, cylinders, extremes, profiles](Check.lean) | Each forward vertex passes the pruning test. Both pairs of limits use ordinary convergence. `W n` fixes $n+1$ trits. The group is the units of the 3-adic integers with probability Haar measure. |
+| [first_population](Check.lean) | The all-even path from $2^k$ first reaches 1 after exactly $k$ ticks. The first-visit count is positive even at depth zero. |
 | [signed_sum, single_bin, mean, sharp](Check.lean) | The histogram counts starting integers, with parities read before the ticks. The translated term has sign previous minus current. The sum includes bin $k+1$. Total variation uses the factor $1/2$. |
 | [orders, variance_term, relative](Check.lean) | The signed polynomial through order $s$ can reach bin $k+s$. The variance is centered at the actual mean. The central window uses one depth cutoff for all roots and totals. |
 | [running, fixed_total](Check.lean) | One nonnegative table gives both word marginals and the maximum-error estimate for all real thresholds at once. The fixed-total row denominator is an integer count. |

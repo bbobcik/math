@@ -24,6 +24,35 @@ def visits (k : ℕ) : Set ℤ :=
 /-- Unnormalized first-visit count, distinct from countStar k 1. -/
 def hits (k : ℕ) : ℕ := (visits k).ncard
 
+/-- The all-doubling inverse word produces a first visitor at *every*
+depth. Forward from 2^k, each of the k steps removes a factor of two.
+The base case is the visit by 1 itself at time zero. -/
+theorem power_visit (k : ℕ) : (2:ℤ)^k ∈ visits k := by
+  induction k with
+  | zero => norm_num [visits]
+  | succ k ih =>
+    obtain ⟨hEnd,hUnit,hFirst⟩ := ih
+    rw [pow_succ']
+    have step : T (2 * (2:ℤ)^k) = 2^k := by
+      rw [T,ite_eq_left (even_two_mul _)]
+      omega
+    -- Doubling preserves the unit condition. A visit earlier than
+    -- k+1 would either be at the even starting integer or give an
+    -- earlier visit on the remaining path from 2^k.
+    refine ⟨by rw [iterate_succ_apply,step,hEnd], by omega, ?_⟩
+    rintro (_ | j) hj
+    · change 2 * (2:ℤ)^k ≠ 1
+      omega
+    · rw [iterate_succ_apply,step]
+      exact hFirst j (Nat.lt_of_succ_lt_succ hj)
+
+/-- In particular the first-visit histogram can always be normalized.
+Finiteness matters because the natural cardinality of an infinite set
+in Lean is zero, even when it contains a specified witness. -/
+theorem hits_pos (k : ℕ) : 0 < hits k := by
+  have hf : (visits k).Finite := (finite k 1).2.subset fun _ hz => ⟨hz.1,hz.2.1⟩
+  exact (Set.ncard_pos hf).mpr ⟨_,power_visit k⟩
+
 /-- The two-step return is measured in shortcut ticks. -/
 private theorem cycle_one : T^[2] 1 = 1 := by
   norm_num [Function.iterate_succ_apply, T, Int.even_iff]
@@ -79,8 +108,8 @@ theorem first_limit :
   simp only [Function.comp_def,total_eq _ 1 (by decide),← visits_add,Nat.cast_add,q,pow_add]
   ring
 
-/-- A positive asymptotic fraction of all pruned visitors are new.
-The early depths may have none. -/
+/-- Among all visitors at a given depth, first visitors have a positive
+limiting share. The witness in `power_visit` alone gives no such share. -/
 theorem first_fraction :
     Tendsto (fun k : ℕ => (hits (k+2):ℝ) / countStar (k+2) 1)
       atTop (𝓝 (7/16:ℝ)) := by

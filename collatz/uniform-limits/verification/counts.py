@@ -86,6 +86,11 @@ def visits(depth=18):
                 break
             odds += x % 2
             x = tick(x)
+    # The pure doubling word attains the upper endpoint of each
+    # search interval and has no odd input before its first arrival.
+    for k in range(depth + 1):
+        assert first[k][2**k] == 0
+    assert first[0] == {1: 0} and first[1] == {2: 0}
     for k in range(2, depth + 1):
         before = {z for z, _ in level(1, k-2)}
         now = {z for z, _ in level(1, k)}

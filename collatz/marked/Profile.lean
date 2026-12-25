@@ -34,13 +34,15 @@ and the estimate `Collatz.Marked.marked_estimate`.
 * Running counts. `path_table` gives one joint law with both marginals
   and a tail estimate simultaneous in the threshold. `late_agreement`
   also bounds the last unequal block. The joint law in `real_moments`
-  has the tail estimate and all fixed positive real moment bounds. For the infinite experiment, `infinite_coupling` uses one
+  has the tail estimate and all fixed positive real moment bounds.
+  For the infinite experiment, `infinite_coupling` uses one
   probability measure on pairs of streams. Its tree marginal is given
   by `prefixMass`. For a prescribed final total, `conditional_table`
   has two uniform marginals, one over the legal words with that
   total and one over the full binomial class.
-* Returning to 1. `visits_add`, `first_fraction` and `first_ratio`
-  distinguish the first visit from an arbitrary exact-depth visit.
+* Returning to 1. `power_visit` and `hits_pos` give a first visitor
+  at every depth. `visits_add`, `first_fraction` and `first_ratio`
+  distinguish first visits from arbitrary exact-depth visits.
   `first_bin` and `first_mean` give the law and the mean under this restriction.
 
 The main reductions are `blocks` for signed history tests, `one_step`

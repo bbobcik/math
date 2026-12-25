@@ -27,7 +27,7 @@ TARGETS = (
     uniform_profile root_one trit_modulus profile_equation
     class_limit diagonal extremal_limit separated continuous_profiles
     attained class_measure class_integral normalized_density
-    visits_add first_fraction first_ratio bin_bijection bin_forward
+    power_visit hits_pos visits_add first_fraction first_ratio bin_bijection bin_forward
     first_bin first_mean cycle_correction correction_gap correction_modulus
     mean_eq uniform_shift sum_law local_law sharp_law sharp_witness
     path_table late_agreement moments real_moments infinite_coupling

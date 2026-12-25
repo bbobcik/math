@@ -52,6 +52,14 @@ theorem levels :
   rw [show size k x = countStar k x from (countStar_pruned k x).symm]
   exact he k
 
+/-- The start 2^k reaches 1 for the first time at k, even when k=0.
+Spell out both the witness and the population so that a convention
+excluding time zero or counting earlier visits would be visible. -/
+theorem first_population (k : ℕ) :
+    let starts := {z : ℤ | tick^[k] z = 1 ∧ ¬3 ∣ z ∧ ∀ j < k, tick^[j] z ≠ 1}
+    (2:ℤ)^k ∈ starts ∧ 0 < starts.ncard :=
+  ⟨power_visit k, hits_pos k⟩
+
 /-- This limit averages over the 3^(k−n) lifts with n+1 fixed trits.
 It is a limit in k for *fixed* n. -/
 theorem cylinders (n : ℕ) (x : Target) :
@@ -416,6 +424,7 @@ example : correction 2 - correction 1 = 1/4 := correction_gap
 -- conversion between counts and probabilities would matter just
 -- as much as an assumption in the original library theorem.
 #print axioms levels
+#print axioms first_population
 #print axioms cylinders
 #print axioms extremes
 #print axioms profiles
