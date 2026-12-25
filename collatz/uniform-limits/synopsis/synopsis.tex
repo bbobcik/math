@@ -9,7 +9,7 @@
 \definecolor{slate}{HTML}{445F70}
 \input{../paper/version.tex}
 \usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Keeping count in a Collatz tree (v\releaseversion)},
- pdfsubject={Uniform exact-depth limits, illustrated synopsis, review draft, version \releaseversion}]{hyperref}
+ pdfsubject={Uniform exact-depth limits, illustrated synopsis, version \releaseversion}]{hyperref}
 \setlength\parindent{0pt}
 \setlength\parskip{6pt}
 \linespread{1.1}
@@ -28,7 +28,7 @@
 \tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
 \begin{document}
 \color{ink}
-\topic{ILLUSTRATED SYNOPSIS \quad / \quad REVIEW DRAFT}{Keeping count in a Collatz tree}
+\topic{ILLUSTRATED SYNOPSIS}{Keeping count in a Collatz tree}
 Start with 5. If the number is odd, triple it and add one. Then
 halve it, whether or not you did the odd operation. Call that one
 tick. Four ticks take us through \(5,8,4,2,1\).

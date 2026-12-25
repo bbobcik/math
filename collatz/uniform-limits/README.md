@@ -1,6 +1,6 @@
 # Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
 
-**Boleslav Bobčík** · Review draft v1.0.0 · Unreleased
+**Boleslav Bobčík** · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0)
 
 At depth four the pruned tree at 1 has four leaves. Two of them
 arrive at 1 for the first time. What happens to this fraction at
@@ -66,8 +66,7 @@ python3 -B paper/build.py prepare
 (cd paper/build/uniform-limits-v1.0.0 && sha256sum -c SHA256SUMS)
 ```
 
-The build refuses to replace signed output. The draft has no release
-assets or deposit DOI.
+The build refuses to replace signed output. See the [signature verification instructions](../../README.md#verify-a-release) for the signed release.
 
 ## Verify the supplement
 

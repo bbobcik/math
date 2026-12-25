@@ -67,13 +67,13 @@ Bernoulli endpoint of bias $1/3$ remains.
 
 ### Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
 
-| Document | Format and length | TeX |
+| Document | PDF | TeX |
 |---|---|---|
-| Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees | Preprint · 25 pages | [Source](collatz/uniform-limits/paper/uniform-limits.tex) |
-| Keeping count in a Collatz tree | Illustrated synopsis · 7 pages | [Source](collatz/uniform-limits/synopsis/synopsis.tex) |
-| The missing root | Research story · 4 pages | [Source](collatz/uniform-limits/origins/origins.tex) |
+| Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees | [Preprint · 25 pages](https://github.com/bbobcik/math/releases/download/uniform-limits-v1.0.0/uniform-limits-v1.0.0.pdf) | [Source](collatz/uniform-limits/paper/uniform-limits.tex) |
+| Keeping count in a Collatz tree | [Illustrated synopsis · 7 pages](https://github.com/bbobcik/math/releases/download/uniform-limits-v1.0.0/uniform-limits-synopsis-v1.0.0.pdf) | [Source](collatz/uniform-limits/synopsis/synopsis.tex) |
+| The missing root | [Research story · 4 pages](https://github.com/bbobcik/math/releases/download/uniform-limits-v1.0.0/uniform-limits-origins-v1.0.0.pdf) | [Source](collatz/uniform-limits/origins/origins.tex) |
 
-Review draft v1.0.0 · [Build the three PDFs](collatz/uniform-limits/README.md#build-the-documents) · [Lean statements](collatz/marked/Profile.lean)
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0) · [Build the three PDFs](collatz/uniform-limits/README.md#build-the-documents) · [Lean statements](collatz/marked/Profile.lean)
 
 The normalized size of a pruned level approaches a positive profile
 uniformly over integer roots prime to three, including 1. This gives

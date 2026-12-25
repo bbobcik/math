@@ -1,6 +1,6 @@
 # Changelog
 
-## [Uniform limits](collatz/uniform-limits/) · Unreleased
+## [Uniform limits v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0) · 2026-12-25
 
 ### Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees
 

@@ -1,6 +1,6 @@
 # Review guide for Uniform exact-depth limits and sharp parity laws
 
-This is a review draft. Begin with [Theorems 1.1–1.3](paper/introduction.tex)
+Begin with [Theorems 1.1–1.3](paper/introduction.tex)
 and the [two finite comparisons](paper/comparisons.tex). The main question
 is whether they hold uniformly for the actual level at an individual root,
 including 1. A fixed-precision average over roots can converge even when
