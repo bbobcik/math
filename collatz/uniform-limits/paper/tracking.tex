@@ -41,15 +41,15 @@ the new block. On a match all old differences at cuts persist.}{%
 \foreach \y/\w in {0/{tree word},-1.15/{trial word}} {
   \draw[band] (0,\y-.32) rectangle (3.3,\y+.32);
   \node at (1.65,\y) {\w};
-  \draw[draw=accent,fill=accent!9] (3.3,\y-.32) rectangle (4.8,\y+.32);
-  \node[accent] at (4.05,\y) {\(B\)};
+  \draw[draw=ink,fill=ink!22] (3.3,\y-.32) rectangle (4.8,\y+.32);
+  \node[ink] at (4.05,\y) {\(B\)};
 }
 \draw[flow] (4.98,0)--(7.23,0) node[midway,above] {match};
 \draw[flow] (4.98,-1.15)--(7.23,-1.15) node[midway,below] {retain};
 \node[box,text width=27mm] at (8.95,0) {uniform at \(t+b\)};
 \node[box,text width=27mm] at (8.95,-1.15) {trials at \(t+b\)};
 \node[anchor=east] at (3.12,.8) {old \(t\) bits};
-\node[accent] at (4.05,.8) {fresh};
+\node[ink] at (4.05,.8) {fresh};
 \end{tikzpicture}}
 
 \subsection{The cost of a late mismatch}\label{late}

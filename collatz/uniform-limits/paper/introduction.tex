@@ -44,7 +44,7 @@ take odd predecessors. Cutting off the branch that returns to \(1\)
 leaves the two first visits.}{%
 \begin{tikzpicture}[x=1.38cm,y=.56cm,
  dot/.style={draw=ink,circle,fill=white,inner sep=2pt,minimum size=5.5mm},
- odd/.style={thick,dashed,accent}]
+ odd/.style={thick,dashed,ink}]
 \draw[ink,thick] (0,0)--(1,0)--(2,1.4)--(3,1.4)--(4,2.1)
  (2,-1.4)--(3,-1.4)--(4,-.7);
 \draw[odd] (1,0)--(2,-1.4) (3,1.4)--(4,.7) (3,-1.4)--(4,-2.1);
@@ -150,7 +150,7 @@ C\(^{\#}\) in the authors' manuscript. The Lean proof of
 C\(^{\prime}\) by \textup{singletaps} \cite{cprime} therefore already
 gives the Limit Function Conjecture. Uniform convergence of the
 class means can also be recovered directly from the source of
-\cite{cprime} (see Appendix~\ref{formal}). The additional comparison
+\cite{cprime} (see \Sec{formal}). The additional comparison
 with extrema of the individual levels is the \emph{Extremal Limit
 Conjecture} of Applegate and Lagarias. We prove the comparison with ordinary limits on both
 sides (\Sec{extrema}).
@@ -197,8 +197,9 @@ interested first in their consequences can proceed directly to
 derive the comparisons. The analytic input from \cite{cprime} and the
 changes needed to retain a signed test are detailed in
 Appendix~\ref{input}. Appendix~\ref{higher} gives higher corrections
-and a relative estimate. The \hyperref[formal]{verification guide}
-specifies which statements are checked in Lean.
+and a relative estimate. Appendix~\ref{bridge} treats prescribed totals.
+Section~\ref{formal} specifies which statements are checked in Lean.
+Section~\ref{conclusion} returns to first visits and discusses open questions.
 
 \stephead{Use of generative AI}
 Under the author's direction, OpenAI Codex carried out most of the work

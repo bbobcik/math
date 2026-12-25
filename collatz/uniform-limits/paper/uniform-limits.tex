@@ -1,12 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[width=144mm,height=241mm,includeheadfoot,headheight=15pt]{geometry}
-\usepackage{amsmath,amsthm,array,booktabs,tikz,microtype}
-% Use the Unicode math font so that sums, integrals and delimiters
-% retain their meaning when readers copy formulas from the PDF.
-\usepackage[math-style=TeX]{unicode-math}
-\setmathfont{latinmodern-math.otf}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,tikz,microtype}
 \definecolor{ink}{HTML}{215763}
-\definecolor{accent}{HTML}{99512F}
 \newcommand{\papertitle}{Uniform exact-depth limits and sharp parity laws\\in pruned \(3x+1\) trees}
 \newcommand{\paperauthor}{Boleslav Bobčík}
 \input{version}
@@ -59,7 +54,7 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-  \vspace*{.5em}
+  \vspace*{.6em}
   {\LARGE\papertitle\par}
   \vspace{.9em}
   {\large\paperauthor\par}
@@ -74,11 +69,13 @@
 \input{limits}
 \input{correction}
 \input{tracking}
+\input{verification}
+\clearpage
 \input{conclusion}
+\clearpage
 \appendix
 \input{signed}
 \input{orders}
 \input{conditioning}
-\input{verification}
 \input{references}
 \end{document}
