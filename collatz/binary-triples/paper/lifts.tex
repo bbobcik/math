@@ -1,0 +1,93 @@
+\section{Positive paths with prescribed low digits}\label{lifts}
+There is a useful asymmetry in the congruences. Running forwards
+loses \(g\) bits at a step. Running backwards gains \(g\).
+
+\begin{lemma}\label{lifting}
+Prescribe \(N\) positive gaps, their partial sums \(S_t\), and
+any odd terminal word modulo \(2^K\). There are arbitrarily large
+positive starts realizing these data with distinct inputs above one.
+If \(2^{S_t}\le3^t\) for \(1\le t\le N\), they can be chosen to
+satisfy \eqref{above}. The single comparison at \(N\) suffices for
+\(x_N>x_0\).
+\end{lemma}
+\begin{proof}
+From a prescribed odd \(y\) modulo \(2^h\) solve
+\(3x+1\equiv2^g y\pmod{2^{h+g}}\). The solution is odd, and
+its quotient after exactly \(g\) halvings has the prescribed word.
+Iterating gives a class modulo \(2^{K+S_N}\). We may also impose
+\(3\mid x_0\). When the first gap is one this gives
+\(x_0\equiv3\pmod{12}\).
+
+Each \(x_t\) is affine in \(x_0\) with slope \(3^t/2^{S_t}\)
+and positive constant term for \(t>0\). The slopes are distinct
+by unique factorization. Each equality of two inputs therefore
+excludes at most one start. All values exceed one for sufficiently
+large starts. The asserted comparisons follow from the positive
+constant terms.
+\end{proof}
+
+All gaps equal to one give existence for every length. For a segment
+of a rational pattern the lemma gives considerably more. Prescribe
+its gaps and its last low word. Inverting the congruences recovers
+every earlier word with at least the original precision, since the
+rational row solves the same congruence. Even with no terminal
+agreement the preceding \(h\) steps gain at least \(h\) correct bits.
+
+\subsection{One change of pattern}\label{switch}
+Take \(b=\floor{\alpha N}\), \(n=N-b\). Use \(n\) negative rows
+and then \(b\) positive rows, in the orders displayed in
+\Sec{rational}, restarting at the first positive row at the change.
+Prescribe the terminal word of the positive pattern, allowing
+\(b=0\). For each list the gap sum of every prefix is at most
+its length times the mean gap. This follows by checking the proper
+prefixes of one turn and adding complete turns. Hence
+\[
+ 12 S_t\le19t+\max(0,t-n)\le(19+\alpha)t,
+\]
+where the second inequality uses \(n\ge(1-\alpha)N\) and \(t\le N\).
+Lemma~\ref{lifting} applies.
+
+\panel{Backward transmission of a prescribed word. At the change,
+the new pattern may disagree with every bit of the old one.
+Each preceding step recovers at least one more low bit. The shaded
+part bounds the possible disagreement in the measured window.}{
+\begin{tikzpicture}[x=.89cm,y=.48cm]
+\fill[ink!17] (1,5)--(6,5)--(6,0)--cycle;
+\draw[step=1,ink!28] (0,0) grid (10,5);
+\draw[ink,thick] (1,5)--(6,0);
+\draw[ink,thick] (6,0)--(6,5);
+\draw[->] (0,-.4)--(10.3,-.4) node[right]{time};
+\node[left] at (0,0){\(0\)};
+\node[left] at (0,5){\(K\)};
+\node at (3,5.75){negative gaps};
+\node at (8,5.75){positive gaps};
+\node[below] at (6,-.4){\(n\)};
+\node at (2,1.3){agreement};
+\node at (8,2.4){agreement};
+\end{tikzpicture}}
+
+The negative count through \(n\) rows is at most \(4n/3+8\)
+and the positive one through \(b\) rows at most \(b/3\), again by
+the proper prefixes. At most \(K\) old rows can disagree in the
+window, each costing at most \(K\) more. Thus, for \(K\ge24\),
+\begin{equation}\label{upper}
+ C(N,K)\le 4N/3-b+8+K^2\le u_0N+9+K^2 .
+\end{equation}
+This proves the upper estimate of Theorem~\ref{narrow}.
+
+\subsection{A single pattern with two approach rows}\label{approach}
+For the exact upper bound start at \(-2451/23\). The next two
+values are \(-3665/23\) and \(-2743/23\). The first two gaps
+are \(1,2\), and both counts vanish, as one verifies by the
+bit removal in \Sec{rational}. From the third input on, use the
+negative list. For prefix lengths \(0,\ldots,13\), summing the
+displayed gaps gives \(2^{S_t}\le3^t\), and summing the counts gives
+\(T(t)\). For \(t\ge2\), increasing \(t\) by twelve adds nineteen
+divisions and sixteen copies. Since \(2^{19}<3^{12}\) and
+\(T(t+12)=T(t)+16\), both assertions follow for every length.
+Prescribe the actual terminal word of this rational path.
+Lemma~\ref{lifting} now gives
+\begin{equation}\label{attain}
+                      C(N,K)\le T(N) \quad (K\ge24).
+\end{equation}
+This construction does not use any asymptotic estimate.

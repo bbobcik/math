@@ -1,0 +1,116 @@
+\section{Two periodic patterns}\label{patterns}
+Consider first what the condition at the endpoint tells us.
+Taking logarithms of the odd steps gives
+\begin{equation}\label{budget}
+ S_N=dN+\log_2(x_0/x_N)+
+ \sum_{j<N}\log_2(1+1/(3x_j))\le dN+o(N).
+\end{equation}
+The error is uniform. At most \(R\) distinct inputs are below \(R\),
+and the other terms are \(O(1/R)\) each. First let \(N\) grow and
+then let \(R\) grow. We call the right side the division budget.
+Only \(x_N\ge x_0\) is needed here.
+
+\subsection{Binary words of rational numbers}\label{rational}
+An odd denominator \(q>0\) has an inverse modulo every power of
+two. The \(K\) low bits of \(a/q\) are the least nonnegative
+residue of \(a q^{-1}\pmod{2^K}\). These words are consistent under
+truncation, even for negative \(a\). Write \(b_\infty(a/q)=
+\sup_K b_K(a/q)\). A row of our rational model has odd numerator
+\(a\), gap \(g\ge1\) and successor \(a'/q\) given by
+\begin{equation}\label{signed}
+                   3a+q=2^g a',\qquad a'\text{ odd}.
+\end{equation}
+Whenever \(3a+q\ne0\) this determines both \(g\) and \(a'\).
+The following lists repeat cyclically. The last line of each
+array records \(b_\infty\).
+\begin{center}\small
+\begin{tabular}{c|rrrrrr}
+\(q=23\)&\multicolumn{6}{c}{first six inputs}\\
+\midrule
+\(-a\)&2743&4103&6143&9203&13793&10339\\
+\(g\)&1&1&1&1&2&1\\
+copies&3&2&4&3&1&0\\
+\midrule
+&\multicolumn{6}{c}{last six inputs}\\
+\midrule
+\(-a\)&15497&11617&8707&13049&9781&3665\\
+\(g\)&2&2&1&2&3&2\\
+copies&1&2&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{c|rrr}
+\(q=5\)&\multicolumn{3}{c}{one turn}\\
+\midrule
+\(a\)&23&37&29\\
+\(g\)&1&2&2\\
+copies&0&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, \(3(-2743)+23=-8206=2(-4103)\).
+For a direct check of the counts, remove a bit \(e=a\bmod2\)
+by replacing \(a\) by \((a-qe)/2\). Before removal a triple begins
+there precisely when \(a\equiv-q\pmod8\). After 22 removals every
+listed row has reached a state \(-b\) with \(b\) in the corresponding
+phase set in Appendix~\ref{graphs}. The sets are closed under this
+removal and have no such hit. Thus width 24 captures the whole count.
+
+\subsection{A line through the two means}\label{support}
+Let \(G\) be the mean gap and \(B\) the mean count of a rational
+cycle. The two pairs \((G,B)\) above are \((19/12,4/3)\) and
+\((5/3,1/3)\). They lie on the line
+\begin{equation}\label{line}
+                     3B+36G=61 .
+\end{equation}
+The return estimate in \Sec{returns} puts every relevant cycle on
+or above this line. A second part of the proof shows why the line
+bounds arbitrary observations up to a vanishing mean error.
+At \(G=d\) its ordinate is \(u_0\).
+
+\panel{The division budget cuts the line just to the right of the
+negative cycle. The horizontal distance from \(19/12\) to \(d\) is
+about two percent of the distance between the two cycles.}{
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (-.45,0)--(9.4,0) node[right]{\(G\)};
+\draw[->] (0,-.15)--(0,3.8) node[above]{\(B\)};
+\draw[ink,very thick] (1,3.2)--(8,.8);
+\draw[ink,dashed] (1.137,0)--(1.137,3.6);
+\draw[dotted] (0,3.2)--(1,3.2)--(1,0) (0,.8)--(8,.8)--(8,0);
+\fill[ink] (1,3.2) circle (2pt) (8,.8) circle (2pt);
+\node[left] at (0,3.2){\(4/3\)};
+\node[left] at (0,.8){\(1/3\)};
+\node[below left] at (1,0){\(19/12\)};
+\node[below right] at (1.137,0){\(d\)};
+\node[below] at (8,0){\(5/3\)};
+\node[anchor=west] at (1.5,3.3){negative cycle};
+\node at (7.5,1.72){positive cycle};
+\node[ink] at (4.2,.42){\(3B+36G=61\)};
+\end{tikzpicture}}
+
+Since \(2^{19}<3^{12}\) and \(3^3<2^5\), we have
+\(19/12<d<5/3\). A fraction \(\alpha=12d-19\) of positive rows
+and \(1-\alpha\) of negative rows gives mean gap exactly \(d\).
+The positive pattern spends more divisions and has fewer triples.
+Using the negative one first makes those extra divisions affordable
+at every prefix. At the change of pattern we shall allow up to
+\(K^2\) extra copies.
+
+Wide observations impose an additional restriction. If the total
+is \(O(N)\), almost all rows at the end must follow one rational
+cycle of bounded period. A positive cycle has \(2^{\sum g}>3^p\)
+over its \(p\) steps by multiplying \eqref{signed} after dividing by
+each input. It would exceed the budget. A negative cycle must pay
+at least \(4/3\) per input, with equality only on the indicated
+twelve rows. What remains for the exact result is to price the
+exceptional initial rows.
+
+\begin{proof}[Proof of Corollary~\ref{exponent} from the two theorems]
+For a fixed excursion an additional column can only add copies.
+Minimizing over the same excursions preserves this inequality even
+if the minimizing start changes. For \(0<\delta<1/2\), at
+\(\floor{N^{1/2-\delta}}\) the mean tends to \(u_0\). At
+\(\ceil{N^{1/2+\delta}}\) it tends to \(u_1\). Eventually the first
+width is insufficient and the second suffices. Take logarithms of
+these bounds, divide by \(\log N\) and let \(\delta\) decrease to zero.
+\end{proof}

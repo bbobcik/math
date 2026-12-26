@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={How few triples can you get? (v\releaseversion)},
+ pdfsubject={Binary triples, illustrated synopsis, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Binary triples\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / \pageref*{guideend}}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{ILLUSTRATED SYNOPSIS}{How few triples can you get?}
+Take an odd integer bigger than 1. Multiply by 3, add 1 and
+divide by 2 until you get another odd number. That whole operation
+counts as one step. Starting at 15 gives three steps like these.
+
+\begin{fig}
+\foreach \x/\n in {0/15,3/23,6/35,9/53}
+  \node[leaf] (v\n) at (\x,0){\n};
+\foreach \u/\v in {15/23,23/35,35/53}
+  \draw[go] (v\u)--node[above]{\(\times3+1\)}node[below]{\(\div2\)}(v\v);
+\end{fig}
+
+Watch the lowest four bits of the first three numbers. Read each
+row from left to right with the units bit at the right. The number
+53 is the endpoint. We stop before using it as an input.
+
+\begin{fig}
+\foreach \i/\a/\b/\c/\d/\v/\n in {0/1/1/1/1/15/2,1/0/1/1/1/23/1,2/0/0/1/1/35/0}{
+  \node at (-1.6,-1.15*\i){\v};
+  \foreach \k/\e in {0/\a,1/\b,2/\c,3/\d}
+    \node[draw=sea,fill=wash,minimum size=8mm] at (.8*\k,-1.15*\i){\large\e};
+  \node at (4.4,-1.15*\i){\n};}
+\draw[very thick,rust] (-.34,.26)--(-.34,.5)--(1.94,.5)--(1.94,.26);
+\draw[very thick,rust] (.46,-.26)--(.46,-.5)--(2.74,-.5)--(2.74,-.26);
+\node at (-1.6,.93){input};
+\node at (1.2,.93){low bits};
+\node at (4.4,.93){copies};
+\end{fig}
+The top row has two copies of \(\mathtt{111}\). Each bracket
+covers three adjacent positions. Sharing bits is allowed.
+The score is \(2+1+0=3\).
+
+\sub{Your choice}
+You can pick the starting integer. Each input must be different
+and the path must stay above the start after every step, including
+the last. A step may go down if it still finishes above the start.
+This is what we mean by an excursion.
+
+\key{For a given number of steps and a given width, how small can
+the total score be? You get to choose a new start each time.}
+
+\topic{2 \quad / \quad THE COUNTER}{Counting three adjacent ones}
+In a program, first keep the lowest \(K\) bits of the input.
+Call the resulting unsigned integer \(w\). If \(K\) is larger
+than the bit length, the missing positions are zero.
+
+\begin{fig}
+\foreach \i/\lab/\a/\b/\c/\d in {0/{original}/1/1/1/1,1/{shift right by 1}/0/1/1/1,2/{shift right by 2}/0/0/1/1,3/{bitwise AND}/0/0/1/1}{
+\node[anchor=east] at (-.6,-.95*\i){\lab};
+\foreach \j/\bit in {0/\a,1/\b,2/\c,3/\d}{
+\node[fill=wash,minimum size=7.6mm] at (.85*\j,-.95*\i){\large\bit};}}
+\draw[rust,thick] (-.45,-2.36)--(3,-2.36);
+\foreach \j in {2,3}\draw[rust,very thick,rounded corners] (.85*\j-.38,.46) rectangle (.85*\j+.38,-3.28);
+\end{fig}
+
+A one survives in a column precisely when it and its two neighbors
+to the left were all ones. The two surviving ones at the bottom
+stand for two different triples. This works even if a run of ones
+is much longer than four bits.
+
+\sub{Try the example in Python}
+\begin{verbatim}
+def score(x, K):
+    w = x & ((1 << K) - 1)
+    return (w & (w >> 1) & (w >> 2)).bit_count()
+
+print([score(x, 4) for x in (15, 23, 35)])
+\end{verbatim}
+It prints \(\mathtt{[2,1,0]}\). Widen the window by one bit.
+For 23 the new bit is one, but the next bit is zero. It still
+scores one. The total on this path stays three.
+
+\key{A wider window can add copies. It can never remove one.
+This remains true of the minimum, even when the best start changes.}
+
+\topic{3 \quad / \quad THE RESULT}{Two prices for a long excursion}
+Let \(N\) count the inputs. Divide the smallest possible total by
+\(N\) to get the price per input. The window width \(K\) grows
+along with \(N\). How fast it grows matters.
+
+\begin{fig}
+\fill[wash] (0,0) rectangle (4.8,2.1);
+\fill[peach] (4.8,0) rectangle (9.6,2.1);
+\draw[sea,very thick] (0,1.05)--(4.5,1.05);
+\draw[rust,very thick] (5.1,1.05)--(9.6,1.05);
+\draw[dashed,slate] (4.8,-.35)--(4.8,2.35);
+\node[sea] at (2.25,1.6){\large \(1.31378\ldots\)};
+\node[rust] at (7.4,1.6){\large \(1.33333\ldots\)};
+\node at (2.25,.48){slower growth};
+\node at (7.4,.48){faster growth};
+\node[below] at (4.8,-.35){exponent \(1/2\)};
+\draw[go] (0,-.17)--(9.9,-.17) node[right]{\(a\)};
+\end{fig}
+\note{Take \(K\) close to \(N^a\), with a fixed positive exponent
+\(a\). The numbers above are limiting prices. The dashed line marks
+an open case.}
+
+For example, growing like the cube root gives the lower price.
+Growing like \(N^{0.6}\) gives the higher one. The lower price
+also holds whenever \(K\) tends to infinity and \(K/\sqrt N\)
+tends to zero.
+
+\sub{Why call it a threshold?}
+Pick a target price between the two, say 1.32. For each sufficiently
+large \(N\), increase \(K\) until even the best start costs at least
+that much per input. Call this first width \(W\).
+
+For any fixed small positive number \(e\), eventually \(W\) lies
+between \(N^{0.5-e}\) and \(N^{0.5+e}\), up to rounding. Take logs
+and divide by \(\log N\). The exponent approaches one half.
+
+\key{This does not predict the price at exactly \(\sqrt N\) bits.
+For example, a factor of \(\log N\) would be invisible in the
+limiting exponent.}
+
+\topic{4 \quad / \quad THE MODEL}{How can a fraction supply bits?}
+To keep the lowest four bits of an integer, take its remainder
+on division by 16. For a fraction like \(23/5\), ask which
+four-bit integer \(w\) makes \(5w\) agree with 23 in those bits.
+
+\begin{fig}
+\node[leaf] (x) at (0,0){11};
+\node[tag] (y) at (3.3,0){55};
+\node[leaf] (z) at (7.2,0){23};
+\draw[go] (x)--node[above]{multiply by 5}(y);
+\draw[odd] (y)--node[above]{subtract \(2\times16\)}(z);
+\node at (0,-.9){\(\mathtt{1011}\)};
+\node at (3.3,-.9){\(\mathtt{0111}\)};
+\node at (7.2,-.9){\(\mathtt{0111}\)};
+\draw[rust,thick] (2.45,-1.25)--(8.05,-1.25);
+\end{fig}
+
+So \(23/5\) has low word \(\mathtt{1011}\). At any width there is
+exactly one answer because 5 is odd. This rule works for negative
+fractions too. The paper finds two useful loops of fractions.
+
+\sub{The short loop}
+\begin{fig}
+\foreach \i/\q in {0/23,1/37,2/29}
+\node[leaf] (a\i) at (3.4*\i,0){\(\q/5\)};
+\draw[go] (a0)--node[above]{1 halving}(a1);
+\draw[go] (a1)--node[above]{2 halvings}(a2);
+\draw[odd] (a2.south) to[bend left=27] node[below]{2 halvings} (a0.south);
+\end{fig}
+Try the first step. Tripling \(23/5\) and adding one gives
+\(74/5\). Halving once gives \(37/5\). Together the three input
+words contain only one triple, however far out you look.
+
+A positive integer can imitate a finite piece of this loop.
+Choose the final low bits. To undo a step with \(g\) halvings,
+multiply the final value by \(2^g\), subtract one and solve
+for the previous word after multiplication by three.
+
+\key{Three is odd, so each backward step has a unique answer in
+the required bits. The actual starting integer can be arbitrarily
+large. It need never equal a fraction in the loop.}
+
+\topic{5 \quad / \quad THE SWITCH}{Why use the expensive loop first?}
+Every step roughly triples the input before the halvings. Too many
+halvings and the path falls below its start. On a long excursion
+the average number of halvings can be at most
+\(\log_2 3\approx1.585\), apart from a vanishing error.
+
+\begin{fig}
+\node at (1,1.6){loop};
+\node at (4.2,1.6){halvings per step};
+\node at (8.3,1.6){copies per input};
+\foreach \y/\texta/\g/\c/\col in {.6/{12 rows}/{19/12}/{16/12}/wash,-.4/{3 rows}/{5/3}/{1/3}/peach}{
+\fill[\col] (-.1,\y-.43) rectangle (10,\y+.43);
+\node at (1,\y){\texta};
+\node at (4.2,\y){\(\g\)};
+\node at (8.3,\y){\(\c\)};}
+\end{fig}
+
+The cheap loop uses \(5/3\) halvings per step. It cannot run the
+whole time. The other loop starts at \(-2743/23\). It uses
+slightly fewer halvings than the budget allows. Spend most of the
+path on that loop first. Then about two percent of the rows can
+use the cheaper loop.
+
+\sub{The price of joining}
+\begin{fig}
+\foreach \i in {0,...,9}\foreach \j in {0,...,3}{
+\pgfmathtruncatemacro{\u}{\i+\j}
+\def\shade{wash}
+\ifnum\i>5\def\shade{peach}\else\ifnum\u>5\def\shade{rust!60}\fi\fi
+\draw[white,fill=\shade] (.87*\i,.53*\j) rectangle ++(.86,.52);}
+\draw[ink,very thick] (5.22,0)--(5.22,2.12);
+\node at (2.61,2.53){old steps};
+\node at (6.95,2.53){new steps};
+\draw[go] (0,-.28)--(8.7,-.28) node[right]{time};
+\end{fig}
+\note{Each column is one input, with the lowest bit at the bottom.
+Dark squares can disagree with the old loop near the change.}
+
+Working backwards gains at least one correct bit per step.
+Only the last \(K\) old inputs might disagree. Each could cost
+up to \(K\) extra copies, so the possible extra price per input is
+at most \(K^2/N\).
+
+\key{Below the square-root scale this extra price disappears in
+the average. The lower-bound proof rules out a cheaper mixture.}
+
+\topic{6 \quad / \quad THE LOWER BOUND}{One change can be expensive}
+How can we rule out a better trick among infinitely many starts?
+Line up the bits of neighboring inputs. Shift each row left by the
+number of halvings used so far. A step then triples the aligned row
+and adds a single low bit.
+
+\begin{fig}
+\foreach \i in {0,...,6}{
+\draw[slate!55] (.3*\i,-.51*\i)--(9+.3*\i,-.51*\i);}
+\draw[sea,fill=wash] (3.1,-.05) rectangle (8.3,-1.5);
+\foreach \x/\y in {3.5/0,4.2/0,6/0,7/0,3.8/1,5.2/1,7.4/1,4.4/2,5/2,6.6/2,7.9/2}
+\fill[sea] (\x,-.51*\y-.18) circle (2pt);
+\fill[rust] (6,-3.06) circle (2.6pt);
+\draw[odd] (6,-2.95)--(6,-1.62);
+\node[below] at (6,-3.18){one later change};
+\node[above,sea] at (5.7,.1){many earlier changes};
+\end{fig}
+The proof looks at changes between neighboring bits after multiplying
+the aligned rows by 805. This number is a common multiple of the
+denominators 5, 7 and 23 that survive a finite test.
+
+\sub{Two steps in the argument}
+First, long strings of equal bits can persist under tripling.
+But a string that survives many steps forces a high power of three
+to divide a number made from the bits above it. A result from
+number theory limits how often such strings can fit together.
+One change deep inside a later row forces many earlier changes.
+
+Second, around each of those changes the proof checks a rectangle
+of ordinary input bits. If no triple occurs there, a short list of
+possible words predicts that the change is impossible. A single
+triple can account for only a bounded number of changes.
+
+\key{With a wide enough window, even one such interior change
+would exceed the entire budget of a low-cost path. The path has
+to follow one repeating pattern for almost all of its final rows.}
+
+\topic{7 \quad / \quad THE REMAINDER}{Where the last few copies go}
+At sufficiently large widths and lengths the twelve-row loop wins.
+Each full turn contributes 16 copies. The cheapest way in starts
+with two rows that cost nothing. For \(N=12q+r\) the exact minimum
+is \(16q\) plus the entry at \(r\) below.
+
+\begin{fig}
+\foreach \j/\v in {0/0,1/0,2/0,3/3,4/5,5/9,6/12,7/13,8/13,9/14,10/16,11/16}{
+\fill[wash] (.86*\j,0) rectangle ++(.66,.13*\v);
+\draw[sea,thick] (.86*\j,.13*\v)--++(.66,0);
+\node[above] at (.86*\j+.33,.13*\v){\v};
+\node[below] at (.86*\j+.33,-.15){\j};}
+\draw[slate] (0,-.1)--(10.16,-.1);
+\node[below] at (5.08,-.78){remainder \(r\)};
+\end{fig}
+
+For example, at \(N=12q+4\) the answer is \(16q+5\).
+The result applies for every fixed \(e>0\) when
+\(K\ge N^{1/2+e}\) and \(N\) is sufficiently large. We have no
+numerical value of how large is enough.
+
+\sub{A small change to the rules}
+If only the endpoint has to be above the start, four free rows can
+come first. For \(q\ge85\) we can then get \(16q\) at length
+\(12q+4\) and width at least 24. This saves five copies without
+changing the limiting average.
+
+\sub{What was checked}
+The accompanying Lean proofs include both limiting prices, the
+table, the threshold exponent and the finite tests. They say
+nothing about what happens after an observation ends.
+
+\key{The patterns belong to the low bits of long finite paths.
+They do not give a new cycle of positive integers.}
+\note{Boleslav Bobčík \quad\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}.
+Under the author's direction OpenAI Codex (GPT-6.3 Astra) developed
+most of the arguments and Lean proofs and drafted this guide.
+The author takes responsibility for it.}
+\label{guideend}
+\end{document}

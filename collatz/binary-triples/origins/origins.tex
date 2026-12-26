@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=19mm,top=17mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\input{../paper/version.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},
+ pdftitle={Four free rows (v\releaseversion)},
+ pdfsubject={Binary triples, research story, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Binary triples\enspace\textperiodcentered\enspace v\releaseversion\hfil\thepage}}
+\makeatother
+\pagestyle{story}
+\newcommand{\chapterhead}[2]{\clearpage{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
+\begin{document}
+\color{ink}
+\chapterhead{RESEARCH STORY}{Four free rows}
+On 26 December I asked whether anything in six lines of
+investigation was worth a fifth paper. I said that deciding we
+didn't need another paper would be a perfectly good outcome.
+I also wanted the comparison with other people's work brought up
+to date. There was a lot going on outside the usual preprint sites.
+
+The question we settled on has a rule you can try with pencil
+and paper. Start with an odd number. Triple it, add one and divide
+out all the twos. Write down the last few binary digits of each
+odd input. Count every group of three consecutive ones.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.9cm]
+\foreach \i/\v in {0/1,1/1,2/1,3/1}
+\node[draw=sea,rounded corners,minimum size=9mm] at (\i,0){\large\v};
+\draw[rust,very thick] (-.33,.36)--(-.33,.7)--(2.33,.7)--(2.33,.36);
+\draw[sea,very thick] (.67,-.36)--(.67,-.7)--(3.33,-.7)--(3.33,-.36);
+\node[right] at (4,.35){four ones};
+\node[right] at (4,-.35){two triples};
+\end{tikzpicture}
+\end{center}
+
+We can choose the starting number to make the count as small
+as possible. The path has to last a specified number of steps,
+with distinct odd inputs, and stay above the start. We can choose
+again when we change how many digits we read.
+
+\sub{A difference of five}
+Two of the notes from 21 December used slightly different rules
+about staying above the start. Both gave the same answer for a
+long-run average. For a particular length, changing one sentence
+could save five copies. The saving comes from four rows on which
+the counter does absolutely nothing.
+
+\aside{Boleslav Bobčík \quad
+\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}\\
+A companion to \emph{The threshold exponent for overlapping binary
+111s on Collatz excursions}. Version \releaseversion.}
+
+\chapterhead{THE NOTES OF 21 DECEMBER}{Two ways of spending the divisions}
+The calculations had turned up two repeating lists. One began
+at the fraction \(23/5\). How could a fraction tell us anything
+about an integer? Take the last four bits. We want a number whose
+product with 5 has the same last four bits as 23. The answer is
+11, since \(55-23=32\). We can do this with as many bits as we like.
+
+The other list began at \(-2743/23\). The minus sign is quite
+all right for this purpose too. Here is what the counter reads
+over its twelve steps.
+
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.55cm]
+\foreach \j/\c in {0/3,1/2,2/4,3/3,4/1,5/0,6/1,7/2,8/0,9/0,10/0,11/0}{
+\draw[sea,thick,fill=sea!10] (\j,0) rectangle ++(.68,\c);
+\node[above] at (\j+.34,\c){\c};}
+\draw[rust,very thick] (8,-.25)--(8,-.6)--(11.68,-.6)--(11.68,-.25);
+\node[rust,below] at (9.84,-.63){four zeros};
+\end{tikzpicture}
+\end{center}
+
+Sixteen copies in twelve rows. The short list gets just one copy
+in three rows. Why would we ever use the long one?
+
+\sub{The catch in the cheap list}
+The three rows use five divisions by two. Keep that up long
+enough and the divisions win against tripling. The twelve rows
+use nineteen divisions. Here tripling just wins, since
+\(3^{12}=531441\) and \(2^{19}=524288\).
+
+A positive integer can imitate the twelve rows for a long time
+and then imitate the three. The join can be expensive. With only
+a few digits visible its cost gets lost in the average. With many
+digits visible it can be the most important part of the calculation.
+
+\aside{There is no claim here that an integer keeps following either
+list forever. We solve a fresh finite set of congruences for each
+length and width.}
+
+\chapterhead{THE COMPARISON}{Where exactly did the digits change?}
+I had asked for a check of recent work, including research logs.
+That mattered for a question about the binary digits of powers
+of three. Looking across many powers, how often does a zero turn
+into a one or a one turn into a zero as you read along a row?
+
+Jessica Liu gave an explicit lower bound. Earlier public work
+on Erd\H os problem 1146 went further in the exponent. One of its
+estimates already works when the powers of three are multiplied
+by any fixed odd positive integer, uniformly in that multiplier.
+It would have been easy to describe a consequence of that estimate
+as a discovery of our own.
+
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.72cm]
+\foreach \i in {0,...,13}{
+\draw[sea!55] (\i,0) rectangle ++(1,.8);}
+\filldraw[fill=sea!14,draw=sea,thick] (4,0) rectangle (10,.8);
+\foreach \i in {5,...,9}\draw[sea] (\i,0)--++(0,.8);
+\node[above,sea] at (7,.98){the interval we need};
+\node[below] at (2,-.12){higher bits};
+\node[below] at (12,-.12){lower bits};
+\draw[rust,thick,->] (12,1.08)--(12,.5);
+\end{tikzpicture}
+\end{center}
+
+Our difficulty was the location. A large number of changes in a
+window starting at the units bit might all lie to the right of
+the shaded part. We need many changes inside a moving interval.
+And eventually we must count triples in the actual odd inputs.
+
+\sub{A useful way to read a row}
+The proof follows strings of equal bits through successive
+triplings. As a string shrinks, its upper end can stay put.
+The number formed by the higher digits, suitably rounded, gains
+a factor of three each time. Comparing two such strings tells us
+how much room the younger strings between them must occupy.
+
+\aside{See \href{https://aixiv.online/abs/2612.03224}{Liu's preprint}
+and the \href{https://github.com/1337isnot1337/solved-conjectures/blob/c9f447dff4917b018e1f9896022dec2c262e1362/results/erdos-1146-expansion/reciprocals.md}{reciprocal estimate}
+in the Erd\H os investigation. The paper describes the additional
+steps from an interior digit change to earlier triples.}
+
+\chapterhead{THE CHECK OF 26 DECEMBER}{What happens if we start at the zeros?}
+I asked for the weaker endpoint rule to be checked separately.
+The notes on the limiting price allowed the path to finish at
+least as high as it started. The exact calculation required every
+step to finish above the original start.
+
+Go back to the last four zeros in the chart. Start there.
+These four steps cost nothing, but use eight divisions. Their
+multiplicative effect is \(81/256\), far below one. Then we can
+use the slight gain of a full turn, over and over.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[sea,dashed] (0,2.1)--(10.2,2.1);
+\draw[very thick,rust] (0,2.1)--(1.7,.3);
+\draw[very thick,sea] (1.7,.3)--(9.8,2.15);
+\node[above] at (1,2.16){start};
+\node[below] at (1.7,.27){four rows};
+\node[sea,above,rotate=12.8] at (5.8,1.25){85 complete turns};
+\node[above] at (9.5,2.2){finish};
+\end{tikzpicture}
+\end{center}
+{\small\itshape The drawing tracks the logarithm of the multiplier
+at the indicated cuts. The first four rows are enlarged horizontally.}
+
+After 85 turns the gain has just covered the initial loss. We
+can finish higher than we started and save five copies at this
+length, and again after any number of extra turns. We cannot
+undo the early fall. That is precisely where a proof using a
+shorter prefix would break down.
+
+I chose full Lean coverage and a proof based on finite returns.
+One question survived both decisions. If the width is exactly
+on the square-root scale, how much does a change of pattern
+really cost?
+
+\aside{Under my direction, OpenAI Codex developed most of the
+arguments, computations and Lean proofs. GPT-6.3 Astra in Codex
+drafted this account from the research notes and my requests.
+I take responsibility for the text.}
+\end{document}

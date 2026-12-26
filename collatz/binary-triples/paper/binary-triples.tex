@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[width=144mm,height=241mm,includeheadfoot,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,tikz,microtype}
+\definecolor{ink}{HTML}{215763}
+\newcommand{\papertitle}{The threshold exponent for overlapping\\binary 111s on Collatz excursions}
+\newcommand{\paperauthor}{Boleslav Bobčík}
+\input{version}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered,pdfauthor={\paperauthor},
+ pdftitle={The threshold exponent for overlapping binary 111s on Collatz excursions (v\releaseversion)},
+ pdfsubject={Binary words in odd inputs, version \releaseversion}]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.10}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\parindent}{1.35em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}
+  {-3.4ex plus -.5ex minus -.2ex}{1.8ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}
+  {-2.7ex plus -.4ex minus -.2ex}{.85ex plus .15ex}{\normalfont\large\itshape}}
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\itshape
+    \ifodd\c@page Binary triples on Collatz excursions\else\paperauthor\fi
+    \hfil\normalfont\thepage}
+  \let\@evenhead\@oddhead}
+\makeatother
+\newcommand{\stephead}[1]{\par\medskip\phantomsection\noindent\textit{#1.}\enspace\ignorespaces}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\bits}[1]{\mathtt{#1}}
+\newcommand{\wt}{\mathop{\rm wt}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Sec}[1]{\S\ref{#1}}
+\newcommand{\panel}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+{\centering #2\par}\medskip
+\refstepcounter{figure}\small\noindent\textsc{Figure \thefigure.} #1\par
+\end{minipage}\par\bigskip}
+\tikzset{every picture/.style={font=\small},box/.style={draw=ink,rounded corners=2pt,align=center,inner sep=5pt},
+ band/.style={fill=ink!10,draw=ink},flow/.style={->,thick,ink}}
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  \vspace*{.6em}
+  {\LARGE\papertitle\par}
+  \vspace{.9em}
+  {\large\paperauthor\par}
+  {\small\href{mailto:bolek@bobcik.com}{\nolinkurl{bolek@bobcik.com}}\quad\textperiodcentered\quad
+  Version \releaseversion\par}
+  \vspace{.4em}
+\end{center}
+\input{introduction}
+\input{patterns}
+\input{lifts}
+\input{returns}
+\input{strips}
+\input{witnesses}
+\input{selection}
+\input{correction}
+\input{verification}
+\clearpage
+\input{conclusion}
+\clearpage
+\appendix
+\input{graphs}
+\input{origins}
+\input{references}
+\end{document}

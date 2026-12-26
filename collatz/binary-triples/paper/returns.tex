@@ -1,0 +1,170 @@
+\section{A lower bound for every growing width}\label{returns}
+This section uses finite intervals twice. We first find many
+inputs whose low words agree with rational numbers from a fixed
+finite list. We then compare two visits to the same entry in that
+list. No limiting distribution of the inputs is needed.
+
+\subsection{How a digit change forces a triple}\label{cells}
+Set \(Q=805=5\cdot7\cdot23\). Align the inputs by writing
+\(X_t=2^{S_t}x_t\). Thus
+\begin{equation}\label{aligned}
+ X_{t+1}=3X_t+2^{S_t}.
+\end{equation}
+A \emph{mark} at cut \(i>0\) in an integer means that bits \(i-1\)
+and \(i\) differ. Equivalently, the fractional part after division
+by \(2^{i+1}\) is in \([1/4,3/4)\). We use floor division, also
+for signed integers.
+
+At row \(t\) and column \(b\) record the ten-bit cell
+\(I(t,b)=\floor{X_t/2^b}\bmod1024\). The value \(I\ge896\)
+means there is a triple starting at aligned bit \(b+7\).
+Going one column down in bit number takes \(I\) to \(2I+e\bmod1024\)
+with \(0\le e<2\). Going one row forward takes it to
+\(3I+e\bmod1024\) with \(0\le e<3\), provided \(b>S_{t+1}\).
+Indeed the low \(b\) bits of the destination contain its odd unit
+\(2^{S_{t+1}}\). Subtracting the smaller \(2^{S_t}\) in
+\eqref{aligned} cannot borrow from column \(b\).
+
+Start with \(F_0=\{0,\ldots,895\}\). In one round retain a cell
+only if it has both a predecessor and a successor in the current
+set under each of the two rules. Denote the result after \(k\)
+rounds by \(F_k\). A square of radius \(k\) without a hit has
+central cell in \(F_k\), by induction on the concentric squares.
+All cells used must lie above the row bottoms. Here are the two
+small computations used below.
+\begin{enumerate}
+\item \(F_{25}\) has 22 members.
+\item For \(0\le w<4096\), if
+\(\floor{w/4},\floor{w/2}\bmod1024,w\bmod1024\in F_{25}\),
+then \(Qw\bmod4096\) is zero or at least \(4096-Q=3291\).
+\end{enumerate}
+These statements can be checked by the indicated loops. For each
+multiplier \(r=2,3\) the successor list is
+\((rI+e)\bmod1024\) for \(0\le e<r\), and reversing the edges
+gives the predecessor lists. Appendix~\ref{graphs} explains the
+choice of \(Q\).
+
+\begin{lemma}\label{witness}
+Suppose \(|QX_t-2^B y|\le 2^B\) for an integer \(y\) with a mark
+at \(j\ge11\). Put \(b=B+j-11\). Use the rectangle of rows
+\(t-25,\ldots,t+25\) and columns \(b-25,\ldots,b+27\).
+Suppose these rows are inputs, each column \(v\) at row \(s\)
+satisfies \(S_s<v\), and \(v+9<S_s+K\).
+Then one of the measured triples starts at \(v+7-S_s\) in row \(s\)
+of this rectangle. In a family with distinct centers \((t,B+j)\)
+one triple can serve at most \(51\cdot53\) centers.
+\end{lemma}
+\begin{proof}
+Otherwise the three cells beginning at \(b,b+1,b+2\) survive.
+Take \(w=\floor{X_t/2^b}\bmod4096\). The interval
+\([Qw,Q(w+1)]\) meets \(4096\mathbb Z\) by the second computation.
+Consequently \(QX_t\) is within \(Q2^b\) of a multiple of \(2^{b+12}\).
+The distance for \(2^B y\) is at most \((Q+1)2^b\), strictly below
+\(2^{b+10}\). This contradicts the mark. A triple fixes its row
+and aligned column \(v\), leaving at most 51 choices for \(t\)
+and 53 for \(b\). This counts positions even when triples overlap.
+\end{proof}
+
+\panel{Three central ten-bit cells use twelve bits together. The
+test extends each cell by 25 neighbors in both coordinates. One hit
+anywhere in the resulting rectangle suffices.}{
+\begin{tikzpicture}[x=.54cm,y=.53cm]
+\foreach \i in {0,1,2}{
+\foreach \j in {0,...,9}{\draw[ink,fill=ink!8] (\i+\j,-\i) rectangle ++(1,.75);}
+\draw[ink,very thick] (7+\i,-\i) rectangle ++(3,.75);}
+\draw[<->] (0,1.3)--(12,1.3) node[midway,above]{twelve bits};
+\node[below] at (.5,-2.2){\(b\)};
+\node[below] at (11.5,-2.2){\(b+11\)};
+\end{tikzpicture}}
+
+\subsection{Finite returns}\label{returntest}
+Say that \(x\) \emph{matches} \(z\) at precision \(H\) if
+\(Qx\equiv z\pmod{2^H}\). For \(A<H\) call an input good if it
+matches some \(|z|\le2^A\). If \(Qx\) has no mark at
+\(A<i<H\), the bits from \(A\) through \(H-1\) are constant.
+Use the ordinary residue for zeros and subtract \(2^H\) for ones.
+This proves goodness.
+
+\begin{lemma}[Return test]\label{test}
+Given \(A,L\), there is \(P\) such that the following holds for
+all precisions at least \(P\). Consider a closed odd signed path of
+length \(1\le p\le L\) in \eqref{signed} with \(q=Q\),
+\(|a_0|\le2^A\). If \(c\) is the sum of the measured counts of
+its matching words and \(s\) the gap sum, then
+\[
+                        3c+36s\ge61p .
+\]
+On a negative return \(3c>4p\) unless it contains a phase of
+the negative pattern in \Sec{rational}.
+\end{lemma}
+\begin{proof}
+There are finitely many starting numerators. The equation is
+deterministic since \(3\nmid Q\). If the initial word has
+unbounded counts, take precision large enough to pay \(61L\) at
+that row alone. Otherwise the tail test in Appendix~\ref{graphs}
+gives one of seven cases. During \(L\) steps the magnitude is at
+most \(2^{A+10L}\), since \(|3z+Q|<2^{10}|z|\) for odd \(z\).
+Take precision also at least \(24\) and \(A+10L+1\).
+The small and large checks in that appendix give both inequalities
+at these widths. A return has constant sign, since positivity is
+preserved.
+\end{proof}
+
+Choose \(H\ge 2(A+10L)+P+3\). On starting at a good input,
+follow its signed numerator through the next \(L\) steps or until
+the observation ends. After \(r\) steps of total gap \(D_r\),
+\begin{equation}\label{track}
+ 2^{D_r}|z_r|\le 2^{A+10r},\qquad D_r\le A+10r,\qquad
+ Qx_{t+r}\equiv z_r\pmod{2^{H-D_r}} .
+\end{equation}
+Indeed \(3z_r+Q\) is nonzero and of magnitude less than the
+remaining modulus before the next division, by the first inequality
+and the choice of \(H\). Thus the signed and actual gaps coincide.
+Dividing the congruence proves the induction. Every later good
+representative in this block must be the one just obtained, since
+the difference of the two candidates is smaller than the modulus.
+In particular two equal good labels close an exact return, and
+at least \(P\) bits have been retained throughout.
+
+\subsection{Selecting an interval of columns}\label{bands}
+It suffices to treat \(C_K(x,N)\le2N\). Fix \(\delta>0\).
+Choose integers \(J,D\) with \(2\cdot51\cdot53/J<\delta\)
+and \(50/D<\delta\). Discard the first and last 25 rows and those
+for which either adjacent 25-step interval spends more than \(D\)
+divisions. Each gap occurs in at most 25 intervals in each direction.
+Since \(S_N\le2N\) eventually by \eqref{budget}, at most
+\(50+2\delta N\) rows are discarded.
+
+Construct \(J\) successive open intervals \((A,H)\) of cuts.
+Start at \(A=D+40\). Put \(R=2^{A+1}+1\), choose \(L>R/\delta\),
+then \(P,H\) as in the return test and \eqref{track}. Use this
+\(H\) as the next \(A\). The whole list is fixed before \(N,K\)
+or the path is chosen. Eventually \(K\) exceeds the largest \(H\)
+by \(D+40\).
+
+For every retained mark of \(Qx_t\) in these intervals apply
+Lemma~\ref{witness} with \(B=S_t\) and \(y=Qx_t\). The two gap
+bounds give the required margins. Distinct cuts at row \(t\)
+give distinct centers, including across intervals. Thus at most
+\(51\cdot53\cdot2N\) marks occur altogether. Some interval has
+at most \(\delta N\) of them. For its \(A,H\) at most
+\(50+3\delta N\) inputs fail to be good.
+
+\subsection{Charging the gaps between visits}\label{deficit}
+Partition the times into blocks of length \(L\), allowing a short
+last block. Label a good time by its block and signed representative,
+and give every other time a label of its own. Consider
+\[
+              D(t)=61t-3C_K(x,t)-36S_t .
+\]
+One step raises \(D\) by at most 25. At a repeated label the value
+is at most that at the earlier occurrence, by Lemma~\ref{test} and
+\eqref{track}. Only a first occurrence can raise the running maximum
+on the following step. Hence
+\[
+ D(N)\le25\big((N/L+1)R+50+3\delta N\big).
+\]
+The possible \(R\)'s form a fixed finite set. Divide by \(N\),
+use \eqref{budget} and let \(\delta\) decrease to zero. This gives
+the lower bound \((61-36d)/3=u_0\). Together with \eqref{upper}
+it proves Theorem~\ref{narrow}.

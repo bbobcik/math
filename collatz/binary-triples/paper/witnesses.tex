@@ -1,0 +1,87 @@
+\section{From one interior change to earlier triples}\label{witnesses}
+The position of a bit on the page depends on how many divisions
+have already occurred. We therefore use the aligned columns of
+\eqref{aligned}. For \(t\ge2m\) put \(D_t(m)=S_t-S_{t-2m}\).
+
+\begin{theorem}[Window estimate]\label{window}
+For each \(0<\beta<1\) there are \(c>0\) and \(m_0\) with the
+following property. Suppose \(m\ge m_0\), \(2m\le t\le N\) and
+\(Qx_t\) has a mark at \(i\), where
+\begin{equation}\label{margins}
+             5m\le i,\qquad i+3m+D_t(m)\le K .
+\end{equation}
+Then
+\[
+             \sum_{s=t-2m}^{t-1}b_K(x_s)\ge c m^{1+\beta}.
+\]
+\end{theorem}
+The endpoint supplies the change and is excluded from the sum.
+We need only the odd step equations in this interval.
+
+\panel{The columns in the proof of Theorem~\ref{window}. Gray
+lines indicate the measured ends of successive rows after alignment.
+The interior estimate supplies marks in the shaded rectangle.
+The marked point on the last row need not be a measured triple.}{
+\begin{tikzpicture}[x=.83cm,y=.63cm]
+\foreach \t in {0,...,8}{
+\draw[black!45] (.26*\t,-.7*\t)--(10+.26*\t,-.7*\t);
+\fill[black!55] (.26*\t,-.7*\t) circle (1.2pt) (10+.26*\t,-.7*\t) circle (1.2pt);}
+\filldraw[fill=ink!12,fill opacity=.8,draw=ink] (3.3,0) rectangle (9.3,-2.8);
+\draw[ink,dashed] (3.3,0)--(3.3,-5.6) (7.3,0)--(7.3,-5.6);
+\fill[ink] (7.3,-5.6) circle (2.5pt);
+\node[left] at (-.2,0){\(t-2m\)};
+\node[left] at (-.2,-2.8){\(t-m\)};
+\node[left] at (-.2,-5.6){\(t\)};
+\node[above] at (3.3,0){\(B\)};
+\node[above] at (9.3,0){\(B+6m\)};
+\node[below] at (7.3,-5.6){\(S_t+i=B+4m\)};
+\node[below] at (2.08,-5.6){\(S_t\)};
+\end{tikzpicture}}
+
+\begin{proof}
+Reset the observation to the block beginning at \(t-2m\),
+subtracting \(S_{t-2m}\) from all offsets. In these coordinates
+\(t=2m\) and \(S_t=D_t(m)\). Put
+\[
+    B=S_t+i-4m,\quad Z_s=QX_s,\quad
+    y_t=\floor{Z_t/2^B},\qquad y_s=\floor{y_{s+1}/3}\quad(s<t).
+\]
+Thus \(B\ge S_t+m\), and \(y_t\) has a mark at \(4m\).
+The \(y_s\) satisfy \eqref{triple}. At every row,
+\begin{equation}\label{approx}
+                     |Z_s-2^B y_s|\le 2^B .
+\end{equation}
+To see this, write \(E_s=Z_s-2^B y_s\). Then
+\(3E_s=E_{s+1}-Q2^{S_s}+2^B e_s\), where
+\(0<Q2^{S_s}\le2^B\) for \(m\ge10\).
+The interval \([-2^B,2^B]\) is preserved backwards. This construction
+keeps the final mark exact and accounts for all earlier carries
+without assigning a typical size to any of them.
+
+Apply Theorem~\ref{interior}. Discard rows \(0,\ldots,24\) and
+cuts \(1,\ldots,10\) in the remaining rows through \(m\). This
+costs at most \(25\cdot6m+10(m-24)\le160m\) marks. At a retained
+cut \(j\) in row \(s\), put \(b=B+j-11\). The rectangle of
+Lemma~\ref{witness} lies in rows \(0,\ldots,2m-1\) for \(m\ge26\).
+Its smallest column is at least \(B-25>S_t\). Its largest measured
+bit is at most
+\[
+       B+6m-11+27+9=S_t+i+2m+25<K .
+\]
+This checks both boundaries even before restoring the row offsets.
+By \eqref{approx} Lemma~\ref{witness} applies at every retained
+center. Hence for the constant \(c_0\) in Theorem~\ref{interior},
+\[
+ c_0 m^{1+\beta}\le160m+51\cdot53\sum_{s<t} b_K(x_s).
+\]
+Increasing \(m_0\) absorbs the first term. This proves the theorem.
+\end{proof}
+
+\stephead{Consequence for a single row}\label{compression}
+Suppose \(5m<H\), \(H+3m+D_t(m)\le K\) and the preceding
+\(2m\) inputs together cost less than \(c m^{1+\beta}\).
+There can be no mark of \(Qx_t\) strictly between \(5m\) and
+\(H\). Thus \(x_t\) matches an odd integer \(z_t\) with
+\(|z_t|\le2^{5m}\) at precision \(H\), by the constant-bit
+argument of \Sec{returntest}. The same statement holds if the
+entire cost of the observation lies below that bound.

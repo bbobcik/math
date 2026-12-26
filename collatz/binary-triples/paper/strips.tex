@@ -1,0 +1,242 @@
+\section{Digit changes inside an interval}\label{strips}
+The division budget alone permits the mixture in \Sec{switch}.
+We need a reason why the two patterns cannot be joined cheaply
+when \(K\) is large. The next estimate is independent of the Collatz
+map. Its hypothesis specifies one change, possibly very far from
+either end of a word.
+
+\begin{theorem}[Interior estimate]\label{interior}
+Fix \(0<\beta<1\). There are \(c>0\) and \(m_0\) such that, for
+\(m\ge m_0\), if integers \(y_0,\ldots,y_{2m}\) satisfy
+\begin{equation}\label{triple}
+                y_{i+1}=3y_i+e_i,\qquad e_i\in\{0,1,2\},
+\end{equation}
+and \(y_{2m}\) has a mark at \(4m\), then the rows \(0\le i\le m\)
+have together at least \(c m^{1+\beta}\) marks at cuts
+\(1\le j\le6m\).
+\end{theorem}
+The constants are uniform in the initial integer, its sign and
+the carries. We give the details because applying a result for the
+lowest bits of a power of three would leave an uncontrolled boundary.
+The argument uses the persistence and age of binary runs, in the
+setting of the digit-change work discussed in \Sec{prior}.
+
+\subsection{Following runs}\label{links}
+For an integer \(y\) put \(U_b=\floor{y/2^b}\) and write
+\(e(b)=U_b\bmod2\). At each fixed cut \(b\), the quotients \(U_b\)
+again satisfy \eqref{triple}, by division with remainder. For
+\(c>0\) put \(A_c=U_c+e(c-1)\). This rounded coefficient is odd
+when \(c\) is marked. All digits above \(c\) are retained.
+
+A run \([l,c)\) between consecutive marks has length \(g=c-l\).
+Include the bit immediately below it. Then
+\begin{equation}\label{residue}
+                U_{l-1}=2^{g+1} A_c+v,\qquad v=1\ \text{or}\ -2 .
+\end{equation}
+The two possibilities correspond to zeros above a one and ones
+above a zero. If \(g\ge3\), at the next row the residue \(3v+e\)
+lies in \(\{3,4,5,-6,-5,-4\}\). After floor division by two or
+four it is again \(1\) or \(-2\). Specifically use two for
+\(3,-4\) and four otherwise. Hence \(c\) remains marked,
+the lower mark moves up by one or two, and \(A_c\) triples.
+
+\panel{A run followed for three steps. Each horizontal interval
+is a maximal run. Its right endpoint is fixed and its rounded
+coefficient gains a factor of three at each step.}{
+\begin{tikzpicture}[x=.65cm,y=.61cm]
+\foreach \t/\l/\a in {0/0/A,1/2/3A,2/3/9A,3/5/27A}{
+\draw[band] (\l,-\t) rectangle (9,.58-\t);
+\draw[ink,very thick] (\l,-\t)--(\l,.58-\t);
+\node[right] at (9.3,.29-\t){\(\a\)};
+\node[left] at (-.5,.29-\t){\(t+\t\)};}
+\draw[dashed] (9,.7)--(9,-3.3) node[below]{\(c\)};
+\node[above] at (0,.7){\(l\)};
+\end{tikzpicture}}
+
+In a rectangle count all runs with both marks in its interval of
+cuts. Link each run of length at least three to the run just
+described in the next row if present in time. Its marks remain
+in range. Distinct linked runs have distinct upper marks. Every
+occurrence thus belongs to a unique chain, starting at age zero,
+with age increased by one per link. Age at least \(h\) implies
+\(3^h\mid A_c\). A chain of \(n\) occurrences with final width \(f\)
+has every width at most \(f+2n\). Unless it ends in the last row,
+\(f\le2\). Consequently the sum of the \(f>2\) is at most the
+width of the rectangle.
+
+\subsection{An arithmetic estimate for old runs}\label{age}
+We use the following integer specialization of Evertse's
+Corollary~2 \cite{evertse}. For fixed \(k\ge1\) and \(\eta>0\),
+let \(z_i=a_i2^{v_i}\ne0\) with \(a_i\) integral and \(v_i\ge0\)
+integral. If \(Z=\sum_{i=1}^k z_i\ne0\) and \(3^h\mid Z\), then
+\begin{equation}\label{evertse}
+               3^h\ll_{k,\eta}\Big(\prod_i|a_i|\Big)
+                         \big(\max_i |z_i|\big)^\eta .
+\end{equation}
+Indeed use the places \(\infty,2,3\) over \(\mathbb Q\), singling
+out \(3\), with \(|p|_p=p^{-1}\). The corollary bounds
+\[
+ c\,\min_i |z_i|_3\,(\max_i |z_i|)^{-\eta}
+ \ \le\ |Z|_3\prod_i |z_i|\,|z_i|_2\,|z_i|_3
+\]
+for a positive constant \(c\). Each ordinary and dyadic pair costs
+at most \(|a_i|\). The product of the \(3\)-adic factors is at most
+their minimum, which is positive. Cancelling it proves
+\eqref{evertse}. In the formulation of Bugeaud and Evertse
+\cite[Proposition~2.1, pp.~5--6]{be} one first deletes vanishing
+subsums until none remain. This keeps \(Z\), can only reduce the
+two bounds on the right, and leaves at least one term. With one
+term use \(3^h\mid a_1\) directly. The version with the minimum
+handles cancellations without that deletion.
+
+Fix small positive \(\eta,\delta\). Call a run old at level \(h\)
+if its age is at least \(h\). Consider two consecutive old runs in
+order of increasing position. Let the lower one end at \(c\), the
+upper one occupy \([c+L,c+L+g)\). Between them are \(L\) bits
+in younger runs. Put \(r=U_c\bmod2^L\), \(u=e(c-1)\),
+\(v=e(c+L+g-1)\). By summing the constant upper run,
+\begin{equation}\label{difference}
+  A_c-2^{L+g} A_{c+L+g}=r+u-2^L v .
+\end{equation}
+The left side is odd and divisible by \(3^h\). The boundary
+bits on the right matter even for \(L=0\).
+
+Let \(X\) be the number of the intervening bits in runs of length
+less than \(\delta h\). For all \(h\ge H(\eta,\delta)\),
+\begin{equation}\label{pay}
+                           h\le X+\eta L .
+\end{equation}
+If \(\eta L\ge h\) there is nothing to prove. Otherwise at most
+\(1/(\eta\delta)\) intervening runs have length at least \(\delta h\).
+Expand each such run of ones as the difference of two powers
+of two, omit long zero runs, and use one integer coefficient times
+a power of two for each intervening block of short runs. Include
+the two boundary terms and omit zeros. There are at most
+\(3/(\eta\delta)+3\) terms, each bounded by \(2^L\), and their
+coefficient product is at most \(2^X\). Taking base-two logarithms
+in \eqref{evertse} gives \(dh\le X+\eta L+O_{\eta,\delta}(1)\).
+The maximum of the constants over the finitely many dimensions
+suffices. Since \(d>1\) this gives \eqref{pay}. No effective
+threshold is used.
+
+There is one possible loss at the top. If the uppermost retained
+mark \(D\) has \(U_D=0\), charge also the interval between the
+highest old run and \(D\). In this case \(A_c=r+u\) with
+\(L=D-c\), so the same proof applies. Without this condition leave
+the highest old run uncharged.
+
+\subsection{Summing over ages}\label{sumages}
+Here are the details of the summation. They explain why the exponent
+in Theorem~\ref{interior} can approach two. Suppose the rectangle
+has at most \(W\) rows and its interval of cuts has length at most
+\(W\). Let \(R\) count run occurrences and put
+\(A=\sum n^{1+\beta}\) over the chains. Suppose every row either
+has zero quotient at its uppermost mark or has all ages at most
+\(G\). Rows without runs can be ignored. For every \(\lambda>0\)
+we claim
+\begin{equation}\label{absorb}
+ A\le C_{\beta,\lambda}R+\lambda W^{1+\beta}
+                         +C_\beta W G^\beta .
+\end{equation}
+
+On one row let \(N_h\) count the old runs. The charged intervals
+are disjoint. With \(w\) the current width and \(a\) the current
+age, \eqref{pay} gives
+\[
+ h N_h\le
+ \sum_{w<\delta h} w+\eta\sum_{a<h}w
+     +h\,\ind_{\{h\le G\}} \qquad(h\ge H).
+\]
+The last term can be dropped for a row with zero upper quotient.
+Multiply by \(h^{\beta-2}\) and sum. On a chain the left side
+contributes at least \(c_\beta n^{1+\beta}-C_{\beta,H}n\).
+Indeed the ages are \(0,\ldots,n-1\), and for large \(n\)
+one may keep the last half of these ages and
+\(n/8\le h\le n/4\). The loss at the top sums to at most
+\(C_\beta G^\beta\) per row.
+
+The tail bound \(\sum_{h>u}h^{\beta-2}\ll_\beta
+(1+u)^{\beta-1}\), for \(u\ge0\), bounds the remaining charges
+per occurrence by
+\[
+ C_\beta\left(\delta^{1-\beta}w^\beta+
+                   \eta w(1+a)^{\beta-1}\right).
+\]
+Summing along a chain and using \(w\le f+2n\) gives at most
+\[
+ C'_\beta(\delta^{1-\beta}+\eta)
+                     (n^{1+\beta}+f^{1+\beta}).
+\]
+For example, the second sum costs \(O_\beta((f+2n)n^\beta)\),
+and either \(f\le n\) or \(n<f\). The final widths satisfy
+\(\sum f^{1+\beta}\le4R+W^{1+\beta}\) by disjointness of the
+large ones. Choose \(\delta,\eta\) small enough to absorb the
+multiple of \(A\) and make the coefficient of \(W^{1+\beta}\)
+at most \(\lambda\). This proves \eqref{absorb} with the last
+constant independent of \(\lambda\).
+
+If the total area \(\sum w\) is at least \(qW^2\) for fixed \(q>0\),
+then \(A\gg_{\beta,q} W^{1+\beta}\). Indeed
+\[
+ \sum w\le 2\sum n^2+\sum nf
+ \le 2W^{1-\beta} A + 2R + W A^{1/(1+\beta)} .
+\]
+Here \(R=\sum n\le A\), and the large final widths have sum at most
+\(W\). Dividing by \(W^2\) proves the assertion. First take
+\(\lambda\) sufficiently small in \eqref{absorb}, then choose
+\(\rho>0\) small enough. If \(G\le\rho W\), the rectangle contains
+\(\gg_{\beta,q} W^{1+\beta}\) run occurrences and hence at least
+as many marks.
+
+\subsection{Obtaining area from a leading word}\label{leading}
+Consider \eqref{triple} starting at \(y_0=1\) for \(64L\) steps,
+\(L\ge1\). We have \(2^i\le y_i<2^{2i+1}\) by induction.
+The highest mark \(D_i\) has zero quotient and
+\(i<D_i\le2i+1\). Write \(b_i\) for the lowest mark.
+If \(2k<b_i\), the mark at \(b_i\) survives \(k\) further steps.
+In fact the constant bottom bits give \(y_i=2^{b_i}A+v\) with
+\(A\) odd and \(v=0\) or \(-1\). After \(k\) steps the residual
+lies between \(-3^k\) and \(3^k-1\), contained in
+\([-2^{b_i-1},2^{b_i-1})\). The rounded coefficient is still odd.
+
+Let \(T\) be the first maximum of \(b_i\) on this time interval.
+If \(T\ge16L\), for \(T-4L\le i<T\) we must have
+\(b_i\le2(T-i)\). Otherwise the surviving lower mark contradicts
+the strict increase to the maximum. Hence \(D_i-b_i\ge4L\)
+there. If \(T<16L\) the maximum is at most \(32L+1\), and the
+last \(4L\) rows before time \(64L\) also have this span.
+On those rows keep all runs between the extreme marks. Apply the
+area argument with \(W=128L\), \(G=0\) and cuts from 1 through
+\(128L+1\). The area is at least \(16L^2\), so there are
+\(\gg_\beta L^{1+\beta}\) marks.
+
+\subsection{Proof of the interior estimate}\label{interiorproof}
+Every earlier row has a mark at a cut at most \(4m\). Otherwise
+its lowest \(4m+1\) bits would be constant. At time \(2m\) the
+distance to a multiple of \(2^{4m+1}\) would then be at most
+\(3^{2m}<2^{4m-1}\) for large \(m\), contrary to the final mark.
+
+Take \(L=\floor{m/D}\), \(g=128L+1\), with a fixed sufficiently
+large integer \(D\). Require \(2g\le m\), \(64L\le m/2\) and
+\(g\le5\rho m\) for large \(m\), using the area estimate with
+\(q=1/512\). Suppose first that on each row \(0\le t\le m/2\)
+every mark \(j\le5m\) has another strictly between \(j\) and \(j+g\).
+The first mark is at most \(4m\), the last one through \(5m\)
+exceeds \(5m-g\), and every intervening run has width less than
+\(g\). Its age is at most \(g\), since each link shortens the run.
+With \(W=5m\) the total area is at least \(m^2/4\).
+The required bound follows.
+
+Otherwise take a mark \(j\le5m\) followed by at least \(g\)
+constant bits in some row \(t\le m/2\). On deleting the lowest
+\(j-1\) bits, the quotient is \(2^{g+1}A+v\) with \(v=1\)
+or \(-2\) as in \eqref{residue}, without a parity requirement on
+\(A\). At time \(t+i\) delete the same bits and subtract
+\(2^{g+1}3^i A\). This gives a trajectory of \eqref{triple}.
+If it starts at \(-2\), replace every value \(z\) by \(-1-z\).
+This complements all bits, preserving the marks and replacing
+each carry \(e\) by \(2-e\). We now start at one. All marks at
+cuts through \(g\) transfer to the original cuts shifted by \(j-1\).
+The preceding leading-word argument fits in the next \(64L\)
+steps and through cut \(6m\). Since \(L\gg_D m\), this finishes
+the proof of Theorem~\ref{interior}. \hfill\(\square\)

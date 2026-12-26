@@ -1,0 +1,52 @@
+\section{Enumeration of the inverse histories}\label{origins}
+This appendix verifies the two facts used in Lemma~\ref{origin}.
+We work with the magnitude of the negative numerator at denominator
+23. A visit to 2743 is the test for reaching the distinguished
+cycle. Every phase reaches that value within eleven further steps.
+
+For \(a>0\) put \(r=3a-23\). If \(r\le0\) set \(F(a)=0\);
+otherwise put \(f(a)=2^{\nu_2(r)}\), \(F(a)=r/f(a)\).
+Set \(F(0)=0\). The following procedure reconstructs the set
+\(U\) of eligible starts below \(2^{22}\) that visit 2743.
+\begin{enumerate}
+\item Begin with \(U\) empty. Take the positive odd integers
+\(a<2^{22}\) in increasing order and keep those with \(a\bmod23\)
+in \(R_{23}\).
+\item Set \(b=a\) and empty a list of visited values. While
+\(b\ge a\), \(b\ne2743\) and \(b\) has not occurred in the list,
+append \(b\) and replace it by \(F(b)\).
+\item Insert \(a\) in \(U\) exactly when \(b=2743\) or
+\(b\in U\). A descent to a positive smaller value is to an
+eligible one, since the phase permutations preserve eligibility.
+An earlier repeated value without a visit can never lead to 2743.
+\end{enumerate}
+There are 1,002,984 eligible starts and 7,820 insertions.
+For a bounded check independent of the order of classification,
+store the set as bits. At each unmarked eligible \(a\), check
+up to 150 steps for a descent to a smaller unmarked value, testing
+for 2743 before every step. If still running, verify that the
+next twelve steps return to the current value without a visit
+to 2743. Failure of either alternative rejects the certificate.
+Thus a least unmarked start leading to 2743 is impossible.
+
+For each marked start run the following two tests independently.
+\begin{enumerate}
+\item Start with credit 245. Until the first visit to 2743, add
+\[
+           3\big(\ind_{\{a\bmod8=7\}}+\ind_{\{a\bmod16=7\}}\big)-4
+\]
+and replace \(a\) by \(F(a)\). Require nonnegative credit after
+each update and a visit within 85 steps. The count used here is
+exactly the four-bit count, because \(-a/23\equiv9a\pmod{16}\)
+and \(a\) is odd. It bounds every wider count from below.
+\item Reset to the initial magnitude and \(P=D=1\). At each step
+replace \(P,D,a\) simultaneously by \(3P,Df(a),F(a)\). For every
+start other than \(2451,2743\) require \(P<D\) at some step
+among the first 69. The exceptional two satisfy the slope test
+indefinitely by the prefix checks in \Sec{lifts}.
+\end{enumerate}
+All the required tests pass. The independent computation gives
+a least running weight of \(-213\), leaving 32 units of the initial
+credit. The proof uses only nonnegativity. The visit time here is
+to a specified phase, so it can exceed the time of first entry to
+the cycle.

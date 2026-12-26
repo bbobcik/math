@@ -1,0 +1,197 @@
+\section{The return certificates}\label{graphs}
+Here we prove the finite assertions used in Lemma~\ref{test}.
+All tests are integer tests. The algorithms below suffice to
+recreate the bounds without the proof assistant.
+
+\subsection{Tail phases}\label{phases}
+For a word with denominator \(Q\), repeated removal of the low
+bit eventually gives a numerator \(-b\), \(0\le b\le Q\).
+Indeed after \(k\) removals from \(z\) it is
+\((z-Qr)/2^k\), \(0\le r<2^k\). Negative \(z\) gives \(b>0\).
+The next value is
+\[
+ b\longmapsto (b+Q(b\bmod2))/2 .
+\]
+For each \(0\le b\le805\) perform 50 tests, rejecting if
+\(b\bmod8=Q\bmod8\) before a replacement. The survivors
+are \(b=(Q/q)r\) for the following sets \(R_q\).
+\[
+\begin{array}{c|l}
+ q&R_q\\ \hline
+ 1&0\\
+ 5&1,2,3,4\\
+ 7&1,2,3,4,5,6\\
+ 23&1,2,3,4,6,8,9,12,13,16,18
+\end{array}
+\]
+To reproduce the test initialize a list with all 806 states,
+iterate separately from each, and keep the \emph{initial} state
+if the loop finishes. Each displayed set is invariant under doubling
+and tripling modulo \(q\). In the cell test of \Sec{cells} the
+surviving indices are exactly \(\floor{1024r/q}\) for the same
+list. Their common denominator suggests \(Q\).
+
+For a finite total the test succeeds after the last hit. Multiplying
+by powers of two modulo \(Q\) transports the residue back to
+\(-z\bmod Q\). A negative integer is excluded, since \(b=Q\)
+fails and \(b=0\) is then impossible. Reducing the fraction
+gives \(z/Q=\sigma a/q\) where \(a>0\) is odd,
+\(\sigma\in\{1,-1\}\) and \(-\sigma a\bmod q\in R_q\).
+Call such a magnitude eligible. The reduced equation is
+\begin{equation}\label{reduced}
+                     2^g a'=3a+\sigma q .
+\end{equation}
+It preserves eligibility along the same sign, by the permutations
+above. There are exactly seven cases. The negative integer case
+is absent.
+
+\subsection{A return visiting the small range}\label{small}
+Use the cutoffs \(L\) in the table below. On a closed path with
+some \(a<L\), choose the smallest magnitude. For each eligible
+odd \(a<L\), iterate \eqref{reduced} up to 200 times. Stop and
+discard on falling strictly below the starting value, including
+a nonpositive numerator before division. Count a return to the
+start only when it actually occurs. The complete lists remaining
+without descent, including those which never return, are
+\[
+\begin{array}{r|l}
+ \sigma q & a\\ \hline
+ 1 &1\\
+ 5 &1,3,7,11,19,23,123,171,187,259,347\\
+ -5,-7 &\text{none}\\
+ 7 &1,5\\
+ 23 &5,7\\
+ -23&2263,2359,2451,2463,2743,3091,4819 .
+\end{array}
+\]
+One can remove powers of two from a positive integer \(v\) by
+dividing by \(((v\,\mathrm{xor}\,(v-1))+1)/2\), since subtracting
+one flips its trailing zeros and the next bit.
+
+Follow each survivor up to the first repeated magnitude. Nine of
+the 23 starts have a nonempty transient part. The union of the
+forward paths contains 124 signed rational values. For each returning
+minimum, sum the gaps and the width-24 counts on the turn.
+The rows below group equal triples \((p,s,c)\) of length, gap
+sum and count. The denominators carry the sign in the first column.
+\begin{center}\small
+\begin{tabular}{rlrrr}
+\toprule
+\(\sigma q\)&minimum magnitude&\(p\)&\(s\)&\(c\)\\
+\midrule
+1&1&1&2&0\\
+5&1&1&3&0\\
+5&19&3&5&3\\
+5&23&3&5&1\\
+5&187, 347&17&27&30\\
+7&5&2&4&1\\
+23&5, 7&2&5&0\\
+\(-23\)&2263&12&19&17\\
+\(-23\)&2359, 4819&12&19&18\\
+\(-23\)&2743&12&19&16\\
+\(-23\)&3091&12&19&21\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, to compute a row count form \(w=\sigma a q^{-1}
+\bmod2^{24}\) and count set bits of the bitwise intersection
+of \(w,\floor{w/2},\floor{w/4}\). Direct substitution gives
+\(3c+36s\ge61p\) and the stated strict negative inequality.
+Repeated turns preserve them.
+
+The formal check uses a second way to sum the same paths.
+On the 124 values, with \(k\) the row count, verify
+\[
+ U(a')+61\le U(a)+3k+36g,\qquad
+ V(a')+4000+e\le V(a)+3000k
+\]
+where the second test is only on negative inputs and \(e=1\)
+off the distinguished cycle, zero on it. Values here include
+the sign and denominator. Start both labels at zero and lower
+the destination to the required upper bound whenever violated.
+The supplied labels verify every edge, including the transients.
+Summing around a return cancels the labels.
+
+\subsection{A graph for large magnitudes}\label{large}
+A vertex records a residue and the leading interval of an unsigned
+magnitude. With \(h\) its bit length, put
+\[
+       v=a/2^h,\quad S=2^k,\quad i=\floor{Sv},\quad
+       b2^h\equiv-\sigma a\pmod q,\quad b\in R_q .
+\]
+Thus \(S/2\le i<S\). The following table specifies all the graphs.
+It gives the number of vertices and the largest potential obtained
+by the iteration below.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(\sigma q\)&\(L\)&\(k\)&word bits&vertices&maximum\\
+\midrule
+1&\(2^{17}\)&18&18&131072&111\\
+5&\(2^{19}\)&15&17&65536&76\\
+\(-5\)&\(2^{19}\)&17&19&262144&98110\\
+7&\(2^{19}\)&15&17&98304&76\\
+\(-7\)&\(2^{19}\)&16&18&196608&176236\\
+23&\(2^{22}\)&17&21&720896&187\\
+\(-23\)&\(2^{22}\)&15&19&180224&241229\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\stephead{Lower bound at a vertex}
+Divide the least \(h\)-bit residue of \(\sigma a/q\) by \(2^h\).
+It is \((b+\sigma v)/q\), by congruence and the range \([0,1)\).
+Put \(D=qS\), let \(B\) be the largest power of two at most \(D\),
+and put \(l=bS+i\) for positive sign, \(l=bS-i-1\) for negative
+sign. The fraction lies in \([l/D,(l+1)/D)\). For negative
+sign the excluded endpoint would require \(Sv\) integral, impossible
+because \(a\) is odd and \(h>k\) in those cases. The top
+\(\log_2 B\) bits of the residue give one of the integers
+\[
+             \floor{lB/D},\qquad \floor{((l+1)B-1)/D}.
+\]
+Indeed the scaled interval has length at most one. These bits fit
+since \(h\ge\log_2 B\). Take the smaller of the two triple
+counts as the charge \(k_0\). This only counts triples entirely
+within the indicated subword.
+
+\stephead{All possible successors}
+Before normalization form the integer
+\(u=\floor{S(3a+\sigma q)/2^h}\). For \(a\ge L\), \(qS\le2^h\)
+by the table. For positive sign use the four candidates
+\(3i,\ldots,3i+3\), and for negative sign \(3i-1,\ldots,3i+2\).
+They include the actual value, since \(i\le Sv<i+1\).
+For each candidate put \(f=2\) if \(u<2S\), and \(f=4\)
+otherwise. The destination is
+\[
+         i'=\floor{u/f},\qquad f b'\equiv3b\pmod q,\quad b'\in R_q .
+\]
+Indeed division by \(f\) places the unnormalized fraction in
+\([1/2,1)\). Uniqueness of bit length gives \(2^h f=2^g 2^{h'}\)
+for the destination bit length \(h'\). This proves both formulas
+by \eqref{reduced}, even for a small destination. Extra edges only
+strengthen the test.
+
+\stephead{A finite system of inequalities}
+Write \(w=3k_0-4\) for positive sign and \(w=3000k_0-4001\)
+for negative sign. Set \(V=0\) everywhere. Scan vertices in
+decreasing lexicographic order of \((b,i)\), and candidate \(u\)
+in increasing order. For each edge \(v\to v'\) replace
+\[
+                     V(v)\ \leftarrow\ \max(V(v),V(v')-w(v)).
+\]
+Repeat until unchanged. For reproduction a limit of 500 scans
+suffices, with failure if stability has not been reached. The
+certificate is the final test on every vertex and edge,
+\[
+                 0\le V(v)\le250000,\qquad V(v')\le V(v)+w(v).
+\]
+On a closed path these bounds give \(3c\ge4p\) for positive sign
+and \(3000c\ge4001p\) for negative sign. On an open negative
+path of \(t\) large sources they give \(3000c\ge4001t-250000\).
+The latter is the estimate used in Lemma~\ref{origin}.
+
+Finally \(2^g a'\ge(2999/1000)a\) at every large source.
+Multiply around a return and use \(2999^{12}>2^{19}1000^{12}\)
+to get \(12s\ge19p\). Adding \(36s\ge57p\) to \(3c\ge4p\)
+proves the remaining part of Lemma~\ref{test}.

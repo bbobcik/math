@@ -1,0 +1,15 @@
+name = "triples"
+defaultTargets = ["Triples"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Triples"
+
+# Evertse's Theorem 2 for integer sums, with the original mathlib pin.
+[[require]]
+name = "SubspaceTheorems"
+git = "https://github.com/rwst/Subspace-Theorems"
+rev = "e345643c2531c6902c38d316c3490f5b55b182cc"

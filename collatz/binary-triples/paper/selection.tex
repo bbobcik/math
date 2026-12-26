@@ -1,0 +1,110 @@
+\section{Selecting a single cycle}\label{selection}
+We now use the window estimate at two sizes. A growing size
+gives one signed path. A fixed size forces repeated visits to a
+finite set on that path. Throughout this section we retain the
+distinct-input condition and require only \(x_N\ge x_0\).
+
+\begin{lemma}\label{suffix}
+Fix \(\epsilon>0\). For \(K\ge N^{1/2+\epsilon}\) and
+\(C_K(x,N)\le2N\), there is, uniformly as \(N\to\infty\), a
+suffix beginning at \(o(N)\) on which the inputs match a single
+periodic solution of \eqref{signed} with \(q=Q\) at precision
+\(\floor{K/2}\). The actual gaps there agree with its gaps through
+the step to the endpoint. The periods and the absolute numerators
+on the periodic part are bounded in terms of \(\epsilon\) alone.
+\end{lemma}
+
+\begin{proof}
+Choose \(1/2<\kappa<\min(1/2+\epsilon,1)\) and
+\(\beta=1/\kappa-1\). Take \(m=\ceil{C N^\kappa}\) with \(C\)
+so large that \(cm^{1+\beta}>2N\) in Theorem~\ref{window}.
+Thus \(m=o(N)\), \(m=o(K)\). We may assume \(256m\le K\).
+Write \(H=\floor{K/2}\).
+
+\stephead{Finding the first small representative}
+Among consecutive disjoint blocks of \(2m\) steps starting at zero
+take the first with gap sum at most \(K/8\). The endpoint \(a\)
+of that block satisfies \(a=O(m(1+N/K))=o(N)\), since the total
+gap sum is at most \(2N\) eventually. This also proves that the
+block exists. At \(a\) the consequence in \Sec{compression} gives
+a representative \(|z_a|\le2^{5m}\) at precision \(H\).
+
+\stephead{Continuing without losing precision}
+From any such representative \eqref{track} bounds the sum of
+the next at most \(2m\) gaps by \(25m\), since \(H>25m+1\).
+Inductively assume representatives have been obtained through time
+\(t-1\), where \(a<t\le N\). Start at \(\max(a,t-2m)\). The
+part of the interval before that time lies in the entry block.
+Hence \(D_t(m)\le K/8+25m\). The inequality
+\(H+3m+D_t(m)\le K\) gives a new representative at full precision
+\(H\). The old one predicts it after the actual division by
+\eqref{track}. The predicted value has magnitude at most
+\(2^{5m+10}\), and agreement at \(H-g(x_{t-1})\) bits forces
+equality, since \(g(x_{t-1})\le25m\). We have a single exact
+signed path through time \(N\). For \(t\ge a+2m\) we also have
+\(D_t(m)\le25m\).
+
+\stephead{Bounding the period}
+Fix any sufficiently large integer \(r\), independent of \(N\).
+Eventually \(r\le m\). If \(t\ge a+2m\) and \(|z_t|>2^{5r}\),
+there is a mark of \(Qx_t\) strictly between \(5r\) and \(5m+2\).
+Indeed otherwise the smaller representative obtained at precision
+\(5m+2\) must equal \(z_t\). Theorem~\ref{window} at size \(r\)
+applies since \(5m+2+3r+25m\le K\). Each such row costs at least
+\(cr^{1+\beta}\) on its preceding \(2r\) inputs. Each input occurs
+at most \(2r\) times in this sum. Thus the number of these rows
+is at most \(4N/(cr^\beta)\).
+
+First take \(r\) making this fraction less than \(1/4\). More than
+\(N/2\) inputs on the signed path visit a fixed set of at most
+\(R=2^{5r+1}+1\) values. In blocks of length \(4R\) some block
+has more than \(R\) such visits. Two coincide. Determinism gives
+a periodic suffix. More precisely, start at the earlier occurrence
+of the first repeated value and take its first return length \(p\).
+Before that earlier occurrence no value repeats anywhere, and the
+first \(p\) values of the periodic part are distinct. Every later
+repeat has separation at least \(p\), by reducing indices modulo
+\(p\). Consequently \(p\le4R\). A bounded visit occurs on the
+cycle, so one turn of \eqref{track} bounds all its magnitudes by
+\(2^{5r+40R}\).
+
+Finally repeat the counting estimate with arbitrarily large fixed
+\(r'\). Before the periodic part at most \(2^{5r'+1}+1\) small
+values occur, since none repeats. Its starting index is therefore
+at most
+\[
+ a+2m+4N/(c(r')^\beta)+2^{5r'+1}+1 .
+\]
+Divide by \(N\), then let \(r'\) increase. The period bound from
+the first choice remains fixed.
+\end{proof}
+
+\begin{corollary}\label{last}
+Fix \(\epsilon>0\). For all sufficiently large \(N\), if
+\(K\ge N^{1/2+\epsilon}\) and
+\begin{equation}\label{cheap}
+                3C_K(x,N)\le4N+64 ,
+\end{equation}
+then \(x_{N-1}\) matches a phase of the negative cycle of
+\Sec{rational} at precision \(\floor{K/2}\).
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{suffix}. There are only finitely many possible
+returns within its bounds. A positive return has mean gap
+strictly above \(d\), by \eqref{signed}, hence above it by a fixed
+positive margin over this finite set. Complete turns cover
+\(N-o(N)\) rows. This contradicts \eqref{budget}. On a negative
+return, at the common precision of Lemma~\ref{test}, either some
+phase is on the displayed cycle or the mean exceeds \(4/3\)
+by at least \(1/(3p)\). The latter contradicts \eqref{cheap}.
+In the former case the whole periodic orbit follows that cycle
+by determinism. The return test applies uniformly since its two
+parameters are bounded independently of the size of the exceptional
+prefix. The measured width dominates the required precision.
+\end{proof}
+
+The same argument gives the limiting mean \(4/3\) for the
+endpoint-only minimum. Indeed a minimizing path satisfies
+\eqref{cheap} by \eqref{attain}, and its periodic suffix contributes
+at least \(4N/3-o(N)\). To identify the bounded correction we must
+now return to \eqref{above}.

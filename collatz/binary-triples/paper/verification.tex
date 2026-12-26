@@ -1,0 +1,56 @@
+\section{Correspondence with the formal proof}\label{verification}
+The Lean supplement uses Lean 4.35.0-rc3 and the mathlib revision
+of Ralf Stephan's formalization \cite{stephan}. In particular
+\href{https://github.com/rwst/Subspace-Theorems/blob/e345643c2531c6902c38d316c3490f5b55b182cc/Evertse1984/Corollaries.lean\#L64-L74}{\code{exists_pos_forall_placeProd_iInf_le}}
+supplies Corollary~2 used in \eqref{evertse}. The new library
+imports the proof of that result. The estimate is not an added
+axiom.
+
+The import is \code{Triples}. File names
+are relative to \code{collatz/triples/Triples/} with extension
+\code{.lean}. The namespace is \code{Collatz.Triples}, with
+\code{InversePath} added for the two rows in \code{LargeOrigin}.
+The local locators refer to the accompanying source.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim&File and line&Declaration\\
+\midrule
+Narrow limit&Narrow 36&\code{narrow_limit}\\
+Exact table&Results 22&\code{wide_exact}\\
+Wide limit&Results 53&\code{wide_limit}\\
+Threshold&Results 60&\code{threshold_exponent}\\
+Two patterns&Switch 78&\code{switch_lift}\\
+Exact upper bound&ExactUpper 90&\code{table_lift}\\
+Return test&Precision 55&\code{return_precision}\\
+Graph certificates&Narrow 24&\code{graphs_checked}\\
+Integer estimate&IntegerSums 66&\code{integer_sums}\\
+Interior estimate&Interior 77&\code{interior_count}\\
+Window estimate&Window 74&\code{window_count}\\
+Periodic suffix&Wide 77&\code{wide_terminal}\\
+Last exception&Lock 56&\code{locked}\\
+Inverse history&History 52&\code{history_of_lock}\\
+Enumeration&LargeOrigin 26&\code{origins_checked}\\
+Large origins&LargeOrigin 75&\code{necessary_small}\\
+Endpoint lower bound&EndpointMean 45&\code{endpoint_lower}\\
+Endpoint example&Endpoint 80&\code{endpoint_counterexample}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In \code{Observation}, \code{Segment} requires the weak endpoint
+condition and \code{Excursion} adds \eqref{above}. The cost recursion
+counts the last of the \(N\) inputs and excludes the endpoint.
+The property \code{EventualTable} in \code{Limits} quantifies
+over every width after a common onset. The zero default in
+\code{threshold} is immaterial because the exponent theorem also
+proves eventual existence. The growing-width lower estimate in
+\code{Lower} takes the finite tests as an argument. The proofs in
+\code{Narrow} and \code{Results} supply all such arguments.
+
+The computations in the appendices give a reproduction route.
+The formal proofs check the finite inequalities by kernel reduction
+and prove their use on arbitrary input sizes. The external programs
+generate data or perform independent checks. None supplies an
+unproved proposition to the library.

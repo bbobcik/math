@@ -1,0 +1,152 @@
+\section{The initial rows and the exact correction}\label{correction}
+Fix \(\epsilon>0\) and a path with cost at most \(T(N)\).
+The displayed corrections give
+\begin{equation}\label{error}
+                  -8\le3T(N)-4N\le12 .
+\end{equation}
+We will use Corollary~\ref{last} with a little room to spare.
+
+\subsection{The last exceptional input}\label{cut}
+Write \(H=\floor{K/2}\), eventually at least 24. Call an input
+matching if it agrees at precision \(H\) with some phase of the
+negative cycle. Number the phases \(0,\ldots,11\) from
+\(-2743/23\). Agreement at 24 bits determines the gap, at most
+three. The successor agrees in at least 21 bits with the next
+phase. The twelve scaled numerators \(Q(-a/23)=-35a\), here
+using \(a>0\) for the magnitude, are distinct modulo \(2^{21}\).
+Thus adjacent matching inputs follow the displayed order.
+
+Give each row weight \(3b_K-4\). The partial sums of the
+template weights just before the twelve phases are
+\[
+           0,\ 5,\ 7,\ 15,\ 20,\ 19,\ 15,\ 14,\ 16,\ 12,\ 8,\ 4 .
+\]
+They return to zero. A matching stretch therefore has weight
+at least \(-20\), by subtracting the initial level from the final
+one. The measured inputs may contain additional hits.
+
+Take the prefix ending with the last nonmatching input, including
+its operation, of length \(l\), or set \(l=0\) if there is none.
+Its weight is at most \(12+20=32\). It is itself an excursion by
+\eqref{above}, and \(K\ge l^{1/2+\epsilon}\). If \(l\) were at
+least the threshold of Corollary~\ref{last}, its last input would
+match, a contradiction. Hence there is a fixed \(M\), independent
+of the start and width, such that every input from \(M\) on
+matches. The first \(M\) rows also have weight at most 32.
+We may increase \(N\) so that \(M+85<N\).
+
+\subsection{Pulling back a negative word}\label{inverse}
+The first \(M\) steps use at most \(2M\) divisions. Indeed
+\(2^{S_j}x_j\le4^j x_0\) and \(x_j\ge x_0\) give \(S_j\le2j\)
+at every prefix. We claim that there are positive odd magnitudes
+\(a_j\) through \(j=N-1\) satisfying
+\begin{equation}\label{inv}
+  2^H\mid 23x_j+a_j,\qquad
+  3a_j=2^{g(x_j)}a_{j+1}+23\quad(j+1<N),
+\end{equation}
+with the indicated cycle values from \(M\) on. The divisibility
+there follows by cancelling 35, which is odd.
+
+Given \(b=a_{j+1}\) and gap \(g\), put \(v=2^g b+23\). The step
+equation implies \(2^H\mid69x_j+v\). We must justify \(3\mid v\).
+The current \(b\) is prime to 23, so \(23\nmid v\).
+If \(3\nmid v\), the word of \(-v/69\) has unbounded counts.
+Indeed after sufficiently many bit removals its state is \(-w\)
+with \(0\le w\le69\), still prime to 69 since
+\(w\mapsto(w+69(w\bmod2))/2\) preserves this property.
+For every such unit one of the first 22 states has
+\(w\equiv69\pmod8\), directly checked by these 22 replacements
+starting at each unit. This supplies another hit after any cutoff.
+For the range assertion, after \(k\) removals from numerator \(z\)
+the new state is \((z-69r)/2^k\) with \(0\le r<2^k\).
+
+There is a common precision at which this obstruction applies.
+All trial numerators \(v\) and accepted magnitudes before \(M\)
+are bounded by \(A=16000(2^{2M}+23)^M\), by backwards induction.
+For each offending \(v\le A\) take enough bits for more than
+\(4M+32\) hits. Eventually \(H\) exceeds the largest of these
+finitely many widths, impossible on the first \(M\) inputs.
+Thus \(a_j=v/3\) exists and is odd. Cancelling three gives
+\eqref{inv}. The residues of all \(a_j\) modulo 23 belong to
+\(\{1,2,3,4,6,8,9,12,13,16,18\}\), since both doubling and
+tripling permute this set.
+
+\subsection{Testing slopes}\label{slopes}
+The separation of the two paths satisfies the exact identity
+\begin{equation}\label{separation}
+          2^{S_j}(23x_j+a_j)=3^j(23x_0+a_0).
+\end{equation}
+For \(j\le M+85\) we must eventually have \(2^{S_j}\le3^j\).
+Otherwise \eqref{separation} and \(x_j\ge x_0\) give
+\[
+  2^H\le23x_0+a_0\le 2^{S_j}a_0\le2^{2(M+85)} A ,
+\]
+which fails for sufficiently large \(H\). Equality of the powers
+is impossible for \(j>0\). This argument uses a fixed number of
+steps and gives no uniform slope assertion for arbitrary prefixes
+growing with \(N\).
+
+\begin{lemma}\label{origin}
+Under these conditions \(a_0\) is \(2451\) or \(2743\).
+\end{lemma}
+\begin{proof}
+Put \(L=2^{22}\). The enumeration in Appendix~\ref{origins}
+gives two facts about any eligible odd \(a<L\) whose forward
+trajectory reaches 2743. It reaches that value within 85 steps,
+paying weight at least \(-245\) to get there. Unless \(a\) is
+one of the two stated origins a slope test fails by step 69.
+The trajectory through \(a_M\) visits 2743 within one turn.
+This proves the claim if \(a_0<L\).
+
+Otherwise let \(t\le M\) be the first time \(a_t<L\).
+There is a \(j\in[t,t+85]\) with \(a_j=2743\). Summing
+\eqref{inv} after multiplying by \(2^{S_i}/3^{i+1}\) gives
+\[
+ a_0=\frac{2^{S_j}}{3^j}a_j+
+          \frac{23}{3}\sum_{i<j}\frac{2^{S_i}}{3^i}
+       \le2743+\frac{23}3 j .
+\]
+In particular \(t\ge544000\). For all \(i<t\) the magnitude fits
+in \(H\) bits, since \(a_i\le 4^i a_0<2^H\) for large \(N\).
+The negative graph bound of Appendix~\ref{graphs} gives
+\[
+ 1000\big(3 C_K(x,t)-4t\big)\ge t-250000 .
+\]
+The destination at \(t\) need not be large. Add the approach
+weight of at least \(-245\) and the remaining weight from phase
+zero, which is nonnegative by the levels in \Sec{cut}.
+The total weight is at least \(544-250-245=49\), contrary to
+\eqref{error}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wide}]
+The actual gaps of \eqref{inv} are uniquely determined by the
+odd magnitudes. Each row pays at least the rational count through
+24 bits. The two possible starts give the following totals after
+subtracting \(16\floor{N/12}\), by one turn and the two approach
+rows of \Sec{approach}.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ N\bmod12 &0&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+ 2451 &0&0&0&3&5&9&12&13&13&14&16&16\\
+ 2743 &0&3&5&9&12&13&13&14&16&16&16&16
+\end{array}
+\]
+Every column has minimum \(c_r\). Now apply \eqref{attain} and
+divide \eqref{error} by \(3N\) for the uniform limit.
+\end{proof}
+
+\subsection{What the endpoint misses}\label{endpoint}
+Start the rational pattern at \(-8707/23\), phase eight.
+The four rows before phase zero cost nothing and spend eight
+divisions. Append \(r\) complete turns. For every \(r\ge85\),
+\[
+             2^{8+19r}<3^{4+12r},
+\]
+by direct integer comparison at 85 and \(2^{19}<3^{12}\).
+Lemma~\ref{lifting} gives distinct positive inputs and a strict
+endpoint rise for any \(K\ge24\). The total is \(16r\), five
+below \(T(12r+4)\). In fact at the fourth step the slope is
+\(81/256\), so sufficiently large lifts fail \eqref{above}.
+The truncation at the last exceptional input required exactly the
+comparison that an endpoint test cannot supply.

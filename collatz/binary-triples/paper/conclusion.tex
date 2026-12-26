@@ -1,0 +1,47 @@
+\section{Conclusion}\label{conclusion}
+At \(15\) two copies of \(\bits{111}\) share two bits. At \(23\)
+one remains visible in four bits. We counted a total of three
+on the three inputs through \(35\), an average of one. In a long
+excursion with a growing window, even choosing the start cannot
+keep that average so low.
+
+There are two reasons for the higher price. A recurring low word
+must pay for either its triples or its divisions. The division
+budget then makes the line through two rational patterns relevant.
+A second restriction appears when more digits are visible. A
+change sufficiently far inside the measured interval forces
+many earlier hits. With a linear total there is then room for only
+one periodic pattern on all but a vanishing fraction of the final
+stretch. The exact correction depends on what happens before
+that stretch. The four zero-cost rows in \Sec{endpoint} show why
+the starting comparison at every prefix matters.
+
+The proof leaves a gap between a construction costing at most
+\(K^2+9\) above the lower line and an obstruction using exponents
+strictly below two. At \(K\) comparable with \(\sqrt N\) it gives
+no limiting curve. A more precise account of the price of changing
+patterns, or an effective replacement for the arithmetic estimate,
+would address different parts of this gap. It would also be of
+interest to know which other words admit a finite return test of
+comparable size.
+
+All the optimal examples here are finite positive paths. A
+rational periodic comparison can prescribe many low digits of an
+integer without prescribing its subsequent fate. Neither the
+realization of those words nor the necessity of a long matching
+stretch produces a nontrivial positive integer cycle or resolves
+the Collatz conjecture.
+
+\stephead{Author's statement on the use of generative AI}\label{ai}
+I directed the investigation, the selection of the question and
+the scope of verification. Generative AI working through OpenAI
+Codex developed most of the mathematical arguments, searched
+for comparisons, wrote the computational tests and Lean proofs,
+and drafted and checked the exposition and illustrations.
+The investigation and preparation included GPT-6.3 Astra.
+The preparation included reworking the reductions to finite
+returns, adapting the formal arithmetic result of Ralf Stephan
+and checking the endpoint condition separately. The automated
+checks and the comparisons with other work are part of the
+preparation of this paper. I take responsibility for the paper
+and its supplements.
