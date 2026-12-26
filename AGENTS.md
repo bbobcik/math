@@ -3,6 +3,9 @@
 Read the [repository overview](README.md) and any guidance scoped to the affected files.
 If [AGENTS.local.md](AGENTS.local.md) exists, read it for checkout-specific guidance.
 
+- Aim for mathematical beauty even in the eyes of a veteran mathematician.
+  Make the central idea easy to follow, keep the reader’s working memory free for the argument,
+  and give precision and typography equal care. Apply the [writing standard](.agents/skills/math-writing/SKILL.md) to papers and companions.
 - Preserve the exact claim and attribution when editing.
   Flag mathematical changes separately.
 - Use the verified Zenodo Concept DOI (all versions) for a work in catalogues and new bibliographies.
@@ -34,6 +37,7 @@ Read the linked instructions that apply to the requested work.
 | Task | Skill |
 |---|---|
 | Draft or edit mathematical exposition | [math-writing](.agents/skills/math-writing/SKILL.md) |
+| Plan, draft or review an article, apply series style or typeset binary digits in papers and companions | [math-article](.agents/skills/math-article/SKILL.md) |
 | Check an argument or computational certificate | [math-audit](.agents/skills/math-audit/SKILL.md) |
 | Formalize or verify a Lean result | [math-lean](.agents/skills/math-lean/SKILL.md) |
 | Review explanations in retained mathematical code | [math-comments](.agents/skills/math-comments/SKILL.md) |

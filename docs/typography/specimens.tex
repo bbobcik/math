@@ -1,0 +1,366 @@
+% Build with tectonic --outdir <scratch> specimens.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[width=144mm,height=241mm,includeheadfoot,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\definecolor{ink}{HTML}{215763}
+\linespread{1.10}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\leaf}[2]{\noindent\textcolor{ink}{\scshape Mathematical typography}\hfill
+  \textit{#1 of 9}\par\smallskip\hrule\bigskip{\LARGE #2\par}\bigskip}
+\newcommand{\sample}[2]{\par\bigskip{\large\textbf{#1}}\par\smallskip #2\par}
+\newcommand{\pair}[2]{\par\medskip\noindent
+  \begin{minipage}{.48\linewidth}\centering #1\end{minipage}\hfill
+  \begin{minipage}{.48\linewidth}\centering #2\end{minipage}\par\medskip}
+\DeclareMathOperator{\supp}{supp}
+% The article class with amsthm. Retain the plain heading gap and vertical skips.
+\newtheoremstyle{paperslanted}{}{}{\slshape}{}{\bfseries}{.}{5pt plus 1pt minus 1pt}{}
+\theoremstyle{paperslanted}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{plain}
+\begin{document}
+\leaf{1}{The work done by a little space}
+Read each pair from left to right. In each row the mathematical objects
+stay the same. Look first at the boundaries between them.
+\sample{A named operation}{The support of a function has a name of its own.}
+\pair{\(supp(f)\)}{\(\supp(f)\)}
+On the left the four letters look like factors. On the right an operator
+declaration gives them a single identity. Try the same test in a subscript.
+\sample{One stroke, two jobs}{Read the set as the even integers of magnitude less than ten.}
+\pair{\(\{n\in\mathbb Z:2|n,\ |n|<10\}\)}
+     {\(\{n\in\mathbb Z:2\mid n,\ \lvert n\rvert<10\}\)}
+The relation on the right has room on both sides. The two fences
+stay close to the quantity they enclose.
+\sample{Nested parentheses}{Find the argument of the sine before reading the sum.}
+\pair{\(\sin((x+y)(x-y))\)}{\(\sin\bigl((x+y)(x-y)\bigr)\)}
+The larger outer pair marks one level of grouping.
+Automatic sizing can miss this distinction when the interior is short.
+\sample{A row of radicals}{Follow the three horizontal strokes.}
+\pair{\(\sqrt{a}+\sqrt{b}+\sqrt{c}\)}
+     {\(\sqrt{\mathstrut a}+\sqrt{\mathstrut b}+\sqrt{\mathstrut c}\)}
+A common invisible height can steady a row. Check the surrounding lines
+before keeping the extra depth in running text.
+\sample{A question of convention}{Both samples separate the integrand from the differential.}
+\pair{\(\displaystyle\int_0^1 f(x)\,dx\)}{\(\displaystyle\int_0^1 f(x)\,\mathrm{d}x\)}
+The change concerns the shape of the letter. Neither form changes
+the integral. Check the manuscript's convention before editing.
+\newpage
+\leaf{2}{What belongs on the same line?}
+Let \(S_n=\sum_{k=1}^n k\) for \(n\ge1\).
+\sample{One identity}{Read this as a quick check of a known result.}
+\[
+  2S_n=\sum_{k=1}^n \bigl(k+(n+1-k)\bigr)
+      =\sum_{k=1}^n(n+1)=n(n+1).
+\]
+The complete calculation fits in one glance.
+\sample{Three steps}{Now locate the point at which the summand becomes constant.}
+\begin{equation}\label{sum}
+\begin{split}
+  2S_n&=\sum_{k=1}^n \bigl(k+(n+1-k)\bigr)\\
+      &=\sum_{k=1}^n(n+1)\\
+      &=n(n+1).
+\end{split}
+\end{equation}
+Alignment gives every equality equal standing. A single number
+lets us refer to the calculation as a whole in \eqref{sum}.
+\sample{One continuing expression}{The last line below continues the sum on the preceding line.}
+\[
+\begin{aligned}
+  (a+b+c)^2
+    &=a^2+b^2+c^2\\
+    &\qquad {}+2ab+2bc+2ca.
+\end{aligned}
+\]
+The indentation and the spacing after the plus sign distinguish a
+continuation from the start of another identity. With this short expression
+one line would usually suffice.
+\sample{A condition inside a sum}{Keep the restriction legible at the size of the index.}
+\pair{\(\displaystyle\sum_{\substack{1\le k\le n\\\mbox{odd }k}} k\)}
+     {\(\displaystyle\sum_{\substack{1\le k\le n\\\text{odd }k}} k\)}
+The word on the right follows the size of its mathematical neighbours.
+\newpage
+\leaf{3}{Where does the eye go first?}
+\sample{A comparison across rows}{Compare the two distances for each path.
+The measurements are illustrative.}
+\pair{\begin{tabular}{@{}lrr@{}}\toprule
+Path & Out & Back\\\midrule
+A & 1.25 km & 1.50 km\\
+B & 0.75 km & 1.00 km\\
+C & 1.00 km & 1.75 km\\\bottomrule
+\end{tabular}}
+{\begin{tabular}{@{}lrr@{}}\toprule
+Path & Out (km) & Back (km)\\\midrule
+A & 1.25 & 1.50\\
+B & 0.75 & 1.00\\
+C & 1.00 & 1.75\\\bottomrule
+\end{tabular}}
+With the unit in the heading the decimal points form two clear columns.
+The common precision permits ordinary right alignment.
+\sample{A comparison across columns}{Now compare the total distance with the two legs.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+&\multicolumn{2}{c}{Legs (km)}&\\
+\cmidrule(lr){2-3}
+Path & Out & Back & Total (km)\\\midrule
+A & 1.25 & 1.50 & 2.75\\
+B & 0.75 & 1.00 & 1.75\\
+C & 1.00 & 1.75 & 2.75\\\bottomrule
+\end{tabular}
+\end{center}
+The short rule spans exactly the columns that contribute to the total.
+\sample{A path through a diagram}{Follow the path from \(u\) to \(w\) through \(v\).
+Only the weight and tone of the grid change.}
+\newcommand{\route}[1]{%
+\begin{tikzpicture}[x=8mm,y=8mm,every node/.style={fill=white,inner sep=1pt}]
+\draw[step=8mm,#1] (0,0) grid (5,3);
+\draw[very thick,ink,->] (0,0)--(2,2)--(5,1);
+\node[above right] at (0,0) {\(u\)};
+\node[above] at (2,2) {\(v\)};
+\node[above left] at (5,1) {\(w\)};
+\end{tikzpicture}}
+\pair{\route{black,thick}}{\route{black!25,thin}}
+The lighter grid still records the coordinates. The arrow remains the
+strongest mark in grayscale. If coordinates play no part in the argument,
+try removing the grid entirely.
+\newpage
+\leaf{4}{Which path changed most?}
+Return to the three paths on page 3. Each return journey is longer
+than its outward leg. Find the largest increase, then look for a tie.
+\sample{Two readings of the same numbers}{Read down the columns for rank,
+then across for change. Both columns use the same vertical scale.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[above] at (0,4.4) {Out (km)};
+\node[above] at (6,4.4) {Back (km)};
+\foreach \p/\u/\v/\s in {A/1.25/1.50/black,B/0.75/1.00/black,C/1.00/1.75/ink}{
+ \draw[\s,line width=.85pt] (0,{4*(\u-.75)})--(6,{4*(\v-.75)});
+ \fill[\s] (0,{4*(\u-.75)}) circle(1.4pt) (6,{4*(\v-.75)}) circle(1.4pt);
+ \node[left=3pt] at (0,{4*(\u-.75)}) {\p\quad\(\u\)};
+ \node[right=3pt] at (6,{4*(\v-.75)}) {\(\v\)\quad\p};}
+\end{tikzpicture}
+\end{center}
+The two parallel strokes give the tie. Path C passes A and finishes
+highest. The crossing only records a reversal of rank. We have two
+measurements for each path and no observations between them.
+\sample{When a difference is the answer}{The same question can be settled
+with one more column. Each difference is the return distance less the
+outward distance.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Path & Out (km) & Back (km) & Increase (km)\\\midrule
+A & 1.25 & 1.50 & 0.25\\
+B & 0.75 & 1.00 & 0.25\\
+C & 1.00 & 1.75 & 0.75\\\bottomrule
+\end{tabular}
+\end{center}
+Use the slopegraph when a change of rank matters. Use the last column
+when the next calculation needs the increase itself. Here C gains
+exactly three times as much as A or B.
+\par\bigskip\hrule\medskip
+{\small\textit{Design note.} This example adapts Edward Tufte's account
+of slopegraphs. The paths and distances are illustrative.}
+\newpage
+\leaf{5}{What is chosen uniformly?}
+Six roots give eight leaves. Each solid arrow doubles its root. The
+two dashed arrows lead to odd leaves. How often do we choose an odd
+leaf if we change the way we sample?
+\sample{One drawing, two experiments}{First choose uniformly among all
+eight leaves. Then try choosing a root uniformly and, within that
+tree, choosing a leaf uniformly. Read each probability directly below
+its leaf.}
+\begin{center}
+\begin{tikzpicture}[x=1.74cm,y=1cm,font=\small,inner sep=2pt]
+\foreach \x/\a/\b/\n in {0/1/2/6,1/2/4/12,2/4/8/6,3/5/10/6,4/7/14/6,5/8/16/12}{
+  \node (a\x) at (\x,0) {\(\a\)};
+  \pgfmathsetmacro{\xx}{\x-(\n==12 ? .28 : 0)}
+  \node (b\x) at (\xx,-.88) {\(\b\)};
+  \draw[->,semithick] (a\x)--(b\x);
+  \node at (\xx,-1.55) {\(1/8\)};
+  \node at (\xx,-2.06) {\(1/\n\)};}
+\foreach \x/\c in {1/1,5/5}{
+  \node[ink] (c\x) at (\x+.28,-.88) {\(\mathbf{\c}\)};
+  \draw[->,thick,dashed,ink] (a\x)--(c\x);
+  \node[ink] at (\x+.28,-1.55) {\(\mathbf{1/8}\)};
+  \node[ink] at (\x+.28,-2.06) {\(\mathbf{1/12}\)};}
+\draw[black!40,thin] (-.25,-1.21)--(5.55,-1.21);
+\foreach \y/\s in {0/root,-.88/leaf,-1.55/uniform leaf,-2.06/root first}
+  \node[left] at (-.36,\y) {\s};
+\end{tikzpicture}
+\end{center}
+Follow the two dashed edges. In the first row of probabilities the
+two odd leaves together receive
+\[
+  \frac18+\frac18=\frac14.
+\]
+In the second row, each of the two branching roots shares its mass
+equally between its leaves. The same two odd leaves now receive
+\[
+  \frac1{12}+\frac1{12}=\frac16.
+\]
+\sample{Why keep the repeated entries?}{Cover the first probability row.
+The sums above already give both answers. What has disappeared?}
+\medskip
+The constant row shows at a glance which objects receive equal mass.
+In the second row, pair the two entries below root \(2\). Their sum
+is exactly the mass of the single leaf below root \(1\). The repeated
+numbers let the reader check the change of probability in place.
+\par\bigskip\hrule\medskip
+{\small\textit{Design note.} Adapted from Figure 2 of Boleslav Bob\v{c}\'ik,
+\textit{Exact-depth asymptotics and parity statistics in pruned \(3x+1\)
+trees}, v1.1.0. The probability rows are an editorial experiment.}
+\newpage
+\leaf{6}{A blank that carries information}
+Consider two equations in \(x,y,z\). The right place to align them depends
+on what the reader will do next.
+\sample{Check the right-hand sides}{Alignment at the equals sign keeps
+both equations compact.}
+\[
+\begin{aligned}
+  2x+3y-4z&=7,\\
+  5x+2z&=1.
+\end{aligned}
+\]
+\sample{Eliminate a variable}{Now find a variable that occurs in only one
+equation. Keep an empty place for the missing term.}
+\[
+\begin{array}{@{}r@{}c@{}r@{}c@{}r@{}l@{}}
+2x&{}+{}&3y&{}-{}&4z&{}=7,\\
+5x&     &  &{}+{}&2z&{}=1.
+\end{array}
+\]
+The two \(z\)-terms line up, with opposite signs. Adding twice the
+second equation to the first removes \(z\) and gives \(12x+3y=9\).
+If this is the next step, the extra space earns its place.
+\sample{Give the blank a precise meaning}{A coefficient matrix makes
+the zero explicit.}
+\[
+  \begin{pmatrix}
+    2&3&-4\\
+    5&0& 2
+  \end{pmatrix}
+  \begin{pmatrix}x\\y\\z\end{pmatrix}
+  =
+  \begin{pmatrix}7\\1\end{pmatrix}.
+\]
+An empty place in the equations means there is no \(y\)-term.
+In a table of observations the same blank could mean that a measurement
+is missing. Use an explicit zero when its value matters.
+\par\bigskip\hrule\medskip
+{\small\textit{Design note.} A worked input example in Chapter 22 of
+Donald E. Knuth's \textit{The \TeX book} puts signs and terms in separate
+columns. The system and its three settings here are new.}
+\newpage
+\leaf{7}{How far does the condition reach?}
+For integers \(m,n\), a product is odd precisely when both factors are
+odd. Find the two conditions that belong together.
+\sample{Every gap is equal}{The words give the logical structure. The
+spaces do little to help.}
+\[
+  mn\text{ is odd}\quad\text{if and only if}\quad
+  m\text{ is odd}\quad\text{and}\quad n\text{ is odd}.
+\]
+\sample{Two levels of separation}{Now look for a pair on the right.}
+\[
+  mn\text{ is odd}\qquad\text{if and only if}\qquad
+  m\text{ is odd}\quad\text{and}\quad n\text{ is odd}.
+\]
+The wider spaces set off the main equivalence. The smaller ones
+hold its two requirements together. In a short proof the opening
+sentence of this page may still be the easiest form to read.
+\sample{One qualification for two formulas}{Let \(a_n\) and \(b_n\)
+denote the squares of consecutive integers.}
+\[
+  a_n=n^2\quad\text{and}\quad b_n=(n+1)^2
+  \qquad\text{for every integer } n\ge 0.
+\]
+If there is any doubt, state the range first. For every integer
+\(n\ge0\), put
+\[
+  a_n=n^2\qquad\text{and}\qquad b_n=(n+1)^2.
+\]
+The sentence now fixes the scope before either definition is read.
+\sample{Who owns the comma?}{Read the symbols as alternatives, then as
+a single ordered triple.}
+\pair{Choose \(u\), \(v\), or~\(w\).}{Choose the triple \((u,v,w)\).}
+The commas on the left separate words in a sentence. Those on the
+right are part of the mathematical object.
+\par\bigskip\hrule\medskip
+{\small\textit{Design note.} Chapters 18 and 19 of \textit{The \TeX book}
+discuss punctuation and the spacing of related formulas. The gaps
+reinforce the words. They cannot supply a missing quantifier.}
+\newpage
+\leaf{8}{The shape of a continuation}
+Let \(f\) be a real-valued function on the real line. For \(h>0\), add the changes
+in \(f\) over the intervals to the left and right of \(x\).
+\sample{An anchor inside the parentheses}{Read the expression inside
+the outer pair as the sum of two increments.}
+\[
+\begin{aligned}
+ A_h(x)=\frac{1}{2h}\Bigl(&\bigl(f(x+h)-f(x)\bigr)\\
+                          &\qquad {}+\bigl(f(x)-f(x-h)\bigr)\Bigr).
+\end{aligned}
+\]
+The continued plus sits inside its own group. The two outer parentheses
+have the same size, even though they are on different rows.
+\sample{An anchor at equality}{Now follow the cancellation.}
+\[
+\begin{aligned}
+ A_h(x)&=\frac{f(x+h)-f(x)+f(x)-f(x-h)}{2h}\\
+       &=\frac{f(x+h)-f(x-h)}{2h}.
+\end{aligned}
+\]
+The two middle terms now sit side by side. The second row states the result
+of an operation on the entire first row.
+\sample{A long left side}{For an integer \(r\ge3\), add the same
+increments at \(r\) successive centres, a distance \(2h\) apart.}
+\begin{multline*}
+ 2h\bigl(A_h(x)+A_h(x+2h)+\cdots+A_h(x+2(r-1)h)\bigr)\\
+    = f\bigl(x+(2r-1)h\bigr)-f(x-h).
+\end{multline*}
+Check the first two intervals. The right endpoint of the first
+interval is the left endpoint of the second, so \(f(x+h)\) cancels.
+Here the equality starts a new line and the two ends of the identity
+use the available width.
+\par\bigskip\hrule\medskip
+{\small\textit{Design note.} Chapter 19 of \textit{The \TeX book}
+distinguishes a continuation inside a group from an equation with a
+long left side. These examples use \texttt{aligned} and \texttt{multline*}.}
+\newpage
+\leaf{9}{A letter in a sentence}
+Find the article and the variable in \textsl{Choose a number \(a\)}. In the statements
+below the surrounding words use slanted roman. Variables keep their
+usual mathematical forms. The proofs return to upright prose.
+\sample{A lemma and its use}{The first observation supplies the extra
+factor of two in the theorem.}
+\begin{lemma}\label{evenpair}
+For every integer \(k\), the product \(k(k+1)\) is even.
+\end{lemma}
+\begin{proof}
+One of two consecutive integers is even.
+\end{proof}
+\begin{theorem}[Odd squares]\label{oddsquares}
+An integer \(a\) is odd if and only if \(a^2\equiv 1\pmod{8}\).
+\end{theorem}
+\begin{proof}
+If \(a\) is odd, write \(a=2k+1\) for an integer \(k\). Then
+\[
+ a^2-1=4k(k+1).
+\]
+By Lemma~\ref{evenpair} the right side is divisible by eight.
+Conversely, if \(a^2\equiv 1\pmod{8}\), then \(a^2\) is odd,
+so \(a\) is odd.
+\end{proof}
+\sample{A closer look}{Compare the two occurrences of the letter a in
+each phrase. Only the prose face changes.}
+\pair{{\large\itshape Choose a number \(a\).}}{{\large\slshape Choose a number \(a\).}}
+\pair{\textit{Italic prose}}{\textsl{Slanted roman prose}}
+On the right the article retains its two-storey form. The variable
+has one storey in both settings. The distinction matters most when
+a sentence contains several single letters.
+\par\bigskip\hrule\medskip
+{\small\textit{Design note.} Chapter 4 of \textit{The \TeX book}
+discusses the choice. Our default for new papers is the setting on
+the right. Verify the actual face when changing fonts. Some families
+supply the same glyphs for both shapes.}
+\end{document}

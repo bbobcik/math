@@ -1,0 +1,6 @@
+interface:
+  display_name: "Mathematical article conventions"
+  short_description: "Apply the series style to preprints and binary notation"
+  default_prompt: "Use $math-article to check this preprint against the series conventions."
+policy:
+  allow_implicit_invocation: true
