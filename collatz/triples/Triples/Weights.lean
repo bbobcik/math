@@ -25,6 +25,8 @@ def tailWeight (β : ℝ) (i : ℕ) := ((i : ℝ)+1) ^ (β-1)
 /-- Difference of successive tails. -/
 def weight (β : ℝ) (i : ℕ) := tailWeight β i - tailWeight β (i+1)
 
+/-- Nonnegative weights allow the row inequalities to be summed without reversing
+their direction. -/
 theorem weight_nonneg {β : ℝ} (hb : β ≤ 1) (i : ℕ) : 0 ≤ weight β i := by
   unfold weight tailWeight
   exact sub_nonneg.mpr (Real.rpow_le_rpow_of_nonpos (by positivity)

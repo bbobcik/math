@@ -35,6 +35,8 @@ private theorem remove_low (z : ℤ) (m : ℕ) :
 theorem margins (y : ℕ → ℤ) (m : ℕ) (size : 26 ≤ m) :
     census y 1 (6*m) (m+1) ≤ 160*m + (centres y m).card := by
   let f := fun i => (changes (y i) 1 (6*m)).card
+  -- Before row 25 we may lose every cut. This costs only a constant times m and will
+  -- be absorbed in the interior count.
   have first : ∑ i ∈ range 25, f i ≤ 25*(6*m) := by
     apply le_trans (sum_le_card_nsmul _ _ (6*m) ?_) (by simp)
     intro i _
@@ -80,6 +82,8 @@ theorem window_count {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
   obtain ⟨L,large⟩ := absorb hb hc
   refine ⟨max 26 (max L M),c/2/(51*53),by positivity,?_⟩
   intro m K i x s big p _ low high mark
+  -- Position the final marked cut at column 4m. This leaves space on both sides in
+  -- the auxiliary strip.
   let B := s (2*m)+i-4*m
   obtain ⟨y,last,steps,approx⟩ := p.approximate (B := B) (by unfold B; omega)
   have endMark : Mark (y (2*m)) (4*m) := by
@@ -91,6 +95,8 @@ theorem window_count {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
       ring
     rw [eq,upper,mul_comm,Int.mul_ediv_cancel _ (by positivity)]
     exact mark
+  -- Count in the auxiliary rows first. Deduct the boundary loss before translating
+  -- the surviving cuts into observed hits.
   have bound := count m y (by omega) steps endMark
   have lost := large m (by omega)
   have total := (margins y m (by omega)).trans (Nat.add_le_add_left

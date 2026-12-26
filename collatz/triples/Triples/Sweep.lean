@@ -21,6 +21,7 @@ open scoped Classical
 /-- All changes in a closed interval of cuts. -/
 def changes (y : ℤ) (lo hi : ℕ) := (Icc lo hi).filter (Mark y)
 
+/-- A marked cut at either endpoint belongs to the sweep. Unmarked margins contribute nothing. -/
 theorem mem_changes {y : ℤ} {lo hi i : ℕ} :
     i ∈ changes y lo hi ↔ lo ≤ i ∧ i ≤ hi ∧ Mark y i := by
   simp [changes, and_assoc]

@@ -22,8 +22,14 @@ def k : Grid → Nat
   | neg5 | pos23 => 17
   | neg7 => 16
 
+/-- Number S of equal bins in the unit interval before restricting to normalized
+magnitudes. -/
 def scale (d : Grid) := 2^d.k
+/-- First occupied index. A positive integer divided by two to the power of its bit
+length lies in [1/2,1). -/
 def half (d : Grid) := d.scale/2
+/-- Common denominator qS of the interval endpoints used to bound the leading bits of
+the signed residue. -/
 def modulus (d : Grid) := d.q*d.scale
 
 /-- Largest word length with at most one unit of uncertainty. -/
@@ -104,6 +110,8 @@ subtrees are closed functions so kernel reduction follows just one
 branch at each comparison. -/
 def leaf (n : Nat) (_ : Nat) := n
 
+/-- Route a block number through the packed table. Equality goes right because the cut
+is the first index of the right subtree. -/
 def branch (cut : Nat) (left right : Nat → Nat) (j : Nat) :=
   (bif j < cut then left else right) j
 

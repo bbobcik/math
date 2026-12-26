@@ -23,9 +23,13 @@ namespace Collatz.Triples.InversePath
 open Grid
 variable {x a s : ℕ → ℕ} {N H K : ℕ}
 
+/-- Join the four contiguous certificate checks. Together they cover every odd
+magnitude below the cutoff. -/
 theorem origins_checked : OriginCertificate :=
   Grid.join (Grid.join quarter0 quarter1) (Grid.join quarter2 quarter3)
 
+/-- The growth allowance for M steps still fits below the precision modulus. This lets
+the graph bound apply at each intermediate magnitude. -/
 theorem fits_width (h : InversePath x s a H N) {M : ℕ} (room : M < N)
     (big : 2^(2*M)*a 0 < 2^H) {t : ℕ} (le : t ≤ M) :
     height (a t) ≤ H := by
@@ -63,6 +67,8 @@ theorem first_crossing (h : InversePath x s a H N) {t : ℕ} (room : t < N)
       right.pos (large i hi) eq (wide i hi) m
     exact ⟨le,(bound rfl).trans (Nat.add_le_add_left (Nat.mul_le_mul_left _
       (copies_mono _ size)) _)⟩
+  -- Keep both endpoint potentials in the induction. Every interior potential then
+  -- cancels exactly, including on the last large-to-small edge.
   have sum : ∀ j ≤ t, v j+4001*j ≤ v 0+3000*cost x K j := by
     intro j hj
     induction j with
@@ -72,6 +78,8 @@ theorem first_crossing (h : InversePath x s a H N) {t : ℕ} (room : t < N)
       linarith only [ih (by omega),(edge j hj).2]
   linarith only [sum t le_rfl,(edge 0 pos).1,Nat.zero_le (v t)]
 
+/-- The large graph would force a surplus exceeding the allowance in the target, even
+after paying for the endpoints. Hence the origin lies in the finite search range. -/
 theorem necessary_small (h : InversePath x s a H N)
     (d : Diagram x s N) (start : s 0 = 0) (wide : 24 ≤ H) (size : H ≤ K)
     {M : ℕ} (room : M+85 < N) (phase : ∃ j, a M = magnitude j)
@@ -82,6 +90,8 @@ theorem necessary_small (h : InversePath x s a H N)
   have ex : ∃ j, a j < 2^22 := by
     obtain ⟨j,e⟩ := phase
     exact ⟨M,by rw [e]; have := (mag_facts j).2.1; omega⟩
+  -- Stop at the first small magnitude. Minimality guarantees a large source on every
+  -- edge up to and including the crossing.
   let t := Nat.find ex
   have low : a t < 2^22 := Nat.find_spec ex
   have early : t ≤ M := by
@@ -91,9 +101,14 @@ theorem necessary_small (h : InversePath x s a H N)
   have graph := h.first_crossing (t := t) (by omega)
     (fun i hi => le_of_not_gt (Nat.find_min ex hi)) size
     (fun i hi => h.fits_width room big (by omega)) pos
+  -- The certificate at the crossing controls the intermediate cost up to a visit to
+  -- 2743. From there the ordinary cycle estimate applies.
   obtain ⟨u,late,hu,endAt⟩ := h.visit (by omega) phase
   have mark := (h.classified origins_checked (early.trans late) hu endAt low).1
   obtain ⟨j,_,len,hit,weight⟩ := h.credit (by omega) size (by omega) mark
+  -- The slope bound delays this visit when the initial magnitude is large. Thus
+  -- enough graph surplus survives both the potential loss and the intermediate
+  -- deficit.
   have delay := h.delay d start (by omega : j < N) (fun i hi => sl i (by omega))
   have rest := h.template_cost d wide size (by omega : j < N) negRow neg_checked
     (by rw [hit]; decide)

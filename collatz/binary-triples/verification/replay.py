@@ -52,13 +52,13 @@ def large(groups):
         -23: (15, 241229),
     }
     assert set(rows) == {(d, b) for d in grids for b in groups[abs(d)]}
-    count = 0
+    total_vertices = total_edges = 0
     for d, (k, maximum) in grids.items():
         q = abs(d)
         scale = 2**k
         half = scale // 2
         bits = (q * scale).bit_length() - 1
-        highest = 0
+        highest = vertices = edges = 0
         for b in groups[q]:
             row = rows[d, b]
             assert len(row) == half and min(row) >= 0
@@ -77,9 +77,17 @@ def large(groups):
                     f = 2 ** (j.bit_length() - k)
                     assert half <= j // f < scale
                     assert dest[f][j // f - half] <= potential + weight
-                count += 1
-        assert highest == maximum
-    print(count, "vertices,", 4 * count, "edge tests")
+                    # Different candidates can normalize to the same bin.
+                    # Count each inequality only after checking it.
+                    edges += 1
+                vertices += 1
+        assert highest == maximum and highest <= 250000
+        assert vertices == half * len(groups[q]) and edges == 4 * vertices
+        print(f"{d:+}: {vertices} vertices, {edges} edge tests, maximum {highest}")
+        total_vertices += vertices
+        total_edges += edges
+    assert (total_vertices, total_edges) == (1654784, 6619136)
+    print(total_vertices, "vertices,", total_edges, "edge tests")
 
 
 def step(a, d):
@@ -222,6 +230,23 @@ for a, b, k in [(32, 2, 24), (128, 10, 32), (512, 40, 48), (1024, 81, 60)]:
     c = test(g, k, lift(g, k, (23, 5)), True)
     assert c[: 12 * a - k] == (C * a)[:-k] and c[12 * a :] == [0, 0, 1] * b
     print("switch", len(g), k, sum(c))
+# Below 24 bits, the switch loss depends on the observation width,
+# even if the lift itself uses 24. Compute floor((12 log2 3 - 19) N)
+# exactly from a bit length. Include a very short negative stretch.
+for length in (4, 390):
+    positive = (3 ** (12 * length)).bit_length() - 1 - 19 * length
+    negative = length - positive
+    gaps = [G[i % 12] for i in range(negative)]
+    gaps += [[1, 2, 2][i % 3] for i in range(positive)]
+    end = [23, 37, 29][positive % 3]
+    x = lift(gaps, 24, (end, 5))
+    for k in range(1, 24):
+        scores = test(gaps, k, x, True)
+        assert 3 * sum(scores) <= 4 * length - 3 * positive + 24 + 3 * k**2
+        if k <= 2:
+            assert sum(scores) == 0
+print("Switch upper bounds hold at widths 1 through 23.")
+
 for r in (85, 100, 200):
     g = G[8:] + G * r
     k = 2 * len(g)
@@ -255,4 +280,7 @@ for r, adjustment in enumerate(corrections):
         x = lift(gaps, k, (-a, 23))
         assert x % 12 == 3
         assert sum(test(gaps, k, x, True)) == 160 + adjustment
+        if k == 24:
+            for width in range(1, 24):
+                assert sum(test(gaps, width, x, True)) <= 160 + adjustment
 print("Positive lifts agree in all twelve residue classes.")

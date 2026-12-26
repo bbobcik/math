@@ -73,11 +73,15 @@ theorem Front.fill {b : ℕ} {ps : List History} (f : Front x t b d G ps) (left 
       have := act.stop
       omega
   have ex : ∃ i, b < i ∧ Mark (x t) i := ⟨d, by omega, right⟩
+  -- The right endpoint guarantees a next cut. Choosing the least one ensures that the
+  -- whole intervening run is constant.
   let c := Nat.find ex
   obtain ⟨lt, mc⟩ : b < c ∧ Mark (x t) c := Nat.find_spec ex
   have cd : c ≤ d := Nat.find_min' ex ⟨by omega,right⟩
   have adj : Neighbors (x t) b c :=
     ⟨left,mc,lt,fun i h k m => Nat.find_min ex k ⟨h,m⟩⟩
+  -- Remove the history ending at this cut before recursing. The permutation records
+  -- that this operation neither loses nor duplicates a history.
   obtain ⟨a,qs,front,e,p⟩ := take_cut f adj cd (bound _ _ le_rfl cd adj)
   obtain ⟨rs,rest,row,w,perm⟩ := (tail_front front adj e).fill mc right cd
     (fun l u h => bound l u (by omega))

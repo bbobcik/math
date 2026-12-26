@@ -30,6 +30,8 @@ def forward (i d : Nat) : Nat :=
   max (rank (d*i%1024)) (max (rank ((d*i+1)%1024))
     (if d == 3 then rank ((d*i+2)%1024) else 0))
 
+/-- To invert multiplication by d on cells, lift the target index by 0, 1024, …,
+(d−1)·1024 before dividing. Take the best surviving predecessor among these lifts. -/
 def backward (i d : Nat) : Nat :=
   max (rank (i/d)) (max (rank ((i+1024)/d))
     (if d == 3 then rank ((i+2048)/d) else 0))
@@ -51,6 +53,8 @@ def check (f : Nat → Bool) (start : Nat) : Nat → Bool
   | 0 => f start
   | n+1 => check f start n && check f (start + 2^n) n
 
+/-- A successful check covers exactly the half-open interval [s,s+2^n). The two
+recursive calls meet at the midpoint without losing a boundary cell. -/
 theorem checked (f : Nat → Bool) (s n : Nat) (h : check f s n = true) :
     ∀ i, s ≤ i → i < s+2^n → f i = true := by
   induction n generalizing s with
@@ -67,9 +71,13 @@ theorem checked (f : Nat → Bool) (s n : Nat) (h : check f s n = true) :
     · exact ih _ h.2 i (by omega) (by omega)
 
 set_option maxHeartbeats 4000000 in
+/-- The first certificate is local. Check the rank implication at each of the 1024
+cells, without assuming that the generator found the maximal surviving set. -/
 private theorem ranks_valid : check valid 0 10 = true := by decide +kernel
 
 set_option maxHeartbeats 4000000 in
+/-- The union of three consecutive ten-bit cells has twelve bits. Checking all 4096
+words includes those whose leading bits are zero. -/
 private theorem words_close : check close 0 12 = true := by decide +kernel
 
 /-- No initial triple gives at least the first unit of rank. -/

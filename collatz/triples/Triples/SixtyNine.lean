@@ -15,6 +15,8 @@ of three at each inverse step.
 @[expose] public section
 namespace Collatz.Triples
 
+/-- A uniformly bounded score at arbitrarily large widths forces the numerator to
+share a factor with 69. -/
 theorem excluded69 {a C : ℕ} (h : ∀ i, score 69 (-(a : ℤ)) i ≤ C) :
     3 ∣ a ∨ 23 ∣ a := by
   obtain ⟨k,none⟩ := score_stable h
@@ -61,12 +63,16 @@ theorem detect69 (A C : ℕ) :
 /-- Low agreement in the negative branch. -/
 def NegativeMatch (x a H : ℕ) := 2^H ∣ 23*x+a
 
+/-- Express divisibility of the unsigned sum as a congruence with a negative
+numerator. -/
 theorem negative_word {q a x H : ℕ} (h : 2^H ∣ q*x+a) :
     (q : ℤ)*x ≡ -(a : ℤ) [ZMOD 2^H] := by
   apply Int.ModEq.symm
   rw [Int.modEq_iff_dvd,sub_neg_eq_add]
   exact_mod_cast h
 
+/-- Recover the unsigned divisibility condition from the signed congruence used in the
+score estimate. -/
 theorem negative_match {q a x H : ℕ} (h : (q : ℤ)*x ≡ -(a : ℤ) [ZMOD 2^H]) :
     2^H ∣ q*x+a := by
   have e := Int.modEq_iff_dvd.mp h.symm

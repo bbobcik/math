@@ -32,7 +32,7 @@ constant is claimed.
 1. **Precision and closing a return.** Can a large gap exhaust the
    available precision before a label repeats? Check the order in
    which the bands, block lengths, return precisions and observation
-   width are chosen. Verify the running maximum argument even for
+   width are chosen. Check the first-occurrence induction in §4.4 even for
    interlaced pairs of equal labels.
 2. **The boundaries of the measured interval.** Check the two
    boundary bits in the signed difference of old runs, the uniformity

@@ -19,10 +19,14 @@ on the boundary loss must stay independent of this choice.
 noncomputable section
 namespace Collatz.Triples
 
+/-- A chain of length zero contributes no mass. All longer chains contribute a
+nonnegative power of their length. -/
 theorem mass_nonneg (β : ℝ) (n : ℕ) : 0 ≤ mass β n := by
   unfold mass
   positivity
 
+/-- The sum over lifetimes can be dropped from the larger side of a bound without any
+assumption on the number of chains. -/
 theorem totalMass_nonneg (β : ℝ) (f : Lifetime → ℕ) (as : List Lifetime) :
     0 ≤ totalMass β f as := by
   apply List.sum_nonneg
@@ -103,6 +107,8 @@ theorem lifetime_bound {β η : ℝ} (hb : 0 < β) (hb1 : β < 1) (hη : 0 < η)
   dsimp only at e
   have final := final_mass hb hb1.le W as live fit
   rw [← eq.length_eq] at final
+  -- Keep the two masses separate. The coefficient available for absorbing the error
+  -- is different for each of them.
   let A := totalMass β Lifetime.n as
   let B := totalMass β Lifetime.g as
   have cost : 3 * (δ^(1-β) + ε/β) * (A+B) ≤

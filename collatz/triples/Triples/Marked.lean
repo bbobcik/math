@@ -17,11 +17,15 @@ namespace Collatz.Triples.InversePath
 open Grid
 variable {x a s : ℕ → ℕ} {N H K : ℕ}
 
+/-- Along the path the executable successor agrees with the exact recurrence, even
+though its subtraction is defined on all naturals. -/
 theorem next_eq (h : InversePath x s a H N) {t : ℕ} (ht : t+1 < N) :
     neg23.next (a t) = a (t+1) := by
   change removeTwos (3*a t-23) = _
   rw [h.step t ht,Nat.add_sub_cancel,removeTwos_eq (h.eligible _ ht).odd]
 
+/-- Iterate the successor only as far as the last available input. No step out of the
+endpoint is needed. -/
 theorem along (h : InversePath x s a H N) (t j : ℕ) (room : t+j < N) :
     Grid.run (a t) j = a (t+j) := by
   induction j with
@@ -29,6 +33,8 @@ theorem along (h : InversePath x s a H N) (t j : ℕ) (room : t+j < N) :
   | succ j ih =>
     rw [run_step,ih (by omega),h.next_eq (by omega),Nat.add_assoc]
 
+/-- The low four bits of the negative fraction over 23 are those of nine times the
+magnitude. Every hit there survives at full width. -/
 theorem four_le (h : InversePath x s a H N) (prec : 4 ≤ H) (size : H ≤ K)
     {t : ℕ} (ht : t < N) : four (a t) ≤ copies (x t) K := by
   have check : ∀ i : Fin 16, four i ≤ copies (9*i.val%16) 4 := by decide +kernel
@@ -42,6 +48,8 @@ theorem four_le (h : InversePath x s a H N) (prec : 4 ≤ H) (size : H ≤ K)
     ← score_eq (q := 23) (by decide) (negative_word m)] at cmp
   exact cmp.trans (copies_mono _ (prec.trans size))
 
+/-- Turn a successful search into a visit to 2743 with a bound on the accumulated cost
+deficit up to that visit. -/
 theorem credit (h : InversePath x s a H N) (prec : 4 ≤ H) (size : H ≤ K)
     {t k c : ℕ} (room : t+k < N) (ok : reaches k (a t) c = true) :
     ∃ j, t ≤ j ∧ j ≤ t+k ∧ a j = 2743 ∧
@@ -60,6 +68,8 @@ theorem credit (h : InversePath x s a H N) (prec : 4 ≤ H) (size : H ≤ K)
     have := h.four_le prec size (by omega : t < N)
     exact ⟨j,by omega,by omega,eq,by omega⟩
 
+/-- The prefix inequalities exclude every fall detected by the finite test, including
+one at the end of its search interval. -/
 theorem no_fall (h : InversePath x s a H N) (d : Diagram x s N)
     {t k : ℕ} (room : t+k < N) (sl : ∀ i ≤ t+k, 2^(s i) ≤ 3^i) :
     falls k (a t) (3^t) (2^(s t)) = false := by

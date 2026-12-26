@@ -1,18 +1,20 @@
 \section{Two periodic patterns}\label{patterns}
-Consider first what the condition at the endpoint tells us.
-Taking logarithms of the odd steps gives
+Each division by two removes one unit from the binary logarithm
+of the current value. Summing over the \(N\) steps gives
 \begin{equation}\label{budget}
  S_N=dN+\log_2(x_0/x_N)+
  \sum_{j<N}\log_2(1+1/(3x_j))\le dN+o(N).
 \end{equation}
-The error is uniform. At most \(R\) distinct inputs are below \(R\),
-and the other terms are \(O(1/R)\) each. First let \(N\) grow and
-then let \(R\) grow. We call the right side the division budget.
-Only \(x_N\ge x_0\) is needed here.
+Indeed, \(x_N\ge x_0\) makes the logarithm of the ratio nonpositive.
+At most \(\sqrt N\) distinct inputs are below \(\sqrt N\).
+Each contributes at most one to the sum, and each remaining term
+is \(O(1/\sqrt N)\). Thus the \emph{division budget} holds uniformly
+in the starting value.
 
 \subsection{Binary words of rational numbers}\label{rational}
-An odd denominator \(q>0\) has an inverse modulo every power of
-two. The \(K\) low bits of \(a/q\) are the least nonnegative
+An odd denominator \(q>0\) is invertible modulo every power of
+two. Thus \(a/q\) prescribes a binary word at every width.
+Its \(K\) low bits represent the least nonnegative
 residue of \(a q^{-1}\pmod{2^K}\). These words are consistent under
 truncation, even for negative \(a\). Write \(b_\infty(a/q)=
 \sup_K b_K(a/q)\). A row of our rational model has odd numerator
@@ -21,8 +23,11 @@ truncation, even for negative \(a\). Write \(b_\infty(a/q)=
                    3a+q=2^g a',\qquad a'\text{ odd}.
 \end{equation}
 Whenever \(3a+q\ne0\) this determines both \(g\) and \(a'\).
-The following lists repeat cyclically. The last line of each
-array records \(b_\infty\).
+A \emph{return} is a path back to the same numerator at fixed
+denominator. Each position in the resulting cycle is a \emph{phase}.
+\par\noindent\begin{minipage}{\linewidth}
+The two cycles below are written in order of iteration. The last
+line of each block gives \(b_\infty\) for each phase.
 \begin{center}\small
 \begin{tabular}{c|rrrrrr}
 \(q=23\)&\multicolumn{6}{c}{first six inputs}\\
@@ -47,7 +52,7 @@ copies&1&2&0&0&0&0\\
 copies&0&0&1\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{center}\end{minipage}\par\medskip
 For example, \(3(-2743)+23=-8206=2(-4103)\).
 For a direct check of the counts, remove a bit \(e=a\bmod2\)
 by replacing \(a\) by \((a-qe)/2\). Before removal a triple begins
@@ -88,7 +93,7 @@ about two percent of the distance between the two cycles.}{
 \node[ink] at (4.2,.42){\(3B+36G=61\)};
 \end{tikzpicture}}
 
-Since \(2^{19}<3^{12}\) and \(3^3<2^5\), we have
+\termanchor{mixture}Since \(2^{19}<3^{12}\) and \(3^3<2^5\), we have
 \(19/12<d<5/3\). A fraction \(\alpha=12d-19\) of positive rows
 and \(1-\alpha\) of negative rows gives mean gap exactly \(d\).
 The positive pattern spends more divisions and has fewer triples.
@@ -102,8 +107,7 @@ cycle of bounded period. A positive cycle has \(2^{\sum g}>3^p\)
 over its \(p\) steps by multiplying \eqref{signed} after dividing by
 each input. It would exceed the budget. A negative cycle must pay
 at least \(4/3\) per input, with equality only on the indicated
-twelve rows. What remains for the exact result is to price the
-exceptional initial rows.
+twelve rows. Only the exceptional initial rows remain to be counted.
 
 \begin{proof}[Proof of Corollary~\ref{exponent} from the two theorems]
 For a fixed excursion an additional column can only add copies.

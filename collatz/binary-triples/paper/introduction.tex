@@ -1,52 +1,43 @@
 \begin{abstract}
-How few copies of \(\bits{111}\) can occur among the low binary
-digits of the odd inputs on a Collatz excursion? We minimize over
-the initial integer, counting overlaps. For \(N\) inputs and a width
-\(K\) tending to infinity with \(K=o(\sqrt N)\), the minimum per input
-tends to \(25/3-12\log_2(3/2)\). For every fixed \(\epsilon>0\),
-uniformly for \(K\ge N^{1/2+\epsilon}\), it tends to \(4/3\).
-In the latter range we determine the total exactly for sufficiently
-large \(N\). The exponent of the first width forcing any intervening
-mean is consequently \(1/2\). Two rational cycles can share the
-division budget at small widths. At large widths an estimate for
-digit changes in an interior interval forces a single periodic
-pattern near the end. The proofs include finite computations
+The odd Collatz map sends a positive odd integer \(x\) to the odd part of \(3x+1\).
+We study excursions of \(N\) steps in which the inputs to the map
+are distinct and every step ends above the starting integer.
+In the lowest \(K\) bits of each input we count all occurrences
+of \bits{111}, including overlaps, so that \bits{1111} contributes
+two. For each \(N\) and \(K\) we minimize the total count
+over all starting integers that give such an excursion.
+
+As \(N\to\infty\), the minimum average per step tends to
+\(25/3-12\log_2(3/2)\) if \(K\to\infty\) and \(K=o(\sqrt N)\).
+For every fixed \(\epsilon>0\) it tends to \(4/3\) uniformly for
+\(K\ge N^{1/2+\epsilon}\). In this range we also determine the
+minimum total exactly for all sufficiently large \(N\).
+For any fixed target strictly between the two limits, the least
+width at which the minimum average reaches or exceeds the target
+is \(N^{1/2+o(1)}\). The proofs include finite computations
 verified in Lean.
 \end{abstract}
 
 \section{Introduction}\label{intro}
-The three odd inputs on the path
+Starting at \(15\), we triple the current integer, add one and
+divide out all factors of two. Three steps give the following path,
+with binary expansions in parentheses.
 \[
-  15\longrightarrow23\longrightarrow35\longrightarrow53
+  15\,(\bits{1111})\longrightarrow 23\,(\bits{10111})
+  \longrightarrow 35\,(\bits{100011})\longrightarrow 53\,(\bits{110101}).
 \]
-all end in two ones. The first ends in four ones and contains two
-overlapping triples. The second contains one triple among its low
-four bits, the third none. What happens if we may choose the first
-integer, but have to keep the orbit above it for a long time?
+Figure~\ref{fig:example} shows the lowest four bits of the three inputs
+\(15\), \(23\) and \(35\). Counting overlapping occurrences of
+\bits{111} gives \(2+1+0=3\) copies.
 
-For an odd positive integer \(x\) put
-\[
- g(x)=\nu_2(3x+1),\qquad P(x)=(3x+1)/2^{g(x)}.
-\]
-Write \(x_{j+1}=P(x_j)\). An \emph{excursion of length \(N\)} has
-\(x_0>1\), pairwise distinct inputs \(x_0,\ldots,x_{N-1}\) before
-first arrival at \(1\), and
-\begin{equation}\label{above}
-                 x_j>x_0\qquad(1\le j\le N).
-\end{equation}
-An individual step can decrease. We call \(g(x_j)\) the \emph{gap}
-and \(S_t=\sum_{j<t}g(x_j)\) the division sum. All lengths and
-widths in the question are positive integers.
-
-\panel{Four bits of each input, most significant on the left.
-The two brackets share two positions. The endpoint \(53\) contributes
-nothing to the sum because the observation ends before its operation.}{
+\panel{\label{fig:example}The two copies of \bits{111} in \bits{1111} share the middle
+two bits. The units bit is on the right.}{
 \begin{tikzpicture}[x=.64cm,y=.57cm]
 \foreach \row/\v/\word/\w in {0/15/1111/2,1/23/111/1,2/35/11/0}{
 \node[anchor=east] at (-.3,-\row){\(\v\)};
 \foreach \k in {1,...,4}{
 \pgfmathtruncatemacro{\digit}{mod(floor(\word/10^(4-\k)),10)}
-\node[draw=ink!45,minimum width=.64cm,minimum height=.56cm] at (\k-.5,-\row){\(\digit\)};}
+\node[draw=ink!45,minimum width=.64cm,minimum height=.56cm] at (\k-.5,-\row){\bits{\digit}};}
 \node at (5.5,-\row){\(\w\)};}
 \draw[ink,thick] (.07,.2)--(.07,.38)--(2.93,.38)--(2.93,.2);
 \draw[ink,thick] (1.07,-.2)--(1.07,-.38)--(3.93,-.38)--(3.93,-.2);
@@ -55,31 +46,47 @@ nothing to the sum because the observation ends before its operation.}{
 \node[anchor=east] at (-.3,.95){input};
 \end{tikzpicture}}
 
-Number the bits from zero at the units position. Let \(b_K(x)\)
+\termanchor{oddmap}For a positive integer \(n\), let \(\nu_2(n)\) be the largest
+integer \(e\ge0\) such that \(2^e\mid n\). For a positive odd integer \(x\) put
+\[
+ g(x)=\nu_2(3x+1),\qquad P(x)=(3x+1)/2^{g(x)}.
+\]
+From \(x_0=x\) form \(x_{j+1}=P(x_j)\). An \emph{excursion of length \(N\)} has
+\(x_0>1\), pairwise distinct inputs \(x_0,\ldots,x_{N-1}\) before
+first arrival at \(1\), and
+\begin{equation}\label{above}
+                 x_j>x_0\qquad(1\le j\le N).
+\end{equation}
+\termanchor{gap}A step may decrease. Its \emph{gap} \(g(x_j)\) counts the divisions
+by two, so \(S_t=\sum_{0\le j<t}g(x_j)\) counts them over \(t\) steps.
+
+\termanchor{counter}Take positive integers \(N,K\). Number bits from zero at the
+units position. Let \(b_K(x)\)
 count the indices \(i\ge0\) with \(i+2<K\) for which bits \(i,i+1,i+2\)
-of \(x\) are all one. Fill missing high positions with zeros. Set
+of \(x\) are all \bits{1}. Fill missing high positions with \bits{0}. Set
 \begin{equation}\label{minimum}
- C_K(x,n)=\sum_{j<n} b_K(x_j),\qquad
+ C_K(x,n)=\sum_{0\le j<n} b_K(x_j),\qquad
  C(N,K)=\min_x C_K(x,N),\qquad m(N,K)=C(N,K)/N,
 \end{equation}
-where the minimum runs over excursions of length \(N\). Each pair
-\((N,K)\) allows a fresh choice of start. The minimum exists by
-the lifting argument in \Sec{lifts} and well ordering. The example
-gives \(C_4(x,3)=3\), an observation on one path. Counting rows
-with a hit would give two. Counting triples in a record of the
-parities of successive iterates would change the question again.
+where \(C_K(x,n)\) counts copies in the first \(n\) steps and the
+minimum runs over starts giving an excursion of length \(N\).
+Such starts exist by \Sec{lifts}, so the minimum exists by well
+ordering. In Figure~\ref{fig:example}, \(C_4(15,3)=3\) although only two inputs
+contain a triple. We may choose a new start for each \(N,K\).
 
-\subsection{Results}\label{results}
-Write \(d=\log_2 3\) and put
+\subsection{Main results}\label{results}
+We determine the two limiting means and the exponent of the first
+width that forces any fixed mean between them. Write \(d=\log_2 3\)
+and let \(\log\) denote the natural logarithm. Put
 \[
  u_0=25/3-12(d-1)=1.3137833246\ldots,\qquad u_1=4/3.
 \]
-\begin{theorem}\label{narrow}
-For \(K=K(N)\to\infty\), \(\liminf_{N\to\infty}m(N,K)\ge u_0\).
+\begin{theorem}[Sharp lower bound]\label{narrow}
+If \(K=K(N)\to\infty\), then \(\liminf_{N\to\infty}m(N,K)\ge u_0\).
 If also \(K=o(\sqrt N)\), then \(m(N,K)\to u_0\).
 \end{theorem}
 
-\begin{theorem}\label{wide}
+\begin{theorem}[Exact minimum for wide windows]\label{wide}
 For every \(\epsilon>0\) there is \(N_0(\epsilon)\) such that,
 for all \(N\ge N_0(\epsilon)\) and all \(K\ge N^{1/2+\epsilon}\),
 \begin{equation}\label{table}
@@ -95,30 +102,28 @@ where the corrections are
 In particular \(m(N,K)\to u_1\) uniformly in this range.
 \end{theorem}
 
-\begin{corollary}\label{exponent}
-For \(u_0<u<u_1\) the least \(K=K_u(N)\) with \(m(N,K)\ge u\)
-exists for all sufficiently large \(N\), and
+\begin{corollary}[Threshold exponent]\label{exponent}
+Fix \(u_0<u<u_1\). For all sufficiently large \(N\),
+there is a least width \(K_u(N)\) with \(m(N,K)\ge u\), and
 \(\log K_u(N)/\log N\to 1/2\).
 \end{corollary}
 
-We get no effective onset in Theorem~\ref{wide}. The corollary
-leaves open even the existence of a limiting ratio \(K_u(N)/\sqrt N\).
+The proof gives no effective bound on \(N_0(\epsilon)\).
+Whether \(K_u(N)/\sqrt N\) has a limit remains open.
 The threshold is a statement about increasingly long finite paths.
 It entails no conclusion about eventual arrival at \(1\).
 
 \subsection{Earlier work}\label{prior}
 The earlier papers in this series \cite{growth,depth,critical,uniform}
-consider pruned inverse trees. Here we follow the forward map and
-minimize a digit count. There is no random choice of leaf. In
-particular, the appearance of \(4/3\) below comes from sixteen
-triples in twelve rows.
+study pruned inverse trees. Here we minimize a digit count along
+forward paths. The value \(4/3\) comes from sixteen triples in twelve rows.
 
-Theorem~2 of \cite{local} gives a common low width for each fixed
-word length and run length. On each escaping positive shortcut
-orbit there are infinitely many such runs displaying every word.
-Its use of rational comparisons is particularly relevant here.
-Recurrence on an infinite orbit gives no bound on where the next
-successful run occurs in a prescribed finite observation. Leading
+For each word length and run length, Theorem~2 of \cite{local}
+gives a width common to all escaping positive orbits of the
+shortcut map. Infinitely many runs of that length display every
+word of the given length in the low bits of every row. The proof
+uses rational comparisons. Here the observation has a prescribed
+length, and we need a count valid for every admissible start. Leading
 words and averaged invariance of binary windows are studied in
 \cite{leading,invariance}. Rational extremizers and realizations by
 positive integers occur already in the run and disagreement bounds
@@ -126,34 +131,45 @@ of \cite{runs,distance}. There the statistic and normalization differ.
 For digit scores, cycle rotations and finite comparisons see also
 \cite{scores,finite}.
 
-The other close comparison concerns changes between neighboring bits
+A second comparison concerns changes between neighboring bits
 of powers of three. Liu \cite[Theorem~8 and Remark~28]{liu} gives
 an explicit lower bound \(m^{3/2}/35\) for a padded total.
 The earlier public work on Erd\H os problem 1146 \cite{erdos,recip}
 already contains near-quadratic and density-one bounds. In particular,
 let \(D_j\) count changes within the lowest \(m\) bits of \(a3^j\),
-padding above with zeros and inserting a zero below the units bit.
+padding above with \bits{0} and inserting \bits{0} below the units bit.
+\termanchor{bounds}We write \(\ll_\eta\) and \(\gg_\eta\) for upper and lower bounds
+up to a positive factor depending only on \(\eta\).
 Uniformly in odd \(a>0\), the bound
 \(\sum_{j<m}D_j^{-1}\ll_\eta m^\eta\) in \cite[(3)]{recip}
 gives \(\sum D_j\gg_\eta m^{2-\eta}\) by Cauchy--Schwarz.
-At most \(O_\eta(m^{\alpha+\eta})\) rows can have \(D_j\le m^\alpha\).
+For \(0<\rho<1\), only \(O_\eta(m^{\rho+\eta})\) rows have \(D_j\le m^\rho\).
 We claim neither consequence here.
 
-Our application must find changes inside a specified interval,
-with digits allowed on both sides. A lower bound anchored at the
-units bit could be spent entirely below that interval. We also have
-to pass from multiplication to the affine odd map and from changes
-in one scaled row to copies of a word in other, unscaled rows.
-These are the tasks of \Sec{strips} and \Sec{witnesses}.
+We need changes inside a prescribed interval with digits on both
+sides. A bound starting at the units bit could count only changes
+below that interval.
 
-\stephead{Reading the proof}
-For the main idea, follow the two patterns and the positive lifts
-in \Sec{patterns} and \Sec{lifts}, read the return and interior
-estimates in \Sec{returns}--\ref{witnesses}, then follow the selection
-and the last exceptional input in \Sec{selection} and \Sec{correction}.
-For a full check, the two appendices give integer tests for the
-returns and their possible origins. Section~\ref{verification} relates
-the argument to the formal proof.
+\subsection{Proof strategy}\label{strategy}
+\stephead{The sharp lower bound}
+The two cycles in \Sec{patterns} trade triples for divisions by two.
+The mixture that uses the full division budget gives the mean \(u_0\).
+The cost of joining them is at most \(K^2\) extra copies
+(\Sec{lifts}), negligible per step for \(K=o(\sqrt N)\).
+Conversely, comparing repeated visits to a finite set of rational
+words gives \(\liminf m(N,K)\ge u_0\) for every growing width
+(\Sec{returns}).
+
+\stephead{The exact minimum}
+One digit change inside a prescribed interval forces many earlier
+changes (Theorem~\ref{interior}) and hence many copies of \bits{111}
+in the original inputs (Theorem~\ref{window}). For wide windows
+and a linear total, a single cycle must therefore govern the low
+bits of the last \(N-o(N)\) inputs (\Sec{selection}). Its possible
+beginnings determine the correction in \Sec{correction}. Requiring
+a rise only at the endpoint preserves both limits but can save
+five copies (\Sec{endpoint}). The appendices give the finite tests,
+and \Sec{verification} locates the formal proofs.
 
 \stephead{Use of generative AI}
 Under the author's direction, OpenAI Codex carried out most of the

@@ -16,8 +16,12 @@ for the whole interval, with a bound depending only on M.
 namespace Collatz.Triples
 open Grid
 
+/-- Remove the factor 35 from a negative cycle numerator to work with denominator 23.
+-/
 def magnitude (j : ℕ) := (negRow j).z.natAbs/35
 
+/-- The cycle supplies bounded eligible starting values for the backward construction.
+Restoring the sign and factor recovers each original numerator. -/
 theorem mag_facts (j : ℕ) : Eligible (magnitude j) ∧ magnitude j ≤ 15497 ∧
     (negRow j).z = -35*(magnitude j : ℤ) := by
   have check : ∀ i : Fin 12, (magnitude i)%2 = 1 ∧ neg23.admits (magnitude i) = true ∧
@@ -27,6 +31,8 @@ theorem mag_facts (j : ℕ) : Eligible (magnitude j) ∧ magnitude j ≤ 15497 �
   simp only [magnitude,e] at *
   exact ⟨⟨odd,mask⟩,low,eq⟩
 
+/-- Cancel the odd factor 35 in a congruence modulo a power of two without sacrificing
+precision. -/
 theorem match_magnitude {x H j : ℕ} (h : Matches x (negRow j).z H) :
     NegativeMatch x (magnitude j) H := by
   have dvd := Int.modEq_iff_dvd.mp (Int.ModEq.symm h)
@@ -35,6 +41,9 @@ theorem match_magnitude {x H j : ℕ} (h : Matches x (negRow j).z H) :
   exact ((by decide : Nat.Coprime 2 35).pow_left H).dvd_of_dvd_mul_left
     (by exact_mod_cast dvd : 2^H ∣ 35*(23*x+magnitude j))
 
+/-- A sequence of eligible magnitudes representing the inputs by negative fractions
+over 23. The exact recurrence links consecutive inputs and imposes no condition on the
+uncharged endpoint. -/
 structure InversePath (x s a : ℕ → ℕ) (H N : ℕ) : Prop where
   eligible : ∀ t < N, Eligible (a t)
   obs : ∀ t < N, NegativeMatch (x t) (a t) H
@@ -47,8 +56,12 @@ def rewind (s phase : ℕ → ℕ) (M t : ℕ) : ℕ :=
   else magnitude (phase t)
 termination_by M-t
 
+/-- A uniform bound for M backward trials, obtained by allowing the full gap budget at
+each trial and rounding the cycle bound up to 16000. -/
 def radius (M : ℕ) := (2^(2*M)+23)^M*16000
 
+/-- Extend a locked suffix backwards. The radius is fixed before choosing the
+precision, so one detection bound suffices for every trial. -/
 theorem history_of_lock {x s : ℕ → ℕ} {N H M K : ℕ}
     (path : Excursion x N) (d : Diagram x s N) (start : s 0 = 0)
     (room : M < N) (wide : 24 ≤ H) (size : H ≤ K)
@@ -58,11 +71,15 @@ theorem history_of_lock {x s : ℕ → ℕ} {N H M K : ℕ}
   have allMatches : ∀ t, M ≤ t → t < N → ∃ j, Matches (x t) (negRow j).z H :=
     fun t ht hn => (lock t ht hn).1
   choose! phase good using allMatches
+  -- Choose phases on the locked suffix. Only its first magnitude is needed to start
+  -- the backward recurrence.
   let a := rewind s phase M
   have later : ∀ t, M ≤ t → a t = magnitude (phase t) := by
     intro t ht
     unfold a
     rw [rewind,ite_eq_right (by omega)]
+  -- After M−t backward trials allow a growth factor R for each trial. The uniform
+  -- detection bound must cover the trial before division by three.
   let R := 2^(2*M)+23
   have back : ∀ t, t ≤ M → Eligible (a t) ∧ NegativeMatch (x t) (a t) H ∧
       a t ≤ R^(M-t)*16000 ∧ (t < M → 3*a t = 2^(s (t+1)-s t)*a (t+1)+23) := by
@@ -98,6 +115,8 @@ theorem history_of_lock {x s : ℕ → ℕ} {N H M K : ℕ}
         omega
       rw [e]
       exact ⟨hb,mb,by omega,fun _ => eq⟩
+  -- Join the two parts at M. Classify each edge by its source, so the edge entering M
+  -- uses the backward identity.
   refine ⟨a,⟨?_,?_,?_⟩,by simpa [radius,R] using (back 0 (Nat.zero_le M)).2.2.1,
     phase M,later _ le_rfl⟩
   · intro t hn

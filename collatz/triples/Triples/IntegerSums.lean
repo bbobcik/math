@@ -23,10 +23,15 @@ noncomputable section
 namespace Collatz.Triples
 open NumberField
 
+/-- The prime defining the finite place at which powers of two are measured. -/
 private def p2 : Nat.Primes := ⟨2, by decide⟩
+/-- The second finite place measures the power of three in the chosen summand. -/
 private def p3 : Nat.Primes := ⟨3, by decide⟩
+/-- Include both finite places in the product estimate for the integer sum. -/
 private def primes : Finset Nat.Primes := {p2, p3}
 
+/-- Distinguish the two places so that the product contains each factor exactly once.
+-/
 private theorem separate : p2 ≠ p3 := by decide
 
 /-- Only the 3-adic place survives restriction to the distinguished set.
@@ -73,12 +78,16 @@ theorem integer_sums (ι : Type) [Fintype ι] [Nonempty ι] {ε : ℝ} (hε : 0 
     (Rat.heightOneSpectrumOfPrimes primes) ι hε
   refine ⟨C, hC, ?_⟩
   intro a v h z hn hs hd
+  -- Select only the place above three. The other places still occur in the product
+  -- controlling the individual summands.
   have key := bound {atThree} (fun i => (z i : ℚ))
     (fun i => isIntegral_algebraMap (x := z i))
     (fun i => by exact_mod_cast hn i) (by exact_mod_cast hs)
   rw [selected, selected, ← Int.cast_sum] at key
   simp only [full, house_intCast, Int.cast_abs, Finset.prod_mul_distrib] at key
   -- Cancel the positive product before bounding any of its factors.
+  -- The same product of local absolute values occurs on both sides. Prove it positive
+  -- before cancelling, using nonvanishing of every summand.
   let P := ∏ i, atThree (z i : ℚ)
   have hp : 0 < P := Finset.prod_pos fun i _ =>
     atThree.pos (by exact_mod_cast hn i)

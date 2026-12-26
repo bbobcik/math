@@ -83,6 +83,25 @@ odd count and couples the running counts to sums of independent trials.
 
 [Proof overview](collatz/uniform-limits/) · [Verification guide](collatz/uniform-limits/verification/) · [Review guide](collatz/uniform-limits/REVIEW.md)
 
+### The threshold exponent for overlapping binary `111`s on Collatz excursions
+
+| Document | PDF | TeX |
+|---|---|---|
+| The threshold exponent for overlapping binary `111`s on Collatz excursions | [Preprint · 25 pages](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-v1.0.0.pdf) | [Source](collatz/binary-triples/paper/binary-triples.tex) |
+| Binary triples on a Collatz path | [Illustrated synopsis · 7 pages](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-synopsis-v1.0.0.pdf) | [Source](collatz/binary-triples/synopsis/synopsis.tex) |
+| Four free rows | [Research story · 4 pages](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-origins-v1.0.0.pdf) | [Source](collatz/binary-triples/origins/origins.tex) |
+
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · [Build the three PDFs](collatz/binary-triples/README.md#build-the-documents) · [Lean proof map](collatz/triples/)
+
+Count overlapping copies of `111` in the lowest $K$ bits of each of the
+$N$ odd inputs on a Collatz excursion. The minimum per input has two
+different limits. For any target strictly between them, the least width
+at which the minimum per input reaches or exceeds the target grows as $N^{1/2+o(1)}$. Above every fixed power
+$N^{1/2+\epsilon}$ with $\epsilon>0$, the eventual minimum total has
+an exact formula with twelve remainder cases.
+
+[Proof overview](collatz/binary-triples/) · [Verification guide](collatz/binary-triples/verification/) · [Review guide](collatz/binary-triples/REVIEW.md)
+
 ## Verify a release
 
 Download the source archive and all eight assets from the same signed GitHub

@@ -21,6 +21,8 @@ open Filter Topology Real
 /-- All twelve corrections, for each fixed exponent above one half. -/
 theorem wide_exact : EventualTable := by
   intro ε pos
+  -- Fix the lock time first. It bounds every trial numerator, so the detection width
+  -- can be chosen independently of the minimizing path.
   obtain ⟨M,lock⟩ := locked graphs_checked pos
   obtain ⟨P,detect⟩ := detect69 (radius M) (4*M+32)
   obtain ⟨b,hb⟩ := pow_unbounded_of_one_lt (2^(2*(M+85))*radius M)
@@ -33,7 +35,9 @@ theorem wide_exact : EventualTable := by
     have e := (width N (by omega)).trans_le wide
     have : 2*(P+b+24) < K := by exact_mod_cast e
     omega
-  have upper := table_upper N K (by omega) (by omega)
+  -- The lift supplies more than one direction of the equality. It puts a minimizer
+  -- below the cost ceiling required by the lock theorem.
+  have upper := table_upper N K (by omega)
   apply le_antisymm upper
   obtain ⟨x,path,eq⟩ := attained N K
   rw [← eq] at upper ⊢
@@ -41,15 +45,21 @@ theorem wide_exact : EventualTable := by
   have same := lock N K (by omega) wide (by omega) x s path d upper
   obtain ⟨a,h,small,phase⟩ := history_of_lock path d start (by omega : M < N)
     (by omega : 24 ≤ K/2) (by omega : K/2 ≤ K) (detect _ (by omega)) same
+  -- Only the first M steps and the finite search beyond them need the slope test. The
+  -- rest of the path is already on the cycle.
   have high : 2^(2*(M+85))*a 0 < 2^(K/2) :=
     (Nat.mul_le_mul_left _ small).trans_lt
       (hb.trans_le (Nat.pow_le_pow_right (by decide) (by omega)))
   have sl := h.slopes path d start (by omega : M+85 < N) high
+  -- The graph rules out origins outside the enumeration. The enumeration then gives
+  -- the sharp remainder term, which the mean alone cannot recover.
   have low := h.necessary_small d start (by omega) (by omega : K/2 ≤ K) (by omega)
     phase sl high upper
   exact h.from_small InversePath.origins_checked d start (by omega) (by omega)
     (by omega) phase sl low
 
+/-- The twelve remainder corrections form a bounded family. Dividing by the length
+removes their contribution to the limiting mean. -/
 theorem wide_limit {ε : ℝ} (pos : 0 < ε) (K : ℕ → ℕ)
     (wide : ∀ᶠ n : ℕ in atTop, (n : ℝ)^(1/2+ε) ≤ K n) :
     Tendsto (fun n => mean n (K n)) atTop (𝓝 upperMean) :=

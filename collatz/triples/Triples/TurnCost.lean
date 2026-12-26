@@ -16,6 +16,9 @@ namespace Collatz.Triples.SignedReturn
 open Grid
 variable {z : ℕ → ℤ} {s x : ℕ → ℕ} {n K : ℕ}
 
+/-- Two estimates for a closed walk. The first trades charge against gaps. The second
+gives a strict excess over the cycle mean for negative walks avoiding the
+distinguished cycle. -/
 def Pays (z : ℕ → ℤ) (x s : ℕ → ℕ) (n K : ℕ) :=
   61*n ≤ 3*cost x K n + 36*(s n-s 0) ∧
   (z 0 < 0 → (∀ i < n, optimal (z i) = false) → 4*n < 3*cost x K n)
@@ -33,9 +36,13 @@ theorem costly {i : ℕ} (hi : i < n) (expensive : 61*n ≤ copies (x i) K) :
   · omega
   · intros; omega
 
+/-- Sum the two potential inequalities on the listed edges. Closure cancels both
+boundary terms, leaving the estimates on actual charges. -/
 theorem small_pay (h : SignedReturn z s n) (ready : ∀ i < n, ∃ r ∈ labels, r.src = z i)
     (wide : 24 ≤ K) (obs : ∀ i < n, Matches (x i) (z i) K) :
     Pays z x s n K := by
+  -- The table uses 24 bits. Compare each row separately at that width before summing,
+  -- since the observed inputs need not equal their signed representatives.
   have cmp : ∀ i < n, score 805 (z i) 24 ≤ copies (x i) K := by
     intro i hi
     rw [score_eq (by decide : (805 : ℤ)%2 = 1) (obs i hi)]
@@ -96,6 +103,8 @@ theorem large_pay (h : SignedReturn z s n) {d : Grid} {data : ℕ → ℕ}
     obtain ⟨_,pos,neg⟩ := edge_weight cert a.maskOK b.maskOK (a.odd (h.odd hi.le))
       (by omega) (large i hi) step (wide i hi) (a.transfer (obs i hi))
     exact ⟨neg,pos⟩
+  -- The graph controls the cost relative to the gaps. The slope estimate supplies the
+  -- independent constraint on their sum around this return.
   have slope := h.large_slope first large
   have final : v n = v 0 := by unfold v; rw [h.eq]
   cases e : d.negative with

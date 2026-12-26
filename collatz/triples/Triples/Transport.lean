@@ -34,15 +34,20 @@ theorem complement_upper (y : ℤ) (i : ℕ) :
   rw [upper, Int.ediv_eq_iff_of_pos p]
   constructor <;> linarith
 
+/-- Binary complementation sends y to −y−1 and preserves the location of a change
+between adjacent bits. -/
 theorem complement_mark (y : ℤ) (i : ℕ) : Mark (-y-1) i ↔ Mark y i := by
   simp only [Mark,complement_upper]
   omega
 
+/-- Adding a multiple of 2^h preserves every cut below h. -/
 theorem high_mark (y A : ℤ) {i h : ℕ} (lt : i < h) :
     Mark (y + 2^h*A) i ↔ Mark y i := by
   rw [Mark, high_digit _ _ lt, high_digit _ _ (by omega : i-1 < h)]
   rfl
 
+/-- After deleting the low bits, an interior cut reads the same pair of bits at its
+translated position. -/
 theorem shift_mark (y : ℤ) (b : ℕ) {i : ℕ} (pos : 0 < i) :
     Mark (upper y b) i ↔ Mark y (b+i) := by
   simp only [Mark, show b+i-1 = b+(i-1) by omega, upper]
@@ -73,6 +78,8 @@ allowed carries. Complementation reverses their order. -/
 theorem TripleStep.translate {x y A : ℤ} (s : TripleStep x y) :
     TripleStep (x-A) (y-3*A) := by unfold TripleStep at *; omega
 
+/-- Complementing both words replaces the carry e by 2−e. This permits a single
+argument for the two bit values. -/
 theorem TripleStep.complement {x y : ℤ} (s : TripleStep x y) :
     TripleStep (-x-1) (-y-1) := by unfold TripleStep at *; omega
 

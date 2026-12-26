@@ -17,6 +17,8 @@ noncomputable section
 namespace Collatz.Triples
 open Grid
 
+/-- Telescope the phase levels along the matched suffix. The omitted prefix costs at
+most 4a in the scaled lower bound and the initial level costs at most twenty. -/
 private theorem phase_cost {x s zN : ℕ → ℕ} {a N H K : ℕ}
     (d : Diagram x s N) (wide : 24 ≤ H) (size : H ≤ K)
     (matchAll : ∀ i, a ≤ i → i ≤ N → Matches (x i) (negRow (zN i)).z H)
@@ -59,6 +61,8 @@ theorem endpoint_lower {ε η : ℝ} (pos : 0 < ε) (err : 0 < η) :
   intro N K big wide x path
   unfold upperMean
   have large := (div_lt_iff₀ err).mp (hr.trans_le (Nat.cast_le.mpr (by omega : R ≤ N)))
+  -- Above the cycle mean the conclusion is immediate. Below it we need to locate
+  -- the periodic suffix and control the length of the omitted prefix.
   by_cases cheap : 3*cost x K N ≤ 4*N
   · have prec : 21*B+24 ≤ K/2 := by
       have e := (width N (by omega)).trans_le wide
@@ -69,6 +73,9 @@ theorem endpoint_lower {ε η : ℝ} (pos : 0 < ε) (err : 0 < η) :
       (select N K x s (by omega) wide path d start (by omega)).cycle
     have r : Repeating z s i p N B := ⟨room,hp,len,step,rep,visit⟩
     obtain ⟨j,m⟩ := last N K (by omega) wide x path (by omega)
+    -- Identify the last observed numerator using the two matches at the same input. A
+    -- congruence becomes equality once the possible difference is smaller than the
+    -- modulus.
     have eq : z (N-1) = (negRow j).z := by
       apply signed_unique (Int.ModEq.trans
         (Int.ModEq.symm (obs (N-1) (by omega) (by omega))) m)
@@ -78,6 +85,8 @@ theorem endpoint_lower {ε η : ℝ} (pos : 0 < ε) (err : 0 < η) :
       rw [pow_add] at hi
       have one : (1 : ℤ) ≤ 2^(21*B) := one_le_pow₀ (by decide)
       linarith [abs_sub (negRow j).z (z (N-1))]
+    -- Move that phase back by whole periods. This starts the comparison near the
+    -- beginning of the periodic suffix.
     obtain ⟨a,ha,lt,e⟩ := r.phase (by omega : i ≤ N-1) (by omega)
     have matchAll : ∀ t, a ≤ t → t ≤ N → ∃ j, Matches (x t) (negRow j).z (K/2) := by
       intro t lo hn

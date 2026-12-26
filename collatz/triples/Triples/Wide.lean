@@ -48,6 +48,8 @@ private theorem wide_scale {γ β ε c : ℝ} (gp : 0 < γ) (gl : γ < 1)
   obtain ⟨e,he⟩ := power_gap gain (by positivity : (0 : ℝ) ≤ 2/c)
   refine ⟨a+b+d+e+1,?_⟩
   intro N K le width
+  -- Rounding up preserves the lower bounds on the auxiliary scale. For the upper
+  -- bounds we can afford the factor two since the unrounded scale is at least one.
   let m := ⌈(N : ℝ)^γ⌉₊
   have np : 1 ≤ (N : ℝ) := by exact_mod_cast (show 1 ≤ N by omega)
   have one : 1 ≤ (N : ℝ)^γ := Real.one_le_rpow np gp.le
@@ -78,6 +80,8 @@ theorem wide_terminal {ε : ℝ} (pos : 0 < ε) :
     ∃ B : ℕ, ∀ E : ℕ, 32 ≤ E → ∃ L : ℕ, ∀ (N K : ℕ) (x s : ℕ → ℕ),
       L ≤ N → (N : ℝ)^(1/2+ε) ≤ K → Segment x N → Diagram x s N → s 0 = 0 →
       cost x K N ≤ 2*N → Terminal x s N (K/2) E B := by
+  -- Leave room on both sides of the intermediate scale. It must fit inside the window
+  -- while its mass grows faster than the entire time budget.
   let δ := min ε (1/4)
   have dp : 0 < δ := by unfold δ; positivity
   have dl : δ ≤ 1/4 := min_le_right _ _
@@ -88,6 +92,8 @@ theorem wide_terminal {ε : ℝ} (pos : 0 < ε) :
   have gain : 1 < γ*(β+1) := by
     unfold γ β
     nlinarith
+  -- Fix the period bound before the accuracy parameter E. Later arguments need one
+  -- finite list of possible periods as E varies.
   obtain ⟨B,c,hc,bound⟩ := terminal_at_scale bp (by unfold β; linarith)
   refine ⟨B,?_⟩
   intro E ep

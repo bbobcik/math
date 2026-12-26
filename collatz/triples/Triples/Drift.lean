@@ -24,6 +24,7 @@ def slope : ℝ := log 3 / log 2
 
 /-- The two proposed means, expressed with one choice of logarithm. -/
 def lowerMean : ℝ := 25/3 - 12*(slope-1)
+/-- Mean cost of the negative cycle, which pays sixteen units in twelve rows. -/
 def upperMean : ℝ := 4/3
 
 variable {x s : ℕ → ℕ} {N : ℕ}

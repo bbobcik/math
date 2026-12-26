@@ -2,12 +2,13 @@
 \usepackage[width=144mm,height=241mm,includeheadfoot,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,array,booktabs,tikz,microtype}
 \definecolor{ink}{HTML}{215763}
-\newcommand{\papertitle}{The threshold exponent for overlapping\\binary 111s on Collatz excursions}
+\input{bits}
+\newcommand{\papertitle}{The threshold exponent for overlapping\\binary \titlebits{111}s on Collatz excursions}
 \newcommand{\paperauthor}{Boleslav Bobčík}
 \input{version}
 \usepackage[colorlinks,allcolors=ink,bookmarksnumbered,pdfauthor={\paperauthor},
  pdftitle={The threshold exponent for overlapping binary 111s on Collatz excursions (v\releaseversion)},
- pdfsubject={Binary words in odd inputs, version \releaseversion}]{hyperref}
+ pdfsubject={Binary triples along excursions of the odd Collatz map, version \releaseversion}]{hyperref}
 \setlength{\emergencystretch}{1.2em}
 \linespread{1.10}
 \raggedbottom
@@ -24,15 +25,18 @@
     \hfil\normalfont\thepage}
   \let\@evenhead\@oddhead}
 \makeatother
+\newcommand{\termanchor}[1]{\leavevmode\phantomsection\label{#1}}
 \newcommand{\stephead}[1]{\par\medskip\phantomsection\noindent\textit{#1.}\enspace\ignorespaces}
 \numberwithin{equation}{section}
+\newtheoremstyle{paperslanted}{}{}{\slshape}{}{\bfseries}{.}{5pt plus 1pt minus 1pt}{}
+\theoremstyle{paperslanted}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{plain}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
-\newcommand{\bits}[1]{\mathtt{#1}}
-\newcommand{\wt}{\mathop{\rm wt}}
+
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\Sec}[1]{\S\ref{#1}}
@@ -59,15 +63,18 @@
 \input{lifts}
 \input{returns}
 \input{strips}
+\clearpage
 \input{witnesses}
 \input{selection}
 \input{correction}
+\clearpage
 \input{verification}
 \clearpage
 \input{conclusion}
 \clearpage
 \appendix
 \input{graphs}
+\clearpage
 \input{origins}
 \input{references}
 \end{document}

@@ -18,7 +18,8 @@ arbitrary values after the observation.
 using a minimizer. [Check.lean](Check.lean) imports the public library,
 expands the two means and the twelve corrections, and checks eventual
 existence in the threshold statement. It also checks the endpoint-only
-bound and construction. The general estimate for growing widths is
+bound and construction. A separate check derives the cell transition
+from the source margin alone, as in §4.1. The general estimate for growing widths is
 stated as a uniform lower bound on every admissible path. The endpoint
 limit follows by comparison with the excursion upper bound. These
 are useful stronger forms of the lower estimates in the paper.
@@ -44,7 +45,6 @@ errors, checks dependency revisions and license, and checks both
 consumers. [The library consumer](../../triples/Check.lean) collects
 transitive axioms of every declaration in the imported local modules.
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed.
-The expected count for this version is 8,166 declarations in 174 modules.
 
 The first replay starts with an empty environment for `Triples.AgeBound`,
 including the imported proof of Evertse's result. The second replays
@@ -74,6 +74,14 @@ its temporary files. It does not modify the proof sources.
 | [origins.py](origins.py) | Produce the membership hints for Appendix B, including the complement. |
 | [replay.py](replay.py) | Derive the phases separately, enumerate the small cycles, check all 6,619,136 candidate edges from the supplied potentials and recompute the origins and slope tests. |
 
+The C++ program prints its graph sizes and maximum potentials to standard
+error. The Python check reads the proposed labels from standard input.
+It derives the phases from the tail test, reconstructs the possible
+words and successors, and counts each inequality after checking it.
+Each bin gives four tests even when candidates share a destination.
+Compare the signed denominators, vertex counts, edge tests and maxima
+with the table in [Appendix A.3](../paper/graphs.tex).
+
 The replay visits 2,940,327 eligible small starts across the seven cases.
 In the negative denominator-23 case 7,820 of 1,002,984 reach 2743.
 The least running four-bit weight is $-213$. The latest first visit
@@ -81,9 +89,67 @@ among those reaching 2743 is at step 85. All but 2451 and 2743 fail
 a prefix comparison by step 69.
 
 The positive lifts in the replay check all twelve remainders, four
-switches and three endpoint examples. They test attainability on
-specific paths. Minimality for arbitrary paths requires the proofs
-in §§4–8. Neither the compiler producing the potentials nor the
+switches at widths of at least 24 bits and three endpoint examples. Two additional
+switches and all twelve table lifts test the upper bounds at widths 1
+through 23. These examples test specific paths. Minimality for arbitrary
+paths requires the proofs in §§4–8. Neither the compiler producing the potentials nor the
 generators are trusted by the Lean theorems.
+
+## Verification record
+
+On 26 December 2026 the following checks ran on 64-bit Linux with Lean 4.35.0-rc3
+(`470d5ce1400764999581fd26d5d72b00d990b0f4`) and Lake 5.0.0-src.
+The build used a separate copy of the sources and the pinned dependencies
+above. It reused the mathlib cache. It began without build products for
+either `Triples` or Subspace Theorems and rebuilt the imported arithmetic
+proof from source. Both dependency revisions and the upstream license
+matched.
+
+| Check | Observed result |
+|---|---|
+| Library and consumers | `lake build Triples` and both `Check.lean` files passed with warnings treated as errors. |
+| Transitive axiom check | `Checked 8165 declarations from 174 local modules`. No axiom outside the permitted three occurred. |
+| Arithmetic replay | `leanchecker -v --fresh Triples.AgeBound` passed, including the imported proof of Evertse's Corollary 2. |
+| Local replay | `leanchecker -v Triples` passed. The replay list matched all 174 source modules exactly. |
+| Integer reproduction | All 1,654,784 vertices and 6,619,136 edge tests passed. The generated Lean files and packed ranks matched byte for byte. |
+
+For each of `narrow_limit`, `wide_exact`, `wide_limit`,
+`threshold_exponent`, `endpoint_lower` and `endpoint_counterexample`,
+`#print axioms` reported `[propext, Classical.choice, Quot.sound]`.
+
+The separate referee computation checked the proposed potentials with
+another implementation of the edge tests. Its counts and maximum
+potentials agreed in every graph. The Lean build and both kernel replays
+above were performed separately from that review.
+
+### Identifying the checked sources
+
+With LF line endings, the following command from `collatz/` gives the
+SHA-256 digest of the sorted checksums of the 174 modules, two consumers
+and three build inputs. The first digest identifies the sources used for
+the 26 December kernel replays. The dependency revisions are fixed by the manifest.
+
+```bash
+{ find triples/Triples -name '*.lean' -type f
+  printf '%s\n' triples/{Triples.lean,Check.lean,lakefile.toml,lake-manifest.json,lean-toolchain} binary-triples/verification/Check.lean
+} | LC_ALL=C sort | xargs sha256sum | sha256sum
+```
+
+```text
+74183c85e5fe963b30968669d74df4825a1ef316211d1ee9b2569ca6d66d96c8
+```
+
+On 27 December 2026 we added explanatory comments to 61 Lean files.
+A comparison of all 174 modules and both consumers with the sources
+above confirmed that the Lean code was unchanged. We rebuilt the library
+with cached dependencies and ran both consumers again. The axiom check
+again covered 8,165 declarations in 174 modules. The kernel replays
+reported above were not repeated.
+
+The same command gives the following digest for the commented sources.
+
+```text
+2954307cc7561cfa8e1b65359f3c579f2943de764ea71381b5db029ca6d36ae7
+```
 
 [Licenses](../../../LICENSE.md)

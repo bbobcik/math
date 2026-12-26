@@ -34,7 +34,7 @@ list. Their common denominator suggests \(Q\).
 For a finite total the test succeeds after the last hit. Multiplying
 by powers of two modulo \(Q\) transports the residue back to
 \(-z\bmod Q\). A negative integer is excluded, since \(b=Q\)
-fails and \(b=0\) is then impossible. Reducing the fraction
+fails and \(b=0\) is then impossible. \termanchor{eligible}Reducing the fraction
 gives \(z/Q=\sigma a/q\) where \(a>0\) is odd,
 \(\sigma\in\{1,-1\}\) and \(-\sigma a\bmod q\in R_q\).
 Call such a magnitude eligible. The reduced equation is
@@ -65,8 +65,8 @@ without descent, including those which never return, are
 \end{array}
 \]
 One can remove powers of two from a positive integer \(v\) by
-dividing by \(((v\,\mathrm{xor}\,(v-1))+1)/2\), since subtracting
-one flips its trailing zeros and the next bit.
+dividing by \(((v\mathbin{\mathrm{xor}}(v-1))+1)/2\), since subtracting
+one flips each trailing \bits{0} and the preceding \bits{1}.
 
 Follow each survivor up to the first repeated magnitude. Nine of
 the 23 starts have a nonempty transient part. The union of the
@@ -99,7 +99,7 @@ of \(w,\floor{w/2},\floor{w/4}\). Direct substitution gives
 \(3c+36s\ge61p\) and the stated strict negative inequality.
 Repeated turns preserve them.
 
-The formal check uses a second way to sum the same paths.
+\termanchor{smalllabels}The formal check uses two labels to sum the same paths.
 On the 124 values, with \(k\) the row count, verify
 \[
  U(a')+61\le U(a)+3k+36g,\qquad
@@ -116,35 +116,35 @@ Summing around a return cancels the labels.
 A vertex records a residue and the leading interval of an unsigned
 magnitude. With \(h\) its bit length, put
 \[
-       v=a/2^h,\quad S=2^k,\quad i=\floor{Sv},\quad
+       \xi=a/2^h,\quad S=2^k,\quad i=\floor{S\xi},\quad
        b2^h\equiv-\sigma a\pmod q,\quad b\in R_q .
 \]
-Thus \(S/2\le i<S\). The following table specifies all the graphs.
-It gives the number of vertices and the largest potential obtained
-by the iteration below.
+Thus \(S/2\le i<S\). The table counts four edge tests per
+vertex, including repeated destinations. The last column gives
+the largest potential obtained by the iteration below.
 \begin{center}\small
-\begin{tabular}{rrrrrr}
+\begin{tabular}{@{}rrrrrrr@{}}
 \toprule
-\(\sigma q\)&\(L\)&\(k\)&word bits&vertices&maximum\\
+\(\sigma q\)&\(L\)&\(k\)&word bits&vertices&edge tests&maximum\\
 \midrule
-1&\(2^{17}\)&18&18&131072&111\\
-5&\(2^{19}\)&15&17&65536&76\\
-\(-5\)&\(2^{19}\)&17&19&262144&98110\\
-7&\(2^{19}\)&15&17&98304&76\\
-\(-7\)&\(2^{19}\)&16&18&196608&176236\\
-23&\(2^{22}\)&17&21&720896&187\\
-\(-23\)&\(2^{22}\)&15&19&180224&241229\\
+1&\(2^{17}\)&18&18&131072&524288&111\\
+5&\(2^{19}\)&15&17&65536&262144&76\\
+\(-5\)&\(2^{19}\)&17&19&262144&1048576&98110\\
+7&\(2^{19}\)&15&17&98304&393216&76\\
+\(-7\)&\(2^{19}\)&16&18&196608&786432&176236\\
+23&\(2^{22}\)&17&21&720896&2883584&187\\
+\(-23\)&\(2^{22}\)&15&19&180224&720896&241229\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\stephead{Lower bound at a vertex}
+\stephead{Lower bound at a vertex}\label{charge}
 Divide the least \(h\)-bit residue of \(\sigma a/q\) by \(2^h\).
-It is \((b+\sigma v)/q\), by congruence and the range \([0,1)\).
+It is \((b+\sigma\xi)/q\), by congruence and the range \([0,1)\).
 Put \(D=qS\), let \(B\) be the largest power of two at most \(D\),
 and put \(l=bS+i\) for positive sign, \(l=bS-i-1\) for negative
 sign. The fraction lies in \([l/D,(l+1)/D)\). For negative
-sign the excluded endpoint would require \(Sv\) integral, impossible
+sign the excluded endpoint would require \(S\xi\) integral, impossible
 because \(a\) is odd and \(h>k\) in those cases. The top
 \(\log_2 B\) bits of the residue give one of the integers
 \[
@@ -160,7 +160,7 @@ Before normalization form the integer
 \(u=\floor{S(3a+\sigma q)/2^h}\). For \(a\ge L\), \(qS\le2^h\)
 by the table. For positive sign use the four candidates
 \(3i,\ldots,3i+3\), and for negative sign \(3i-1,\ldots,3i+2\).
-They include the actual value, since \(i\le Sv<i+1\).
+They include the actual value, since \(i\le S\xi<i+1\).
 For each candidate put \(f=2\) if \(u<2S\), and \(f=4\)
 otherwise. The destination is
 \[
@@ -172,11 +172,11 @@ for the destination bit length \(h'\). This proves both formulas
 by \eqref{reduced}, even for a small destination. Extra edges only
 strengthen the test.
 
-\stephead{A finite system of inequalities}
+\stephead{A finite system of inequalities}\label{potential}
 Write \(w=3k_0-4\) for positive sign and \(w=3000k_0-4001\)
 for negative sign. Set \(V=0\) everywhere. Scan vertices in
 decreasing lexicographic order of \((b,i)\), and candidate \(u\)
-in increasing order. For each edge \(v\to v'\) replace
+in increasing order. For each edge from \(v=(b,i)\) to \(v'\) replace
 \[
                      V(v)\ \leftarrow\ \max(V(v),V(v')-w(v)).
 \]
@@ -186,6 +186,11 @@ certificate is the final test on every vertex and edge,
 \[
                  0\le V(v)\le250000,\qquad V(v')\le V(v)+w(v).
 \]
+From \code{collatz/binary-triples}, run \code{verification/reproduce.sh}.
+The program \code{potentials.cpp} proposes the values of \(V\).
+The separate check in \code{replay.py} recomputes the charges and
+successors and tests all 6,619,136 inequalities on edges.
+
 On a closed path these bounds give \(3c\ge4p\) for positive sign
 and \(3000c\ge4001p\) for negative sign. On an open negative
 path of \(t\) large sources they give \(3000c\ge4001t-250000\).

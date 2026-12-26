@@ -15,6 +15,17 @@ open Filter Topology Collatz.Triples
 example : copies 15 4 = 2 ∧ copies 23 4 = 1 ∧ copies 35 4 = 0 ∧
     copies 7 12 = 1 ∧ cost (fun i => [15,23,35,53][i]?.getD 0) 4 3 = 3 := by decide
 
+-- Truncating a template preserves upper bounds at every width.
+-- Width 24 suffices for equality with the full table charge
+-- in the lifting theorem. In particular the switch loss uses K itself.
+example (N K : ℕ) (h : 0 < N) :
+    ∃ x, Excursion x N ∧ x 0%12 = 3 ∧
+      (cost x K N : ℝ) ≤ lowerMean*N + (K : ℝ)^2 + 9 :=
+  switch_lift N K h
+
+example (N K : ℕ) (h : 0 < N) : minimum N K ≤ target N :=
+  table_upper N K h
+
 -- This uniform bound gives the lower limit for every growing width.
 example {δ : ℝ} (h : 0 < δ) :
     ∃ M : ℕ, ∀ N K : ℕ, M ≤ N → M ≤ K → ∀ x, Segment x N →
@@ -56,3 +67,29 @@ example {r K : ℕ} (a : 85 ≤ r) (b : 24 ≤ K) :
     ∃ x, Segment x (12*r+4) ∧ x 0 < x (12*r+4) ∧
       cost x K (12*r+4) = 16*r ∧ target (12*r+4) = 16*r+5 :=
   endpoint_counterexample a b
+
+-- Section 4.1 only needs room above the source. Diagram.vertical uses
+-- room above both rows, which the witness rectangle always provides.
+-- Cancel the source power of two first. The remainder of x i is at most
+-- the divisor minus one, so even after adding one the carry is below 3.
+example {x s : ℕ → ℕ} {T i b : ℕ} (p : Diagram x s T)
+    (time : i < T) (room : s i < b) :
+    Sieve.Edge 3 (cell (aligned x s i) b) (cell (aligned x s (i+1)) b) := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le room.le
+  unfold cell
+  rw [p.step i time, aligned, pow_add,
+    show 3*(2^s i*x i)+2^s i = 2^s i*(3*x i+1) by ring,
+    Nat.mul_div_mul_left _ _ (by positivity), Nat.mul_div_mul_left _ _ (by positivity)]
+  let d := 2^k
+  have pos : 0 < d := by unfold d; positivity
+  have low := Nat.div_mul_le_self (x i) d
+  have high := (Nat.div_lt_iff_lt_mul pos).mp (Nat.lt_succ_self (x i/d))
+  rw [Nat.succ_mul] at high
+  have a : 3*(x i/d) ≤ (3*x i+1)/d := by
+    rw [Nat.le_div_iff_mul_le pos, Nat.mul_assoc]
+    omega
+  have b : (3*x i+1)/d < 3*(x i/d)+3 := by
+    rw [Nat.div_lt_iff_lt_mul pos, Nat.add_mul, Nat.mul_assoc]
+    omega
+  change Sieve.Edge 3 (x i/d%1024) ((3*x i+1)/d%1024)
+  exact ⟨by omega, (3*x i+1)/d-3*(x i/d), by omega, by omega⟩

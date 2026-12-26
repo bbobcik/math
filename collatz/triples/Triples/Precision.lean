@@ -15,6 +15,8 @@ requirement comes from the signed growth estimate throughout the turn.
 namespace Collatz.Triples
 open Grid
 
+/-- The certificate interface requires one verified potential per grid. Only existence
+enters the uniform precision argument. -/
 def Graphs := ∀ d : Grid, ∃ data, d.verified data = true
 
 /-- Finiteness is used before the trajectory is chosen. -/
@@ -25,6 +27,8 @@ theorem detection (A L : ℕ) :
     intro z
     by_contra! e
     exact (e 0).1 (allowed_of_bounded (C := 61*L) (fun i => (e i).2.le))
+  -- Only finitely many starting numerators are relevant. Take a maximum over those
+  -- numerators before choosing the walk.
   choose k hk using point
   let I := Finset.Icc (-(2^A : ℤ)) (2^A)
   refine ⟨I.sup k,?_⟩
@@ -52,6 +56,8 @@ theorem SignedReturn.height_bound {z : ℕ → ℤ} {s : ℕ → ℕ} {n A i : �
   exact (pow_le_pow_iff_right₀ (by decide : (1 : ℕ) < 2)).mp
     ((Nat.log2_self_le zero).trans bound)
 
+/-- Choose the width before choosing a return. A bound on the initial numerator and
+the length controls all intermediate numerators, and extra bits can be discarded. -/
 theorem return_precision (verified : Graphs) (A L : ℕ) :
     ∃ P, ∀ K ≥ P, ∀ (z : ℕ → ℤ) (x s : ℕ → ℕ) (n : ℕ), SignedReturn z s n →
       n ≤ L → |z 0| ≤ 2^A → (∀ i < n, Matches (x i) (z i) K) →
@@ -59,6 +65,8 @@ theorem return_precision (verified : Graphs) (A L : ℕ) :
   obtain ⟨P,detect⟩ := detection A L
   refine ⟨P+24+A+10*L,?_⟩
   intro K wide z x s n h len small obs
+  -- A high score pays for the return at once. Otherwise the allowed residue
+  -- determines a grid, where the size dichotomy selects the certificate.
   rcases detect K (by omega) _ small with allow | high
   · obtain ⟨d,first⟩ := classify allow
     rcases h.ranges first with large | ready
@@ -70,6 +78,8 @@ theorem return_precision (verified : Graphs) (A L : ℕ) :
     rw [score_eq (by decide : (805 : ℤ)%2 = 1) (obs 0 h.pos)]
     omega
 
+/-- Combine the detection and return bounds at a common precision to obtain the cycle
+test used in the block argument. -/
 theorem tests_of_graphs (verified : Graphs) (A L : ℕ) : ∃ P, CycleTest A L P := by
   obtain ⟨P,test⟩ := return_precision verified A L
   refine ⟨P,?_⟩

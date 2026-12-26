@@ -35,6 +35,8 @@ width powers. These two quantities play different roles in absorption. -/
 def totalMass (β : ℝ) (f : Lifetime → ℕ) (as : List Lifetime) : ℝ :=
   (as.map fun a => mass β (f a)).sum
 
+/-- Sum by age within a lifetime, retaining each occurrence even when several runs
+have the same width. -/
 private theorem Lifetime.sum_runs (a : Lifetime) (f : Run → ℝ) :
     (a.runs.map f).sum = ∑ i ∈ Finset.range a.n, f ⟨a.w i, i⟩ := by
   rw [Lifetime.runs, List.map_ofFn, List.sum_ofFn,

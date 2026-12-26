@@ -1,14 +1,18 @@
-# The threshold exponent for overlapping binary 111s on Collatz excursions
+# The threshold exponent for overlapping binary `111`s on Collatz excursions
 
-**Boleslav Bobčík** · Version 1.0.0 · Local review draft
+**Boleslav Bobčík** · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0)
 
-The odd inputs 15, 23 and 35 have low four-bit words 1111, 0111
-and 0011. They contribute two, one and zero copies of 111.
-The next value, 53, is the endpoint. What is the smallest total
-that can be achieved by choosing the starting integer?
+The odd Collatz map triples an odd integer, adds one and divides out
+all factors of two. Starting at 15 gives the following path, with
+binary expansions in parentheses.
 
-Take $N$ distinct odd inputs above one, removing all factors of two
-after each multiplication by three and addition of one. Require every
+15 (`1111`) → 23 (`10111`) → 35 (`100011`) → 53 (`110101`)
+
+The lowest four bits of the three inputs are `1111`, `0111` and
+`0011`. They contribute two, one and zero copies of `111`.
+The endpoint 53 is excluded.
+
+Consider $N$ steps with distinct inputs above one. Require every
 subsequent value through the endpoint to exceed the initial value.
 Count overlapping copies within the lowest $K$ bits at each input.
 Both $N$ and $K$ may influence the choice of start.
@@ -21,19 +25,20 @@ Both $N$ and $K$ may influence the choice of start.
   $(0,0,0,3,5,9,12,13,13,14,16,16)$. The limiting mean is $4/3$.
 * For a target strictly between the means the first sufficient width
   is $N^{1/2+o(1)}$. The proof gives neither a limiting constant nor
-  an effective onset. Requiring only an endpoint rise preserves the
-  two limits but can lower the total by at least five.
+  an effective onset. With distinct inputs and only $x_N\ge x_0$,
+  both limits persist. Even a strict endpoint rise allows totals five
+  below the table for arbitrarily large lengths.
 
 The patterns describe finite words on positive paths. The result
 does not decide the Collatz conjecture.
 
-| Document | PDF after building | TeX |
+| Document | PDF | TeX |
 |---|---|---|
-| Research paper · 24 pages | [Paper](paper/build/binary-triples-v1.0.0.pdf) | [Source](paper/binary-triples.tex) |
-| How few triples can you get? · 7 pages | [Illustrated synopsis](synopsis/build/binary-triples-synopsis-v1.0.0.pdf) | [Source](synopsis/synopsis.tex) |
-| Four free rows · 4 pages | [Research story](origins/build/binary-triples-origins-v1.0.0.pdf) | [Source](origins/origins.tex) |
+| Research paper · 25 pages | [Paper](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-v1.0.0.pdf) | [Source](paper/binary-triples.tex) |
+| Binary triples on a Collatz path · 7 pages | [Illustrated synopsis](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-synopsis-v1.0.0.pdf) | [Source](synopsis/synopsis.tex) |
+| Four free rows · 4 pages | [Research story](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-origins-v1.0.0.pdf) | [Source](origins/origins.tex) |
 
-[Review guide](REVIEW.md) · [Lean proof map](../triples/) · [Verification guide](verification/)
+[Review guide](REVIEW.md) · [Lean proof map](../triples/) · [Verification guide](verification/) · [Verification record](verification/#verification-record)
 
 ## Build the documents
 

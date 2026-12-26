@@ -1,27 +1,22 @@
 \section{From one interior change to earlier triples}\label{witnesses}
-The position of a bit on the page depends on how many divisions
-have already occurred. We therefore use the aligned columns of
-\eqref{aligned}. For \(t\ge2m\) put \(D_t(m)=S_t-S_{t-2m}\).
+Theorem~\ref{interior} supplies earlier marks, and Lemma~\ref{witness}
+turns them into triples. In the aligned rows of \eqref{aligned}, the
+measured window shifts by \(D_t(m)=S_t-S_{t-2m}\) columns over
+the \(2m\) steps preceding \(t\).
 
 \begin{theorem}[Window estimate]\label{window}
-For each \(0<\beta<1\) there are \(c>0\) and \(m_0\) with the
-following property. Suppose \(m\ge m_0\), \(2m\le t\le N\) and
-\(Qx_t\) has a mark at \(i\), where
-\begin{equation}\label{margins}
-             5m\le i,\qquad i+3m+D_t(m)\le K .
-\end{equation}
-Then
-\[
+For each \(0<\beta<1\) there are \(c>0\) and \(m_0\) such that,
+whenever \(m\ge m_0\) and \(2m\le t\le N\), a mark of \(Qx_t\)
+at a cut \(5m\le i\le K-3m-D_t(m)\) implies
+\begin{equation}\label{windowbound}
              \sum_{s=t-2m}^{t-1}b_K(x_s)\ge c m^{1+\beta}.
-\]
+\end{equation}
 \end{theorem}
-The endpoint supplies the change and is excluded from the sum.
-We need only the odd step equations in this interval.
+Only the odd step equations on this interval are needed.
 
-\panel{The columns in the proof of Theorem~\ref{window}. Gray
-lines indicate the measured ends of successive rows after alignment.
-The interior estimate supplies marks in the shaded rectangle.
-The marked point on the last row need not be a measured triple.}{
+\panel{Each gray segment spans the measured bits of one aligned row.
+The mark at \(S_t+i\) forces marks in the auxiliary rows \(y_s\)
+in the shaded region. Only earlier inputs contribute to \eqref{windowbound}.}{
 \begin{tikzpicture}[x=.83cm,y=.63cm]
 \foreach \t in {0,...,8}{
 \draw[black!45] (.26*\t,-.7*\t)--(10+.26*\t,-.7*\t);
@@ -34,7 +29,7 @@ The marked point on the last row need not be a measured triple.}{
 \node[left] at (-.2,-5.6){\(t\)};
 \node[above] at (3.3,0){\(B\)};
 \node[above] at (9.3,0){\(B+6m\)};
-\node[below] at (7.3,-5.6){\(S_t+i=B+4m\)};
+\node[below=2pt] at (7.3,-5.6){\(S_t+i=B+4m\)};
 \node[below] at (2.08,-5.6){\(S_t\)};
 \end{tikzpicture}}
 

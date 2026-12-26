@@ -40,6 +40,8 @@ theorem Diagram.return_bound {x s : ℕ → ℕ} {n A L H P K : ℕ} {z : ℤ}
   have bound : |shadow s z n| ≤ 2^(A+10*n) :=
     (le_mul_of_one_le_left (abs_nonneg _) (by exact one_le_pow₀ (by decide))).trans
       follow.growth
+  -- A repeated label gives a congruence with the initial representative. The growth
+  -- estimate makes the modulus larger than the possible difference.
   have close : |z-shadow s z n| < 2^(H-s n) := by
     have low : (2 : ℤ)^A ≤ 2^(A+10*n) := pow_le_pow_right₀ (by decide) (by omega)
     have high : (2 : ℤ)^(A+10*n+2) ≤ 2^(H-s n) :=
@@ -76,6 +78,8 @@ theorem Diagram.deficit_bound {x s : ℕ → ℕ} {N A L H P K : ℕ}
     unfold deficit
     rw [cost]
     omega
+  -- Distinct exceptional rows receive distinct labels. A repeated label therefore
+  -- supplies both a small representative and a return within one block.
   have same : ∀ i j, i < j → j < N → label x A H L i = label x A H L j →
       deficit x s K j ≤ deficit x s K i := by
     intro i j lt hj eq

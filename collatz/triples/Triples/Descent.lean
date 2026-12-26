@@ -37,6 +37,8 @@ theorem xor_low {y : ℕ} (odd : y%2 = 1) (g : ℕ) :
     change ((2*x) ^^^ (2*x-1))+1 = _
     omega
 
+/-- On a known factorization with odd cofactor the executable stripping operation
+recovers precisely that cofactor. -/
 theorem removeTwos_eq {y : ℕ} (odd : y%2 = 1) (g : ℕ) :
     removeTwos (2^g*y) = y := by
   rw [removeTwos,xor_low odd,Nat.mul_div_cancel_left _ (by decide),

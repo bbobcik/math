@@ -77,11 +77,14 @@ noncomputable def charge (ε δ : ℝ) (h : ℕ) (rs : List Run) : ℝ :=
 def countOld (h : ℕ) (rs : List Run) : ℕ :=
   (rs.filter fun r => decide (h ≤ r.age)).length
 
+/-- Both parts of the charge are nonnegative, so a boundary run may be discarded in a lower bound. -/
 private theorem charge_nonneg {ε : ℝ} (he : 0 < ε) (δ : ℝ) (h : ℕ) (rs : List Run) :
     0 ≤ charge ε δ h rs := by
   unfold charge
   positivity
 
+/-- Split a row at a prescribed boundary and add the charges of the two disjoint
+pieces. -/
 private theorem charge_append (ε δ : ℝ) (h : ℕ) (p q : List Run) :
     charge ε δ h (p ++ q) = charge ε δ h p + charge ε δ h q := by
   simp [charge, short, width, mul_add]
@@ -124,6 +127,8 @@ theorem row_age {ε δ : ℝ} (he : 0 < ε) (hd : 0 < δ) :
   intro h hh x t
   -- Induct on the number of old runs still to be visited, retaining
   -- the age at the preceding cut. Young runs are consumed in one block.
+  -- Once an old run fixes the left boundary, each subsequent old run closes one
+  -- interval. Induct on the number of such right boundaries.
   have after : ∀ n : ℕ, ∀ b j rs, countOld h rs = n → Age x b t j → h ≤ j →
       Row x t b rs → ∀ loss : ℝ, 0 ≤ loss →
       (1 ≤ loss ∨ upper (x t) (b + width rs) = 0) →
@@ -181,6 +186,8 @@ theorem row_age {ε δ : ℝ} (he : 0 < ε) (hd : 0 < δ) :
   by_cases empty : countOld h rs = 0
   · rw [empty, Nat.cast_zero, mul_zero]
     exact add_nonneg (charge_nonneg he δ h rs) (by positivity)
+  -- The first old run has no left partner. Set it aside and apply the interval
+  -- estimate only to the remaining old runs.
   obtain ⟨p, r, q, eq, _, age, rest⟩ := first_old (Nat.pos_of_ne_zero empty)
   subst rs
   obtain ⟨_, _, high, tail⟩ := row.split

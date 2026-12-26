@@ -1,6 +1,8 @@
 \section{Positive paths with prescribed low digits}\label{lifts}
 There is a useful asymmetry in the congruences. Running forwards
 loses \(g\) bits at a step. Running backwards gains \(g\).
+A \emph{lift} realizes the prescribed gaps and low bits on a path
+of positive integers.
 
 \begin{lemma}\label{lifting}
 Prescribe \(N\) positive gaps, their partial sums \(S_t\), and
@@ -14,9 +16,8 @@ satisfy \eqref{above}. The single comparison at \(N\) suffices for
 From a prescribed odd \(y\) modulo \(2^h\) solve
 \(3x+1\equiv2^g y\pmod{2^{h+g}}\). The solution is odd, and
 its quotient after exactly \(g\) halvings has the prescribed word.
-Iterating gives a class modulo \(2^{K+S_N}\). We may also impose
-\(3\mid x_0\). When the first gap is one this gives
-\(x_0\equiv3\pmod{12}\).
+Iteration gives a class modulo \(2^{K+S_N}\). We may also impose
+\(3\mid x_0\), giving \(x_0\equiv3\pmod{12}\) if the first gap is one.
 
 Each \(x_t\) is affine in \(x_0\) with slope \(3^t/2^{S_t}\)
 and positive constant term for \(t>0\). The slopes are distinct
@@ -69,7 +70,8 @@ part bounds the possible disagreement in the measured window.}{
 The negative count through \(n\) rows is at most \(4n/3+8\)
 and the positive one through \(b\) rows at most \(b/3\), again by
 the proper prefixes. At most \(K\) old rows can disagree in the
-window, each costing at most \(K\) more. Thus, for \(K\ge24\),
+window, each costing at most \(K\) more. A matched word costs at
+most its full count even for \(K<24\). Thus for every width
 \begin{equation}\label{upper}
  C(N,K)\le 4N/3-b+8+K^2\le u_0N+9+K^2 .
 \end{equation}
@@ -88,6 +90,8 @@ divisions and sixteen copies. Since \(2^{19}<3^{12}\) and
 Prescribe the actual terminal word of this rational path.
 Lemma~\ref{lifting} now gives
 \begin{equation}\label{attain}
-                      C(N,K)\le T(N) \quad (K\ge24).
+                      C(N,K)\le T(N).
 \end{equation}
-This construction does not use any asymptotic estimate.
+For \(K\ge24\) the lift costs exactly \(T(N)\). For smaller widths
+truncate the observation of a lift at width 24. This proves the
+upper bound without any asymptotic estimate.

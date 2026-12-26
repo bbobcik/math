@@ -15,10 +15,15 @@ when that destination is below the grid cutoff.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- Restore the sign of the grid before forming the congruence for a binary word. -/
 def signed (d : Grid) (a : ℕ) : ℤ := if d.negative then -(a : ℤ) else a
 
+/-- Every grid has a positive denominator, so reduction gives a bounded
+representative. -/
 theorem q_pos (d : Grid) : 0 < d.q := by cases d <;> decide
 
+/-- The denominator is odd. Halving a residue therefore has a unique meaning modulo q.
+-/
 theorem coprime (d : Grid) : d.q.Coprime 2 := by cases d <;> decide
 
 /-- At height zero use the least nonnegative representative. -/
@@ -42,6 +47,8 @@ theorem initial_mem {d : Grid} {a : ℕ} (h : d.admits a = true) :
 /-- Multiplication by the inverse of two on the finite phase set. -/
 def halve (d : Grid) (b : ℕ) := b*((d.q+1)/2)%d.q
 
+/-- Modular halving preserves the listed phases. Negative grids exclude phase zero,
+which would place the representative on the wrong side of an endpoint. -/
 theorem phase_facts {d : Grid} {b : ℕ} (h : b ∈ d.residues) :
     b < d.q ∧ (d.negative = true → 0 < b) ∧ d.halve b ∈ d.residues ∧
     (2 : ℤ)*(d.halve b : ℤ) ≡ b [ZMOD d.q] := by
@@ -51,10 +58,14 @@ theorem phase_facts {d : Grid} {b : ℕ} (h : b ∈ d.residues) :
     cases d <;> decide +kernel
   exact of_decide_eq_true (List.all_eq_true.mp check _ h)
 
+/-- Starting from the opposite of the signed magnitude, halve modulo q once for each
+bit of precision. -/
 def phase (d : Grid) (a : ℕ) : ℕ → ℕ
   | 0 => d.initial a
   | h+1 => d.halve (d.phase a h)
 
+/-- After H halvings the phase still belongs to the table and multiplication by 2^H
+recovers the initial residue. -/
 theorem phase_spec {d : Grid} {a : ℕ} (h : d.admits a = true) (H : ℕ) :
     d.phase a H ∈ d.residues ∧
     (2 : ℤ)^H*(d.phase a H : ℤ) ≡ -d.signed a [ZMOD d.q] := by

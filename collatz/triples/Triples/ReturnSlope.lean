@@ -17,9 +17,13 @@ namespace Collatz.Triples.SignedReturn
 open Grid
 variable {z : ℕ → ℤ} {s : ℕ → ℕ} {n : ℕ}
 
+/-- Along a return the cumulative gap never decreases, so consecutive differences
+telescope as natural numbers. -/
 theorem mono (h : SignedReturn z s n) {i : ℕ} (hi : i < n) :
     s i ≤ s (i+1) := by have := (h.step i hi).positive; omega
 
+/-- Multiply the step inequalities around the return. The endpoint magnitudes cancel,
+leaving a lower bound of nineteen halvings per twelve steps on average. -/
 theorem large_slope (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0))
     (large : ∀ i < n, 2^(d.depth+1) ≤ d.mag (z i)) :
     19*n ≤ 12*(s n-s 0) := by
@@ -40,6 +44,8 @@ theorem large_slope (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0))
     rw [← mul_assoc]
     exact (mul_le_mul_of_nonneg_right (by decide : (1000 : ℤ)^12*2^19 ≤ 2999^12)
       (by positivity)).trans p
+  -- Multiply the estimates without dividing by the intermediate magnitudes. Only the
+  -- initial and current magnitudes remain in the induction invariant.
   have total : ∀ i ≤ n, (2 : ℤ)^(19*i)*|z 0|^12 ≤ 2^(12*(s i-s 0))*|z i|^12 ∧ s 0 ≤ s i := by
     intro i hi
     induction i with
@@ -55,6 +61,8 @@ theorem large_slope (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0))
       exact (mul_le_mul_of_nonneg_right le (by decide : (0 : ℤ) ≤ 2^19)).trans (by
         rw [mul_assoc,mul_comm (|z i|^12)]
         exact mul_le_mul_of_nonneg_left g (by positivity))
+  -- Closure leaves the same absolute value at both ends. Oddness makes cancellation
+  -- legitimate even for a negative return.
   have final := (total n le_rfl).1
   rw [h.eq] at final
   have p : 0 < |z 0| := by have := h.odd (Nat.zero_le n); exact abs_pos.mpr (by omega)

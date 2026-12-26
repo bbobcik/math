@@ -62,6 +62,8 @@ The dummy value on other inputs is never used for a comparison. -/
 def representative (x A H : ℕ) : ℤ :=
   if h : Good x A H then Classical.choose h else 0
 
+/-- Recover both bounds on the chosen witness. Its size controls the number of labels
+and its congruence identifies the row at precision H. -/
 theorem Good.spec {x A H : ℕ} (h : Good x A H) :
     |representative x A H| ≤ 2^A ∧ Matches x (representative x A H) H := by
   rw [representative,dite_eq_left h]
@@ -75,6 +77,8 @@ def label (x : ℕ → ℕ) (A H L i : ℕ) : (ℕ × ℤ) ⊕ ℕ :=
 /-- An upper bound for the number of short signed integers. -/
 def capacity (A : ℕ) := (Icc (-(2:ℤ)^A) (2^A)).card
 
+/-- Count labels separately in each block, allowing one final incomplete block and a
+separate allowance for exceptional rows. -/
 theorem labels_card (x : ℕ → ℕ) (A H L N : ℕ) :
     ((range N).image (label x A H L)).card ≤
     (N/L+1)*capacity A + (exceptions x N A H).card := by

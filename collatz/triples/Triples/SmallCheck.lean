@@ -23,12 +23,15 @@ inductive Grid where
 
 namespace Grid
 
+/-- Denominator after reducing a signed numerator over 805. It stays fixed along a
+return in this grid. -/
 def q : Grid → Nat
   | pos1 => 1
   | pos5 | neg5 => 5
   | pos7 | neg7 => 7
   | pos23 | neg23 => 23
 
+/-- Which sign to restore when turning the positive magnitude into a numerator. -/
 def negative : Grid → Bool
   | neg5 | neg7 | neg23 => true
   | _ => false
@@ -48,6 +51,8 @@ def mask : Grid → Nat
   | pos23 => 8047776
   | neg23 => 340830
 
+/-- Bit r of the mask permits magnitudes congruent to r modulo q. The sign is already
+encoded by the choice of grid. -/
 def admits (d : Grid) (a : Nat) : Bool := ((d.mask >>> (a % d.q)) % 2 == 1)
 
 /-- The few inputs that need no descent proof. No assertion about

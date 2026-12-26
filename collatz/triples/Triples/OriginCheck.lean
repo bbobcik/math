@@ -15,6 +15,8 @@ check for a prefix whose slope is less than one.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- Read the proposed membership bit for an odd magnitude. One block covers 4096 odd
+numbers in a span of 8192 consecutive integers. -/
 def marked (a : Nat) := (originWords (a/8192) >>> (a/2%4096))%2 == 1
 
 /-- An explicit closed walk avoiding the chosen point. -/
@@ -49,6 +51,9 @@ def falls : Nat → Nat → Nat → Nat → Bool
       let f := ((raw ^^^ (raw-1))+1)/2
       3*p < q*f || falls k (raw/f) (3*p) (q*f)
 
+/-- Index j represents the odd magnitude 2j+1. A marked candidate must reach the cycle
+with enough credit and, except for two starts, fail a prefix slope test. An unmarked
+candidate needs a descent or a closed walk avoiding 2743. -/
 def originTest (j : Nat) :=
   let a := 2*j+1
   !neg23.admits a ||

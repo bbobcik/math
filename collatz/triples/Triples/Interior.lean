@@ -81,6 +81,8 @@ theorem interior_count {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
   obtain ⟨ρ,a,hr,ha,count⟩ := trajectory_count hb hb1 (by norm_num : (0 : ℝ) < 1/512)
   obtain ⟨b,hb',lead⟩ := leading_count hb hb1
   obtain ⟨D,big,scale⟩ := choose_scale hr
+  -- The long-gap argument works at a smaller scale. Pay its change of scale here so
+  -- that both branches give the same constant.
   let R : ℝ := ((2*D : ℕ) : ℝ)^β * (2*D : ℕ)
   have dp : 0 < D := by omega
   have rp : 0 < R := by unfold R; positivity
@@ -91,6 +93,8 @@ theorem interior_count {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
   obtain ⟨lp,room,edge,cmp⟩ := scale m size
   have mp : 3 ≤ m := by omega
   have nonneg : 0 ≤ mass β m := by unfold mass; positivity
+  -- When every gap is short the marks already span enough of the strip for the
+  -- trajectory estimate.
   by_cases short : ∀ i ≤ m/2, ShortGaps (x i) m g
   · have area := count (5*m) (m/2) 1 (5*m) g g x (fun _ => m/2)
       (by omega) (by omega) edge (fun i h => step i (by omega))
@@ -105,6 +109,8 @@ theorem interior_count {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
   · unfold ShortGaps at short
     push Not at short
     obtain ⟨t,ht,j,hj,mj,flat⟩ := short
+    -- A long constant stretch instead gives room to copy a leading word. Translate
+    -- its cuts back to their original columns before comparing counts.
     obtain ⟨y,one,s,send⟩ := long_copy (T := 64*L) (by unfold g; omega : 0 < g) mj flat
       (fun i hi => step _ (by unfold L at *; omega))
     have copy := census_shift (b := j-1) (t := t) (H := g) (T := 64*L+1)

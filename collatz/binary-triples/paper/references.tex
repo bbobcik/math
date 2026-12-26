@@ -3,7 +3,9 @@
 \newcommand{\zenodocite}[3]{%
   \href{https://doi.org/10.5281/zenodo.#1}{All versions: 10.5281/zenodo.#1}%
   \quad\href{https://doi.org/10.5281/zenodo.#2}{Version #3}}
+\begingroup\small
 \begin{thebibliography}{99}\raggedright
+\addcontentsline{toc}{section}{References}
 \bibitem{growth} Boleslav Bobčík.
 \emph{Uniform growth of pruned \(3x+1\) trees}. 2026.\newline
 \zenodocite{25601108}{25610570}{1.1.1}
@@ -102,36 +104,68 @@ least \(m^{3/2}/35\) digit changes}}. aiXiv 2612.03224 (2026).
 under \(\times2\) and \(\times3\): what measure rigidity gives, and why
 it does not constrain the density of odd steps}}.
 rStation 170, v1 (2026), Theorems 1--2.
-\end{thebibliography}
+\end{thebibliography}\endgroup
 
+\clearpage
 \section*{Terminology and notation}
-\noindent\small
-\begin{tabular}{@{}ll@{}}
+\addcontentsline{toc}{section}{Terminology and notation}
+\newcommand{\entry}[3]{\quad#2&\hyperref[#1]{#3}&\pageref{#1}\\}
+\newcommand{\grouphead}[1]{\addlinespace[.3em]\multicolumn{3}{@{}l}{\textbf{#1}}\\[.12em]}
+\linespread{1}\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
 \toprule
-Symbol or term & Definition or first use\\
+Symbol or term & Meaning & Page\\
 \midrule
-\(P,g,S_t\)&\hyperref[intro]{Odd map, gap and cumulative divisions}\\
-Excursion&\hyperref[above]{Comparison with the start at every prefix}\\
-\(N,K,b_K\)&\hyperref[intro]{Input count, width and overlapping triples}\\
-\(C_K,C,m\)&\hyperref[minimum]{Path cost, minimum and minimum mean}\\
-\(d,u_0,u_1\)&\hyperref[results]{Growth slope and limiting means}\\
-\(T,c_r\)&\hyperref[table]{Total and twelve corrections}\\
-\(K_u\)&\hyperref[exponent]{First width forcing a specified mean}\\
-\(a/q,b_\infty\)&\hyperref[rational]{Rational pattern and whole count}\\
-\(G,B,\alpha\)&\hyperref[support]{Mean gap, mean charge and mixing fraction}\\
-Lift&\hyperref[lifting]{Positive path realizing prescribed low bits}\\
-\(Q,X_t,I\)&\hyperref[cells]{Common denominator, aligned input and cell}\\
-Mark&\hyperref[cells]{Adjacent unequal digits at a cut}\\
-Witness&\hyperref[witness]{Measured triple assigned to a mark}\\
-Match&\hyperref[returntest]{Signed representative at a finite precision}\\
-\(A_c\), age&\hyperref[links]{Rounded coefficient and preceding links}\\
-\(N_h\)&\hyperref[sumages]{Number of runs of age at least \(h\)}\\
-\(D_t(m)\)&\hyperref[witnesses]{Divisions in the preceding \(2m\) steps}\\
-Periodic suffix&\hyperref[suffix]{Bounded return at the end of the observation}\\
-Level&\hyperref[cut]{Partial weight around the negative cycle}\\
-\(a_j\)&\hyperref[inverse]{Magnitude of the reconstructed numerator}\\
-\(R_q\)&\hyperref[phases]{Admissible tail phases}\\
-\(V\)&\hyperref[large]{Potential bounding the sum on a graph path}\\
-\(U\)&\hyperref[origins]{Small origins reaching the distinguished phase}\\
+\grouphead{The map and the count}
+\entry{oddmap}{\(\nu_2(n)\)}{Exponent of two in \(n\)}
+\entry{oddmap}{\(P(x),x_j\)}{Odd Collatz map and iterates starting from \(x_0=x\)}
+\entry{above}{Excursion}{Distinct inputs and a strict rise above the start at every prefix}
+\entry{gap}{\(g(x_j),S_t\)}{Gap at step \(j\) and division sum over the first \(t\) steps}
+\entry{counter}{\(N,K,b_K(x)\)}{Length, width and overlapping triples in the low \(K\) bits}
+\entry{minimum}{\(C_K(x,n),C(N,K)\)}{Count along one path and minimum over starting values}
+\entry{minimum}{\(m(N,K)\)}{Minimum average per step}
+\entry{results}{\(d,u_0,u_1\)}{Binary logarithm of three and the two limiting means}
+\entry{table}{\(T(N),c_r\)}{Exact total and correction indexed by \(N\bmod12\)}
+\entry{exponent}{\(K_u(N)\)}{First width forcing a mean of at least \(u\)}
+\entry{bounds}{\(\ll_\eta,\gg_\eta\)}{Bounds with an implied constant depending on \(\eta\)}
+\grouphead{Patterns and returns}
+\entry{budget}{Division budget}{Upper bound on \(S_N\) from the endpoint comparison}
+\entry{rational}{\(a/q,b_\infty\)}{Rational low words and count over all bit positions}
+\entry{signed}{Return, phase}{Closed path of signed numerators and a position on it}
+\entry{support}{\(G,B\)}{Mean gap and mean count on a cycle}
+\entry{mixture}{\(\alpha\)}{Proportion of positive rows giving mean gap \(d\)}
+\entry{lifts}{Lift}{Positive path realizing prescribed gaps and low bits}
+\entry{cells}{\(Q,X_t\)}{Common denominator \(805\) and aligned input \(2^{S_t}x_t\)}
+\entry{cells}{Mark at \(i\)}{Unequal bits at positions \(i-1\) and \(i\)}
+\entry{cellvalue}{\(I(t,b)\), hit}{Ten-bit cell and a triple in its highest three positions}
+\entry{sieve}{\(F_k\)}{Cells remaining after \(k\) rounds of deletion}
+\entry{witness}{Witness}{Measured triple forced by a mark}
+\entry{returntest}{Match at precision \(H\)}{Agreement of \(x\) and \(z/Q\) in the lowest \(H\) bits}
+\entry{good}{Good input}{An input with a signed representative of size at most \(2^A\)}
+\entry{test}{\(P_*,p,c,s\)}{Test precision, period, triple count and gap sum}
+\entry{deficit}{\(D(t),B(n)\)}{Deficit from the line and number of distinct labels}
+\grouphead{Digit changes and the final cycle}
+\entry{interior}{\(y_i,e_i,\beta\)}{Rows, carries and exponent in the interior estimate}
+\entry{links}{\(U_b,e(b),A_c\)}{Quotient, bit and rounded coefficient at a cut}
+\entry{run}{Run \([l,c)\)}{Bits between consecutive marks at \(l\) and \(c\)}
+\entry{chain}{Chain, age}{Linked runs and number of preceding links}
+\entry{age}{\(\lvert\cdot\rvert_p\)}{Normalized \(p\)-adic absolute value}
+\entry{sumages}{\(W,R,A,G\)}{Rectangle bound, run count, sum over chains and age bound}
+\entry{indicator}{\(N_h,\ind_E\)}{Runs of age at least \(h\) in one row and indicator of \(E\)}
+\entry{area}{Area}{Sum of run widths over the rectangle}
+\entry{leading}{\(b_i,D_i\)}{Lowest and highest marks for the path from \(1\)}
+\entry{witnesses}{\(D_t(m)\)}{Divisions in the \(2m\) steps preceding time \(t\)}
+\entry{suffix}{Periodic suffix}{Final inputs matching one bounded cycle}
+\entry{cut}{\(H\), matching input}{Agreement with a negative cycle phase in \(\lfloor K/2\rfloor\) bits}
+\entry{level}{Weight, level}{Row weight and cumulative weight before a phase}
+\entry{inverse}{\(a_j\)}{Magnitude of the reconstructed negative numerator}
+\grouphead{Finite certificates}
+\entry{phases}{\(R_q\)}{Admissible tail phases at denominator \(q\)}
+\entry{eligible}{\(\sigma,a,q\)}{Sign, eligible magnitude and reduced denominator}
+\entry{smalllabels}{\(U(a),V(a)\)}{Labels for returns through the small range}
+\entry{large}{\(b,i,S\)}{Residue, leading interval and scale of a graph vertex}
+\entry{charge}{\(k_0\)}{Lower bound for the triple count at a vertex}
+\entry{potential}{\(w,V\)}{Vertex weight and potential bounding sums along a path}
+\entry{origins}{\(f(a),F(a),U\)}{Division factor, successor and small origins reaching \(2743\)}
 \bottomrule
-\end{tabular}
+\end{tabular*}\par

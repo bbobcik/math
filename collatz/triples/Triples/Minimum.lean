@@ -18,6 +18,7 @@ namespace Collatz.Triples
 quotient odd and greater than one. The formula is used only through N. -/
 def rising (N i : Nat) : Nat := 4 * (2 ^ (N-i) * 3 ^ i) - 1
 
+/-- Every term of the explicit witness is odd and exceeds one, including the last term. -/
 private theorem rising_bound (N i : Nat) :
     1 < rising N i ∧ rising N i % 2 = 1 := by
   have hp := Nat.mul_pos (Nat.two_pow_pos (N-i)) (Nat.pow_pos (n := i) (by decide : 0 < 3))
@@ -35,6 +36,8 @@ private theorem rising_next {N i : Nat} (hi : i < N) :
     have hp := Nat.mul_pos (Nat.two_pow_pos (N-(i+1))) (Nat.pow_pos (n := i) (by decide : 0 < 3)) <;>
     omega
 
+/-- Use the strict rise at every positive time through the horizon, including the
+endpoint. -/
 private theorem rising_lt {N i j : Nat} (h : i < j) (hj : j ≤ N) :
     rising N i < rising N j := by
   induction j with

@@ -76,6 +76,8 @@ def clearTail (q : ℕ) : ℕ → ℕ → Bool
   | 0, _ => true
   | k+1, a => a%8 != q%8 && clearTail q k ((a+q*(a%2))/2)
 
+/-- Turn absence of hits throughout the remaining nonpositive tail into the finite
+clearance condition. -/
 theorem tail_clear {q z : ℤ} (pos : 0 < q) (odd : q%2 = 1) (k i : ℕ)
     (low : tail q z i ≤ 0) (none : ∀ j ≥ i, tail q z j%8 ≠ (-q)%8) :
     clearTail q.toNat k (-tail q z i).toNat = true := by
@@ -105,6 +107,8 @@ theorem tail_clear {q z : ℤ} (pos : 0 < q) (odd : q%2 = 1) (k i : ℕ)
       omega
 
 set_option maxHeartbeats 8000000 in
+/-- Check the possible phases for every residue through 805, including both boundary
+representatives. -/
 theorem clear_phases : Sieve.check (fun a =>
     805 < a || !clearTail 805 50 a || phases.contains a) 0 10 = true := by decide +kernel
 
@@ -112,6 +116,8 @@ theorem clear_phases : Sieve.check (fun a =>
 preserved on going backwards, as a negative numerator stays negative. -/
 def Allowed (z : ℤ) := (-z%805).toNat ∈ phases ∧ (z < 0 → -z%805 ≠ 0)
 
+/-- Undo a halving by doubling the residue before pulling the classification back to
+the original numerator. -/
 private theorem unstrip {z : ℤ} (h : Allowed (strip 805 z)) : Allowed z := by
   have eq := strip_eq (by decide : (805 : ℤ)%2 = 1) z
   have rem : -z%805 = 2*(-strip 805 z%805)%805 := by

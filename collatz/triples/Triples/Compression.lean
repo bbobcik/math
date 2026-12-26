@@ -21,6 +21,8 @@ The denominator is odd, so it is a unit at every positive precision. -/
 def Matches (x : ℕ) (z : ℤ) (H : ℕ) : Prop :=
   805*(x : ℤ) ≡ z [ZMOD 2^H]
 
+/-- Discard the high bits of a match when two representatives were obtained at
+different precisions. -/
 theorem Matches.lower {x : ℕ} {z : ℤ} {H L : ℕ} (h : Matches x z H) (le : L ≤ H) :
     Matches x z L := Int.ModEq.of_dvd (pow_dvd_pow _ le) h
 

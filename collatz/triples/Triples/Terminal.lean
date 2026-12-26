@@ -52,6 +52,8 @@ theorem terminal_at_scale {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
       Terminal x s N (K/2) E B := by
   obtain ⟨M,c,hc,bound⟩ := block_compression hb hb1
   have localEstimate : LocalBound β c M := bound
+  -- The coarse scale fixes the period bound once and for all. Only the finer scale
+  -- below may depend on the requested error.
   obtain ⟨r,rp,_,coarse⟩ := scale_visits hb hc localEstimate 4
   refine ⟨5*r+4*capacity (5*r),c,hc,?_⟩
   intro E ep
@@ -77,12 +79,16 @@ theorem terminal_at_scale {β : ℝ} (hb : 0 < β) (hb1 : β < 1) :
   have room : a+2*m+I.card+capacity (5*v) < N := by
     have := Nat.mul_le_mul_right (a+2*m+I.card+capacity (5*v)) ep
     omega
+  -- Repetition among the fine representatives gives an early return. Its period may
+  -- still depend on the error parameter.
   obtain ⟨i,q,turn,le⟩ := first_turn det small room
   have start := turn.start
   have fast := (Nat.mul_le_mul_left E le).trans total
   have short : 4*(i+q) ≤ N := by
     have := Nat.mul_le_mul_right (i+q) ep
     omega
+  -- Use the frequent coarse visits inside the repeating part to replace that period
+  -- bound by one independent of the error.
   obtain ⟨J,few,tiny⟩ := coarse N K m a x s p path high (by omega) cheap
   obtain ⟨len,t,l,h,mag⟩ := turn.bounded short few (by omega) tiny
   exact ⟨z,i,q,fast,turn.stop,turn.positive,by omega,

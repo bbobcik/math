@@ -23,6 +23,8 @@ def archive (as : List History) := (as.map fun a => a.life.runs).flatten
 /-- The part already charged at previous times. -/
 def prior (as : List History) := (as.map History.before).flatten
 
+/-- Isolate the present run before summing over the past, so the current row is
+counted exactly once. -/
 theorem History.split (a : History) : a.life.runs = a.before ++ [a.now] := by
   simp only [before, Lifetime.runs, History.life, List.ofFn_succ', List.concat_eq_append,
     List.dropLast_concat]

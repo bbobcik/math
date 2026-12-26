@@ -28,6 +28,8 @@ theorem slope_bounds : 19/12 < slope ∧ slope < 5/3 := by
   norm_num at a b
   constructor <;> linarith
 
+/-- The two regimes are strictly separated, so a mixture with the prescribed growth
+rate has a genuine cost advantage. -/
 theorem means_separated : lowerMean < upperMean := by
   unfold lowerMean upperMean
   linarith [slope_bounds.1]

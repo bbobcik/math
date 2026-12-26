@@ -15,14 +15,20 @@ is what permits this descent even off the distinguished cycle.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- Iterate the executable successor on magnitudes. Its saturated subtraction keeps
+the search defined even outside a valid path. -/
 def run (a : ℕ) (n : ℕ) := neg23.next^[n] a
 
+/-- Isolate the last transition when extending a checked prefix by one step. -/
 theorem run_step (a n : ℕ) : run a (n+1) = neg23.next (run a n) :=
   Function.iterate_succ_apply' _ _ _
 
+/-- Isolate the first transition to restart a search at the next magnitude. -/
 theorem run_shift (a n : ℕ) : run a (n+1) = run (neg23.next a) n :=
   Function.iterate_succ_apply _ _ _
 
+/-- A successful avoidance test returns to the specified endpoint without visiting
+2743 at any earlier time. -/
 theorem avoids_sound {a b k : ℕ} (h : avoids b k a = true) :
     run a k = b ∧ ∀ j < k, run a j ≠ 2743 := by
   induction k generalizing a with
@@ -50,6 +56,8 @@ theorem avoids_forever {a : ℕ} (h : avoids a 12 a = true) (j : ℕ) : run a j 
     rw [eq]
     exact ih _ (by omega)
 
+/-- A first visit from an unmarked origin would produce a smaller unmarked origin with
+a visit. This is the descent used to eliminate such starts. -/
 theorem descend_unmarked {low a k j : ℕ} (h : outside low k a = true)
     (reach : run a j = 2743) :
     ∃ b t, b < low ∧ marked b = false ∧ run b t = 2743 ∧ ∃ v, run a v = b ∧ v+t = j := by
@@ -66,6 +74,8 @@ theorem descend_unmarked {low a k j : ℕ} (h : outside low k a = true)
       obtain ⟨b,t,small,no,hit,v,hv,le⟩ := ih (by simpa [lt] using h.2) reach
       exact ⟨b,t,small,no,hit,v+1,by rw [run_shift,hv],by omega⟩
 
+/-- A check on indices suffices because the first 2^21 indices enumerate the odd
+magnitudes below 2^22. -/
 def OriginCertificate := Sieve.check originTest 0 21 = true
 
 /-- The arithmetic conditions on every visited magnitude are supplied

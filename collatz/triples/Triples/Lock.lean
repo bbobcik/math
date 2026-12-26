@@ -17,8 +17,12 @@ is still an excursion. This is the use of the all-prefix condition.
 noncomputable section
 namespace Collatz.Triples
 
+/-- Partial sum of three times the charge minus four before this phase. Its net change
+over a complete turn is zero. -/
 def level (i : ℕ) := [0,5,7,15,20,19,15,14,16,12,8,4][i%12]?.getD 0
 
+/-- Collect the local bounds needed to transfer a step and the level identity needed
+to sum its cost. -/
 theorem cycle_facts (j : ℕ) : level j ≤ 20 ∧
     level j+3*(negRow j).charge = level (j+1)+4 ∧
     (negRow j).gap ≤ 3 ∧ |(negRow j).z| ≤ 2^20 ∧ |3*(negRow j).z+805| < 2^24 := by
@@ -61,12 +65,16 @@ theorem locked (verified : Graphs) {ε : ℝ} (pos : 0 < ε) :
   refine ⟨M,?_⟩
   intro N K big wide prec x s path diagram cheap
   have base := (target_error N).2
+  -- Shortening the prefix preserves the width hypothesis but changes the available
+  -- cost. Carry the phase level along with the match to bound that change.
   let rec back (a : ℕ) (ha : M ≤ a) (hn : a < N) : ∃ j, Matches (x a) (negRow j).z (K/2) ∧
       3*cost x K a ≤ 4*a+12+level j := by
     have next : a+1 < N → ∃ j, Matches (x (a+1)) (negRow j).z (K/2) ∧
         3*cost x K (a+1) ≤ 4*(a+1)+12+level j := by
       intro lt
       exact back (a+1) (by omega) lt
+    -- First use the worst possible level. This coarse cap lets the last-input theorem
+    -- identify the missing phase.
     have cap : 3*cost x K (a+1) ≤ 4*(a+1)+64 := by
       by_cases last : a+1 = N
       · rw [last]; omega
@@ -79,6 +87,8 @@ theorem locked (verified : Graphs) {ε : ℝ} (pos : 0 < ε) :
     obtain ⟨i,m⟩ := select (a+1) K (by omega) width x (path.prefix hn).toSegment cap
     change Matches (x a) (negRow i).z (K/2) at m
     refine ⟨i,m,?_⟩
+    -- Now recover the sharper bound for this phase. Using only the coarse cap here
+    -- would accumulate an error at every backward step.
     have bound : 3*cost x K (a+1) ≤ 4*(a+1)+12+level (i+1) := by
       by_cases last : a+1 = N
       · rw [last]; omega

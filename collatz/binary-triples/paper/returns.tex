@@ -4,7 +4,7 @@ inputs whose low words agree with rational numbers from a fixed
 finite list. We then compare two visits to the same entry in that
 list. No limiting distribution of the inputs is needed.
 
-\subsection{How a digit change forces a triple}\label{cells}
+\subsection{From a digit change to a triple}\label{cells}
 Set \(Q=805=5\cdot7\cdot23\). Align the inputs by writing
 \(X_t=2^{S_t}x_t\). Thus
 \begin{equation}\label{aligned}
@@ -15,87 +15,105 @@ and \(i\) differ. Equivalently, the fractional part after division
 by \(2^{i+1}\) is in \([1/4,3/4)\). We use floor division, also
 for signed integers.
 
-At row \(t\) and column \(b\) record the ten-bit cell
-\(I(t,b)=\floor{X_t/2^b}\bmod1024\). The value \(I\ge896\)
-means there is a triple starting at aligned bit \(b+7\).
+\termanchor{cellvalue}At row \(t\) and column \(b\) record the ten-bit cell
+\(I(t,b)=\floor{X_t/2^b}\bmod1024\). A \emph{hit} occurs
+when \(I\ge896\), that is, when \bits{111} starts at aligned bit \(b+7\).
 Going one column down in bit number takes \(I\) to \(2I+e\bmod1024\)
 with \(0\le e<2\). Going one row forward takes it to
-\(3I+e\bmod1024\) with \(0\le e<3\), provided \(b>S_{t+1}\).
-Indeed the low \(b\) bits of the destination contain its odd unit
-\(2^{S_{t+1}}\). Subtracting the smaller \(2^{S_t}\) in
-\eqref{aligned} cannot borrow from column \(b\).
+\(3I+e\bmod1024\) with \(0\le e<3\), provided \(b>S_t\).
+Indeed \(r=X_t\bmod 2^b\) is a multiple of \(2^{S_t}\), so
+\(r\le2^b-2^{S_t}\). Thus \(3r+2^{S_t}<3\cdot2^b\), and the
+carry into the cell is at most two.
 
-Start with \(F_0=\{0,\ldots,895\}\). In one round retain a cell
-only if it has both a predecessor and a successor in the current
-set under each of the two rules. Denote the result after \(k\)
-rounds by \(F_k\). A square of radius \(k\) without a hit has
-central cell in \(F_k\), by induction on the concentric squares.
-All cells used must lie above the row bottoms. Here are the two
-small computations used below.
-\begin{enumerate}
-\item \(F_{25}\) has 22 members.
-\item For \(0\le w<4096\), if
-\(\floor{w/4},\floor{w/2}\bmod1024,w\bmod1024\in F_{25}\),
-then \(Qw\bmod4096\) is zero or at least \(4096-Q=3291\).
-\end{enumerate}
-These statements can be checked by the indicated loops. For each
-multiplier \(r=2,3\) the successor list is
-\((rI+e)\bmod1024\) for \(0\le e<r\), and reversing the edges
-gives the predecessor lists. Appendix~\ref{graphs} explains the
-choice of \(Q\).
+\stephead{Surviving cells}\label{sieve}
+Let \(F_0=\{0,\ldots,895\}\) consist of the cells whose three
+highest bits do not form \bits{111}. For \(r=2,3\) draw an edge
+from \(I\) to \((rI+e)\bmod1024\) for each \(0\le e<r\).
+Keep \(I\in F_k\) in \(F_{k+1}\) precisely when, for each \(r\),
+it has both a predecessor and a successor in \(F_k\).
+After 25 rounds, 22 cells remain. By induction on \(k\), the
+central cell of any square of radius \(k\) without a hit lies in \(F_k\),
+provided all cells lie above their row bottoms.
+
+\stephead{Overlapping cells}
+A twelve-bit word \(w\) contains three ten-bit cells. If all three
+survive, the interval from \(Qw\) to \(Q(w+1)\) contains a multiple
+of \(4096\). Explicitly, for \(0\le w<4096\),
+\[
+ \floor{w/2^i}\bmod1024\in F_{25}\quad(i=0,1,2)
+ \quad\Longrightarrow\quad [Qw,Q(w+1)]\cap4096\mathbb Z\ne\varnothing .
+\]
+To verify this, run through the 4096 words and retain those passing
+all three membership tests. For each retained word the remainder
+\(Qw\bmod4096\) is either zero or at least \(4096-Q=3291\).
+In the first case \(Qw\) itself is a multiple of \(4096\), and in
+the second the next multiple is at most \(Q\) away.
+Appendix~\ref{graphs} explains the choice of \(Q\).
 
 \begin{lemma}\label{witness}
 Suppose \(|QX_t-2^B y|\le 2^B\) for an integer \(y\) with a mark
 at \(j\ge11\). Put \(b=B+j-11\). Use the rectangle of rows
 \(t-25,\ldots,t+25\) and columns \(b-25,\ldots,b+27\).
-Suppose these rows are inputs, each column \(v\) at row \(s\)
-satisfies \(S_s<v\), and \(v+9<S_s+K\).
-Then one of the measured triples starts at \(v+7-S_s\) in row \(s\)
-of this rectangle. In a family with distinct centers \((t,B+j)\)
+Suppose every row is an input and every cell \((s,v)\) in this
+rectangle satisfies \(S_s<v\) and \(v+9<S_s+K\).
+Then for some such \((s,v)\) a measured triple starts at bit
+\(v+7-S_s\) of \(x_s\). In a family with distinct centers \((t,B+j)\)
 one triple can serve at most \(51\cdot53\) centers.
 \end{lemma}
 \begin{proof}
-Otherwise the three cells beginning at \(b,b+1,b+2\) survive.
-Take \(w=\floor{X_t/2^b}\bmod4096\). The interval
-\([Qw,Q(w+1)]\) meets \(4096\mathbb Z\) by the second computation.
-Consequently \(QX_t\) is within \(Q2^b\) of a multiple of \(2^{b+12}\).
+Suppose no cell in the rectangle is a hit. The cells at
+\(b,b+1,b+2\) in row \(t\)
+each lie at the center of a hit-free square of radius 25.
+Thus all three cells of \(w=\floor{X_t/2^b}\bmod4096\) survive.
+Write \(X_t/2^b=4096a+w+\theta\) with \(a\in\mathbb Z\) and
+\(0\le\theta<1\). Both \(Q(w+\theta)\) and a multiple of \(4096\)
+lie in \([Qw,Q(w+1)]\). Hence \(QX_t\) is within \(Q2^b\) of a
+multiple of \(2^{b+12}\).
 The distance for \(2^B y\) is at most \((Q+1)2^b\), strictly below
 \(2^{b+10}\). This contradicts the mark. A triple fixes its row
 and aligned column \(v\), leaving at most 51 choices for \(t\)
 and 53 for \(b\). This counts positions even when triples overlap.
 \end{proof}
 
-\panel{Three central ten-bit cells use twelve bits together. The
-test extends each cell by 25 neighbors in both coordinates. One hit
-anywhere in the resulting rectangle suffices.}{
+\panel{The three ten-bit cells of \(w=819\) (\bits{001100110011})
+are \(819,409,204\), all in \(F_{25}\). The frames mark their
+three highest bits. Here \([659295,660100]\) contains
+\(161\cdot4096=659456\).}{
 \begin{tikzpicture}[x=.54cm,y=.53cm]
 \foreach \i in {0,1,2}{
-\foreach \j in {0,...,9}{\draw[ink,fill=ink!8] (\i+\j,-\i) rectangle ++(1,.75);}
-\draw[ink,very thick] (7+\i,-\i) rectangle ++(3,.75);}
+\foreach \j in {0,...,9}{
+\pgfmathtruncatemacro{\digit}{mod(floor(819/2^(\i+\j)),2)}
+\draw[ink,fill=ink!8] (11-\i-\j,-\i) rectangle ++(1,.75);
+\node at (11.5-\i-\j,.375-\i){\bits{\digit}};}
+\draw[ink,very thick] (2-\i,-\i) rectangle ++(3,.75);}
 \draw[<->] (0,1.3)--(12,1.3) node[midway,above]{twelve bits};
-\node[below] at (.5,-2.2){\(b\)};
-\node[below] at (11.5,-2.2){\(b+11\)};
+\node[below] at (.5,-2.2){\(b+11\)};
+\node[below] at (11.5,-2.2){\(b\)};
 \end{tikzpicture}}
 
 \subsection{Finite returns}\label{returntest}
-Say that \(x\) \emph{matches} \(z\) at precision \(H\) if
-\(Qx\equiv z\pmod{2^H}\). For \(A<H\) call an input good if it
-matches some \(|z|\le2^A\). If \(Qx\) has no mark at
+An input \(x\) \emph{matches} an integer \(z\) at precision \(H\)
+if \(Qx\equiv z\pmod{2^H}\). Thus \(x\) and \(z/Q\) agree in their
+lowest \(H\) bits.
+
+\termanchor{good}For integers \(0\le A<H\) call \(x\) \emph{good} if it matches
+some \(z\) with \(|z|\le2^A\). If \(Qx\) has no mark at
 \(A<i<H\), the bits from \(A\) through \(H-1\) are constant.
-Use the ordinary residue for zeros and subtract \(2^H\) for ones.
-This proves goodness.
+Put \(r=Qx\bmod 2^H\). If the common bit is \bits{0}, take \(z=r\).
+If it is \bits{1}, take \(z=r-2^H\). Either way \(|z|\le2^A\).
 
 \begin{lemma}[Return test]\label{test}
-Given \(A,L\), there is \(P\) such that the following holds for
-all precisions at least \(P\). Consider a closed odd signed path of
-length \(1\le p\le L\) in \eqref{signed} with \(q=Q\),
-\(|a_0|\le2^A\). If \(c\) is the sum of the measured counts of
-its matching words and \(s\) the gap sum, then
+Given integers \(A\ge0\) and \(L\ge1\), there is a precision \(P_*\) such that for every closed
+odd signed path of length \(1\le p\le L\) in \eqref{signed} with
+\(q=Q\) and \(|a_0|\le2^A\), the count
+\(c=\sum_{j<p}b_{P_*}(a_j/Q)\) and gap sum \(s\) satisfy
 \[
                         3c+36s\ge61p .
 \]
 On a negative return \(3c>4p\) unless it contains a phase of
-the negative pattern in \Sec{rational}.
+the negative pattern in \Sec{rational}. Both bounds persist at
+every larger width, since a matching input already has the indicated
+copies in its lowest \(P_*\) bits.
 \end{lemma}
 \begin{proof}
 There are finitely many starting numerators. The equation is
@@ -110,9 +128,9 @@ at these widths. A return has constant sign, since positivity is
 preserved.
 \end{proof}
 
-Choose \(H\ge 2(A+10L)+P+3\). On starting at a good input,
+Choose \(H\ge 2(A+10L)+P_*+3\). On starting at a good input,
 follow its signed numerator through the next \(L\) steps or until
-the observation ends. After \(r\) steps of total gap \(D_r\),
+the observation ends. If the start is at time \(t\), put \(D_r=S_{t+r}-S_t\). Then
 \begin{equation}\label{track}
  2^{D_r}|z_r|\le 2^{A+10r},\qquad D_r\le A+10r,\qquad
  Qx_{t+r}\equiv z_r\pmod{2^{H-D_r}} .
@@ -124,7 +142,7 @@ Dividing the congruence proves the induction. Every later good
 representative in this block must be the one just obtained, since
 the difference of the two candidates is smaller than the modulus.
 In particular two equal good labels close an exact return, and
-at least \(P\) bits have been retained throughout.
+at least \(P_*\) bits have been retained throughout.
 
 \subsection{Selecting an interval of columns}\label{bands}
 It suffices to treat \(C_K(x,N)\le2N\). Fix \(\delta>0\).
@@ -137,7 +155,7 @@ Since \(S_N\le2N\) eventually by \eqref{budget}, at most
 
 Construct \(J\) successive open intervals \((A,H)\) of cuts.
 Start at \(A=D+40\). Put \(R=2^{A+1}+1\), choose \(L>R/\delta\),
-then \(P,H\) as in the return test and \eqref{track}. Use this
+then \(P_*,H\) as in the return test and \eqref{track}. Use this
 \(H\) as the next \(A\). The whole list is fixed before \(N,K\)
 or the path is chosen. Eventually \(K\) exceeds the largest \(H\)
 by \(D+40\).
@@ -153,14 +171,22 @@ at most \(\delta N\) of them. For its \(A,H\) at most
 \subsection{Charging the gaps between visits}\label{deficit}
 Partition the times into blocks of length \(L\), allowing a short
 last block. Label a good time by its block and signed representative,
-and give every other time a label of its own. Consider
+and give every other time a label of its own. The deficit from the
+line in \eqref{line} after \(t\) steps is
 \[
               D(t)=61t-3C_K(x,t)-36S_t .
 \]
-One step raises \(D\) by at most 25. At a repeated label the value
-is at most that at the earlier occurrence, by Lemma~\ref{test} and
-\eqref{track}. Only a first occurrence can raise the running maximum
-on the following step. Hence
+Let \(B(n)\) count distinct labels among the first \(n\) inputs.
+We prove \(D(n)\le25B(n)\) by strong induction, starting at zero.
+For the step to \(k+1\), let \(j\le k\) be the first occurrence of
+the label at \(k\). Then \(D(k)\le D(j)\), trivially if \(j=k\)
+and otherwise by Lemma~\ref{test} and \eqref{track}. Since each
+step raises \(D\) by at most 25,
+\[
+ D(k+1)\le D(j)+25\le25(B(j)+1)\le25B(k+1).
+\]
+The last inequality counts the label at \(j\), absent before \(j\).
+Each block contributes at most \(R\) good labels. Hence
 \[
  D(N)\le25\big((N/L+1)R+50+3\delta N\big).
 \]

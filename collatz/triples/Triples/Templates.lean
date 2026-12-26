@@ -32,8 +32,11 @@ theorem phase_step {a : ℤ} (h : a ∈ phases.map (fun b => -(b : ℤ))) :
 Checking the residual state there includes triples across the join. -/
 def Safe (a : ℤ) := tail 805 a 22 ∈ phases.map (fun b => -(b : ℤ))
 
+-- The phase list turns tail safety into a finite membership test.
 instance (a : ℤ) : Decidable (Safe a) := by unfold Safe; infer_instance
 
+/-- Once the safety condition holds at width 24, increasing the width introduces no
+further hits. -/
 theorem Safe.stable {a : ℤ} (h : Safe a) (K : ℕ) (large : 24 ≤ K) :
     score 805 a K = score 805 a 24 := by
   have good : ∀ i ≥ 22, tail 805 a i ∈ phases.map (fun b => -(b : ℤ)) := by
@@ -58,6 +61,7 @@ def Checked (a b : Template) : Prop :=
   a.z%2 = 1 ∧ b.z%2 = 1 ∧ 0 < a.gap ∧ 3*a.z+805 = 2^a.gap*b.z ∧
   score 805 a.z 24 = a.charge ∧ Safe a.z
 
+-- Each template edge can now be checked by evaluation in the kernel.
 instance (a b : Template) : Decidable (Checked a b) := by unfold Checked; infer_instance
 
 /-- The order fixes the phase used in the slope and remainder tests. -/
@@ -89,6 +93,8 @@ def exactRow : ℕ → Template
   | 1 => ⟨-128275,2,0⟩
   | i+2 => negRow i
 
+/-- Reduce the infinite negative template to twelve phases, including the edge closing
+the turn. -/
 theorem neg_checked (i : ℕ) : Checked (negRow i) (negRow (i+1)) := by
   have check : ∀ j : Fin 12, Checked (negRow j) (negRow (j.val+1)) := by decide +kernel
   have e : negRow i = negRow (i%12) := by simp [negRow]
@@ -98,6 +104,7 @@ theorem neg_checked (i : ℕ) : Checked (negRow i) (negRow (i+1)) := by
   rw [e,f]
   exact check ⟨_,Nat.mod_lt i (by decide)⟩
 
+/-- Three checks cover the positive template and its transition back to phase zero. -/
 theorem pos_checked (i : ℕ) : Checked (posRow i) (posRow (i+1)) := by
   have check : ∀ j : Fin 3, Checked (posRow j) (posRow (j.val+1)) := by decide +kernel
   have e : posRow i = posRow (i%3) := by simp [posRow]
@@ -107,6 +114,8 @@ theorem pos_checked (i : ℕ) : Checked (posRow i) (posRow (i+1)) := by
   rw [e,f]
   exact check ⟨_,Nat.mod_lt i (by decide)⟩
 
+/-- Check the two approach rows separately before using the periodic verification for
+the remaining rows. -/
 theorem exact_checked (i : ℕ) : Checked (exactRow i) (exactRow (i+1)) := by
   match i with
   | 0 => decide +kernel

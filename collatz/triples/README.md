@@ -10,18 +10,18 @@ theorems of Papers I–IV.
 | Location in the paper | Where to start | What to check |
 |---|---|---|
 | §1 | [Observation](Triples/Observation.lean), [Minimum](Triples/Minimum.lean) | The endpoint constrains the path but contributes no bits. The minimizing path may depend on both arguments. |
-| Theorem 1.1 | [Lower](Triples/Lower.lean), [Narrow](Triples/Narrow.lean#L36) | The uniform lower bound needs only the endpoint comparison. The switch supplies a matching upper bound in the narrow range. |
+| Theorem 1.1 | [Lower](Triples/Lower.lean), [Narrow](Triples/Narrow.lean#L38) | The uniform lower bound needs only the endpoint comparison. The switch supplies a matching upper bound in the narrow range. |
 | Theorem 1.2 | [Results](Triples/Results.lean#L22), [Limits](Triples/Limits.lean) | One onset works at every larger width. The size of an optimal start is unrestricted. |
-| Corollary 1.3 | [Threshold](Triples/Threshold.lean), [Results](Triples/Results.lean#L60) | Eventual existence and the limit of the logarithmic ratio are separate conclusions. |
-| §§2–3 | [Templates](Triples/Templates.lean), [Switch](Triples/Switch.lean#L78), [ExactUpper](Triples/ExactUpper.lean#L90) | The lifts start at 3 modulo 12. Width 24 suffices to read all copies in each template. |
-| §4 | [Precision](Triples/Precision.lean#L55), [Bands](Triples/Bands.lean), [Lower](Triples/Lower.lean) | Repeated signed labels close an exact return in one block. The test parameters are chosen before the path. |
-| §5 | [IntegerSums](Triples/IntegerSums.lean#L66), [AgeBound](Triples/AgeBound.lean), [Interior](Triples/Interior.lean#L77) | A bound uniform in the number of summands controls the ages of runs. Both ends of the interval matter. |
-| §6 | [Witness](Triples/Witness.lean), [Multiplicity](Triples/Multiplicity.lean), [Window](Triples/Window.lean#L74) | Count the possible assignments to one measured triple. |
-| §7 | [Wide](Triples/Wide.lean#L77), [EndpointMean](Triples/EndpointMean.lean#L45) | First choose a uniform period bound. Then shrink the permitted exceptional fraction. |
-| §8 | [Lock](Triples/Lock.lean#L56), [History](Triples/History.lean#L52), [LargeOrigin](Triples/LargeOrigin.lean#L75) | Cutting at the last exception requires the strict prefix hypothesis. |
-| §8.4 | [Endpoint](Triples/Endpoint.lean#L80) | The counterexample gives a strict endpoint rise. |
-| Appendix A | [SmallCheck](Triples/SmallCheck.lean), [GridCheck](Triples/GridCheck.lean), [Narrow](Triples/Narrow.lean#L24) | The graph checks include every phase and bin. |
-| Appendix B | [OriginCheck](Triples/OriginCheck.lean), [LargeOrigin](Triples/LargeOrigin.lean#L26) | Both marked and unmarked starts are checked. |
+| Corollary 1.3 | [Threshold](Triples/Threshold.lean), [Results](Triples/Results.lean#L70) | Eventual existence and the limit of the logarithmic ratio are separate conclusions. |
+| §§2–3 | [Templates](Triples/Templates.lean), [Switch](Triples/Switch.lean#L91), [ExactUpper](Triples/ExactUpper.lean#L96) | The lifts start at 3 modulo 12. Both upper bounds hold at every width. Width 24 suffices for exact template charges. |
+| §4 | [Precision](Triples/Precision.lean#L61), [Bands](Triples/Bands.lean), [Lower](Triples/Lower.lean) | Repeated signed labels close an exact return in one block. The test parameters are chosen before the path. |
+| §5 | [IntegerSums](Triples/IntegerSums.lean#L71), [AgeBound](Triples/AgeBound.lean), [Interior](Triples/Interior.lean#L77) | A bound uniform in the number of summands controls the ages of runs. Both ends of the interval matter. |
+| §6 | [Witness](Triples/Witness.lean), [Multiplicity](Triples/Multiplicity.lean), [Window](Triples/Window.lean#L76) | Count the possible assignments to one measured triple. |
+| §7 | [Wide](Triples/Wide.lean#L79), [EndpointMean](Triples/EndpointMean.lean#L47) | First choose a uniform period bound. Then shrink the permitted exceptional fraction. |
+| §8 | [Lock](Triples/Lock.lean#L60), [History](Triples/History.lean#L65), [LargeOrigin](Triples/LargeOrigin.lean#L83) | Cutting at the last exception requires the strict prefix hypothesis. |
+| §8.4 | [Endpoint](Triples/Endpoint.lean#L90) | The counterexample gives a strict endpoint rise. |
+| Appendix A | [SmallCheck](Triples/SmallCheck.lean), [GridCheck](Triples/GridCheck.lean), [Narrow](Triples/Narrow.lean#L26) | The graph checks include every phase and bin. |
+| Appendix B | [OriginCheck](Triples/OriginCheck.lean), [LargeOrigin](Triples/LargeOrigin.lean#L28) | Both marked and unmarked starts are checked. |
 
 ## Dependency and verification
 

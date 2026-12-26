@@ -17,6 +17,8 @@ cycle also propagate forwards without any loss.
 namespace Collatz.Triples
 open Grid
 
+/-- A period at most B on the finite suffix starting at i. No extension of the
+observed sequence is assumed. -/
 structure Repeating (z : ℕ → ℤ) (s : ℕ → ℕ) (i p N B : ℕ) : Prop where
   room : i+p < N
   pos : 0 < p
@@ -41,6 +43,7 @@ theorem phase (r : Repeating z s i p N B) {t : ℕ} (ht : i ≤ t) (hn : t ≤ N
 termination_by t
 decreasing_by omega
 
+/-- Uniform magnitude allowance for a suffix with period at most B. -/
 theorem bound (r : Repeating z s i p N B) {t : ℕ} (ht : i ≤ t) (hn : t ≤ N) :
     |z t| ≤ 2^(21*B) := by
   obtain ⟨v,hv,lt,small⟩ := r.visit
@@ -73,6 +76,8 @@ theorem bound (r : Repeating z s i p N B) {t : ℕ} (ht : i ≤ t) (hn : t ≤ N
   rw [← r.rep i le_rfl room.le] at start
   exact (grow i b _ le_rfl hb (by omega) start).trans (pow_le_pow_right₀ (by decide) (by omega))
 
+/-- Read one complete period as a signed return. The starting point can be any phase
+with a full period still available. -/
 theorem turn (r : Repeating z s i p N B) {a : ℕ} (ha : i ≤ a) (hn : a+p ≤ N) :
     SignedReturn (fromTime z a) (fromTime s a) p := by
   refine ⟨r.pos, (r.rep a ha hn).symm,?_⟩
@@ -90,6 +95,7 @@ theorem positive (r : Repeating z s i p N B) (start : 0 < z i) {a : ℕ}
     linarith [ih (by omega),mul_nonpos_of_nonneg_of_nonpos
       (by positivity : (0 : ℤ) ≤ 2^(s (a+1)-s a)) neg]
 
+/-- The distinguished cycle is forward invariant under the exact transition. -/
 theorem optimal_next {u w : ℤ} {g : ℕ} (step : SignedStep u w g) (ok : optimal u = true) :
     optimal w = true := by
   obtain ⟨j,_,e⟩ := List.any_eq_true.mp ok
@@ -101,6 +107,8 @@ theorem optimal_next {u w : ℤ} {g : ℕ} (step : SignedStep u w g) (ok : optim
   refine ⟨(j+1)%12,List.mem_range.mpr (by omega),?_⟩
   simp [wEq,negRow]
 
+/-- If the last input is outside the distinguished cycle, an earlier visit is
+impossible by forward invariance. -/
 theorem away (r : Repeating z s i p N B) (last : optimal (z (N-1)) = false)
     {a : ℕ} (ha : i ≤ a) (hn : a < N) : optimal (z a) = false := by
   by_contra! e

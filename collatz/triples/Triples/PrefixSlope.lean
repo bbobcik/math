@@ -19,6 +19,8 @@ namespace Collatz.Triples.InversePath
 open Grid
 variable {x a s : ℕ → ℕ} {N H : ℕ}
 
+/-- Pair the actual input with its inverse magnitude. In their weighted sum the two
+affine constants cancel and only powers of two and three remain. -/
 theorem separated (h : InversePath x s a H N) (d : Diagram x s N)
     (start : s 0 = 0) {t : ℕ} (ht : t < N) :
     2^(s t)*(23*x t+a t) = 3^t*(23*x 0+a 0) := by
@@ -32,11 +34,15 @@ theorem separated (h : InversePath x s a H N) (d : Diagram x s N)
       pow_succ',mul_assoc,← ih (by omega)]
     ring
 
+/-- Apply the cancellation identity at every prefix. The width allowance keeps the
+initial correction too small to reverse the comparison of integer powers. -/
 theorem slopes (h : InversePath x s a H N) (path : Excursion x N) (d : Diagram x s N)
     (start : s 0 = 0) {T : ℕ} (room : T < N) (big : 2^(2*T)*a 0 < 2^H) :
     ∀ t ≤ T, 2^(s t) ≤ 3^t := by
   intro t ht
   have cmp := h.separated d start (ht.trans_lt room)
+  -- The initial match makes the positive sum a multiple of the modulus. Even a
+  -- one-unit gap between the integer powers would therefore dominate the correction.
   have size := Nat.le_of_dvd (by have := path.start; omega : 0 < 23*x 0+a 0)
     (h.obs 0 (by omega))
   have above := (path.prefix (ht.trans room.le)).endpoint
@@ -53,6 +59,8 @@ slopes. The slope at zero equals one, which is sufficient throughout. -/
 theorem delay (h : InversePath x s a H N) (d : Diagram x s N) (start : s 0 = 0)
     {t : ℕ} (room : t < N) (sl : ∀ i ≤ t, 2^(s i) ≤ 3^i) :
     3*a 0 ≤ 3*a t + 23*t := by
+  -- Keep the powers on both sides while summing. The slope bound limits each
+  -- correction to one copy of 23 after rescaling.
   have total : ∀ j ≤ t, 3^j*(3*a 0) ≤ 2^(s j)*(3*a j)+3^j*(23*j) := by
     intro j hj
     induction j with

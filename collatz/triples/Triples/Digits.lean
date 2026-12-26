@@ -71,6 +71,8 @@ private theorem cancel_eight {q y : ℤ} (odd : q%2 = 1) :
   rcases (show q%8 = 1 ∨ q%8 = 3 ∨ q%8 = 5 ∨ q%8 = 7 by omega) with e | e | e | e <;>
     rw [e] <;> omega
 
+/-- Read the window at i as a residue modulo eight after discarding the i lower bits.
+The three required bits give residue seven. -/
 theorem hit_iff (x i : ℕ) : hit x i = true ↔ x/2^i%8 = 7 := by
   simp only [hit,Bool.and_eq_true,Nat.testBit_eq_decide_div_mod_eq,decide_eq_true_eq,
     pow_add,← Nat.div_div_eq_div_mul]

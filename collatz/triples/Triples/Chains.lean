@@ -46,6 +46,8 @@ def fresh (c g : ℕ) : History where
   current := rfl
   bounds := by intro i hi; omega
 
+/-- At birth the entire history is one run of width g. There is no contribution from
+earlier ages. -/
 theorem fresh_runs (c g : ℕ) : (fresh c g).life.runs = [⟨g,0⟩] := by
   simp [Lifetime.runs, History.life, fresh, List.ofFn_succ]
 

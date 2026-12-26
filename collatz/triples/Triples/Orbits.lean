@@ -16,11 +16,17 @@ a strict surcharge there.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- Membership in the distinguished cycle is tested on signed numerators, so opposite
+signs remain distinct. -/
 def optimal (z : ℤ) := (List.range 12).any fun i => (negRow i).z == z
 
+/-- Find the potential at a source. The default makes lookup total and the closure
+check ensures it is never needed on a certified edge. -/
 def lookup (z : ℤ) :=
   (labels.find? fun l => l.src == z).getD ⟨0,0,0,0,0⟩
 
+/-- Check the exact step and its destination together with both potential
+inequalities, including the extra charge away from the distinguished cycle. -/
 def rowOK (l : Label) : Bool :=
   let a := lookup l.src
   let b := lookup l.dst
@@ -31,6 +37,7 @@ def rowOK (l : Label) : Bool :=
     (l.src < 0 → b.strict + 4000 + (if optimal l.src then 0 else 1) ≤ a.strict + 3000*c))
 
 set_option maxHeartbeats 8000000 in
+/-- Evaluate the local conditions on every stored edge in the kernel. -/
 theorem rows_checked : labels.all rowOK = true := by decide +kernel
 
 /-- All 23 exceptions are covered. This includes nine candidates
@@ -43,6 +50,8 @@ theorem seed {d : Grid} {z : ℤ} (h : d.Fits z) (mem : d.mag z ∈ d.candidates
   have ok := List.all_eq_true.mp check _ mem
   simpa [h.recover,List.any_eq_true] using ok
 
+/-- Determinism identifies the actual signed step with the stored edge and transfers
+both potential inequalities. -/
 theorem charge {z w : ℤ} {g : ℕ} (h : ∃ r ∈ labels, r.src = z)
     (step : SignedStep z w g) :
     (∃ r ∈ labels, r.src = w) ∧

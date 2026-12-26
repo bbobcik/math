@@ -34,9 +34,12 @@ theorem period_sum {p : ℕ} (f : ℕ → ℕ) (period : ∀ i, f (i+p) = f i) (
     rw [show n+1+p = n+p+1 by omega,prefixSum,ih,period,prefixSum]
     omega
 
+/-- Twelve steps restore the entire negative row, including its outgoing gap. -/
 theorem neg_period (i : ℕ) : negRow (i+12) = negRow i := by
   simp [negRow]
 
+/-- The positive template repeats after three steps, so its switch phase can be read
+modulo three. -/
 theorem pos_period (i : ℕ) : posRow (i+3) = posRow i := by
   simp [posRow]
 
@@ -44,8 +47,11 @@ theorem pos_period (i : ℕ) : posRow (i+3) = posRow i := by
 def correction (n : ℕ) : ℕ :=
   [0,0,0,3,5,9,12,13,13,14,16,16][n%12]?.getD 0
 
+/-- Charge of the proposed minimizer. Complete turns contribute sixteen each and the
+correction records the remaining dependence on length. -/
 def target (n : ℕ) := 16*(n/12)+correction n
 
+/-- Adding a full turn preserves the remainder and increases the target by sixteen. -/
 theorem target_turn (n : ℕ) : target (n+12) = target n+16 := by
   unfold target correction
   rw [Nat.add_mod_right]
@@ -98,9 +104,11 @@ theorem table_lift (N K : ℕ) (pos : 0 < N) (wide : 24 ≤ K) :
   exact ⟨x,exc,p.start_class rfl rfl pos mult,
     (imitation_cost p exactRow exact_checked same wide last).trans (exact_totals N).2⟩
 
-theorem table_upper (N K : ℕ) (pos : 0 < N) (wide : 24 ≤ K) :
+/-- At every width the template gives an upper bound. At short widths
+we truncate the observation of a lift attaining the full charge at 24. -/
+theorem table_upper (N K : ℕ) (pos : 0 < N) :
     minimum N K ≤ target N := by
-  obtain ⟨_,exc,_,eq⟩ := table_lift N K pos wide
-  exact (minimum_le exc K).trans_eq eq
+  obtain ⟨_,exc,_,eq⟩ := table_lift N (max K 24) pos (le_max_right _ _)
+  exact (minimum_le exc K).trans ((cost_mono _ _ (le_max_left K 24)).trans_eq eq)
 
 end Collatz.Triples

@@ -21,6 +21,8 @@ noncomputable section
 namespace Collatz.Triples
 open Grid Filter Topology
 
+/-- Assemble the separate finite verifications for all seven signed denominator grids.
+-/
 theorem graphs_checked : Graphs := by
   intro d
   cases d

@@ -19,6 +19,8 @@ noncomputable section
 namespace Collatz.Triples
 open Real Grid
 
+/-- Choose one positive margin for all periods up to B. It must accommodate both the
+growth comparison and the unit of strict surplus on a return. -/
 theorem return_margins (B : ℕ) : ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
     ∀ p : ℕ, 0 < p → p ≤ B → δ*p ≤ 1 ∧
     ∀ g : ℕ, (3 : ℤ)^p < 2^g → (slope+δ)*p ≤ g := by
@@ -69,6 +71,8 @@ theorem sum_turns {i p N : ℕ} (pos : 0 < p) (f : ℕ → ℝ) (base : ∀ a, 0
   by_cases low : N < i+p
   · have cmp : (N : ℝ) ≤ (i : ℝ)+p := by exact_mod_cast low.le
     linarith [mul_le_mul_of_nonneg_left cmp rp,base N]
+  -- Remove one full turn from the right so that the initial incomplete part stays
+  -- fixed throughout the induction.
   have ih := sum_turns (N := N-p) (i := i) pos f base rp
     (fun a ha h => gain a ha (by omega))
   have g := gain (N-p) (by omega) (by omega)

@@ -34,6 +34,8 @@ theorem lift_segment (s : ℕ → ℕ) (N K : ℕ) (time : 0 < N) (start : s 0 =
     apply Nat.lt_of_mul_lt_mul_left (a := 2^(s i))
     rw [Nat.mul_one]
     exact ((cmp.trans low).trans (Nat.le_mul_of_pos_right _ (by positivity))).trans_lt (high i hi)
+  -- Only the final comparison needs the slope hypothesis. Interior rows may fall
+  -- below the initial value.
   have above : x 0 < x N := by
     obtain ⟨e,eq,_,large⟩ := p.affine 0 N (by omega)
     simp only [aligned,Nat.zero_add,start,pow_zero,one_mul] at eq
@@ -44,6 +46,8 @@ theorem lift_segment (s : ℕ → ℕ) (N K : ℕ) (time : 0 < N) (start : s 0 =
     fun i hi => ⟨p.odd _ hi,_,Nat.sub_pos_of_lt (inc i hi),p.gap i hi⟩,
     ?_,above.le⟩,above,p,last⟩
   intro i j lt hi same
+  -- A repeated value would force a gap between the integer multipliers of
+  -- at least one. The large lift makes that gap dominate the affine remainder.
   obtain ⟨e,eq,bound,positive⟩ := p.affine i (j-i) (by omega)
   rw [Nat.add_sub_of_le lt.le,aligned,aligned,← same,← Nat.mul_assoc] at eq
   have pe := positive (by omega)
@@ -61,8 +65,12 @@ theorem lift_segment (s : ℕ → ℕ) (N K : ℕ) (time : 0 < N) (start : s 0 =
   have more := Nat.lt_of_mul_lt_mul_right (low.trans_le minX)
   omega
 
+/-- Start the negative cycle at phase eight to put four consecutive zero charges
+first. -/
 def rotated (i : ℕ) := negRow (8+i)
 
+/-- Each complete turn contributes nineteen halvings and sixteen hits. The final four
+rows add eight halvings and no hits. -/
 theorem rotated_totals (r : ℕ) :
     gaps rotated (12*r+4) = 19*r+8 ∧ charges rotated (12*r+4) = 16*r ∧
     target (12*r+4) = 16*r+5 := by
@@ -77,6 +85,8 @@ theorem rotated_totals (r : ℕ) :
     rw [show 12*(r+1)+4 = 12*r+4+12 by omega,g,c,target_turn]
     omega
 
+/-- The endpoint condition alone admits a cheaper rotation. A sufficiently large lift
+rises overall but violates the prefix condition in its initial four steps. -/
 theorem endpoint_counterexample {r K : ℕ} (long : 85 ≤ r) (wide : 24 ≤ K) :
     ∃ x, Segment x (12*r+4) ∧ x 0 < x (12*r+4) ∧
       cost x K (12*r+4) = 16*r ∧ target (12*r+4) = 16*r+5 := by

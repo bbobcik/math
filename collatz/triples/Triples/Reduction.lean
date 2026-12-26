@@ -17,17 +17,26 @@ also transfers a matching finite word without loss of precision.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- Common factor removed from the numerator and 805 to reach this grid. -/
 def cofactor (d : Grid) := 805/d.q
+/-- Unsigned numerator after division by the grid cofactor. The fit condition below
+guarantees exact division. -/
 def mag (d : Grid) (z : ℤ) := z.natAbs/d.cofactor
 
+/-- The cofactor is positive and odd, so it can be cancelled both in integer
+identities and in binary congruences. -/
 theorem factors (d : Grid) : 0 < d.cofactor ∧ d.cofactor* d.q = 805 ∧
     d.cofactor.Coprime 2 := by cases d <;> decide
 
+/-- Compatibility with a grid records sign, exact divisibility and the allowed residue
+of the reduced magnitude. -/
 structure Fits (d : Grid) (z : ℤ) : Prop where
   sign : d.negative = decide (z < 0)
   dvd : d.cofactor ∣ z.natAbs
   maskOK : d.admits (d.mag z) = true
 
+/-- Executable test on an unsigned residue for the finite classification of
+numerators. -/
 private def covers (b : Bool) (r : ℕ) (d : Grid) :=
   d.negative == b && r%d.cofactor == 0 && d.admits (r/d.cofactor)
 
@@ -57,6 +66,8 @@ theorem classify {z : ℤ} (h : Allowed z) : ∃ d : Grid, d.Fits z := by
     rw [← d.factors.2.1,Nat.mul_comm d.cofactor, Nat.mod_mul_left_div_self,Nat.mod_mod] at eq
     exact eq
 
+/-- Reconstruct the original numerator from its reduced magnitude and the fixed sign
+and cofactor of the grid. -/
 theorem Fits.recover {d : Grid} {z : ℤ} (h : d.Fits z) :
     (d.cofactor : ℤ)*d.signed (d.mag z) = z := by
   have eq : (d.cofactor : ℤ)*(d.mag z : ℤ) = ↑z.natAbs := by
@@ -77,6 +88,7 @@ theorem invariant (d : Grid) (a : ℕ) :
   have h := check ⟨_,Nat.mod_lt a d.q_pos⟩
   simpa only [admits,Nat.mod_mod,Nat.mul_mod_mod] using h
 
+/-- Dividing out the common factor preserves oddness of the numerator. -/
 theorem Fits.odd {d : Grid} {z : ℤ} (h : d.Fits z) (hz : z%2 = 1) :
     d.mag z%2 = 1 := by
   have e : d.cofactor*d.mag z = z.natAbs := Nat.mul_div_cancel' h.dvd
@@ -93,6 +105,8 @@ theorem Fits.advance {d : Grid} {z w : ℤ} {g : ℕ} (h : d.Fits z)
   have f : (d.cofactor : ℤ)*d.q = 805 := by exact_mod_cast d.factors.2.1
   have eq : (d.cofactor : ℤ)*(3*d.signed (d.mag z)+d.q) = 2^g*w := by
     linarith only [s.eq,h.recover,f]
+  -- The cofactor divides the scaled destination. Since it is odd, it already divides
+  -- the destination itself.
   have dvd : d.cofactor ∣ w.natAbs := by
     apply (d.factors.2.2.pow_right g).dvd_of_dvd_mul_left
     have div : (d.cofactor : ℤ) ∣ 2^g*w := ⟨_,eq.symm⟩
@@ -106,6 +120,8 @@ theorem Fits.advance {d : Grid} {z w : ℤ} {g : ℕ} (h : d.Fits z)
   have step : d.Transition (d.mag z) (d.mag w) g := by
     apply mul_left_cancel₀ (show (d.cofactor : ℤ) ≠ 0 by have := d.factors.1; omega)
     rw [eq,mul_left_comm,recov]
+  -- Separate the signs before using natural subtraction. In the negative case the
+  -- transition guarantees that no truncation occurs.
   have arith : (if d.negative then 3*d.mag z-d.q else 3*d.mag z+d.q) = 2^g*d.mag w ∧
       3*d.mag z ≡ 2^g*d.mag w [MOD d.q] := by
     unfold Transition signed at step

@@ -39,7 +39,10 @@ def prefixSum (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n+1 => prefixSum f n + f n
 
+/-- Total number of halvings before row n, with the initial row at time zero. -/
 def gaps (r : ℕ → Template) := prefixSum (fun i => (r i).gap)
+/-- Total template cost of the first n rows, excluding the row reached after the last
+step. -/
 def charges (r : ℕ → Template) := prefixSum (fun i => (r i).charge)
 
 /-- A run of prescribed gaps lifts the terminal agreement. We retain

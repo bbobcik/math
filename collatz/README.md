@@ -75,3 +75,16 @@ This proof imports the Lean 4.36 development of singletaps in the
 [separate package](marked/). The earlier papers keep their own toolchain.
 
 [Preprint · all versions](https://doi.org/10.5281/zenodo.25619199) · [v1.0.0](https://doi.org/10.5281/zenodo.25619200) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0) · [Preprint and companions](uniform-limits/) · [Lean statements](marked/Profile.lean) · [Verification guide](uniform-limits/verification/) · [Review guide](uniform-limits/REVIEW.md)
+
+## Overlapping binary triples on forward excursions
+
+The odd map divides out every factor of two after multiplying by three and adding one. On an excursion the inputs are distinct and greater than one, and every value after the start through the endpoint exceeds the start. The endpoint is excluded from the count.
+
+Count overlapping copies of `111` in the lowest $K$ bits of each of the
+$N$ odd inputs on a Collatz excursion. The minimum per input has two
+different limits. For any target strictly between them, the least width
+at which the minimum per input reaches or exceeds the target grows as $N^{1/2+o(1)}$. Above every fixed power
+$N^{1/2+\epsilon}$ with $\epsilon>0$, the eventual minimum total has
+an exact formula with twelve remainder cases.
+
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · [Preprint and companions](binary-triples/) · [Lean proof map](triples/) · [Verification guide](binary-triples/verification/) · [Review guide](binary-triples/REVIEW.md)

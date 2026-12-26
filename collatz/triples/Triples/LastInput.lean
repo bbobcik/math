@@ -17,6 +17,8 @@ noncomputable section
 namespace Collatz.Triples
 open Grid
 
+/-- At the given precision the input agrees with some phase of the negative
+twelve-cycle. -/
 def OnCycle (x H : ℕ) := ∃ j, Matches x (negRow j).z H
 
 /-- Select the period bound first. This fixes both the detection
@@ -48,6 +50,8 @@ theorem last_input (verified : Graphs) {ε : ℝ} (pos : 0 < ε) :
     (select N K x s (by omega) wide path diagram start (by omega)).cycle
   have r : Repeating z s i p N B := ⟨room,hp,len,step,rep,visit⟩
   obtain ⟨unit,gaps⟩ := margin p hp len
+  -- The initial segment and an incomplete turn must fit inside the gain from the
+  -- complete turns. The estimate uses the actual period p, bounded by B.
   have short : 20*((i : ℝ)+p) ≤ δ*N := by
     have e : 120 ≤ (E : ℝ)*δ := by
       have := (div_lt_iff₀ dp).mp (show 120/δ < E by linarith)
@@ -55,6 +59,8 @@ theorem last_input (verified : Graphs) {ε : ℝ} (pos : 0 < ε) :
     have early' : (E : ℝ)*(i+p : ℝ) ≤ 6*N := by exact_mod_cast early
     linarith only [mul_le_mul_of_nonneg_right e (show 0 ≤ (i : ℝ)+p by positivity),
       mul_le_mul_of_nonneg_left early' dp.le]
+  -- On a positive return the obstruction is the gap budget. Every complete turn uses
+  -- more halvings than the limiting slope permits.
   by_cases positive : 0 < z i
   · have total := sum_turns (N := N) (i := i) hp (fun t => (s t : ℝ))
       (fun _ => by positivity) (show 0 ≤ slope+δ by linarith [slope_bounds.1]) (by
@@ -70,6 +76,8 @@ theorem last_input (verified : Graphs) {ε : ℝ} (pos : 0 < ε) :
   by_cases good : optimal (z (N-1)) = true
   · obtain ⟨j,_,e⟩ := List.any_eq_true.mp good
     exact ⟨j,by rw [beq_iff_eq.mp e]; exact obs _ (by omega) (by omega)⟩
+  -- For a negative suffix missing the distinguished cycle, use the cost surplus
+  -- instead. At least one unit per turn suffices because the periods are bounded.
   have total := sum_turns (N := N) (i := i) hp (fun t => 3*(cost x (K/2) t : ℝ))
     (fun _ => by positivity) (show 0 ≤ 4+δ by positivity) (by
       intro a ha hn

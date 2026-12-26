@@ -29,6 +29,8 @@ def earned (β : ℝ) (n : ℕ) (rs : List Run) : ℝ :=
 def moment (β : ℝ) (rs : List Run) : ℝ :=
   (rs.map fun r => (r.age : ℝ)^β).sum
 
+/-- The weighted contributions up to age n control the age moment. The exponent
+between zero and one makes earlier weights at least as large as the final weight. -/
 theorem earned_lower {β : ℝ} (hb : 0 < β) (hb1 : β < 1)
     {n : ℕ} {rs : List Run} (ages : ∀ r ∈ rs, r.age ≤ n) :
     (1-β)/2 * moment β rs ≤ earned β n rs := by
@@ -108,6 +110,8 @@ private theorem weighted_aux {β ε δ : ℝ} (hb : 0 < β) (hb1 : β < 1)
     push_cast at coarse
     unfold award
     linarith only [mul_le_mul_of_nonneg_left coarse (weight_nonneg hb1.le i)]
+  -- The total weight is bounded independently of the row length. Thus the fixed loss
+  -- in the age estimate is paid just once.
   have total : ∑ i ∈ range n, weight β i ≤ 1 := by
     unfold weight
     rw [sum_range_sub']

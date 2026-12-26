@@ -24,6 +24,8 @@ abbrev Position := Σ _ : ℕ, ℕ
 /-- The upper bit convention matches the recursion in copies. -/
 def hits (z K : ℕ) := (range K).filter (fun k => 2 ≤ k ∧ hit z (k-2) = true)
 
+/-- Counting starting positions retains overlapping occurrences because each start is
+a separate element. -/
 theorem hits_card (z K : ℕ) : (hits z K).card = copies z K := by
   induction K with
   | zero => simp [hits,copies]
@@ -34,6 +36,8 @@ theorem hits_card (z K : ℕ) : (hits z K).card = copies z K := by
 def triples (x : ℕ → ℕ) (K T : ℕ) : Finset Position :=
   (range T).sigma (fun i => hits (x i) K)
 
+/-- Count pairs of a row and a starting position by their row fibers to recover the
+total cost. -/
 theorem triples_card (x : ℕ → ℕ) (K T : ℕ) :
     (triples x K T).card = cost x K T := by
   simp only [triples,card_sigma,hits_card]

@@ -16,6 +16,8 @@ of one before integer division, even at an exact upper boundary.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- The word scale does not exceed the common denominator. Hence a grid interval can
+meet at most two consecutive word cells. -/
 theorem word_fits (d : Grid) : 2^d.bits ≤ d.modulus := by
   cases d <;> decide
 

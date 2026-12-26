@@ -8,7 +8,8 @@
 \definecolor{peach}{HTML}{FBE7D9}
 \definecolor{slate}{HTML}{445F70}
 \input{../paper/version.tex}
-\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={How few triples can you get? (v\releaseversion)},
+\input{../paper/bits.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Binary triples on a Collatz path (v\releaseversion)},
  pdfsubject={Binary triples, illustrated synopsis, version \releaseversion}]{hyperref}
 \setlength\parindent{0pt}
 \setlength\parskip{6pt}
@@ -19,6 +20,7 @@
 \makeatother
 \pagestyle{guide}
 \newcommand{\topic}[2]{\clearpage
+\pdfbookmark[1]{#2}{guide.\thepage}
 {\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
 {\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
 \newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
@@ -28,7 +30,7 @@
 \tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
 \begin{document}
 \color{ink}
-\topic{ILLUSTRATED SYNOPSIS}{How few triples can you get?}
+\topic{ILLUSTRATED SYNOPSIS}{Binary triples on a Collatz path}
 Take an odd integer bigger than 1. Multiply by 3, add 1 and
 divide by 2 until you get another odd number. That whole operation
 counts as one step. Starting at 15 gives three steps like these.
@@ -40,15 +42,14 @@ counts as one step. Starting at 15 gives three steps like these.
   \draw[go] (v\u)--node[above]{\(\times3+1\)}node[below]{\(\div2\)}(v\v);
 \end{fig}
 
-Watch the lowest four bits of the first three numbers. Read each
-row from left to right with the units bit at the right. The number
-53 is the endpoint. We stop before using it as an input.
+The three steps use 15, 23 and 35 as inputs. Each row below shows
+the lowest four bits of one input, with the units bit on the right.
 
 \begin{fig}
 \foreach \i/\a/\b/\c/\d/\v/\n in {0/1/1/1/1/15/2,1/0/1/1/1/23/1,2/0/0/1/1/35/0}{
   \node at (-1.6,-1.15*\i){\v};
   \foreach \k/\e in {0/\a,1/\b,2/\c,3/\d}
-    \node[draw=sea,fill=wash,minimum size=8mm] at (.8*\k,-1.15*\i){\large\e};
+    \node[draw=sea,fill=wash,minimum size=8mm] at (.8*\k,-1.15*\i){\large\bits{\e}};
   \node at (4.4,-1.15*\i){\n};}
 \draw[very thick,rust] (-.34,.26)--(-.34,.5)--(1.94,.5)--(1.94,.26);
 \draw[very thick,rust] (.46,-.26)--(.46,-.5)--(2.74,-.5)--(2.74,-.26);
@@ -56,7 +57,7 @@ row from left to right with the units bit at the right. The number
 \node at (1.2,.93){low bits};
 \node at (4.4,.93){copies};
 \end{fig}
-The top row has two copies of \(\mathtt{111}\). Each bracket
+The top row has two copies of \bits{111}. Each bracket
 covers three adjacent positions. Sharing bits is allowed.
 The score is \(2+1+0=3\).
 
@@ -66,27 +67,27 @@ and the path must stay above the start after every step, including
 the last. A step may go down if it still finishes above the start.
 This is what we mean by an excursion.
 
-\key{For a given number of steps and a given width, how small can
-the total score be? You get to choose a new start each time.}
+\key{For each length and width, we seek the smallest total score.
+The best starting integer may depend on both.}
 
-\topic{2 \quad / \quad THE COUNTER}{Counting three adjacent ones}
+\topic{2 \quad / \quad THE COUNTER}{Counting copies of \texorpdfstring{\titlebits{111}}{111}}
 In a program, first keep the lowest \(K\) bits of the input.
 Call the resulting unsigned integer \(w\). If \(K\) is larger
-than the bit length, the missing positions are zero.
+than the bit length, fill the missing positions with \bits{0}.
 
 \begin{fig}
 \foreach \i/\lab/\a/\b/\c/\d in {0/{original}/1/1/1/1,1/{shift right by 1}/0/1/1/1,2/{shift right by 2}/0/0/1/1,3/{bitwise AND}/0/0/1/1}{
 \node[anchor=east] at (-.6,-.95*\i){\lab};
 \foreach \j/\bit in {0/\a,1/\b,2/\c,3/\d}{
-\node[fill=wash,minimum size=7.6mm] at (.85*\j,-.95*\i){\large\bit};}}
+\node[fill=wash,minimum size=7.6mm] at (.85*\j,-.95*\i){\large\bits{\bit}};}}
 \draw[rust,thick] (-.45,-2.36)--(3,-2.36);
 \foreach \j in {2,3}\draw[rust,very thick,rounded corners] (.85*\j-.38,.46) rectangle (.85*\j+.38,-3.28);
 \end{fig}
 
-A one survives in a column precisely when it and its two neighbors
-to the left were all ones. The two surviving ones at the bottom
-stand for two different triples. This works even if a run of ones
-is much longer than four bits.
+A column ends in \bits{1} precisely when the original bit and
+its two neighbors to the left are all \bits{1}. Each \bits{1}
+in the bottom row therefore marks the right end of a triple.
+The same rule works for runs of any length.
 
 \sub{Try the example in Python}
 \begin{verbatim}
@@ -97,8 +98,8 @@ def score(x, K):
 print([score(x, 4) for x in (15, 23, 35)])
 \end{verbatim}
 It prints \(\mathtt{[2,1,0]}\). Widen the window by one bit.
-For 23 the new bit is one, but the next bit is zero. It still
-scores one. The total on this path stays three.
+For 23 the new bit is \bits{1}, but its neighbor is \bits{0}.
+The word \bits{10111} still scores one. The total on this path stays three.
 
 \key{A wider window can add copies. It can never remove one.
 This remains true of the minimum, even when the best start changes.}
@@ -130,7 +131,7 @@ Growing like \(N^{0.6}\) gives the higher one. The lower price
 also holds whenever \(K\) tends to infinity and \(K/\sqrt N\)
 tends to zero.
 
-\sub{Why call it a threshold?}
+\sub{The first width that forces a given average}
 Pick a target price between the two, say 1.32. For each sufficiently
 large \(N\), increase \(K\) until even the best start costs at least
 that much per input. Call this first width \(W\).
@@ -143,7 +144,7 @@ and divide by \(\log N\). The exponent approaches one half.
 For example, a factor of \(\log N\) would be invisible in the
 limiting exponent.}
 
-\topic{4 \quad / \quad THE MODEL}{How can a fraction supply bits?}
+\topic{4 \quad / \quad THE MODEL}{The low bits of a fraction}
 To keep the lowest four bits of an integer, take its remainder
 on division by 16. For a fraction like \(23/5\), ask which
 four-bit integer \(w\) makes \(5w\) agree with 23 in those bits.
@@ -154,13 +155,13 @@ four-bit integer \(w\) makes \(5w\) agree with 23 in those bits.
 \node[leaf] (z) at (7.2,0){23};
 \draw[go] (x)--node[above]{multiply by 5}(y);
 \draw[odd] (y)--node[above]{subtract \(2\times16\)}(z);
-\node at (0,-.9){\(\mathtt{1011}\)};
-\node at (3.3,-.9){\(\mathtt{0111}\)};
-\node at (7.2,-.9){\(\mathtt{0111}\)};
+\node at (0,-.9){\bits{1011}};
+\node at (3.3,-.9){\bits{0111}};
+\node at (7.2,-.9){\bits{0111}};
 \draw[rust,thick] (2.45,-1.25)--(8.05,-1.25);
 \end{fig}
 
-So \(23/5\) has low word \(\mathtt{1011}\). At any width there is
+So \(23/5\) has low word \bits{1011}. At any width there is
 exactly one answer because 5 is odd. This rule works for negative
 fractions too. The paper finds two useful loops of fractions.
 
@@ -185,7 +186,7 @@ for the previous word after multiplication by three.
 the required bits. The actual starting integer can be arbitrarily
 large. It need never equal a fraction in the loop.}
 
-\topic{5 \quad / \quad THE SWITCH}{Why use the expensive loop first?}
+\topic{5 \quad / \quad THE SWITCH}{The order of the two loops}
 Every step roughly triples the input before the halvings. Too many
 halvings and the path falls below its start. On a long excursion
 the average number of halvings can be at most
@@ -232,7 +233,7 @@ at most \(K^2/N\).
 the average. The lower-bound proof rules out a cheaper mixture.}
 
 \topic{6 \quad / \quad THE LOWER BOUND}{One change can be expensive}
-How can we rule out a better trick among infinitely many starts?
+The lower bound must hold for every starting integer.
 Line up the bits of neighboring inputs. Shift each row left by the
 number of halvings used so far. A step then triples the aligned row
 and adds a single low bit.
@@ -268,11 +269,11 @@ triple can account for only a bounded number of changes.
 would exceed the entire budget of a low-cost path. The path has
 to follow one repeating pattern for almost all of its final rows.}
 
-\topic{7 \quad / \quad THE REMAINDER}{Where the last few copies go}
-At sufficiently large widths and lengths the twelve-row loop wins.
-Each full turn contributes 16 copies. The cheapest way in starts
-with two rows that cost nothing. For \(N=12q+r\) the exact minimum
-is \(16q\) plus the entry at \(r\) below.
+\topic{7 \quad / \quad THE REMAINDER}{The correction for incomplete turns}
+Fix \(e>0\) and take \(K\ge N^{1/2+e}\). For all sufficiently
+large \(N\), two rows that cost nothing followed by the twelve-row
+loop give the minimum. Each full turn contributes 16 copies.
+For \(N=12q+r\) the total is \(16q\) plus the entry at \(r\) below.
 
 \begin{fig}
 \foreach \j/\v in {0/0,1/0,2/0,3/3,4/5,5/9,6/12,7/13,8/13,9/14,10/16,11/16}{
@@ -285,17 +286,16 @@ is \(16q\) plus the entry at \(r\) below.
 \end{fig}
 
 For example, at \(N=12q+4\) the answer is \(16q+5\).
-The result applies for every fixed \(e>0\) when
-\(K\ge N^{1/2+e}\) and \(N\) is sufficiently large. We have no
-numerical value of how large is enough.
+The proof gives no numerical cutoff for when this formula
+becomes exact.
 
 \sub{A small change to the rules}
 If only the endpoint has to be above the start, four free rows can
 come first. For \(q\ge85\) we can then get \(16q\) at length
-\(12q+4\) and width at least 24. This saves five copies without
-changing the limiting average.
+\(12q+4\) and width at least 24. This is five below the table
+value. The limiting average remains \(4/3\) in the wide range.
 
-\sub{What was checked}
+\sub{Verification}
 The accompanying Lean proofs include both limiting prices, the
 table, the threshold exponent and the finite tests. They say
 nothing about what happens after an observation ends.
@@ -303,7 +303,7 @@ nothing about what happens after an observation ends.
 \key{The patterns belong to the low bits of long finite paths.
 They do not give a new cycle of positive integers.}
 \note{Boleslav Bobčík \quad\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}.
-Under the author's direction OpenAI Codex (GPT-6.3 Astra) developed
+Under the author's direction OpenAI Codex (GPT-6.3~\mbox{Astra}) developed
 most of the arguments and Lean proofs and drafted this guide.
 The author takes responsibility for it.}
 \label{guideend}

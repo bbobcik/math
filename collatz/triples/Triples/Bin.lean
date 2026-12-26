@@ -15,7 +15,11 @@ but not to assign a bin to a positive destination.
 @[expose] public section
 namespace Collatz.Triples.Grid
 
+/-- Bit length of a positive magnitude. The range proof below uses positivity to
+exclude the exceptional input zero. -/
 def height (a : ℕ) := a.log2+1
+/-- Normalize by the next power of two and round down on the grid of scale S. This
+keeps only the leading digits of a large magnitude. -/
 def index (d : Grid) (a : ℕ) := a*d.scale / 2^height a
 
 /-- The two inequalities characterizing the bit length. -/
@@ -25,15 +29,21 @@ theorem height_spec {a : ℕ} (p : 0 < a) :
   rw [height,pow_succ']
   exact Nat.mul_le_mul_left _ (Nat.log2_self_le p.ne')
 
+/-- Cross-multiplied endpoints of the bin. The strict right inequality assigns an
+exact boundary point to the bin on its right. -/
 theorem bin_spec (d : Grid) (a : ℕ) :
     d.index a * 2^height a ≤ a*d.scale ∧
     a*d.scale < (d.index a+1)*2^height a :=
   ⟨Nat.div_mul_le_self _ _, (Nat.div_lt_iff_lt_mul (by positivity)).mp (Nat.lt_succ_self _)⟩
 
+/-- Doubling the lower endpoint restores the full scale, with no rounding error. -/
 theorem half_eq (d : Grid) : 2*d.half = d.scale := by cases d <;> decide
 
+/-- The scale can be cancelled in comparisons of normalized magnitudes. -/
 theorem scale_pos (d : Grid) : 0 < d.scale := by unfold scale; positivity
 
+/-- Every positive destination has a valid bin, even when it is too small to serve as
+a source of a large edge. -/
 theorem bin_range (d : Grid) {a : ℕ} (p : 0 < a) :
     d.half ≤ d.index a ∧ d.index a < d.scale := by
   obtain ⟨lt,le⟩ := height_spec p

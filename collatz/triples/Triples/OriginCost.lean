@@ -16,6 +16,8 @@ namespace Collatz.Triples.InversePath
 open Grid
 variable {x a s : ℕ → ℕ} {N H K : ℕ}
 
+/-- Restore the common denominator 805 before applying the signed transition results.
+-/
 theorem scaled_step (h : InversePath x s a H N) (d : Diagram x s N)
     {i : ℕ} (hi : i+1 < N) : SignedStep (-35*(a i : ℤ)) (-35*(a (i+1) : ℤ))
       (s (i+1)-s i) := by
@@ -24,6 +26,8 @@ theorem scaled_step (h : InversePath x s a H N) (d : Diagram x s N)
   zify at e
   linarith
 
+/-- Once a magnitude agrees with a checked template, propagate the agreement and
+charge the corresponding rows of the actual path. -/
 theorem template_cost (h : InversePath x s a H N) (d : Diagram x s N)
     (wide : 24 ≤ H) (size : H ≤ K) {t : ℕ} (ht : t < N)
     (r : ℕ → Template) (ok : ∀ i, Checked (r i) (r (i+1)))
@@ -56,6 +60,8 @@ theorem template_cost (h : InversePath x s a H N) (d : Diagram x s N)
       omega
   simpa [Nat.add_sub_of_le ht.le] using total (N-t) (by omega)
 
+/-- Complete turns pay the mean exactly. The remainder check also compares each prefix
+from phase zero with the target. -/
 theorem cycle_cost (j : ℕ) :
     4*j ≤ 3*charges negRow j ∧ target j ≤ charges negRow j := by
   have base : ∀ i : Fin 12, 4*i.val ≤ 3*charges negRow i ∧
@@ -71,6 +77,8 @@ theorem cycle_cost (j : ℕ) :
     have := ih (j-12) (by omega)
     omega
 
+/-- Separate the two exceptional origins, which admit direct template comparisons.
+Every other marked start contradicts a prefix inequality. -/
 theorem from_small (h : InversePath x s a H N) (cert : OriginCertificate)
     (d : Diagram x s N) (start : s 0 = 0) (wide : 24 ≤ H) (size : H ≤ K)
     {M : ℕ} (room : M+85 < N) (phase : ∃ j, a M = magnitude j)

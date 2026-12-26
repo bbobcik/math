@@ -28,6 +28,8 @@ def Transition (d : Grid) (a b g : ℕ) :=
 def oldIndex (d : Grid) (a b g : ℕ) :=
   2^g*b*d.scale / 2^height a
 
+/-- Before normalization the four consecutive candidates starting at the raw index
+cover the uncertainty in a source bin. -/
 theorem raw_bounds (large : 2^(d.depth+1) ≤ a) (step : d.Transition a b g) :
     d.raw (d.index a) ≤ d.oldIndex a b g ∧
       d.oldIndex a b g < d.raw (d.index a)+4 := by
@@ -56,6 +58,8 @@ theorem raw_bounds (large : 2^(d.depth+1) ≤ a) (step : d.Transition a b g) :
 in the upper half. The inequalities include both extremal bins. -/
 def factor (d : Grid) (u : ℕ) := if u < 2*d.scale then 2 else 4
 
+/-- A factor of two or four brings the candidate into the normalized range. Keep the
+inequalities integral until the final division. -/
 theorem factor_bounds {u : ℕ} (pos : 0 < a)
     (lo : d.raw (d.index a) ≤ u) (hi : u < d.raw (d.index a)+4) :
     d.half*d.factor u ≤ u ∧ u < d.scale*d.factor u := by

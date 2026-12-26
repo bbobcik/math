@@ -1,5 +1,18 @@
 # Changelog
 
+## [Binary triples v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · 2026-12-27
+
+### The threshold exponent for overlapping binary `111`s on Collatz excursions
+
+- Proved the threshold exponent for the minimum number of overlapping
+  binary triples on excursions of the odd Collatz map.
+- Determined the eventual minimum in the wide regime for all twelve
+  length classes. Proved that both limiting means persist under the
+  endpoint condition alone and gave counterexamples to the exact table.
+- Added the [illustrated synopsis and research story](collatz/binary-triples/),
+  the [Lean supplement](collatz/triples/), [reproducible finite checks](collatz/binary-triples/verification/)
+  and a [guide for review](collatz/binary-triples/REVIEW.md).
+
 ## [Uniform limits v1.0.0](https://github.com/bbobcik/math/releases/tag/uniform-limits-v1.0.0) · 2026-12-25
 
 ### Uniform exact-depth limits and sharp parity laws in pruned 3x+1 trees

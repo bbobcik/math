@@ -36,6 +36,8 @@ theorem negative_prefix (n : ℕ) :
       period_sum (fun i => (negRow i).charge) (fun i => congrArg Template.charge (neg_period i)) k
     omega
 
+/-- Bound both gap and cost totals in the positive portion, including its possible
+incomplete turn. -/
 theorem positive_prefix (n : ℕ) :
     3*gaps posRow n ≤ 5*n ∧ 3*charges posRow n ≤ n := by
   have check : ∀ i : Fin 3, 3*gaps posRow i ≤ 5*i.val ∧
@@ -56,6 +58,8 @@ theorem positive_prefix (n : ℕ) :
 /-- The fraction of rows assigned to the positive pattern. -/
 def share : ℝ := 12*slope-19
 
+/-- The desired logarithmic slope lies strictly between the two cycle slopes, so both
+parts of the schedule have positive limiting length. -/
 theorem share_range : 0 < share ∧ share < 1 := by
   unfold share
   constructor <;> linarith [slope_bounds.1,slope_bounds.2]
@@ -63,14 +67,19 @@ theorem share_range : 0 < share ∧ share < 1 := by
 /-- Cumulative division count when the first stretch has length n. -/
 def schedule (n i : ℕ) := gaps negRow (min n i) + gaps posRow (i-n)
 
+/-- Up to the switch the cumulative schedule is that of the negative template. -/
 theorem schedule_left {n i : ℕ} (le : i ≤ n) : schedule n i = gaps negRow i := by
   rw [schedule,min_eq_right le,Nat.sub_eq_zero_of_le le]
   rfl
 
+/-- After the switch retain the entire negative gap total and add the positive prefix
+measured from its own origin. -/
 theorem schedule_right (n i : ℕ) :
     schedule n (n+i) = gaps negRow n + gaps posRow i := by
   rw [schedule,min_eq_left (by omega),Nat.add_sub_cancel_left]
 
+/-- Every step consumes a positive gap, including the first step of the second
+template. -/
 theorem schedule_inc (n i : ℕ) : schedule n i < schedule n (i+1) := by
   by_cases lt : i < n
   · rw [schedule_left lt.le,schedule_left lt]

@@ -23,6 +23,9 @@ the chosen minimum in the original order.
 namespace Collatz.Triples
 open Grid
 
+/-- A nonempty closed walk of signed numerators over 805. The differences of
+successive cumulative gaps label the steps. A walk may traverse a shorter period
+several times. -/
 structure SignedReturn (z : ℕ → ℤ) (s : ℕ → ℕ) (n : ℕ) : Prop where
   pos : 0 < n
   eq : z n = z 0
@@ -32,6 +35,8 @@ namespace SignedReturn
 
 variable {z : ℕ → ℤ} {s : ℕ → ℕ} {n : ℕ}
 
+/-- Closure supplies the incoming step at the initial vertex, where there is no
+preceding index. -/
 theorem odd (h : SignedReturn z s n) {i : ℕ} (hi : i ≤ n) : z i%2 = 1 := by
   cases i with
   | zero =>
@@ -58,6 +63,8 @@ theorem sign (h : SignedReturn z s n) {i : ℕ} (hi : i ≤ n) :
   · rw [decide_eq_true e,decide_eq_true (by omega : z i < 0)]
   · rw [decide_eq_false e,decide_eq_false (by omega : ¬z i < 0)]
 
+/-- A single choice of sign, denominator and residue mask works throughout the return.
+-/
 theorem fits (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0))
     {i : ℕ} (hi : i ≤ n) : d.Fits (z i) := by
   induction i with
@@ -73,6 +80,8 @@ theorem rotate (h : SignedReturn z s n) (i : ℕ) : z ((i+1)%n) = z (i%n+1) := b
   · rw [e,Nat.mod_self,h.eq]
   · rw [Nat.mod_eq_of_lt e]
 
+/-- A visit to the small range puts the entire return in the stored closure. Otherwise
+every step is covered by the large graph. -/
 theorem ranges (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0)) :
     (∀ i < n, 2^(d.depth+1) ≤ d.mag (z i)) ∨
     (∀ i < n, ∃ r ∈ labels, r.src = z i) := by
@@ -82,6 +91,8 @@ theorem ranges (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0)) :
   right
   push Not at big
   obtain ⟨j,hj,small⟩ := big
+  -- Rotate to a minimum. Its future never descends below the starting magnitude,
+  -- which is exactly the obstruction tested by the small sieve.
   obtain ⟨k,km,low⟩ := Finset.exists_min_image (Finset.range n) (fun i => d.mag (z i))
     ⟨j,Finset.mem_range.mpr hj⟩
   have hk := Finset.mem_range.mp km
@@ -112,6 +123,8 @@ theorem ranges (h : SignedReturn z s n) {d : Grid} (first : d.Fits (z 0)) :
     · rw [start]; exact (low j (Finset.mem_range.mpr hj)).trans_lt small
     · rw [start]; exact (h.fits first hk.le).maskOK
   rw [start] at mem
+  -- The sieve need only list the minimum. Forward closure of the stored edges
+  -- recovers every other vertex, even above the cutoff.
   have all : ∀ t, ∃ r ∈ labels, r.src = z ((k+t)%n) := by
     intro t
     induction t with

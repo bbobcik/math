@@ -1,7 +1,9 @@
 \section{Selecting a single cycle}\label{selection}
-We now use the window estimate at two sizes. A growing size
-gives one signed path. A fixed size forces repeated visits to a
-finite set on that path. Throughout this section we retain the
+We use the window estimate twice. First choose \(m\) so large
+that a single interior mark would cost more than the entire path.
+This gives a signed path. Then keep the window size fixed. Now
+some marks are affordable, but too few to prevent repeated visits
+to a fixed finite set. Throughout this section we retain the
 distinct-input condition and require only \(x_N\ge x_0\).
 
 \begin{lemma}\label{suffix}
@@ -18,8 +20,8 @@ on the periodic part are bounded in terms of \(\epsilon\) alone.
 Choose \(1/2<\kappa<\min(1/2+\epsilon,1)\) and
 \(\beta=1/\kappa-1\). Take \(m=\ceil{C N^\kappa}\) with \(C\)
 so large that \(cm^{1+\beta}>2N\) in Theorem~\ref{window}.
-Thus \(m=o(N)\), \(m=o(K)\). We may assume \(256m\le K\).
-Write \(H=\floor{K/2}\).
+Thus \(m=o(N)\), \(m=o(K)\). With \(H=\floor{K/2}\), we may assume \(256m\le K\). In particular
+\(H>30m+11\) and \(H+3m+K/8+25m\le K\).
 
 \stephead{Finding the first small representative}
 Among consecutive disjoint blocks of \(2m\) steps starting at zero
@@ -37,8 +39,8 @@ Inductively assume representatives have been obtained through time
 part of the interval before that time lies in the entry block.
 Hence \(D_t(m)\le K/8+25m\). The inequality
 \(H+3m+D_t(m)\le K\) gives a new representative at full precision
-\(H\). The old one predicts it after the actual division by
-\eqref{track}. The predicted value has magnitude at most
+\(H\). Independently, \eqref{track} predicts a representative from the
+one at \(t-1\) using the actual gap. Its magnitude is at most
 \(2^{5m+10}\), and agreement at \(H-g(x_{t-1})\) bits forces
 equality, since \(g(x_{t-1})\le25m\). We have a single exact
 signed path through time \(N\). For \(t\ge a+2m\) we also have

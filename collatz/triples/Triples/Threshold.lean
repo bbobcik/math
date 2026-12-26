@@ -29,6 +29,8 @@ the order across different widths. -/
 theorem mean_mono (N : ℕ) : Monotone (mean N) := fun _ _ h =>
   div_le_div_of_nonneg_right (Nat.cast_le.mpr (minimum_mono N h)) (Nat.cast_nonneg _)
 
+/-- When a qualifying width exists, monotonicity makes the qualifying set exactly the
+upper interval beginning at the threshold. The fallback value is unused. -/
 theorem threshold_spec {u : ℝ} {N : ℕ} (h : ∃ K, u ≤ mean N K) (K : ℕ) :
     threshold u N ≤ K ↔ u ≤ mean N K := by
   rw [threshold,dite_eq_left h]
@@ -54,20 +56,18 @@ theorem threshold_above (table : EventualTable) {u b : ℝ} (hi : u < upperMean)
   have round : (K n : ℝ) < (n : ℝ)^(1/2+δ)+1 := Nat.ceil_lt_add_one (by positivity)
   linarith only [round,one,room n big]
 
-/-- At every smaller positive exponent even the floor width fails to
+/-- At every exponent below one half even the floor width fails to
 force u. This comparison uses only attainability, not the cycle test. -/
-theorem below_target {u a : ℝ} (lo : lowerMean < u) (pos : 0 < a) (lt : a < 1/2) :
+theorem below_target {u a : ℝ} (lo : lowerMean < u) (lt : a < 1/2) :
     ∀ᶠ n : ℕ in atTop, mean n ⌊(n : ℝ)^a⌋₊ < u := by
   let δ := (u-lowerMean)/2
   have dp : 0 < δ := by unfold δ; linarith
-  obtain ⟨M,size⟩ := power_large pos (by norm_num : (0 : ℝ) ≤ 24)
   obtain ⟨L,room⟩ := power_gap (by linarith : a*2 < 1) (by positivity : 0 ≤ 1/δ)
   obtain ⟨R,err⟩ := exists_nat_gt (9/δ)
-  filter_upwards [eventually_ge_atTop M,eventually_ge_atTop L,eventually_ge_atTop R,
-    eventually_gt_atTop 0] with n m l r np
+  filter_upwards [eventually_ge_atTop L,eventually_ge_atTop R,
+    eventually_gt_atTop 0] with n l r np
   let k := ⌊(n : ℝ)^a⌋₊
-  have large : 24 ≤ k := Nat.le_floor (by norm_num; exact (size n m).le)
-  obtain ⟨x,exc,_,bound⟩ := switch_lift n k np large
+  obtain ⟨x,exc,_,bound⟩ := switch_lift n k np
   have high : (k : ℝ)^2 ≤ (n : ℝ)^(a*2) := by
     rw [Real.rpow_mul (by positivity),Real.rpow_two]
     exact pow_le_pow_left₀ (by positivity) (Nat.floor_le (by positivity)) _
@@ -89,19 +89,16 @@ theorem exponent_of_table (table : EventualTable) {u : ℝ} (lo : lowerMean < u)
     (fun _ h => h.1)
   refine ⟨existsK,tendsto_order.mpr ⟨?_,?_⟩⟩
   · intro a ha
-    let d := max a (1/4)
-    have pos : 0 < d := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
-    have lt : d < 1/2 := max_lt ha (by norm_num)
-    filter_upwards [existsK,below_target lo pos lt,eventually_gt_atTop 1] with n ex bad hn
+    filter_upwards [existsK,below_target lo ha,eventually_gt_atTop 1] with n ex bad hn
     have np : 1 < (n : ℝ) := by exact_mod_cast hn
-    have high : (n : ℝ)^d < threshold u n := by
+    have high : (n : ℝ)^a < threshold u n := by
       by_contra! h
       exact (not_le.mpr bad) ((threshold_spec ex _).mp (Nat.le_floor h))
     have step := log_lt_log (by positivity) high
     rw [Real.log_rpow (by positivity)] at step
-    exact (le_max_left a (1/4)).trans_lt ((lt_div_iff₀ (log_pos np)).mpr step)
+    exact (lt_div_iff₀ (log_pos np)).mpr step
   · intro b hb
-    filter_upwards [threshold_above table hi hb,below_target lo (by norm_num : (0 : ℝ) < 1/4)
+    filter_upwards [threshold_above table hi hb,below_target lo (a := 0)
       (by norm_num),eventually_gt_atTop 1] with n h bad hn
     have np : 1 < (n : ℝ) := by exact_mod_cast hn
     have tp : 0 < threshold u n := by

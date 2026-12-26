@@ -28,9 +28,9 @@ def EventualTable : Prop :=
     minimum N K = target N
 
 /-- Uniform upper bound, including the switch loss and prefix rounding. -/
-theorem switch_mean {N K : ℕ} (pos : 0 < N) (wide : 24 ≤ K) :
+theorem switch_mean {N K : ℕ} (pos : 0 < N) :
     mean N K ≤ lowerMean + ((K : ℝ)/√(N : ℝ))^2 + 9/N := by
-  obtain ⟨x,exc,_,bound⟩ := switch_lift N K pos wide
+  obtain ⟨x,exc,_,bound⟩ := switch_lift N K pos
   have cmp : (minimum N K : ℝ) ≤ cost x K N := Nat.cast_le.mpr (minimum_le exc K)
   rw [mean,div_pow,sq_sqrt (by positivity)]
   have np : 0 < (N : ℝ) := by positivity
@@ -60,9 +60,8 @@ theorem narrow_of_tests (tests : ∀ A L, ∃ P, CycleTest A L P)
     have bound : Tendsto (fun n => lowerMean+((K n : ℝ)/√(n : ℝ))^2+9/n)
         atTop (𝓝 lowerMean) := by
       simpa using ((tendsto_const_nhds (x := lowerMean)).add (thin.pow 2)).add small
-    filter_upwards [bound.eventually (gt_mem_nhds ha), grow.eventually (eventually_ge_atTop 24),
-      eventually_gt_atTop 0] with n h hk pos
-    exact (switch_mean pos hk).trans_lt h
+    filter_upwards [bound.eventually (gt_mem_nhds ha), eventually_gt_atTop 0] with n h pos
+    exact (switch_mean (K := K n) pos).trans_lt h
 
 /-- The normalized error of the table is bounded by an absolute
 constant divided by the number of inputs. -/
