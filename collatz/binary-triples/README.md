@@ -1,6 +1,6 @@
 # The threshold exponent for overlapping binary `111`s on Collatz excursions
 
-**Boleslav Bobčík** · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0)
+**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25671283](https://doi.org/10.5281/zenodo.25671283) · [v1.0.0](https://doi.org/10.5281/zenodo.25671284) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0)
 
 The odd Collatz map triples an odd integer, adds one and divides out
 all factors of two. Starting at 15 gives the following path, with

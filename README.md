@@ -91,7 +91,7 @@ odd count and couples the running counts to sums of independent trials.
 | Binary triples on a Collatz path | [Illustrated synopsis · 7 pages](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-synopsis-v1.0.0.pdf) | [Source](collatz/binary-triples/synopsis/synopsis.tex) |
 | Four free rows | [Research story · 4 pages](https://github.com/bbobcik/math/releases/download/binary-triples-v1.0.0/binary-triples-origins-v1.0.0.pdf) | [Source](collatz/binary-triples/origins/origins.tex) |
 
-[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · [Build the three PDFs](collatz/binary-triples/README.md#build-the-documents) · [Lean proof map](collatz/triples/)
+[Zenodo · all versions · 10.5281/zenodo.25671283](https://doi.org/10.5281/zenodo.25671283) · [v1.0.0](https://doi.org/10.5281/zenodo.25671284) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · [Build the three PDFs](collatz/binary-triples/README.md#build-the-documents) · [Lean proof map](collatz/triples/)
 
 Count overlapping copies of `111` in the lowest $K$ bits of each of the
 $N$ odd inputs on a Collatz excursion. The minimum per input has two

@@ -87,4 +87,4 @@ at which the minimum per input reaches or exceeds the target grows as $N^{1/2+o(
 $N^{1/2+\epsilon}$ with $\epsilon>0$, the eventual minimum total has
 an exact formula with twelve remainder cases.
 
-[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · [Preprint and companions](binary-triples/) · [Lean proof map](triples/) · [Verification guide](binary-triples/verification/) · [Review guide](binary-triples/REVIEW.md)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25671283) · [v1.0.0](https://doi.org/10.5281/zenodo.25671284) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · [Preprint and companions](binary-triples/) · [Lean proof map](triples/) · [Verification guide](binary-triples/verification/) · [Review guide](binary-triples/REVIEW.md)

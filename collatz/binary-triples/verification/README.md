@@ -155,8 +155,14 @@ On 27 December 2026 we added explanatory comments to 61 Lean files.
 A comparison of all 174 modules and both consumers with the sources
 above confirmed that the Lean code was unchanged. We rebuilt the library
 with cached dependencies and ran both consumers again. The axiom check
-again covered 8,165 declarations in 174 modules. The kernel replays
-reported above were not repeated.
+again covered 8,165 declarations in 174 modules. Before publication we
+also reran both kernel replays locally using the verification script
+from the signed tag. The fresh arithmetic replay passed and the local
+replay covered exactly the 174 tagged modules.
+
+The [separate GitHub build](https://github.com/bbobcik/math/actions/runs/52040200829)
+reproduced the finite data, built the same Lean sources and checked both
+consumers. The two replay results above come from the local run.
 
 The same command gives the following digest for the commented sources.
 
