@@ -1,0 +1,132 @@
+\section{Positive prefixes and departures}\label{prefixes}
+This appendix proves Lemmas~\ref{finite} and~\ref{free}. Neither
+lemma requires an endpoint comparison.
+
+\subsection{Which lists have to be examined}
+\termanchor{positive}For either additive sum \(Q\) or \(R\), suppose
+its total is positive. Delete the prefix ending at the last
+minimum of the running sum, including the empty prefix in the
+comparison. The remaining suffix scores at least as much as the
+original and every nonempty prefix of it has strictly positive
+score. We call such a list a \emph{positive prefix list} for the
+given sum.
+
+Initially just the odd bit of the endpoint is known. Inverting one
+gap \(g\) increases precision from \(h\) to \(h+g\) bits, of which
+only the lowest 49 are needed for testing a hit. Count an input
+as a miss until a triple is visible. This gives an upper bound
+on every prefix score. Appending a gap at the right fixes more
+bits at the old endpoint, so no old upper bound can increase.
+
+The following procedure constructs a level of the search from
+the preceding one. The initial level consists of the empty list
+with score zero. The test for \(R\) excludes a match, and that
+for \(Q\) allows all gaps.
+\begin{quote}\small
+For each list with current upper total \(A\), try positive integers
+\(g\) in order as long as
+\[
+  A+2-g>0\quad(Q),\qquad\text{or}\qquad
+  A+9-7(g-1)>0\quad(R),
+\]
+using the corresponding test. Append \(g\) to the right.
+For \(R\) discard the extension if its last 42 gaps form a match.
+Recompute the inputs from the terminal residue and the upper
+scores from the beginning. Keep the extension only if every
+nonempty upper prefix score is positive.
+\end{quote}
+The displayed gains assume a miss on the new step, the largest
+possible contribution. Every prefix of a genuine positive prefix
+list survives. The search may retain lists that fail upon learning
+more bits. To refine a terminal residue \(y\bmod2^h\), try both
+\(y\) and \(y+2^h\) at precision \(h+1\), repeating the tests.
+
+For the forward implementation write
+\(2^J y=3^\ell x+C\), starting with \(J=C=0\). Appending a gap
+replaces \((J,C)\) by \((J+g,3C+2^J)\).
+Given the last \(h\) bits of \(y\), solve this identity for
+\(x\bmod 2^{J+h}\) and follow the list forwards. Discard \(g\)
+bits of precision on each division by \(2^g\). This computes the
+same visible inputs as successive backwards inversions.
+
+\subsection{The bound of four}
+For \(Q\) the search through length 91 gives 7,353 nonempty
+lists in all, with at most 337 on any level. The first crossing
+of five would have to end with gap one. There are 89 lists with
+this last gap and upper total at least five. Refining each while
+requiring positive prefixes and total at least five leaves none
+by 24 terminal bits.
+
+All seven lists at length 91 start with one followed by thirteen
+twos. The first step must score one and every subsequent two up
+to the first departure must miss, since a two cannot add a point.
+If no departure occurs the total stays at most one. Otherwise let
+\(y\) be the departing input. Then \(y-1=2^v u\) for \(v=1\)
+or \(2\) and odd \(u\), since \(y\equiv1\pmod{8}\) would give
+another two. At distance \(j=1,\ldots,13\) backwards the value is
+\[
+                   1+2^{v+2j}\,3^{-j}u .
+\]
+For each odd \(u\bmod64\), at least one of the thirteen residues
+\(3^{-j}u\bmod64\) contains \bits{111}. This is a test of 32
+units by multiplication modulo 64. The six-bit block lies within
+the lowest \(2+26+6=34\) bits. A hit is forced, a contradiction.
+
+Thus every positive prefix list scoring at least two has length
+at most 90. The first crossing test on these lengths proves \(Q\le4\)
+by the last-minimum argument. The allowance four is attained,
+for instance at length 14 from
+\(957\,515\,952\,704\,903\,067\,360\,027\), with 17 halvings
+and seven hits.
+
+\subsection{Cuts and the second weight}
+For retained \(Q\)-lists through length 90 of upper total at least
+two, compare the end backwards with the pattern preceding each
+prospective next phase. The maxima are
+\[
+\begin{array}{c|rrrr}
+\text{Next phase}&0&1&2&3\\ \hline
+\text{Longest matching end}&9&9&10&11 .
+\end{array}
+\]
+If a cut as in Lemma~\ref{finite} had score at least two, its
+positive prefix suffix would either contain all twelve preceding
+gaps, contrary to the table, or lie wholly within them. In the
+latter case the phase bounds with two more gaps give at most one.
+For twos alone each contribution is already nonpositive.
+
+For \(R\) the search with matches excluded retains 111,430
+nonempty lists, at most 3,005 at any one length. The largest upper
+total is 110 and level 88 is empty. Any longer positive prefix
+list would have a surviving prefix of length 88. Deleting through a last
+minimum cannot introduce a match. This proves Lemma~\ref{free}.
+
+\subsection{Every departure at nineteen bits}
+For each prospective phase take every odd \(y\bmod2^{19}\) at
+input \(u\) whose next gap differs from the prescribed \(g\).
+The count is \(2^{18}-2^{18-g}\) since a prescribed gap fixes
+one odd class modulo \(2^{g+1}\). Invert the preceding 30 matching
+gaps, capping precision at 49. Sum the upper scores of those
+inputs. Then follow forwards from \(y\), subtracting each gap
+from the available precision, until the local sum is at most
+\(-6\). If \(3x+1\) vanishes at precision \(h\), charge only
+\(h\) halvings. In every such case the loss is already certified
+before another input would be needed. The program fails if the
+precision runs out or eight steps are insufficient.
+
+\begin{center}\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Phase & Departures & Maximum at \(u\) & Maximum through loss
+& Latest loss after \(u\)\\
+\midrule
+0&196,608&\(-3\)&\(-2\)&8\\
+1&131,072&\(-5\)&\(-5\)&1\\
+2&196,608&\(-3\)&\(-3\)&6\\
+3&196,608&\(-5\)&\(-4\)&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+An unseen hit or a larger actual gap can only decrease a bound.
+Thus these maxima prove the remaining assertions of
+Lemma~\ref{finite}.

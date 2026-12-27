@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### An exact minimum for odd Collatz inputs containing `111` in their low bits
+
+- Added the [Paper VI draft and companions](collatz/triple-hits/) on
+  the minimum number of inputs with a hit and the sharp descent bound
+  at equality. Both uniform cutoffs are sharp.
+- Added [Lean proofs](collatz/hits/) of both main theorems and both cutoff
+  counterexamples, with a separate Lean replay of the finite searches.
+- Included the exact limiting rate at width 48 for distinct inputs and
+  the [finite calculations and smaller-width rates](collatz/triple-hits/verification/).
+
 ## [Binary triples v1.0.0](https://github.com/bbobcik/math/releases/tag/binary-triples-v1.0.0) · 2026-12-27
 
 ### The threshold exponent for overlapping binary `111`s on Collatz excursions

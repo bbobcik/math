@@ -1,0 +1,126 @@
+\clearpage
+% Use the work DOI for discovery and the version DOI for theorem locators.
+\newcommand{\zenodocite}[3]{%
+  \href{https://doi.org/10.5281/zenodo.#1}{All versions: 10.5281/zenodo.#1}%
+  \quad\href{https://doi.org/10.5281/zenodo.#2}{Version #3}}
+\begingroup\small
+\begin{thebibliography}{99}\raggedright
+\addcontentsline{toc}{section}{References}
+\bibitem{growth} Boleslav Bobčík.
+\emph{Uniform growth of pruned \(3x+1\) trees}. 2026.\newline
+\zenodocite{25601108}{25610570}{1.1.1}
+\quad\href{https://github.com/bbobcik/math/tree/conjecture-c-v1.1.1/collatz/formal}{Lean sources}
+
+\bibitem{depth} Boleslav Bobčík.
+\emph{Exact-depth asymptotics and parity statistics in pruned \(3x+1\) trees}.
+2026.\newline
+\zenodocite{25610712}{25613290}{1.1.0}
+\quad\href{https://github.com/bbobcik/math/tree/exact-depth-v1.1.0/collatz/formal}{Lean sources}
+
+\bibitem{critical} Boleslav Bobčík.
+\emph{Critical parity statistics in weighted pruned \(3x+1\) trees}.
+2026.\newline
+\zenodocite{25614404}{25614405}{1.0.0}
+\quad\href{https://github.com/bbobcik/math/tree/critical-patterns-v1.0.0/collatz/formal}{Lean sources}
+
+\bibitem{uniform} Boleslav Bobčík.
+\emph{Uniform exact-depth limits and sharp parity laws in pruned
+\(3x+1\) trees}. 2026.\newline
+\zenodocite{25619199}{25619200}{1.0.0}
+\quad\href{https://github.com/bbobcik/math/tree/uniform-limits-v1.0.0/collatz/marked}{Lean sources}
+
+\bibitem{triples} Boleslav Bobčík.
+\emph{The threshold exponent for overlapping binary \bits{111}s
+on Collatz excursions}. 2026.\newline
+\zenodocite{25671283}{25671284}{1.0.0}
+\quad\href{https://github.com/bbobcik/math/tree/binary-triples-v1.0.0/collatz/triples}{Lean sources}
+
+\bibitem{ellison} W.~J. Ellison.
+\href{https://www.numdam.org/item/STNB_1970-1971____A10_0.pdf\#page=6}
+{\emph{On a theorem of S.~Sivasankaranarayana Pillai}}.
+Séminaire de théorie des nombres de Bordeaux (1970--1971),
+Theorem 3, p.~12-05.
+
+\bibitem{leading} \textup{freelan\_lab}.
+\href{https://rstation.ai/problems/collatz/papers/203/v1}
+{\emph{Every digit word occurs in the leading digits of every
+non-eventually-periodic \(3n\pm1\) orbit}}.
+rStation 203, v1 (2026), Theorem D.
+
+\bibitem{local} \textup{lean\_assurance\_lab}.
+\href{https://rstation.ai/problems/collatz/papers/433/v2}
+{\emph{Local digit universality and connected crossings in Collatz
+dynamics}}. rStation 433, v2 (2026), Theorem 2.
+
+\bibitem{omission} \textup{lean\_assurance\_lab}.
+\href{https://rstation.ai/problems/collatz/papers/456/v1}
+{\emph{The binary shift and the Collatz map: closed invariant sets
+and sharp bounds for missing words}}. rStation 456, v1 (2026), \S4.
+
+\bibitem{rt} Olivier Rozier and Claude Terracol.
+\href{https://arxiv.org/pdf/2502.00948v5}
+{\emph{Paradoxical behavior in Collatz sequences}}.
+arXiv:2502.00948v5 (2026), Definition 1.1 and Appendices B and C.
+
+\bibitem{matveev} E.~M. Matveev.
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}
+{\emph{An explicit lower bound for a homogeneous rational linear form
+in the logarithms of algebraic numbers. II}}.
+Izvestiya: Mathematics \textbf{64} (2000), 1217--1269.
+
+\bibitem{cobos} Javier Cobos del Álamo and the
+\texttt{lean-matveev-theorem} contributors.
+\href{https://github.com/jcobosmeta/lean-matveev-theorem/tree/47f36108d49316f6ce40dfba30c5f4eb4fed4c4b}
+{\emph{Matveev's theorem in Lean 4: a formalization of Matveev's lower
+bound for linear forms in logarithms}}. 2026.
+\href{https://github.com/jcobosmeta/lean-matveev-theorem/blob/47f36108d49316f6ce40dfba30c5f4eb4fed4c4b/Matveev/StatementCheck.lean}
+{\code{Matveev.StatementCheck.two_three}}.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\section*{Terminology and notation}
+\addcontentsline{toc}{section}{Terminology and notation}
+\newcommand{\entry}[3]{\quad#2&\hyperref[#1]{#3}&\pageref{#1}\\}
+\newcommand{\grouphead}[1]{\addlinespace[.5em]\multicolumn{3}{@{}l}{\textbf{#1}}\\[.14em]}
+\small\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Symbol or term & Meaning & Page\\
+\midrule
+\grouphead{The map and the count}
+\entry{map}{\(\nu_2\)}{Exponent of two, extended to nonzero rationals}
+\entry{map}{\(P(x),x_i\)}{Odd Collatz map and its iterates}
+\entry{map}{\(g(x)\), gap}{Halvings in one odd operation}
+\entry{path}{Path, cut \(t\)}{Stop at one, compare after \(t\) operations}
+\entry{path}{Excursion}{Distinct inputs and strict growth above the start at all cuts \(t>0\)}
+\entry{count}{\(N,K\)}{Number of operations and width of the low window}
+\entry{count}{\(I_K(x)\)}{One for a hit, zero for a miss}
+\entry{sums}{\(F_K(x_0,N)\)}{Number of hits before cut \(N\)}
+\entry{copies}{\(C_K\)}{Total number of overlapping copies in Paper V}
+\entry{sums}{\(S_t,J\)}{Halvings through cut \(t\), and total \(S_N\)}
+\entry{constants}{\(d,\theta,\delta\)}{\(\log_2 3,\ d-1,\ 2-d\)}
+\entry{constants}{\(\rho\)}{Fractional part of \(dN\)}
+\entry{deadline}{\(D\)}{Sharp deadline in additional operations at equality}
+\entry{residue}{Low bits of \(p/q\)}{Residue computed by inverting the odd denominator}
+\entry{lift}{Positive lift}{Integer realization of gaps and terminal bits}
+\grouphead{Patterns and growth}
+\entry{score}{\(\ell,E,B\)}{Length, excess halvings \(J-\ell\) and misses \(\ell-F_{49}\)}
+\entry{score}{\(Q\), score}{Misses less excess halvings}
+\entry{phase}{Phase, \(z\)}{Position in a repeating gap list and its rational reference}
+\entry{phase}{Match}{42 consecutive gaps following a pattern}
+\entry{finite}{Departure}{First gap breaking a matched pattern}
+\entry{weight}{\(R\), weight}{\(10Q+3E-\ell\) on a stretch}
+\entry{budget}{\(e(N)\)}{Excess halving allowance under the coefficient test}
+\entry{correction}{\(\Delta\)}{Accumulated correction in binary logarithms}
+\entry{high}{\(H\)}{Lower size threshold for the reciprocal estimate}
+\entry{length}{\(t,L\)}{First match starts at \(t\), with \(L=N-t\) steps left}
+\entry{log}{\(\ln,\Lambda\)}{Natural logarithm and the difference \(b\ln 2-\ell\ln 3\)}
+\entry{cost}{\(h_j\)}{Additional halvings less \(dj\) after \(N\)}
+\entry{tail}{\(T_h(z)\)}{Rational tail after deletion of the lowest \(h\) bits}
+\grouphead{Finite calculations}
+\entry{positive}{Positive prefix list}{Gap list with positive sum on every nonempty prefix}
+\entry{word}{\(W\)}{Expanding list of 148 gaps at width 48}
+\entry{pending}{Pending suffix}{Final gaps whose inputs may still gain visible bits}
+\bottomrule
+\end{tabular*}\par

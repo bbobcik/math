@@ -1,0 +1,113 @@
+\section{The cost of leaving a pattern}\label{patterns}
+Widening the window preserves every hit, so it suffices to prove the lower bound at width 49.
+On any stretch of \(\ell\) steps use \(J\) and \(F_{49}\) locally
+for its halvings and hits. \termanchor{score}Let
+\begin{equation}\label{balance}\chainspacing
+ E=J-\ell,\qquad B=\ell-F_{49},\qquad
+ Q=B-E=2\ell-J-F_{49}.
+\end{equation}
+Thus \(E\) counts excess halvings, \(B\) counts misses and the
+\emph{score} \(Q\) credits one for each miss and charges one for
+each excess halving. Subscripts on these sums denote prefixes
+from the start. In particular
+\[\chainspacing
+  J\le\floor{dN},\quad Q\le1
+  \quad\Longrightarrow\quad
+  F_{49}\ge2N-\floor{dN}-1=\floor{\delta N}.
+\]
+Neither bound on the left holds for every path under consideration.
+The following local estimates explain how to obtain them when needed.
+
+\subsection{The two patterns}
+\termanchor{phase}Consider constant twos and the cyclic repetitions
+of \(1,2,2\). The \emph{phase} specifies the current position in
+one of them. A \emph{match} means 42 consecutive gaps following
+one of these patterns, in any phase.
+
+Each reference \(z\) satisfies \(3z+1=2^g z'\) with its successor
+\(z'\). Phase 0 repeats and the other phases cycle in the order
+\(1,2,3\).
+\[
+\begin{array}{c c c c r}
+\toprule
+\text{Phase}&z&\text{Next gaps, including the present one}
+ &\text{Low six bits}&\text{Upper score}\\
+\midrule
+0&1&2,2,2&\bits{000001}& 0\\
+1&23/5&1,2,2&\bits{101011}& 1\\
+2&37/5&2,2,1&\bits{100001}& 0\\
+3&29/5&2,1,2&\bits{111001}&-1\\
+\bottomrule
+\end{array}
+\]
+Three matching gaps determine at least six low bits by backwards
+inversion. Thus phase 3 forces a hit. For any interval with two
+more matching gaps available, summing the last column gives an
+upper bound of one, and of zero for lengths divisible by three.
+
+\begin{lemma}[Finite estimates]\label{finite}
+The score \(Q\) of any stretch of consecutive steps is at most four.
+At a cut preceded by twelve matching
+gaps and followed by two more in the same pattern, the score from
+the start to the cut is at most one. For twelve twos the two
+further gaps are unnecessary.
+
+Suppose the first departure from a matched pattern occurs at
+input \(u\), so the gap there is the first different one after at
+least 42 matching gaps. Measure from cut \(u-30\). At cut \(u\)
+the local score is at most \(-3\). From \(u\) through the first
+cut at or after \(u\) with local score at most \(-6\), it stays at
+most \(-2\). Such a cut occurs by \(u+8\).
+\end{lemma}
+
+The computations proving Lemma~\ref{finite} are in Appendix~\ref{prefixes}.
+For local tests beyond the available path we may iterate \(P(1)=1\)
+algebraically. This convention neither adds measured inputs nor
+proves that a stopped path continues.
+
+\panel{A departure at input \(u\). The score up to the left edge
+of the shaded interval is at most one. The local loss reaches six
+before the end of the last interval or at its right edge.}{%
+\begin{tikzpicture}[x=.22cm,y=.73cm]
+\fill[ink!12] (12,0) rectangle (42,1);
+\draw[ink] (0,0) rectangle (50,1);
+\draw[ink] (12,0)--(12,1) (42,0)--(42,1);
+\foreach \x/\v in {0/{u-42},12/{u-30},42/u,50/{u+8}}
+ \node[below] at (\x,0){\(\v\)};
+\node at (6,.5){12 gaps};
+\node at (27,.5){30 matching gaps};
+\node at (46,.5){up to 8};
+\draw[flow] (42,1.8) node[above]{departure}--(42,1.05);
+\end{tikzpicture}}
+
+\begin{lemma}[Persistence]\label{persist}
+If \(Q\ge0\) at cut \(N\) and a match occurs among the first
+\(N\) gaps, the first such pattern continues through gap index
+\(N+1\), and \(Q\le1\) at \(N\).
+\end{lemma}
+\begin{proof}
+Suppose the pattern breaks at \(u\le N\). By Lemma~\ref{finite} the score
+at \(u-30\) is at most one. If the local score has not yet fallen to
+\(-6\) by cut \(N\), it is at most \(-2\) there. Hence
+\(Q_N\le 1-2=-1\). Otherwise the remaining steps contribute at
+most four, so \(Q_N\le 1-6+4=-1\).
+
+If \(u=N+1\), then \(Q_u\le 1-3=-2\). Removing the last
+step, whose gap is one or two, recovers at most one point,
+so again \(Q_N\le -1\).
+These contradictions give persistence. Apply the cut estimate at \(N\).
+\end{proof}
+
+\subsection{Stretches without a match}
+A score bound alone still permits a long list of gaps averaging
+close to \(d\). We need to make such a list expensive whenever
+it contains neither pattern. \termanchor{weight}Define the weight
+\begin{equation}\label{weightdef}\chainspacing
+              R=10Q+3E-\ell=7Q+3B-\ell .
+\end{equation}
+\begin{lemma}\label{free}
+On a stretch without a match, \(R\le110\).
+\end{lemma}
+Appendix~\ref{prefixes} gives a finite proof. In particular, if
+\(Q\ge0\), such a stretch has \(3E\le\ell+110\). Its mean gap is at most
+\(4/3+110/(3\ell)\). The difference between \(d\) and \(4/3\) will also control the small positive additions in the map.

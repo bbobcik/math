@@ -1,0 +1,120 @@
+\section{Last inputs and the width just below the cutoff}\label{periods}
+\subsection{The last thirty inputs}
+For each of phases 0, 1 and 2 the gap at \(N-1\) and two more
+matching gaps fix at least six low bits at \(N-1\).
+Start with the six reference bits. For \(h=7,\ldots,49\), extend
+each surviving residue by either next bit. Invert the preceding
+29 gaps, keeping \(h\) bits at every position. Retain the candidate
+if hits occur exactly in phase 3. That phase already hits at six
+bits, so every discarded candidate has an unwanted visible hit.
+Every genuine ending survives.
+
+At width 49 the lists for phases 0, 1 and 2 contain \(6071\), \(112\) and \(146\) residues, respectively.
+They agree with the corresponding references in at least \(20\), \(40\) and \(39\)
+low bits. From each residue follow eleven steps, beginning with
+the one at \(N-1\). The valuation is strictly less than the
+available precision every time. Subtract it before continuing.
+This gives the table in \Sec{descent}. In phase 0 the counts for
+the five final pairs, in the order shown there, are
+\(6002\), \(13\), \(28\), \(11\) and \(17\).
+
+For the tail \(T_h\) defined in \Sec{fixedstart}, direct substitution gives
+\(T_6(z)=T_{10}(z)\) for each of the four phase references.
+This proves periodicity to the left of the first six bits.
+Inspecting the low fourteen bits, including two repeated blocks,
+checks every join. Only phase 3 hits. Similarly,
+\(T_4(149/45)=T_{16}(149/45)\). The same test with 28 bits
+verifies the middle miss in \eqref{insert}.
+
+\subsection{A period at width 48}
+\termanchor{word}The gap list \(W\) in \Sec{attain} is written
+here in four successive lines of 37 decimal gaps each.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{1211111122121111111111211112111111111}\\
+\texttt{1211121111112111211121111111111131211}\\
+\texttt{1111211112111111111111111111311111111}\\
+\texttt{1111111111121112111111111111111111111}
+\end{tabular}
+\end{center}
+For each cyclic rotation of length \(\ell=148\) form \(C\)
+as in Appendix~\ref{prefixes}. Its periodic starting value is
+\(C/(2^{168}-3^{148})\), a rational with odd denominator.
+The 148 values satisfy the successive gap equations. Counting
+their residues gives 127 hits at width 48. In the printed order
+\(3^i>2^{S_i}\) for \(1\le i\le148\).
+This period prescribes residues for positive lifts. Its rational
+values are negative.
+
+For the numerical example of \Sec{attain} take the list with
+three copies of \(W\) followed by 481 twos. To specify the large
+start without printing its digits, use the affine constant \(C\)
+of this entire list. Take the least positive multiple of three
+satisfying
+\[
+           x_0\equiv (2^{1466}-C)\,3^{-925}\pmod{2^{1515}} .
+\]
+This determines the 1513-bit integer used for the recount.
+
+\clearpage
+\subsection{The limiting minimum at width 48}
+\begin{theorem}\label{rate}
+For paths with distinct inputs and \(x_N\ge x_0\),
+\[
+          \lim_{N\to\infty}\frac1N\min_{x_0} F_{48}(x_0,N)
+              = \frac{127}{128}\,\delta .
+\]
+The same conclusion holds on excursions with \(x_0\equiv3\pmod{12}\).
+\end{theorem}
+\begin{proof}
+The construction of \Sec{attain} gives the upper bound.
+For the lower bound the following inequality holds on every stretch,
+without distinctness or any endpoint restriction.
+\begin{equation}\label{width48}
+               127(2N-J)-128F_{48}\le717 .
+\end{equation}
+Use the positive prefix search of Appendix~\ref{prefixes} with
+step gain \(127(2-g)-128I_{48}\). To see why it terminates with
+the stated bound, it suffices to retain only part of each list.
+
+\termanchor{pending}Keep the longest suffix whose gap sum is at most
+46, called the \emph{pending suffix}. Every earlier input has at
+least 48 known bits, including the terminal odd bit, and its
+score is final. Store the sum of these finalized scores with the
+suffix. At equal suffixes keep only the largest finalized sum.
+For any extension the pending inputs and future inputs have
+identical visible bits in the two calculations. The larger sum
+can therefore pass every subsequent positive prefix test passed
+by the smaller one. All discarded earlier prefixes were already
+positive and cannot change.
+
+For example, consider the decision to finalize a row when
+the pending list has gap sum 46 and its first gap is two.
+Only 47 bits of its first input are fixed. Appending a one
+fixes the 48th bit there. At the second input only 46 bits
+are then known, so precisely the first row is removed.
+Recompute the first input’s hit before discarding that row.
+
+Initially the suffix is empty and the sum zero. From a stored
+entry of upper total \(A\), append every positive \(g\) with
+\(A+127(2-g)>0\). Recompute the pending and new inputs from the
+terminal odd bit. Require all their running scores, starting with
+the stored sum, to be positive. Record the upper total before
+testing dominance. Remove newly finalized inputs and add their
+scores to the stored sum. Process each new or improved entry in
+the next round. The computation ends with no improvements after
+186 rounds, with 145,211 different suffixes including the empty
+one. The largest upper total encountered is 717.
+By the last-minimum argument this proves \eqref{width48}.
+
+Distinctness enters only in bounding the reciprocal sum. Since
+the inputs are distinct positive integers,
+\[\chainspacing
+ \Delta<\sum_{i=0}^{N-1}\frac{1}{x_i}
+       \le\sum_{j=1}^{N}\frac{1}{j}.
+\]
+The endpoint condition and \eqref{identity} now give
+\(J\le dN+O\bigl(\log(N+1)\bigr)\) uniformly in the start.
+Substituting in \eqref{width48} and dividing by \(N\) gives the
+required lower bound in the limit.
+\end{proof}

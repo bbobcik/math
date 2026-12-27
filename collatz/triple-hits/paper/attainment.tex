@@ -1,0 +1,92 @@
+\section{Attainment and the two cutoffs}\label{attain}
+\termanchor{residue}For a rational \(z=p/q\) with \(q\) odd, its low
+\(h\) bits mean the residue \(p q^{-1}\bmod 2^h\). We can therefore
+prescribe those bits even when \(z\) is fractional or negative.
+
+\begin{lemma}[Positive lifts, {\cite[Lemma 3.1]{triples}}]\label{lift}
+Prescribe \(N\) positive integral gaps of sum \(J\) and an odd terminal
+residue modulo \(2^h\), \(h\ge1\). These specify exactly one initial
+class modulo \(2^{h+J}\). It contains arbitrarily large positive
+starts divisible by three, with all \(N+1\) values distinct and
+greater than one.
+\end{lemma}
+\begin{proof}
+Fix the gap \(g\) and prescribe the residue of the odd successor
+\(y\) modulo \(2^h\). Since \(3\) is odd, the congruence
+\(3x+1\equiv2^g y\pmod{2^{h+g}}\) determines a unique residue
+class for \(x\) modulo \(2^{h+g}\). Since \(y\) is odd and \(h\ge1\),
+every \(x\) in this class has gap \(g\). Repeat backwards.
+Impose divisibility by three by the
+Chinese remainder theorem. At cut \(t\) the value is affine in
+\(x_0\) with coefficient \(3^t/2^{S_t}\) and positive constant for
+\(t>0\). Distinct cuts have different coefficients, so each equality
+excludes at most one start. All values grow without bound along
+the progression.
+\end{proof}
+
+\subsection{One change of gap}
+Take \(a=2N-\floor{dN}=\ceil{\delta N}\) gaps of one and then
+\(N-a\) gaps of two. Set \(x_N\equiv1\pmod{2^K}\).
+Inverting a two preserves the reference \(1\), and the last one
+gives \(1/3\), whose bits are \(\ldots\)\bits{10101011} in the sense
+that \bits{10} repeats to the left of \bits{11}. Neither reference
+contains a triple. Two consecutive gaps of one force the earlier
+input to be congruent to \(7\) modulo \(8\), by composing the two congruences in
+Lemma~\ref{lift}.
+
+\panel{The switch. The lower
+labels give residues modulo \(2^K\) where shown. The last gap of
+one contributes the single saving in \(\ceil{\delta N}-1\).}{%
+\begin{tikzpicture}[x=3.65cm,y=.8cm]
+\foreach \x/\i/\v in {0/{a-2}/{hit},1/{a-1}/{miss},2/{a}/{miss},3/{a+1}/{miss}}
+ {\node[box] (s\x) at (\x,0){\(x_{\i}\)};
+ \node at (\x,-.75){\v};}
+\foreach \x/\y/\i/\g in {0/1/{a-2}/1,1/2/{a-1}/1,2/3/a/2}
+ \draw[flow] (s\x)--node[above,inner sep=1.5pt]{\(g(x_{\i})=\g\)} (s\y);
+\node at (0,-1.45){ends in \bits{111}};
+\foreach \x/\r in {1/{1/3},2/1,3/1} \node at (\x,-1.45){\(\r\)};
+\end{tikzpicture}}
+
+Thus \(F_K=a-1=\floor{\delta N}\). The coefficients rise and then fall to \(3^N/2^{\floor{dN}}>1\). The positive
+constants preserve all strict comparisons with the start. The
+first gap gives \(x_0\equiv3\pmod{4}\), so the lifts divisible by
+three have the required class modulo 12. This proves attainment
+with all the restrictions in Theorem~\ref{min}.
+
+\subsection{Failure immediately below each cutoff}
+At length 18 the start \(98\,818\,019\,831\,234\,574\,894\,171\)
+has six hits at width 49, yet \(\floor{18\delta}=7\).
+The gaps are \(121121122211221312\), one decimal digit per gap.
+The path is an excursion with \(x_0\equiv3\pmod{12}\).
+Thus the onset 19 cannot be lowered uniformly in the width.
+
+The width obstruction persists as \(N\) increases.
+Appendix~\ref{periods} gives a periodic list \(W\) of 148 gaps,
+of sum 168. Its rational periodic values have 127 hits per turn
+at width 48, and every nonempty prefix of a turn has coefficient
+greater than one. Take
+\[
+ q=\ceil{\delta N/128},\qquad
+ q\text{ copies of }W\text{ followed by }N-148q\text{ twos}.
+\]
+There is room for all sufficiently large \(N\), since
+\(148\delta<128\). Now \(J=2N-128q<dN\). All nonempty prefix
+coefficients exceed one, including those in the decreasing final
+part. Prescribe terminal residue \(1\) at width 49. The final twos
+all miss. At distance at least 47 before the change, inversion
+recovers at least 48 bits from the odd bit at the change. Thus
+\[\chainspacing
+                    F_{48}\le127q+47<\floor{\delta N}
+\]
+eventually. The lifts give the same additional restrictions as
+before, and smaller widths can only decrease the count.
+
+For a concrete instance take \(N=925\) and \(q=3\), hence 481 final twos.
+Take the least positive lift divisible by three. Direct iteration
+gives \(J=1466\) and
+\[
+         F_{48}=382,\qquad \floor{925\delta}=383,\qquad F_{49}=388.
+\]
+The same path now has five hits more than the minimum at width 49.
+The matching limiting lower bound at 48 in Appendix~\ref{periods}
+will use distinctness.

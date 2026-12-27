@@ -1,0 +1,204 @@
+\section{Descent and its consequences}\label{descent}
+Assume equality as in Theorem~\ref{deadline}. Name an ending by
+the phase of the \emph{last measured input} \(x_{N-1}\).
+It cannot be phase 3. That input would score \(-1\), whereas
+the cut before it scores at most one by Lemma~\ref{finite}.
+
+\subsection{Only the forced hits remain}\label{fixedhits}
+The last 30 upper scores in the phase table sum to zero.
+The preceding cut scores at most one and the final cut scores one.
+Thus every upper score in these 30 steps is attained. Only phase 3
+hits, even at width \(K\). The identical argument applies to the
+last 90 steps by \eqref{long}.
+
+At width 49 we can now determine the possible continuations by a
+finite test on the last 30 inputs. Appendix~\ref{periods} gives the
+recursion. The table lists all its local possibilities, without
+claiming that every residue has a globally minimizing lift.
+\[
+\begin{array}{c r l}
+\toprule
+\text{Last phase}&\text{Residues of }x_{N-1}&
+   \text{Gaps starting at }x_N\\
+\midrule
+0&6071&\text{Eight twos, then }(2,2),(2,4),(2,3),(2,1)
+                         \text{ or }(3,2)\\
+1&112&2,2,1,2,2,1,2,2,1,2\\
+2&146&2,1,2,2,1,2,2,1,2,2\\
+\bottomrule
+\end{array}
+\]
+Every gap is at most four. Even if we provisionally continue at
+\(1\), for \(0\le j\le10\) we obtain
+\[\chainspacing
+           x_{N+j}\ge(3/16)^j x_N>2^{-50}x_0>1
+\]
+by \eqref{large}. Hence all these cuts actually exist on the
+stopped path. They meet the hypotheses of Lemma~\ref{sign}.
+
+\subsection{Comparing at a common cut}
+\termanchor{cost}For \(1\le j\le10\) define the cost
+\(h_j=S_{N+j}-J-dj\). The binary logarithm of the coefficient
+at \(N+j\) is \(\rho-h_j\). Therefore the first strict fall after
+\(N\) occurs at the first \(h_j>\rho\). Only new record highs
+matter for that test. The next table stops at the first record
+exceeding one.
+\[
+\begin{array}{c c l}
+\toprule
+\text{Last phase}&\text{Record times}&\text{Record costs}\\
+\midrule
+0&1,2,3&\delta,\ 2\delta,\ 3\delta\\
+1&1,2,5&\delta,\ 2\delta,\ 5\delta-1\\
+2&1,4,7,10&\delta,\ 4\delta-1,\ 7\delta-2,\ 10\delta-3\\
+\bottomrule
+\end{array}
+\]
+
+An earlier fall could be followed by a rise. To conclude at the
+specified cut itself, compare all three phases at \(j=1,4,7,10\).
+The phase 2 sums of gaps are \(2,7,12,17\). Phase 1 has the same
+sums and phase 0 has at least \(2,8,14,19\), respectively.
+Thus at the first phase 2 record exceeding \(\rho\), every ending
+is strictly below the start. This proves the upper bound in
+Theorem~\ref{deadline}. For example, four nearby lengths give all
+four possible bounds.
+\[
+\begin{array}{c|rrrr}
+ N&501&500&504&506\\ \hline
+ \rho\ \text{(rounded)}&0.0662&0.4813&0.8211&0.9910\\
+ D&1&4&7&10
+\end{array}
+\]
+
+\panel{Three excursions at \(N=506\) and \(K=49\) with \(210\) hits
+and \(801\) halvings. Dots show costs up to the first fall, circled
+in each panel. The horizontal line is \(\rho=0.9910\ldots\).
+All three use the same scales.}{%
+\begin{tikzpicture}[x=.39cm,y=1.65cm]
+\foreach \p/\off/\last/\gs in {0/0/3/{2,2,2},1/11.9/5/{2,2,1,2,2},2/23.8/10/{2,1,2,2,1,2,2,1,2,2}}{
+\begin{scope}[shift={(\off,0)}]
+ \node at (5.4,1.58){phase \p};
+ \draw[thin] (.2,-.25)--(.2,1.37) (.2,0)--(10.65,0);
+ \draw[ink,dashed] (.2,.991)--(10.65,.991);
+ \foreach \g [count=\j,remember=\a as \prev (initially 0)] in \gs{
+   \pgfmathsetmacro{\a}{\prev+\g}
+   \pgfmathsetmacro{\h}{\a-1.584962501*\j}
+   \fill[ink] (\j,\h) circle (1.7pt);
+   \ifnum\j=\last \draw[thick,ink] (\j,\h) circle (3.4pt);\fi
+ }
+ \foreach \j in {1,4,7,10} \node[below,font=\footnotesize] at (\j,-.25){\j};
+ \node at (5.5,-.83){first fall at \(j=\last\)};
+\end{scope}}
+\node[left] at (.2,.991){\(\rho\)};
+\node[left] at (.2,0){\(0\)};
+\end{tikzpicture}}
+
+\subsection{Realizing each ending}
+Section~\ref{attain} supplies phase 0. For a last phase \(u=1\)
+or \(2\), write \(E=\floor{dN}-N\) and
+\[
+                E-(u-1)=2v+c,\qquad c\in\{0,1\}.
+\]
+After an initial run of ones use the following list, adjusting the
+initial run to make the total length \(N\).
+\[
+ \underbrace{(1,2,1)}_{\text{only if }c=1}
+ \quad\underbrace{(1,2,2)\ \cdots\ (1,2,2)}_{v\text{ turns}}
+ \quad\underbrace{(1)\text{ or }(1,2)}_{u\text{ steps}} .
+\]
+This tail takes at most \(3E/2+5\) positions. Since \(E<0.59N\),
+there are at least two initial ones. The total excess is \(E\).
+Lift the terminal residue of the phase \emph{following} \(u\)
+at width \(K\). Each complete turn follows the three references
+of \Sec{patterns}. When needed, the extra three steps have references
+\begin{equation}\label{insert}
+ \frac{253}{135}\xrightarrow{1}\frac{149}{45}
+      \xrightarrow{2}\frac{41}{15}\xrightarrow{1}\frac{23}{5}.
+\end{equation}
+The outer two inputs hit within eleven bits. The middle one ends in
+\bits{1001} with \bits{010110110000} repeating to its left.
+The references in phases 1 and 2 also miss at every width
+(Appendix~\ref{periods}). Thus the insertion and complete turns
+each score zero. The final partial turn scores one and every
+initial one is followed by another one, so \(Q=1\). These paths
+attain the minimum, since \(J=\floor{dN}\) and all the stated
+misses persist at width \(K\).
+
+Each prefix of the insertion has coefficient above one relative to
+its entry. Each complete turn multiplies the coefficient by \(27/32\),
+and its first two partial multipliers are \(3/2\) and \(9/8\).
+Throughout the turns the lowest coefficient
+occurs at the last complete-turn boundary, at \(N-u\). Every
+earlier cut in the initial run and insertion already gives growth. At cut \(N-u\) the binary logarithm of the coefficient is
+\(\rho-(1-u\delta)\). Consequently these lifts are excursions
+precisely when \(\rho>1-u\delta\). Necessity holds for any excursion
+with last phase \(u\), by Lemma~\ref{sign} at \(N-u\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{deadline}]
+For \(\rho<\delta\) take phase 0. Otherwise take phase 2, for which
+\(\rho>\delta>1-2\delta\). The chosen path stays above its start
+through \(N\), then first falls at the asserted record time.
+The terminal residues fix the following ten gaps in these
+constructions. Excluding coincidences through \(N+D\) removes only
+finitely many lifts by the affine argument of Lemma~\ref{lift}.
+The first gap and divisibility by three give \(x_0\equiv3\pmod{12}\).
+\end{proof}
+
+\subsection{A fixed start and the whole binary expansion}\label{fixedstart}
+The constructions choose a start after the width is specified.
+The restriction on the last 90 inputs in \Sec{fixedhits}
+explains why this order matters.
+
+\begin{corollary}\label{whole}
+Fix \(N\ge500\). No single admissible start attains the minimum
+for arbitrarily large widths. Counting inputs with a triple anywhere in the
+ordinary binary expansion gives at least \(\ceil{\delta N}\) hits.
+\end{corollary}
+\begin{proof}
+Suppose a fixed path attains equality at unbounded widths. In its
+last 90 inputs every reference miss must then miss in the entire
+expansion. Let \(z\) be the last measured reference, one of
+\(1\), \(23/5\) or \(37/5\). Write \(x_{N-1}=z+2^v u\), with \(v\ge6\)
+finite and \(u\) a rational with odd numerator and denominator.
+
+Look back \(12s\) steps for \(s=0,\ldots,7\). These eight inputs
+are all in the same missing phase. Their values are
+\[
+               z+2^{m_s}\,3^{-12s}u,\qquad
+ m_s=\begin{cases}v+24s&\text{in phase 0},\\
+                   v+20s&\text{otherwise}.\end{cases}
+\]
+\termanchor{tail}For a rational \(z\) with odd denominator, deleting
+the lowest \(h\) bits leaves
+\[
+                    T_h(z)=\frac{z-(z\bmod 2^h)}{2^h}.
+\]
+The reference repeats every four bits above its lowest six
+(Appendix~\ref{periods}). Since each \(m_s-v\) is a multiple of four,
+\(T_{m_s}(z)=T_v(z)=c\), say. Deleting the lowest \(m_s\) bits of
+the corresponding input leaves \(c+3^{-12s}u\). Modulo 128 the eight powers \(3^{-12s}\)
+exhaust the eight residues congruent to \(1\) modulo \(16\), as direct multiplication shows.
+Multiplication by \(u\) and translation by \(c\) therefore leave
+all eight choices for bits 4 through 6, numbering from zero.
+One choice is \bits{111}, a contradiction. A width covering the
+whole finite path proves the second assertion.
+\end{proof}
+
+For distinct inputs a further asymptotic comparison follows from
+the leading-digit theorem of \cite[Theorem D]{leading}.
+For a given positive rational tolerance, partition the path into blocks of the fixed
+length supplied by that theorem. Only boundedly many blocks can contain a
+value below its size threshold, by distinctness. Apart from these
+and a final incomplete block, the proportion of hits in whole
+words is at least one minus the tolerance. Thus this proportion
+tends to one. The leading positions need not lie in any fixed low
+window.
+
+\subsection{A necessary condition for a least counterexample}
+A least positive start failing to reach one, if it exists,
+must be odd and can never fall below itself. By
+Theorems~\ref{min} and~\ref{deadline} it must have at least
+\(\ceil{\delta N}\) hits at width 49 for every \(N\ge500\).
+The argument gives no contradiction for paths with these larger
+counts.

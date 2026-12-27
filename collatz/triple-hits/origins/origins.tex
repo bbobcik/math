@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=19mm,top=17mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\input{../paper/version.tex}
+\input{../paper/bits.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},
+ pdftitle={One bit short (v\releaseversion)},
+ pdfsubject={Odd Collatz inputs, research story, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil Odd Collatz inputs\enspace\textperiodcentered\enspace v\releaseversion\hfil\thepage}}
+\makeatother
+\pagestyle{story}
+\newcommand{\chapterhead}[2]{\clearpage
+\pdfbookmark[1]{#2}{guide.\thepage}{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
+\begin{document}
+\color{ink}
+\chapterhead{RESEARCH STORY}{One bit short}
+{\sffamily Boleslav Bobčík\quad
+\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}\hfill Version \releaseversion\par}
+
+On 20 December 2026 I asked what would happen if I left the
+low bits of an odd number alone and changed everything to their
+left. I had a proposed rule for carrying a calculation on the
+shorter number over to the longer one. I wanted to know whether
+it would help us reason about arbitrarily long endings.
+
+Here is a small example for this account. Start at seven or
+fifteen. Take an odd number, multiply by three, add one and
+divide by two until the next odd number appears. The labels above
+the arrows count those divisions.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=1.35cm,>=stealth]
+\foreach \row/\a/\b/\c/\d/\g/\w in
+  {1/7/11/17/13/2/111,0/15/23/35/53/1/1111}{
+  \foreach \x/\n in {0/\a,1/\b,2/\c,3/\d}
+   \node[draw=sea,rounded corners=3pt,minimum width=12mm,
+    minimum height=8mm] (v\n) at (\x,\row){\n};
+  \node[anchor=east] at (-.3,\row){\bits{\w}};
+  \foreach \u/\v in {\a/\b,\b/\c}
+    \draw[->,sea] (v\u)--node[above]{1}(v\v);
+  \draw[->,rust,thick] (v\c)--node[above]{\g}(v\d);}
+\end{tikzpicture}
+\end{center}
+
+Both inputs end in \bits{111}. That determines two successive
+single divisions. By the time we come to the third operation
+only one shared bit is guaranteed. Both numbers are odd. Their
+division counts now differ.
+
+\sub{A question from older notes}
+On 21 December I brought up a different binary ending. Just
+before a path reaches one, its last odd number above one has
+alternating bits. I asked for a check of the formula in my notes
+and for an experiment grouping starts by the length of this
+last word.
+
+The exact calculation is short. For \(3x+1\) to be a power of
+two its exponent must be even. Thus \(x=(4^k-1)/3\). The first
+values above one are \(5,21,85\), written \bits{101},
+\bits{10101}, \bits{1010101}. A path reaching any of them
+arrives at one on its very next odd operation.
+
+\aside{I asked to include the question of reaching such a word in
+the investigation. In my message I put the reason this way.
+``This way we can reason about structure instead of magnitude.''}
+
+\chapterhead{21 DECEMBER}{Two ways to count a triple}
+An alternating word has no adjacent equal bits. In looking at
+paths before they reach it, the investigation turned to blocks of
+equal bits. Three consecutive ones presented two quite different
+counting problems.
+
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=.75cm]
+\foreach \i in {0,...,6}{
+ \node at (\i,0){\Large\bits{1}};
+ \node at (\i,-3.3){\Large\bits{1}};}
+\foreach \i in {0,...,4}
+ \draw[thick,sea] (\i-.23,-.52-.31*\i)--(\i+2.23,-.52-.31*\i);
+\draw[thick,rust,rounded corners=3pt] (-.45,-3.85) rectangle (6.45,-2.75);
+\node[anchor=west] at (7.5,-.75){five overlapping copies};
+\node[anchor=west] at (7.5,-3.3){one input with a hit};
+\end{tikzpicture}
+\end{center}
+
+The drawing is a later illustration. With seven ones in a row,
+the first triple starts at the first bit and the last triple at
+the fifth. We could charge five for all those copies, or charge
+one and move straight on to the next odd number.
+
+The calculations for the two counting problems were interleaved.
+One of the early tests for the second count used only six low
+bits. On a hypothetical infinite path of distinct odd inputs it
+gave a lower limiting fraction of at least \(20.75\%\). By 24 bits the bound was nearly a third.
+
+\sub{One more position}
+The record for that afternoon gives a particularly close pair
+of results. First came a proof using 49 bits that forced the
+fraction up to \(2-\log_2 3\), about \(41.50\%\). A few minutes
+later came a list of 148 division counts that could do better
+with 48 bits. Repeating the list and finishing with a run of
+two-division steps gave long finite paths above their starts.
+We could choose a different start each time.
+
+It was possible to get the right fraction yet miss the exact
+answer by a few inputs. Subtract the extra divisions beyond one per step from
+the number of misses. On any piece of a path this score could
+be as high as four at width 49. An actual example used all four. Simply
+removing three of them from that bound would have been false.
+
+\aside{The distinction survives at a single length. On the
+925-step example in the paper the 49th bit exposes six more
+hits. The count changes from 382 to 388. The target is 383.}
+
+\chapterhead{THE LAST STEPS}{After the count is over}
+The useful observation about the four points was that they
+also limited the recovery after a loss. A long path with very
+few hits had to settle into one of two repeating lists of
+division counts. Changing course cost more than four points.
+Once the path had spent them, even the best possible remainder
+could not make up the difference.
+
+For a path ending at or above its start, the first answer
+was \(\lfloor(2-\log_2 3)N\rfloor\) hits in \(N\) odd steps
+for sufficiently large \(N\) and every finite width from 49 on.
+One example in the investigation had 12,000 steps. The words
+``sufficiently long'' left even that case unsettled. Looking for
+an explicit starting length produced a much smaller example,
+just 18 steps long, with six hits where the formula predicted
+seven.
+
+\sub{A second chance to fall}
+The search first settled the case in which every intermediate
+value stays above the start. Then we let a path dip below it
+and recover. Four apparent exceptions remained in one calculation
+with 24 bits of the endpoint fixed. Two more bits sufficed to
+eliminate all four. The endpoint must be treated carefully, since
+even a path that loses ground by multiplication and division can
+recover through the additions of one.
+
+The minimum still began at 19. The equality case had something
+more to say. The last few inputs left so little freedom that the
+next steps could be followed beyond the point where counting
+stopped. By the end of that calculation there were three examples
+of the following kind.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+ &\multicolumn{3}{c}{Three different starts}\\[2pt]
+Odd steps measured &506&506&506\\
+Divisions by two &801&801&801\\
+Inputs containing a triple &210&210&210\\[2pt]
+\textcolor{sea}{Further steps to the first fall}&
+\textcolor{sea}{3}&\textcolor{sea}{5}&\textcolor{sea}{10}
+\end{tabular}
+\end{center}
+
+In each case the start was three more than a multiple of twelve,
+a class I had asked about earlier that day. Such a number has no
+odd predecessor, since \(3x+1\) cannot be divisible by three.
+
+The low bits also tell us about the near future. At the
+minimum, once 500 steps have been measured, every such path
+falls below its start within ten further steps.
+
+\aside{This account draws on my questions and the dated research
+notes. Under my direction OpenAI Codex developed most arguments
+and calculations, checked the evidence and drafted this account.
+I take responsibility for the text.}
+\end{document}

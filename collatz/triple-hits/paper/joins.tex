@@ -1,0 +1,70 @@
+\section{The coefficient test and small values}\label{joins}
+\subsection{Reattaching the earlier part}
+We finish Lemma~\ref{slope}. A putative violation has no match,
+has \(R>17+3N/4\) and needs at least \(e(N)+2\) misses.
+Delete through the last minimum of \(R\). The suffix is one of
+the lists of Appendix~\ref{prefixes} for the weight \(R\), and
+scores at least the total. For a suffix of length \(\ell\)
+and excess \(E'\), set \(j=N-\ell\) and \(c=e(N)-E'\). Reject negative
+\(j\) or \(c\). On the discarded part \(R\le0\) and \(Q\le4\), and
+at most \(c\) excess halvings are available. Its misses are
+therefore at most
+\begin{equation}\label{allowance}
+              \min\Biggl\{j,\ c+4,\ \biggl\lfloor\frac{7c+j}{10}\biggr\rfloor\Biggr\}.
+\end{equation}
+All these bounds allow unused halvings.
+
+For each suffix, try every \(N\) from \(\max(19,\ell)\) to 123.
+Discard suffixes ending in twelve twos. Require the upper weight
+to exceed \(17+3N/4\) and the upper misses plus \eqref{allowance}
+to reach \(e(N)+2\). Refine the terminal residue one bit at a time
+through 26 bits, testing positivity and the miss requirement.
+Keep a residue if it passes for at least one length. The
+initial weight test need not be repeated during refinement.
+
+For each remaining length and residue the first input of the
+suffix is known to at least 26 bits. Attach earlier inputs by
+inversion, beginning with \(j\) positions to fill, cost cap \(c\)
+and a demand for \(e(N)+2\) misses minus the number still
+possible in the suffix.
+With \(r\) positions left, reject a demand greater than
+\(\min(r,c+4)\) by Lemma~\ref{finite}. Otherwise try every gap
+\(1\le g\le c+1\), reduce the cap by \(g-1\), and reduce demand
+by one if no hit is visible on the new input. At \(r=0\) a
+nonpositive demand would survive. This procedure never tests the
+slope of an earlier prefix.
+
+There are 2,516 candidate suffixes, 39,546 residue tests including
+the initial precision, and 2,587 joins at 26 bits. Among 6,731,425
+nodes of the earlier-part search none reaches a surviving empty
+part. Every actual violation would have done so, since provisional
+misses always overestimate or equal actual misses. This completes
+the finite exclusion.
+
+\subsection{Power comparisons and recovery}
+If every input is at least \(H_0\), then
+\(x_N/x_0\le(3+1/H_0)^N\,2^{-J}\). The integer checks
+\[
+  (3H_0+1)^i < H_0^i\,2^{\floor{di}+1}
+\]
+hold for \(1\le i\le163\) at \(H_0=7000\), and \(1\le i\le500\)
+at \(H_0=2^{17}\). In these ranges \(x_N\ge x_0\) implies
+\(J\le\floor{dN}\).
+
+Follow all 65,535 odd starts \(3\le x<2^{17}\) to first arrival
+at one. Record the length \(a\), the halvings \(b\) and the peak.
+The largest length is 130 and the largest value is \(827\,370\,449\).
+In all cases \(2^{2b}<2(3^a x)^2\). At arrival,
+\eqref{identity} gives \(\Delta=\log_2\bigl(2^b/(3^a x)\bigr)<1/2\),
+as used in Lemma~\ref{small}.
+
+Among odd starts below 7000 the peak is \(2\,717\,873\). A path
+visiting this small range and recovering to at least its start
+must start at or below that peak. For each of the 1,358,936
+odd starts from 3 through the peak, follow the path to the
+earlier of cut 163 and first arrival at one. Credit the hit before
+each operation. At every cut \(19\le i\le163\) with \(x_i\ge x_0\)
+test \(F_{49}(x_0,i)\ge 2i-\floor{di}-1\).
+There are 67,144,178 operations and 1,696,165 qualifying cuts.
+Of these, 136 have \(S_i>di\). None violates the hit bound.
+The forward calculation uses arbitrary-precision natural numbers.

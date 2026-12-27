@@ -1,0 +1,80 @@
+\section{The final pattern and exact rounding}\label{rounding}
+Let \(N\ge500\) and retain \eqref{candidate}. By \Sec{recovery}
+a match occurs. Lemmas~\ref{small} and~\ref{persist} give
+\(0\le Q\le1\), so \(E>\theta N-1\).
+\termanchor{length}Write \(t\) for the start of the first match
+and \(L=N-t\). The final pattern scores at most one by the phase
+table, since two further matching gaps are available. Hence
+\(Q_t\ge-1\), so \(3E_t\le t+120\) by Lemma~\ref{free}.
+The remaining excess is at most \(L\). It follows that
+\begin{equation}\label{long}\chainspacing
+ L>\frac{(3\theta-1)N-123}{2}>
+       \frac{3N}{8}-\frac{123}{2},\qquad L\ge126 .
+\end{equation}
+
+The length of the pattern forces large integers. Inverting its
+\(J-S_t\) halvings as in \eqref{transport} gives
+\(x_t\ge 2^{J-S_t}/5\). Transporting back to the start by
+\eqref{identity}, using \(J>dN-1\) and \(\Delta<1\), gives
+\begin{equation}\label{large}\chainspacing
+ \log_2 x_0\ge J-dt-\Delta-\log_2 5
+    > dL-5 > 19N/32-103 > 3N/8 .
+\end{equation}
+For the last two inequalities use \(d>19/12\) in \eqref{long}
+and compare the linear functions at 500.
+
+Before entry, \(Q_i\ge-4\), since the remaining stretch scores at
+most four. Lemma~\ref{free} yields \(3E_i\le i+150\), whence
+\(x_i\ge2^{-50}x_0\). Inside the pattern, with \(j\) steps left,
+work back from \(x_N\ge x_0\) using \(5j/3-1\) halvings as a
+lower bound and \(\Delta<1\). This gives \(x_i\ge x_0/4\).
+The weaker factor \(2^{-50}\) thus holds throughout, even for
+paths with earlier dips.
+
+\begin{lemma}[Sign comparison]\label{sign}
+Assume \eqref{candidate} and \(N\ge500\). Take a cut
+\(N-2\le\ell\le N+10\) that exists on the stopped path.
+Suppose \(S_\ell\le J+40\) and every \(x_i\) with \(0\le i<\ell\)
+is at least \(2^{-50}x_0\). Then
+\[
+  \operatorname{sgn}(x_\ell-x_0)
+       =\operatorname{sgn}(d\ell-S_\ell).
+\]
+\end{lemma}
+\begin{proof}
+\termanchor{log}Write \(\ln\) for the natural logarithm.
+Put \(b=S_\ell\) and \(\Lambda=b\ln 2-\ell\ln 3\). If \(d\ell>b\), the coefficient \(3^\ell/2^b\) exceeds one.
+Equality is impossible. Suppose \(\Lambda>0\). We have
+\(b\ge\ell>27\) and
+\(b\le J+40<1.59N+41<1.7N\), by \eqref{identity} at \(N\).
+Ellison's theorem~\cite[Theorem 3, p.~12-05]{ellison}, also used
+in \cite[Appendix B]{rt}, gives
+\[\chainspacing
+ \Lambda>1-e^{-\Lambda}
+     =\frac{2^b-3^\ell}{2^b}> e^{-b/10}>e^{-0.17N}.
+\]
+All exceptional first exponents in that theorem are at most 27.
+By \eqref{large} the entire correction in natural logarithms satisfies
+\[\chainspacing
+ \sum_{i<\ell}\ln\left(1+\frac{1}{3x_i}\right)
+   <(N+10)\,2^{50-3N/8}< e^{-0.17N}.
+\]
+For the last inequality use \(\ln 510<7\) and \(\ln 2>0.69\) at \(N=500\).
+The logarithm of the ratio of the middle bound to \(e^{-0.17N}\)
+has derivative \(1/(N+10)-(3/8)\ln 2+0.17<0\) thereafter.
+The correction cannot reverse the sign.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{min}]
+Lemma~\ref{sign} applies at \(\ell=N\) without any assumption about future
+gaps. Hence \(J\le\floor{dN}\), and
+\[\chainspacing
+       F_K\ge F_{49}=2N-J-Q\ge2N-\floor{dN}-1=\floor{\delta N}.
+\]
+Section~\ref{recovery} covers shorter lengths and \Sec{attain}
+gives attainment and both sharp cutoffs.
+\end{proof}
+
+If \(N\ge500\) and \(F_K=\floor{\delta N}\), equality holds throughout. Hence \(J=\floor{dN}\), \(Q=1\), and every miss at
+width 49 remains a miss at width \(K\). These three facts will
+determine how long descent can be postponed.

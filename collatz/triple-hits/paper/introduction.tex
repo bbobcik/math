@@ -1,0 +1,179 @@
+\begin{abstract}
+Among \(N\)-step paths of the odd Collatz map with \(x_N\ge x_0>1\),
+the minimum number of inputs whose lowest \(K\) bits contain
+\bits{111} is \(\bigl\lfloor(2-\log_2 3)N\bigr\rfloor\) for every \(N\ge19\) and
+every finite \(K\ge49\). Both cutoffs are sharp. Distinct inputs and \(x_i>x_0\) for \(1\le i\le N\) give the same minimum. For \(N\ge500\), equality
+forces the final halving counts to follow one of two periodic patterns.
+We use this restriction to prove a sharp bound of one, four,
+seven or ten further steps to descent below \(x_0\), depending
+on \(N\). The proofs are computer-assisted.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+The binary expansion of \(15\) is \bits{1111}, with two overlapping
+copies of \bits{111}.\footnote{\enspace We use monospaced type for binary digits.}
+Its successor
+under the odd Collatz map, \(23\), is \bits{10111}, with just one copy.
+Each contributes one hit.
+For example, take three steps and look at the lowest four bits,
+with the units bit on the right.
+
+\panel{Three copies occupy two inputs. The endpoint \(53\) is uncounted.}{%
+\begin{tikzpicture}[x=1cm,y=.61cm]
+\foreach \x/\v in {0/15,2.4/23,4.8/35,7.2/53}
+  \node[box,minimum width=12mm] (v\v) at (\x,0) {\(\v\)};
+\foreach \a/\b in {15/23,23/35,35/53} \draw[flow] (v\a)--(v\b);
+\foreach \y/\t in {-1.35/low bits,-2.25/{copies of \bits{111}},-3.15/hit}
+ \node[anchor=east] at (-1,\y){\t};
+\foreach \x/\w/\c/\h in {0/1111/2/1,2.4/0111/1/1,4.8/0011/0/0}{
+  \node at (\x,-1.35){\bits{\w}};
+  \node at (\x,-2.25){\c};
+  \node at (\x,-3.15){\h};}
+\draw[ink,thin] (6,-.9)--(6,-3.65);
+\node at (7.2,-1.35){total};
+\node at (7.2,-2.25){\(3\)};
+\node at (7.2,-3.15){\(2\)};
+\end{tikzpicture}}
+
+\termanchor{map}Write \(\nu_2\) for the exponent of two in a nonzero
+integer, extended to rationals by subtraction. On positive odd integers put
+\[
+  g(x)=\nu_2(3x+1),\qquad P(x)=\frac{3x+1}{2^{g(x)}},
+  \qquad x_{i+1}=P(x_i).
+\]
+The \emph{gap} \(g(x_i)\) counts halvings in one odd-to-odd operation.
+
+\termanchor{path}Fix \(N\) and observe the first \(N\) applications of \(P\)
+from an odd start \(x_0>1\). The orbit stops on first reaching \(1\).
+If this happens by step \(N\), we discard the path. Otherwise we keep
+the path if \(x_N\ge x_0\). In Figure~1, \(N=3\) and \(x_3=53>15\).
+We count the inputs \(x_0,\ldots,x_{N-1}\). A \emph{cut} at \(t\)
+is the position after \(t\) steps. Earlier dips and repeated values
+are allowed. An \emph{excursion}, as in Paper~V~\cite{triples},
+has distinct inputs and \(x_i>x_0\) for \(1\le i\le N\).
+
+\termanchor{count}For a positive integer \(K\), let \(I_K(x)\) be one
+if the \(K\)-bit expansion of \(x\bmod 2^K\), padded on the left
+with zeros, contains \bits{111}, and zero otherwise. Call these
+outcomes a \emph{hit} and a \emph{miss}. \termanchor{sums}We count time indices. Put
+\[
+ F_K(x_0,N)=\sum_{i=0}^{N-1}I_K(x_i),\qquad
+ S_t=\sum_{i=0}^{t-1}g(x_i),\qquad J=S_N .
+\]
+\termanchor{constants}The constants and fractional part used throughout are
+\[\chainspacing
+ d=\log_2 3,\qquad \theta=d-1,\qquad \delta=2-d,\qquad
+ \rho=\{dN\}=dN-\floor{dN}.
+\]
+Thus \(\delta=0.415037\ldots\), and \(d\) is irrational by unique factorization. We shall use
+\[\chainspacing
+  \frac{19}{12}<d<\frac{159}{100},
+  \qquad\text{since}\qquad 2^{19}<3^{12}
+  \quad\text{and}\quad 3^{100}<2^{159}.
+\]
+The lower bound is equivalent to \(3\theta-1>3/4\), used in
+Lemma~\ref{slope}. Rounding \(d\) upwards to two decimal places
+gives the upper bound used in Lemma~\ref{sign}.
+
+\begin{theorem}[Minimum]\label{min}
+For every integer \(N\ge19\) and every finite integer \(K\ge49\),
+\[
+                 \min_{x_0} F_K(x_0,N)=\floor{\delta N}.
+\]
+The minimum is over the stopped paths with \(x_N\ge x_0\) defined
+above. Neither uniform cutoff can be decreased. For each pair
+\((N,K)\) there are arbitrarily large attaining starts congruent
+to \(3\) modulo \(12\) giving excursions.
+\end{theorem}
+
+\begin{theorem}[Descent at equality]\label{deadline}
+Let \(N\ge500\) and \(K\ge49\) be finite integers. If \(x_N\ge x_0\) and
+\(F_K(x_0,N)=\floor{\delta N}\), then \(J=\floor{dN}\).
+The stopped path continues through cut \(N+D\) and \(x_{N+D}<x_0\),
+where
+\[
+\begin{array}{c|cccc}
+\rho &(0,\delta)&(\delta,4\delta-1)&(4\delta-1,7\delta-2)&(7\delta-2,1)\\
+\hline
+D&1&4&7&10
+\end{array}
+\]
+For each pair one can attain equality with arbitrarily large
+\(x_0\equiv3\pmod{12}\), distinct inputs and \(x_i>x_0\) at every
+cut \(1\le i<N+D\).
+\end{theorem}
+
+Equality at an interval boundary would require \((N+j)d\) integral for some
+\(j\in\{0,1,4,7\}\). The number \(D\) gives the latest possible
+first fall \emph{after} \(N\). At \(N=506\) the first fall can
+come three, five or ten steps later even among excursions.
+The starting value in both theorems may depend on \(N\) and \(K\).
+
+\subsection{Comparison with earlier work}
+Papers I--IV~\cite{growth,depth,critical,uniform} study the
+parities of successive values along paths in inverse trees.
+Like Paper~V~\cite[Theorems 1.1--1.2 and Figure 1]{triples},
+we look for \bits{111} in the lowest \(K\) bits of each odd input.
+\termanchor{copies}Paper~V counts every overlapping copy. In this paper
+we count one hit per input containing at least one copy.
+For the total \(C_K\) of copies on excursions, Paper~V gives two
+limiting means in different ranges of growing widths and a threshold
+exponent of \(1/2\). For \(K\ge3\) one has
+\(F_K\le C_K\le(K-2)F_K\). A linear lower bound on copies alone
+therefore loses a factor growing with the width. With distinct
+inputs, earlier dips preserve both limits in Paper V but can change
+the exact minimum~\cite[\S8.4]{triples}. Theorem~\ref{min} needs
+neither distinctness nor a prefix condition.
+
+For the shortcut map, which performs one halving at each step,
+\cite[Theorem 2]{local} gives arbitrarily late runs on escaping
+orbits in which every prescribed short word occurs at every time
+in a common low window. The width depends on word length and run
+length. A different question in \cite[\S4]{omission} asks for
+omission on every row of a triangle whose widths decrease by one
+per shortcut step. Theorem~\ref{min} fixes the width and path length
+and minimizes the hit count over admissible starts.
+Section~\ref{fixedstart} compares this count with a result on leading digits.
+
+\subsection{The argument}
+A gap of one increases the odd value. Two consecutive gaps of one
+force the first input to end in \bits{111}. Gaps of two can give arbitrarily long runs
+of misses, each step decreasing the value.
+
+\panel{Four steps from \(455\) with \(K=8\).
+The two gaps of one force a hit at \(455\). Neither \(1025\) nor \(769\) contains
+\bits{111} in its low eight bits.}{%
+\begin{tikzpicture}[x=3.05cm,y=1cm]
+\foreach \i/\v in {0/455,1/683,2/1025,3/769,4/577}
+  \node[box,minimum width=11mm,inner sep=3pt] (v\i) at (\i,{(\v-455)/470}) {\(\v\)};
+\foreach \i/\j/\v/\g in {0/1/455/1,1/2/683/1,2/3/1025/2,3/4/769/2}
+  \draw[flow] (v\i.east)--node[above,sloped,inner sep=2pt,font=\small]{\(g(\v)=\g\)} (v\j.west);
+\foreach \i/\v/\w/\t/\h in {0/455/11000111/hit/1,1/683/10101011/miss/0,
+                            2/1025/00000001/miss/0,3/769/00000001/miss/0}{
+  \draw[ink!45,densely dotted] (v\i.south)--(\i,-.57);
+  \node at (\i,-.82) {\bits{\w}};
+  \node at (\i,-1.27) {\t: \(I_8(\v)=\h\)};}
+\node at (4,-.82) {endpoint};
+\node at (4,-1.27) {uncounted};
+\end{tikzpicture}}
+
+The construction in \Sec{attain} separates the two kinds
+of step. For the converse, credit one point per miss and charge one
+for each halving beyond the first. For \(N\ge500\), a path with \(x_N\ge x_0\) and at most
+\(\floor{\delta N}\) hits must end in one of two repeating gap
+patterns. Leaving either costs more points than can be recovered.
+At equality the final inputs determine the next ten gaps.
+
+For the role of the final pattern, read \Sec{attain}, \Sec{patterns} and
+\Sec{descent} first. The exact integer in the answer requires a
+further argument. The coefficient \(3^N/2^J\) may be below one even
+when \(x_N\ge x_0\). Sections~\ref{recovery} and~\ref{rounding}
+control the accumulated additions, including recovery from a dip.
+Appendices~\ref{prefixes}--\ref{periods} give the finite reductions
+and the limiting comparison at width 48.
+
+\stephead{Use of generative AI}
+OpenAI Codex contributed to the mathematical investigation,
+Lean proofs, computations and writing. The
+\hyperref[ai]{author's statement} at the end of \Sec{conclusion}
+describes its role.

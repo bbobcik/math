@@ -104,6 +104,24 @@ an exact formula with twelve remainder cases.
 
 [Proof overview](collatz/binary-triples/) · [Verification guide](collatz/binary-triples/verification/) · [Review guide](collatz/binary-triples/REVIEW.md)
 
+### An exact minimum for odd Collatz inputs containing `111` in their low bits
+
+**Unpublished draft v1.0.0** · [Build the three PDFs](collatz/triple-hits/#build-the-documents)
+
+| Document | PDF | TeX |
+|---|---|---|
+| An exact minimum for odd Collatz inputs containing `111` in their low bits | Research paper · 19 pages | [Source](collatz/triple-hits/paper/triple-hits.tex) |
+| One count per odd input | Illustrated synopsis · 6 pages | [Source](collatz/triple-hits/synopsis/synopsis.tex) |
+| One bit short | Research story · 3 pages | [Source](collatz/triple-hits/origins/origins.tex) |
+
+Count each odd input whose lowest $K$ bits contain `111` once.
+For $N\ge19$ odd operations ending at or above the start and every
+finite $K\ge49$ the exact minimum is $\lfloor(2-\log_2 3)N\rfloor$,
+even allowing earlier dips. At equality for $N\ge500$ the sharp
+deadline for descent is 1, 4, 7 or 10 additional operations.
+
+[Proof overview](collatz/triple-hits/) · [Lean proof map](collatz/hits/) · [Verification guide](collatz/triple-hits/verification/) · [Review guide](collatz/triple-hits/REVIEW.md)
+
 ## Verify a release
 
 Download the source archive and all eight assets from the same signed GitHub

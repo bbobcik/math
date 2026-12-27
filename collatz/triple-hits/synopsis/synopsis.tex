@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\input{../paper/version.tex}
+\input{../paper/bits.tex}
+\usepackage[colorlinks,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={One count per odd input (v\releaseversion)},
+ pdfsubject={Odd Collatz inputs, illustrated synopsis, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil Odd Collatz inputs\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / \pageref*{guideend}}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+\pdfbookmark[1]{#2}{guide.\thepage}
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{ILLUSTRATED SYNOPSIS}{One count per odd input}
+{\sffamily Boleslav Bobčík\quad
+\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}\hfill Version \releaseversion\par}
+
+Start with an odd number bigger than one. Multiply by three, add
+one and keep dividing by two until the result is odd. Count all
+of that as one step. The first step below takes \(15\) to \(23\)
+because \(3\cdot15+1=46\) and \(46/2=23\).
+
+\begin{fig}
+\foreach \x/\n in {0/15,3/23,6/35,9/53}
+  \node[leaf] (v\n) at (\x,0){\n};
+\foreach \u/\v in {15/23,23/35,35/53}
+  \draw[go] (v\u)--node[above]{\(\times3+1\)}node[below]{\(\div2\)}(v\v);
+\foreach \x/\w in {0/1111,3/0111,6/0011}
+  \node at (\x,-.95){\large\bits{\w}};
+\foreach \x/\w in {0/hit,3/hit,6/miss}
+  \node[tag] at (\x,-1.7){\w};
+\node[slate] at (9,-.95){endpoint};
+\node[slate] at (9,-1.7){uncounted};
+\end{fig}
+
+\sub{A window on each input}
+Read the last four bits, units on the right. The full expansion
+of \(23\) is \bits{10111}, so the window contains \bits{0111}.
+Look for three consecutive ones anywhere in the window. If the
+input is short, add zeros on the left.
+
+The first input has two overlapping copies of \bits{111}. The
+second has one. Paper V counted all three copies. Here a successful
+search scores one hit and we move on. We have two hits.
+
+\sub{The minimum}
+Choose a length \(N\) and a width \(K\). Stop on reaching 1.
+Keep paths that last \(N\) steps and end at or above their start.
+They can dip below it on the way. Among all possible starts the
+least number of hits is
+\[
+           \big\lfloor (2-\log_2 3)N\big\rfloor
+          =\lfloor 0.415037\ldots\, N\rfloor
+\]
+for every \(N\ge19\) and every finite \(K\ge49\).
+The floor means round down.
+
+\sub{An exact test in code}
+For large \(N\) the decimal expansion can mislead you at a rounding
+boundary. Let \(L\) be the number of bits in the integer \(3^N\).
+Then \(L-1=\lfloor N\log_2 3\rfloor\). Since \(3^N\) is never
+a power of two for positive \(N\), the answer is exactly \(2N-L\).
+
+\key{The small picture explains the rule. The first length covered
+by the formula is 19. At that length the answer is seven.}
+
+\topic{A WORKED CONSTRUCTION}{Seven hits in nineteen steps}
+Call the number of divisions by two in a step its \emph{gap}.
+Take eight gaps of one and eleven gaps of two. This gives
+\(8+2\cdot11=30\) divisions. The strip shows one column per
+input for a suitable starting value at width 49.
+
+\begin{fig}
+\foreach \i in {0,...,18}{
+ \pgfmathsetmacro{\xx}{.59*\i}
+ \ifnum\i<8 \def\g{1}\else\def\g{2}\fi
+ \node at (\xx,0){\g};
+ \ifnum\i<7
+ \fill[sea,rounded corners=1pt] (\xx-.25,-.35) rectangle (\xx+.25,-.93);
+ \node[white] at (\xx,-.64){H};
+ \else
+ \fill[wash] (\xx-.25,-.35) rectangle (\xx+.25,-.93);
+ \node[sea] at (\xx,-.64){--};
+ \fi}
+\node[anchor=east] at (-.5,0){gap};
+\node[anchor=east] at (-.5,-.64){hit};
+\draw[odd] (4.13,-1.8) node[below]{last one, first miss}--(4.13,-1);
+\draw[thick,slate] (4.425,.32)--(4.425,-1.06);
+\end{fig}
+
+Every pair of successive gaps of one makes the first input end
+in \bits{111}. To see this, apply the step twice. If both gaps
+are one, the result \((9x+5)/4\) is odd. Thus \(9x+5\) leaves
+remainder 4 on division by 8, and \(x\) leaves remainder 7.
+
+\sub{Build the misses backwards}
+Ask the endpoint to agree with 1 in its last 49 bits. Given an
+odd successor \(y\) and a gap \(g\), solve
+\(3x+1=2^g y\) in low bits. This is possible because 3 has an
+inverse modulo every power of two. Every gap of two takes the
+reference 1 back to 1. The preceding gap of one takes it back
+to the residue of \(1/3\), ending in \bits{1010101011}.
+The alternation continues to the left. All twelve inputs miss.
+
+\sub{A start you can try}
+Use \(905\,082\,095\,099\,384\,012\,521\,983\) with arbitrary-precision
+integers. The endpoint is \(979\,697\,372\,397\,075\,941\,031\,937\).
+The path rises initially, then decreases, staying above its start.
+Indeed, even ignoring the additions, \(3^{19}/2^{30}>1\).
+
+\sub{Checking the count}
+In Lean, \texttt{Collatz.Hits.indicator x 49} tests the current
+input \texttt{x}. To see how it works, write the low 49 bits on
+three lines. Shift the second line one place to the right and the
+third line two places to the right. A column of three ones marks
+a copy of \bits{111}. Count a single hit if any column qualifies.
+
+\key{For any allowed length use \(\lceil(2-\log_2 3)N\rceil\)
+ones, then twos. The last one saves a hit. The start can depend
+on the width as well as the length.}
+
+\topic{THE LOWER BOUND}{The price of a miss}
+Give a point for each miss. Charge one for every division beyond
+the first in each step. A gap of two uses up the point earned
+by a miss. A gap of three costs something even on a miss.
+
+\begin{fig}
+\foreach \x/\lab in {0/{gap},2.1/{one},4.2/{two},6.3/{three},8.4/{four}}
+ \node[sea] at (\x,0){\bfseries \lab};
+\fill[wash] (-.9,-.4) rectangle (9.4,-1.05);
+\node at (0,-.72){miss}; \node at (0,-1.45){hit};
+\foreach \x/\a/\b in {2.1/+1/0,4.2/0/-1,6.3/-1/-2,8.4/-2/-3}{
+ \node at (\x,-.72){\(\a\)};
+ \node at (\x,-1.45){\(\b\)};}
+\end{fig}
+
+Write \(F\) for the hit count at width 49 and \(J\) for the
+total number of divisions. We have \(N-F\) misses and \(J-N\)
+extra divisions. The score is therefore \(Q=2N-J-F\).
+The example on page 2 scores \(38-30-7=1\).
+
+If \(Q\le1\) and \(J\le\lfloor N\log_2 3\rfloor\), rearranging
+the score formula gives exactly the desired lower bound.
+Each of these two inequalities needs care.
+
+\sub{Why the additions matter}
+The path below takes 29 steps with 46 divisions. The factor
+\(3^{29}/2^{46}\) is smaller than one, yet the endpoint is higher
+than the start. The additions of one have made a difference.
+
+\begin{fig}
+\draw[slate] (0,0)--(11.6,0);
+\draw[slate,dashed] (0,1.565)--(11.6,1.565);
+\foreach \y [count=\i from 0] in {313,235,353,265,199,299,449,337,253,95,143,215,323,485,91,137,103,155,233,175,263,395,593,445,167,251,377,283,425,319}
+   \fill[sea] (.4*\i,.005*\y) circle (2pt);
+\node[above] at (0,1.62){313};
+\node[below] at (5.6,.41){91};
+\node[right] at (11.64,1.595){319};
+\foreach \i in {0,10,20,29}\node[below,slate] at (.4*\i,0){\i};
+\node[below,slate] at (5.8,-.4){odd steps};
+\end{fig}
+
+\note{Each dot is an odd value. This example appears in Rozier
+and Terracol, \href{https://arxiv.org/pdf/2502.00948v5\#page=23}
+{Appendix C}. It has 17 hits at width 49. The minimum is 12.}
+
+\key{A construction gives an upper bound. To rule out a better
+path we have to control both the score and the additions.}
+
+\topic{THE FINITE SEARCH}{Why the ending persists}
+A list of gaps fixes some low bits of every input before its end.
+Work backwards from the last odd bit. A gap of two reveals two
+more bits at the preceding input. As the list grows on the right,
+we learn more about older inputs. A visible hit stays visible.
+
+\sub{How to make a finite search}
+First assume that a stretch scores more than four points. Cut it
+just after the last minimum of its running score, allowing the
+empty prefix. The remaining piece scores at least as much. Every
+nonempty prefix of that piece now scores strictly above zero.
+
+\begin{fig}
+\draw[slate,thin] (0,0)--(10,0);
+\foreach \x/\y in {0/0,1/-.5,2/0,3/-.5,4/-.5,5/0,6/.5,7/.5,8/1,9/1.5,10/2}{
+ \fill[ink] (\x,\y) circle (2.1pt);}
+\draw[sea,thick,dashed] (4,-.5)--(10.3,-.5);
+\draw[odd] (3.4,1.3) node[above]{last minimum}--(4,-.36);
+\node[anchor=west,sea] at (5,.96){prefixes};
+\node[anchor=west,sea] at (5,1.34){positive};
+\node[below,slate] at (5,-.72){illustrative running scores};
+\end{fig}
+
+Give every undecided input the benefit of a miss. Discard a list
+as soon as even this generous count fails the positive prefix test.
+A large next gap costs too much, so only finitely many choices
+need testing at each stage. The paper proves that the search
+through length 91, together with a short argument for longer
+lists, rules out every score above four.
+
+\sub{Two repeating lists}
+The second search bounds the divisions on stretches with no
+pattern. Together with a bound on the additions it forces any
+minimizer of length at least 500 to contain 42 gaps following
+either constant twos or
+repetitions of \(1,2,2\). At a cut well inside a pattern at most
+one point is available. If the path breaks away, the local score
+drops by at least six within a short interval around the break.
+
+\key{At most four points can be recovered. The best
+total is \mbox{\(1-6+4=-1\)}. A minimizing path of length
+at least 500 needs a positive final score, so it cannot leave.}
+
+\topic{EQUALITY}{Ten more steps at most}
+At the minimum, for \(N\ge500\), the last 30 inputs have no room
+for an extra hit. There are just three possible places in the
+repeating lists for the last measured input. The paper tests the
+low bits at each place. Every surviving choice fixes ten further
+steps, even though we stopped counting hits at step \(N\).
+
+\sub{Three examples at the same minimum}
+At length 506 and width 49 each example below has 210 hits and
+801 divisions. All three stay strictly above their starts through
+step 506. Each strip shows the next gaps up to the first fall
+below that path's own start.
+
+\begin{fig}
+\foreach \y/\last/\gs in {0/3/{2,2,2},-1/5/{2,2,1,2,2},-2/10/{2,1,2,2,1,2,2,1,2,2}}{
+ \foreach \g [count=\j] in \gs{
+ \ifnum\j=\last
+ \node[leaf,fill=rust] at (\j,\y){\g};
+ \else
+ \node[tag,minimum width=9mm] at (\j,\y){\g};
+ \fi}
+ \node[anchor=west] at (\last+.56,\y){fall};}
+\foreach \j in {1,...,10} \node[slate] at (\j,.72){\j};
+\node[slate] at (5.5,1.26){additional steps};
+\end{fig}
+
+\sub{Finding the deadline for any length}
+Put \(d=\log_2 3\), and let \(\rho\) be the fractional part of
+\(dN\). At equality we have used \(\lfloor dN\rfloor\) divisions.
+After \(j\) more steps with \(b\) more divisions, the remaining
+margin in the logarithm of the multiplier is \(\rho+dj-b\).
+The long repeating ending forces a huge starting value.
+The paper uses a lower bound on the distance between powers of
+two and three to show that the small additions cannot reverse
+the sign here.
+
+Try \(j=1,4,7,10\) in order, pairing them with
+\(b=2,7,12,17\), respectively. These are the smallest division
+totals possible at the four cuts. Stop at the first negative
+margin. This gives the sharp deadline. For example, lengths
+501, 500, 504 and 506 give deadlines 1, 4, 7 and 10.
+
+\key{Every minimizing path is below its start at the deadline.
+For each allowed length and width, some path waits that long.}
+
+\topic{THE BOUNDARY}{One more bit can matter}
+A single path of length 925 gives two different answers when
+we inspect it with two different windows. The shorter window
+sees 382 hits. Exposing one more bit adds six.
+
+\begin{fig}
+\foreach \y/\w/\a/\b in {0/48/382/0,-1.1/49/388/6}{
+ \node[anchor=east] at (-.25,\y){\w\ bits};
+ \node[tag,minimum width=31mm] at (1.55,\y){382 hits};
+ \ifnum\b>0
+   \foreach \j in {1,...,6}\node[leaf,minimum width=7mm] at (2.95+.85*\j,\y){+1};
+ \fi
+ \node[anchor=west] at (8.75,\y){total \a};}
+\end{fig}
+
+At 925 steps the formula gives 383. The first count disproves
+the formula at width 48. The second leaves five hits to spare.
+Another start attains 383 at width 49. For distinct inputs the
+limiting minimum fraction at width 48 is exactly \(127/128\)
+of the fraction at width 49.
+
+Length matters too. At 18 steps there is a path with six hits
+at width 49 where the formula would give seven.
+
+\sub{A different start is allowed}
+Choose any finite width, however large, before choosing the
+start. The construction on page 2 still works at that width.
+At a fixed length of at least 500 no single start attains the
+minimum at arbitrarily large widths. Reading every bit of every
+input would force at least one more hit.
+
+\sub{What remains open}
+A smallest starting value that never reaches one could never
+drop below itself. So it would always need more than the minimum
+from length 500 onwards. The argument does not rule that out.
+It also leaves open how early the precise deadline rule starts.
+
+\note{The paper \emph{An exact minimum for odd Collatz inputs
+containing \bits{111} in their low bits} gives the proofs. The
+searches and the Lean supplement are described in Section~7. The
+synopsis explains the main steps.}
+
+\key{Under my direction OpenAI Codex developed most arguments
+and computations and drafted this guide. I take responsibility
+for the text.}\label{guideend}
+\end{document}

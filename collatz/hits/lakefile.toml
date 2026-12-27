@@ -1,0 +1,25 @@
+name = "hits"
+defaultTargets = ["Hits"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "Hits"
+
+# Compile only the observation and aligned diagram modules used here.
+# All build products remain in this package.
+[[lean_lib]]
+name = "Triples"
+srcDir = "../triples"
+roots = ["Triples.Sieve", "Triples.Observation", "Triples.Cells"]
+
+[[lean_exe]]
+name = "replay"
+root = "Replay"
+
+[[require]]
+name = "Matveev"
+git = "https://github.com/jcobosmeta/lean-matveev-theorem"
+rev = "47f36108d49316f6ce40dfba30c5f4eb4fed4c4b"
