@@ -53,6 +53,18 @@ Both use Lean's own kernel. Neither is an independent implementation
 of the kernel. See the [proof map](../../triples/) and [§9](../paper/verification.tex)
 for the correspondence with the paper.
 
+## Continuous integration
+
+Changes to the Lean package or verification inputs run the finite
+reproduction and `verification/verify.sh --build-only`. This builds the
+proofs and checks both consumers, including the axiom audit. Documentation
+edits alone do not start a build.
+
+For a release, select **Run workflow** in
+[Verify binary triples](https://github.com/bbobcik/math/actions/workflows/binary-triples.yml)
+on the branch containing the release candidate before tagging. This also runs both kernel replays.
+Locally, `verification/verify.sh` without arguments includes both replays.
+
 ## Reconstruct the finite data
 
 Use Bash, Python 3.10 or later with assertions enabled, a C++17
