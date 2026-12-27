@@ -1,6 +1,6 @@
 # An exact minimum for odd Collatz inputs containing `111` in their low bits
 
-**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VI · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0)
+**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VI · [Zenodo · all versions · 10.5281/zenodo.25700639](https://doi.org/10.5281/zenodo.25700639) · [v1.0.0](https://doi.org/10.5281/zenodo.25700640) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0)
 
 | Document | PDF | TeX |
 |---|---|---|
