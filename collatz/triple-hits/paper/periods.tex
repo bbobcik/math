@@ -2,7 +2,7 @@
 \subsection{The last thirty inputs}
 For each of phases 0, 1 and 2 the gap at \(N-1\) and two more
 matching gaps fix at least six low bits at \(N-1\).
-Start with the six reference bits. For \(h=7,\ldots,49\), extend
+Use six reference bits in every phase. In phase 0 the three twos fix a seventh bit, so testing both choices at that bit is conservative. For \(h=7,\ldots,49\), extend
 each surviving residue by either next bit. Invert the preceding
 29 gaps, keeping \(h\) bits at every position. Retain the candidate
 if hits occur exactly in phase 3. That phase already hits at six
@@ -41,7 +41,7 @@ For each cyclic rotation of length \(\ell=148\) form \(C\)
 as in Appendix~\ref{prefixes}. Its periodic starting value is
 \(C/(2^{168}-3^{148})\), a rational with odd denominator.
 The 148 values satisfy the successive gap equations. Counting
-their residues gives 127 hits at width 48. In the printed order
+their residues gives 127 hits at width 48. For the rotation printed above
 \(3^i>2^{S_i}\) for \(1\le i\le148\).
 This period prescribes residues for positive lifts. Its rational
 values are negative.

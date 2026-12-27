@@ -11,9 +11,9 @@
   theorem and a separate example at tick 2,016, with statement checks
   and instructions for kernel replay.
 
-### An exact minimum for odd Collatz inputs containing `111` in their low bits
+## [Triple hits v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0) · 2026-12-28
 
-- Added the [Paper VI draft and companions](collatz/triple-hits/) on
+- Added the [Paper VI preprint and companions](collatz/triple-hits/) on
   the minimum number of inputs with a hit and the sharp descent bound
   at equality. Both uniform cutoffs are sharp.
 - Added [Lean proofs](collatz/hits/) of both main theorems and both cutoff

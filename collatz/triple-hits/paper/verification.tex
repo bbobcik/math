@@ -29,18 +29,22 @@ Theorem~\ref{deadline} exhaust the possibilities.\\
 \end{tabular}
 \end{center}
 
+\newpage
 \subsection{The finite checks and the additions}
 The kernel checks the prefixes, departures and joins of Appendices~\ref{prefixes} and~\ref{joins}.
-For \Sec{recovery}, split the path at each loss of at least five points
+The Lean executables reproduce the finite checks in \Sec{recovery}.
+The formal proof bounds the additions by a different argument.
+It splits the path at each loss of at least five points
 from the start of the current piece. Until then a match cannot have a
 complete departure. Before the first visit below \(18\,000\), inputs
 at least double every 320 steps in the part without a match.
 Inside a match, excluding the last ten steps, they at least double
-every 64 steps read backwards. A separate calculation covers small visits.
+every 64 steps read backwards. For lengths 19 through 163 the proof separates endpoints above
+3077 from the remaining cases, where \(x_0\le x_N\le3077\)
+leaves only 1,538 odd starts to check.
 
 For Lemma~\ref{sign} the formal proof uses a rational approximation
 to \(d\) through exponent \(10^{14}\), then Matveev's
 theorem~\cite{matveev} in the formalization of Cobos del Álamo
 and contributors~\cite{cobos}. The verification guide gives the
-details. The fixed-start corollary and the limiting rates lie
-outside the two formalized theorems.
+details. Corollary~\ref{whole}, Proposition~\ref{leadingprop} and the limiting rates in Appendix~\ref{periods} lie outside the two formalized theorems.

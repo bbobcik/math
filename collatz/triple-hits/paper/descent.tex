@@ -13,12 +13,12 @@ last 90 steps by \eqref{long}.
 
 At width 49 we can now determine the possible continuations by a
 finite test on the last 30 inputs. Appendix~\ref{periods} gives the
-recursion. The table lists all its local possibilities, without
+recursion. The table counts the possible residues of \(x_{N-1}\) modulo \(2^{49}\), without
 claiming that every residue has a globally minimizing lift.
 \[
 \begin{array}{c r l}
 \toprule
-\text{Last phase}&\text{Residues of }x_{N-1}&
+\text{Last phase}&\text{Residue count}&
    \text{Gaps starting at }x_N\\
 \midrule
 0&6071&\text{Eight twos, then }(2,2),(2,4),(2,3),(2,1)
@@ -40,9 +40,7 @@ stopped path. They meet the hypotheses of Lemma~\ref{sign}.
 \termanchor{cost}For \(1\le j\le10\) define the cost
 \(h_j=S_{N+j}-J-dj\). The binary logarithm of the coefficient
 at \(N+j\) is \(\rho-h_j\). Therefore the first strict fall after
-\(N\) occurs at the first \(h_j>\rho\). Only new record highs
-matter for that test. The next table stops at the first record
-exceeding one.
+\(N\) occurs at the first \(h_j>\rho\). The table lists successive record highs through the first one exceeding unity.
 \[
 \begin{array}{c c l}
 \toprule
@@ -107,8 +105,9 @@ initial run to make the total length \(N\).
  \quad\underbrace{(1,2,2)\ \cdots\ (1,2,2)}_{v\text{ turns}}
  \quad\underbrace{(1)\text{ or }(1,2)}_{u\text{ steps}} .
 \]
-This tail takes at most \(3E/2+5\) positions. Since \(E<0.59N\),
+This tail takes at most \(3E/2+5/2\) positions. Since \(d<159/100\) gives \(E<0.59N\),
 there are at least two initial ones. The total excess is \(E\).
+
 Lift the terminal residue of the phase \emph{following} \(u\)
 at width \(K\). Each complete turn follows the three references
 of \Sec{patterns}. When needed, the extra three steps have references
@@ -159,13 +158,13 @@ ordinary binary expansion gives at least \(\ceil{\delta N}\) hits.
 Suppose a fixed path attains equality at unbounded widths. In its
 last 90 inputs every reference miss must then miss in the entire
 expansion. Let \(z\) be the last measured reference, one of
-\(1\), \(23/5\) or \(37/5\). Write \(x_{N-1}=z+2^v u\), with \(v\ge6\)
-finite and \(u\) a rational with odd numerator and denominator.
+\(1\), \(23/5\) or \(37/5\). Write \(x_{N-1}=z+2^v w\), with \(v\ge6\)
+finite and \(w\) a rational with odd numerator and denominator.
 
 Look back \(12s\) steps for \(s=0,\ldots,7\). These eight inputs
 are all in the same missing phase. Their values are
 \[
-               z+2^{m_s}\,3^{-12s}u,\qquad
+               z+2^{m_s}\,3^{-12s}w,\qquad
  m_s=\begin{cases}v+24s&\text{in phase 0},\\
                    v+20s&\text{otherwise}.\end{cases}
 \]
@@ -176,29 +175,38 @@ the lowest \(h\) bits leaves
 \]
 The reference repeats every four bits above its lowest six
 (Appendix~\ref{periods}). Since each \(m_s-v\) is a multiple of four,
-\(T_{m_s}(z)=T_v(z)=c\), say. Deleting the lowest \(m_s\) bits of
-the corresponding input leaves \(c+3^{-12s}u\). Modulo 128 the eight powers \(3^{-12s}\)
+\(T_{m_s}(z)=T_v(z)=\tau\), say. Deleting the lowest \(m_s\) bits of
+the corresponding input leaves \(\tau+3^{-12s}w\). Modulo 128 the eight powers \(3^{-12s}\)
 exhaust the eight residues congruent to \(1\) modulo \(16\), as direct multiplication shows.
-Multiplication by \(u\) and translation by \(c\) therefore leave
+Multiplication by \(w\) and translation by \(\tau\) therefore leave
 all eight choices for bits 4 through 6, numbering from zero.
 One choice is \bits{111}, a contradiction. A width covering the
 whole finite path proves the second assertion.
 \end{proof}
 
-For distinct inputs a further asymptotic comparison follows from
-the leading-digit theorem of \cite[Theorem D]{leading}.
-For a given positive rational tolerance, partition the path into blocks of the fixed
-length supplied by that theorem. Only boundedly many blocks can contain a
-value below its size threshold, by distinctness. Apart from these
-and a final incomplete block, the proportion of hits in whole
-words is at least one minus the tolerance. Thus this proportion
-tends to one. The leading positions need not lie in any fixed low
-window.
+The next result concerns whole expansions. The leading digits need not lie in any fixed low window.
+
+\begin{proposition}[Whole expansions]\label{leadingprop}
+Among stopped paths with \(N\) distinct inputs, the proportion of
+inputs containing \bits{111} anywhere in their binary expansion tends
+to one as \(N\to\infty\), uniformly in the start.
+\end{proposition}
+\begin{proof}
+Fix a rational \(\varepsilon>0\). For base two and the word \bits{111},
+\cite[Theorem D]{leading} gives integers \(H,B,L\) such that in any
+block of \(B\) consecutive odd inputs all at least \(H\), at most
+\(\varepsilon B\) omit the word from their leading \(L\) digits.
+Partition the inputs into consecutive blocks of length \(B\) and a remainder.
+By distinctness at most \(H\) blocks contain an input below \(H\).
+Thus at most \(\varepsilon N+(H+1)B\) inputs omit the word altogether.
+Divide by \(N\) and let \(N\) tend to infinity, then let \(\varepsilon\)
+tend to zero.
+\end{proof}
 
 \subsection{A necessary condition for a least counterexample}
 A least positive start failing to reach one, if it exists,
 must be odd and can never fall below itself. By
 Theorems~\ref{min} and~\ref{deadline} it must have at least
-\(\ceil{\delta N}\) hits at width 49 for every \(N\ge500\).
+\(\ceil{\delta N}\) hits for every \(N\ge500\) and every finite \(K\ge49\).
 The argument gives no contradiction for paths with these larger
 counts.

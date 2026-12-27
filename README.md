@@ -106,13 +106,13 @@ an exact formula with twelve remainder cases.
 
 ### An exact minimum for odd Collatz inputs containing `111` in their low bits
 
-**Unpublished draft v1.0.0** · [Build the three PDFs](collatz/triple-hits/#build-the-documents)
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0)
 
 | Document | PDF | TeX |
 |---|---|---|
-| An exact minimum for odd Collatz inputs containing `111` in their low bits | Research paper · 19 pages | [Source](collatz/triple-hits/paper/triple-hits.tex) |
-| One count per odd input | Illustrated synopsis · 6 pages | [Source](collatz/triple-hits/synopsis/synopsis.tex) |
-| One bit short | Research story · 3 pages | [Source](collatz/triple-hits/origins/origins.tex) |
+| An exact minimum for odd Collatz inputs containing `111` in their low bits | [Preprint · 20 pages](https://github.com/bbobcik/math/releases/download/triple-hits-v1.0.0/triple-hits-v1.0.0.pdf) | [Source](collatz/triple-hits/paper/triple-hits.tex) |
+| One count per odd input | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/triple-hits-v1.0.0/triple-hits-synopsis-v1.0.0.pdf) | [Source](collatz/triple-hits/synopsis/synopsis.tex) |
+| One bit short | [Research story · 3 pages](https://github.com/bbobcik/math/releases/download/triple-hits-v1.0.0/triple-hits-origins-v1.0.0.pdf) | [Source](collatz/triple-hits/origins/origins.tex) |
 
 Count each odd input whose lowest $K$ bits contain `111` once.
 For $N\ge19$ odd operations ending at or above the start and every

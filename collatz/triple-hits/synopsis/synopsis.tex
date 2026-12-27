@@ -119,7 +119,7 @@ odd successor \(y\) and a gap \(g\), solve
 inverse modulo every power of two. Every gap of two takes the
 reference 1 back to 1. The preceding gap of one takes it back
 to the residue of \(1/3\), ending in \bits{1010101011}.
-The alternation continues to the left. All twelve inputs miss.
+The alternation continues to the left. The last twelve inputs miss.
 
 \sub{A start you can try}
 Use \(905\,082\,095\,099\,384\,012\,521\,983\) with arbitrary-precision
@@ -299,8 +299,7 @@ Length matters too. At 18 steps there is a path with six hits
 at width 49 where the formula would give seven.
 
 \sub{A different start is allowed}
-Choose any finite width, however large, before choosing the
-start. The construction on page 2 still works at that width.
+For each length of at least 19, choose any finite width of at least 49. The construction on page 2 then gives a start attaining the minimum.
 At a fixed length of at least 500 no single start attains the
 minimum at arbitrarily large widths. Reading every bit of every
 input would force at least one more hit.
@@ -317,6 +316,6 @@ searches and the Lean supplement are described in Section~7. The
 synopsis explains the main steps.}
 
 \key{Under my direction OpenAI Codex developed most arguments
-and computations and drafted this guide. I take responsibility
+and computations and drafted this guide. Claude (Opus) reviewed it. I take responsibility
 for the text.}\label{guideend}
 \end{document}

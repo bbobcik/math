@@ -55,21 +55,53 @@ theorem minimum (N K : ℕ) (len : 19 ≤ N) (wide : 49 ≤ K) :
   obtain ⟨x,p,g,r,c⟩ := attain M
   exact ⟨x,of_excursion p,g,r,c,p.above,p.distinct⟩
 
+/-- The two obstructions use the same time-index count as the minimum.
+The second witness works simultaneously at all smaller widths. -/
+theorem length_cutoff :
+    ∃ x, admissible x 18 ∧ F x 49 18 < ⌊(2-d)*18⌋₊ := by
+  obtain ⟨x,p,h⟩ := Collatz.Hits.length_cutoff
+  exact ⟨x,(admissible_iff _ _).mpr p,by rw [count_inputs]; exact h⟩
+
+theorem width_cutoff :
+    ∃ x, admissible x 925 ∧ ∀ K ≤ 48, F x K 925 < ⌊(2-d)*925⌋₊ := by
+  obtain ⟨x,p,h⟩ := Collatz.Hits.width_cutoff
+  refine ⟨x,(admissible_iff _ _).mpr p,fun K hk => ?_⟩
+  rw [count_inputs]
+  exact h K hk
+
+def δ := 2-d
+def ρ (N : ℕ) := d*N - ⌊d*N⌋₊
+
+def D (N : ℕ) : ℕ :=
+  if ρ N < δ then 1 else if ρ N < 4*δ-1 then 4
+  else if ρ N < 7*δ-2 then 7 else 10
+
+theorem deadline_eq (N : ℕ) : D N = Collatz.Hits.deadline N := rfl
+
+/-- None of the four open intervals loses a boundary case. -/
+theorem deadline_table (N : ℕ) (pos : 0 < N) :
+    (D N = 1 ∧ 0 < ρ N ∧ ρ N < δ) ∨
+    (D N = 4 ∧ δ < ρ N ∧ ρ N < 4*δ-1) ∨
+    (D N = 7 ∧ 4*δ-1 < ρ N ∧ ρ N < 7*δ-2) ∨
+    (D N = 10 ∧ 7*δ-2 < ρ N ∧ ρ N < 1) :=
+  Collatz.Hits.deadline_table N pos
+
 theorem descent (N K : ℕ) (len : 500 ≤ N) (wide : 49 ≤ K) (x : ℕ → ℕ)
     (p : admissible x N) (eq : F x K N = ⌊(2-d)*N⌋₊) :
     ∃ y s : ℕ → ℕ, (∀ i ≤ N, y i = x i) ∧ s 0 = 0 ∧ s N = ⌊d*N⌋₊ ∧
-      (∀ i < N+deadline N, s i < s (i+1) ∧ y (i+1)%2 = 1 ∧
+      (∀ i < N+D N, s i < s (i+1) ∧ y (i+1)%2 = 1 ∧
         3*y i+1 = 2^(s (i+1)-s i)*y (i+1)) ∧
-      (∀ i ≤ N+deadline N, 1 < y i) ∧ y (N+deadline N) < x 0 := by
+      (∀ i ≤ N+D N, 1 < y i) ∧ y (N+D N) < x 0 := by
   rw [count_inputs] at eq
   exact (Collatz.Hits.descent N K len wide).1 x ((admissible_iff x N).mp p) eq
 
 theorem sharp (N K : ℕ) (len : 500 ≤ N) (wide : 49 ≤ K) (M : ℕ) :
     ∃ x, admissible x N ∧ M < x 0 ∧ x 0%12 = 3 ∧ F x K N = ⌊(2-d)*N⌋₊ ∧
-      (∀ i < N+deadline N, Collatz.Triples.Step (x i) (x (i+1))) ∧
-      (∀ i ≤ N+deadline N, 1 < x i) ∧
-      (∀ i j, i < j → j ≤ N+deadline N → x i ≠ x j) ∧
-      (∀ i, 0 < i → i < N+deadline N → x 0 < x i) ∧ x (N+deadline N) < x 0 := by
+      (∀ i < N+D N, Collatz.Triples.Step (x i) (x (i+1))) ∧
+      (∀ i ≤ N+D N, 1 < x i) ∧
+      (∀ i j, i < j → j ≤ N+D N → x i ≠ x j) ∧
+      (∀ i, 0 < i → i < N+D N → x 0 < x i) ∧ x (N+D N) < x 0 := by
+  rw [deadline_eq]
   obtain ⟨x,_,p,_,_,_,g,r,c⟩ := (Collatz.Hits.descent N K len wide).2 M
   have pos : 0 < deadline N := by unfold deadline; split_ifs <;> decide
   refine ⟨x,⟨p.odd,fun i h => p.live i (by omega),fun i h => p.step i (by omega),
@@ -78,6 +110,10 @@ theorem sharp (N K : ℕ) (len : 500 ≤ N) (wide : 49 ≤ K) (M : ℕ) :
   exact c
 
 #print axioms minimum
+#print axioms length_cutoff
+#print axioms width_cutoff
+#print axioms deadline_eq
+#print axioms deadline_table
 #print axioms descent
 #print axioms sharp
 end

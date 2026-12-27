@@ -48,23 +48,26 @@ Use the same notation on subintervals. Each summand is less than
 Then \(B>\theta N\) and \(E\le\theta N+\Delta\), so \(Q>-\Delta\).
 We cannot yet bound the reciprocal sum by distinctness.
 
-\begin{lemma}\label{high}
+\begin{lemma}[Large inputs]\label{high}
 Let \(H=2^{17}\). On an interval with all values, including the
 endpoint, at least \(H\), and score greater than \(-A\) for
 \(A\ge0\), the sum of input reciprocals is at most
-\((2100+250A)/H\).
+\((1700+250A)/H\).
 \end{lemma}
 \begin{proof}
 Find the first match. Follow it to the first departure or the end,
 and resume the search at the departing input. This gives \(m\)
 matched pieces separated, preceded or followed by at most \(m+1\)
-pieces without a match. At least \(m-2\) departures have their full
-loss of six inside the interval. Indeed, only the last piece can
-end without a departure, and successive departures are separated
-by at least 42 gaps. The loss intervals, of lengths at most 38,
-are disjoint. With \(r\) complete losses Lemma~\ref{finite} gives
+pieces without a match. After each departure the next match needs
+42 gaps. Hence successive departures are at least 42 steps apart.
+Each loss begins 30 steps before departure and is complete at most
+eight steps afterwards. The loss intervals are therefore disjoint,
+and every matched piece except possibly the last gives a complete
+loss. If \(r\) losses are complete, then \(m\le r+1\).
+Lemma~\ref{finite} bounds the score on each of the at most \(r+1\)
+remaining stretches by four. Thus
 \[\chainspacing
-             -A<Q\le4(r+1)-6r,\qquad m\le4+A/2.
+             -A<Q\le4(r+1)-6r,\qquad m\le3+A/2.
 \]
 
 On a piece without a match let \(s\) be its score and put
@@ -85,10 +88,10 @@ The pieces without a match have total score above \(-A-4m\), since
 each matched piece scores at most four. Thus
 \(\sum U\le190m+150+10A\). After multiplication by \(H\), the
 combined estimate is at most
-\(437m+307+20A\le2100+250A\).
+\(437m+307+20A\le1700+250A\).
 \end{proof}
 
-\begin{lemma}\label{small}
+\begin{lemma}[Total correction]\label{small}
 Under \eqref{candidate}, \(\Delta<1\) and \(Q\ge0\).
 \end{lemma}
 \begin{proof}
@@ -104,19 +107,20 @@ From any such start the correction up to first arrival is less than \(1/2\),
 by the integer test in Appendix~\ref{joins}. All the summands are
 positive, so this also bounds any shorter continuation. We obtain
 \[\chainspacing
- \Delta<\frac{3101+250\Delta}{2^{17}}+\frac12,\qquad
- \Delta<\frac{3101+65536}{131072-250}<1 .
+ \Delta<\frac{2701+250\Delta}{2^{17}}+\frac12,\qquad
+ \Delta<\frac{2701+65536}{131072-250}<1 .
 \]
 Integrality and \(Q>-\Delta\) give the conclusion.
 \end{proof}
 
 \subsection{Short paths and dips}
-If there is no match, \(3E\le N+110\) and \(E>\theta N-4\)
-by Lemmas~\ref{free}, \ref{small} and \ref{finite}. Thus
-\((3\theta-1)N<122\), and it suffices to check \(N\le163\).
+Without a match, Lemmas~\ref{free} and~\ref{small} give \(3E\le N+110\).
+By \eqref{candidate} and Lemma~\ref{finite}, \(E=B-Q>\theta N-4\).
+Thus \(3N/4<(3\theta-1)N<122\), so \(N\le162\).
+The finite checks cover lengths through 163.
 For inputs all at least \(7000\), the power comparison of
 Appendix~\ref{joins} gives \(J\le\floor{dN}\). Otherwise the
-peak after the small visit bounds \(x_0\le x_N\le2\,717\,873\).
+odd orbit from the first input below 7000 contains \(x_N\), so its peak bounds \(x_0\le x_N\le2\,717\,873\).
 Appendix~\ref{joins} checks every odd start in this range through step 163 or first arrival at one and finds no violation.
 
 Suppose now that there is a match. By Lemma~\ref{persist} it

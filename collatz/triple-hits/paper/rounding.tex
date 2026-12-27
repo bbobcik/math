@@ -9,7 +9,7 @@ table, since two further matching gaps are available. Hence
 The remaining excess is at most \(L\). It follows that
 \begin{equation}\label{long}\chainspacing
  L>\frac{(3\theta-1)N-123}{2}>
-       \frac{3N}{8}-\frac{123}{2},\qquad L\ge126 .
+       \frac{3N}{8}-\frac{123}{2},\qquad L\ge127 .
 \end{equation}
 
 The length of the pattern forces large integers. Inverting its
@@ -23,7 +23,7 @@ The length of the pattern forces large integers. Inverting its
 For the last two inequalities use \(d>19/12\) in \eqref{long}
 and compare the linear functions at 500.
 
-Before entry, \(Q_i\ge-4\), since the remaining stretch scores at
+For \(i\le t\), \(Q_i\ge-4\), since the remaining stretch scores at
 most four. Lemma~\ref{free} yields \(3E_i\le i+150\), whence
 \(x_i\ge2^{-50}x_0\). Inside the pattern, with \(j\) steps left,
 work back from \(x_N\ge x_0\) using \(5j/3-1\) halvings as a
@@ -46,14 +46,18 @@ is at least \(2^{-50}x_0\). Then
 Put \(b=S_\ell\) and \(\Lambda=b\ln 2-\ell\ln 3\). If \(d\ell>b\), the coefficient \(3^\ell/2^b\) exceeds one.
 Equality is impossible. Suppose \(\Lambda>0\). We have
 \(b\ge\ell>27\) and
-\(b\le J+40<1.59N+41<1.7N\), by \eqref{identity} at \(N\).
-Ellison's theorem~\cite[Theorem 3, p.~12-05]{ellison}, also used
-in \cite[Appendix B]{rt}, gives
+\(b\le J+40<1.59N+41<1.7N\), by \eqref{identity} at \(N\) and Lemma~\ref{small}.
+
+For positive integers \(b,\ell\), Ellison~\cite[Theorem~3, p.~12-05]{ellison} proves
+\[\chainspacing
+  \lvert 2^b-3^\ell\rvert>2^b e^{-b/10}
+  \qquad\text{if}\qquad b\notin\{1,\ldots,11,13,14,16,19,27\}.
+\]
+This estimate also appears in \cite[Appendix B]{rt}. Since \(b>27\),
 \[\chainspacing
  \Lambda>1-e^{-\Lambda}
      =\frac{2^b-3^\ell}{2^b}> e^{-b/10}>e^{-0.17N}.
 \]
-All exceptional first exponents in that theorem are at most 27.
 By \eqref{large} the entire correction in natural logarithms satisfies
 \[\chainspacing
  \sum_{i<\ell}\ln\left(1+\frac{1}{3x_i}\right)

@@ -47,13 +47,12 @@ upper bound of one, and of zero for lengths divisible by three.
 
 \begin{lemma}[Finite estimates]\label{finite}
 The score \(Q\) of any stretch of consecutive steps is at most four.
-At a cut preceded by twelve matching
-gaps and followed by two more in the same pattern, the score from
-the start to the cut is at most one. For twelve twos the two
+Every stretch ending at a cut preceded by twelve matching gaps
+and followed by two more in the same pattern scores at most one. For twelve twos the two
 further gaps are unnecessary.
 
 Suppose the first departure from a matched pattern occurs at
-input \(u\), so the gap there is the first different one after at
+index \(u\), so \(g(x_u)\) is the first different gap after at
 least 42 matching gaps. Measure from cut \(u-30\). At cut \(u\)
 the local score is at most \(-3\). From \(u\) through the first
 cut at or after \(u\) with local score at most \(-6\), it stays at
@@ -65,7 +64,7 @@ For local tests beyond the available path we may iterate \(P(1)=1\)
 algebraically. This convention neither adds measured inputs nor
 proves that a stopped path continues.
 
-\panel{A departure at input \(u\). The score up to the left edge
+\panel{A departure at index \(u\). The score up to the left edge
 of the shaded interval is at most one. The local loss reaches six
 before the end of the last interval or at its right edge.}{%
 \begin{tikzpicture}[x=.22cm,y=.73cm]
@@ -82,8 +81,8 @@ before the end of the last interval or at its right edge.}{%
 
 \begin{lemma}[Persistence]\label{persist}
 If \(Q\ge0\) at cut \(N\) and a match occurs among the first
-\(N\) gaps, the first such pattern continues through gap index
-\(N+1\), and \(Q\le1\) at \(N\).
+\(N\) gaps, then \(Q\le1\) at \(N\). The first such pattern continues through
+\(g(x_{N+1})\), using \(P(1)=1\) if necessary.
 \end{lemma}
 \begin{proof}
 Suppose the pattern breaks at \(u\le N\). By Lemma~\ref{finite} the score
@@ -105,7 +104,7 @@ it contains neither pattern. \termanchor{weight}Define the weight
 \begin{equation}\label{weightdef}\chainspacing
               R=10Q+3E-\ell=7Q+3B-\ell .
 \end{equation}
-\begin{lemma}\label{free}
+\begin{lemma}[Weight without a match]\label{free}
 On a stretch without a match, \(R\le110\).
 \end{lemma}
 Appendix~\ref{prefixes} gives a finite proof. In particular, if

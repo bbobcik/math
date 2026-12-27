@@ -20,7 +20,7 @@ to exceed \(17+3N/4\) and the upper misses plus \eqref{allowance}
 to reach \(e(N)+2\). Refine the terminal residue one bit at a time
 through 26 bits, testing positivity and the miss requirement.
 Keep a residue if it passes for at least one length. The
-initial weight test need not be repeated during refinement.
+initial weight test can be omitted during refinement, since this can only retain more residues.
 
 For each remaining length and residue the first input of the
 suffix is known to at least 26 bits. Attach earlier inputs by

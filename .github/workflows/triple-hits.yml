@@ -1,0 +1,50 @@
+name: Verify triple hits
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - 'collatz/hits/**'
+      - 'collatz/triples/Triples/Observation.lean'
+      - 'collatz/triples/Triples/Sieve.lean'
+      - 'collatz/triples/Triples/Cells.lean'
+      - 'collatz/triple-hits/verification/**'
+      - '!**/*.md'
+  pull_request:
+    paths:
+      - '.github/workflows/triple-hits.yml'
+      - 'collatz/hits/**'
+      - 'collatz/triples/Triples/Observation.lean'
+      - 'collatz/triples/Triples/Sieve.lean'
+      - 'collatz/triples/Triples/Cells.lean'
+      - 'collatz/triple-hits/verification/**'
+      - '!**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  triple-hits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+      - name: Fetch the mathlib cache for the pinned Matveev proof
+        working-directory: collatz/hits
+        run: lake exe cache get
+      - name: Build proofs, check statements and axioms, reproduce searches and generated sources
+        run: collatz/triple-hits/verification/verify.sh --build-only
+      - name: Replay imported arithmetic from an empty environment
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: collatz/hits
+        run: LEAN_NUM_THREADS=1 lake env leanchecker -v --fresh Hits.Separation
+      - name: Replay all local proof modules against their imports
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: collatz/hits
+        run: LEAN_NUM_THREADS=1 lake env leanchecker -v Hits

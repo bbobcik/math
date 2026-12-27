@@ -106,7 +106,7 @@ At equality for $N\ge500$ the path falls below its start within
 by the fractional part of $N\log_2 3$. For distinct inputs the
 limiting minimum fraction at width 48 is $127(2-\log_2 3)/128$.
 
-[Paper VI · unpublished draft](triple-hits/) · [Lean proof map](hits/) · [Verification guide](triple-hits/verification/) · [Review guide](triple-hits/REVIEW.md)
+[Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0) · [Paper VI and companions](triple-hits/) · [Lean proof map](hits/) · [Verification guide](triple-hits/verification/) · [Review guide](triple-hits/REVIEW.md)
 
 ## First contact with a path from a smaller start
 

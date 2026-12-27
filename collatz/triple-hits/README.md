@@ -1,12 +1,12 @@
 # An exact minimum for odd Collatz inputs containing `111` in their low bits
 
-**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VI · Unpublished draft v1.0.0
+**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VI · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0)
 
 | Document | PDF | TeX |
 |---|---|---|
-| An exact minimum for odd Collatz inputs containing `111` in their low bits | Research paper · 19 pages | [Source](paper/triple-hits.tex) |
-| One count per odd input | Illustrated synopsis · 6 pages | [Source](synopsis/synopsis.tex) |
-| One bit short | Research story · 3 pages | [Source](origins/origins.tex) |
+| An exact minimum for odd Collatz inputs containing `111` in their low bits | [Preprint · 20 pages](https://github.com/bbobcik/math/releases/download/triple-hits-v1.0.0/triple-hits-v1.0.0.pdf) | [Source](paper/triple-hits.tex) |
+| One count per odd input | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/triple-hits-v1.0.0/triple-hits-synopsis-v1.0.0.pdf) | [Source](synopsis/synopsis.tex) |
+| One bit short | [Research story · 3 pages](https://github.com/bbobcik/math/releases/download/triple-hits-v1.0.0/triple-hits-origins-v1.0.0.pdf) | [Source](origins/origins.tex) |
 
 [Build the PDFs](#build-the-documents) · [Verification guide and smaller widths](verification/) · [Review guide](REVIEW.md)
 
@@ -75,13 +75,7 @@ outputs. Generated files are ignored.
 ## Verify the supplement
 
 ```sh
-cd collatz/hits
-LEAN_NUM_THREADS=2 lake build
-lake env lean -DwarningAsError=true Check.lean
-lake env lean -DwarningAsError=true ../triple-hits/verification/Statements.lean
-LEAN_NUM_THREADS=2 lake env leanchecker -v Hits
-lake env lean -s 65536 --run RecoveryCheck.lean
-lake exe replay
+collatz/triple-hits/verification/verify.sh
 ```
 
 The [Lean proof map](../hits/) links the minimum and descent theorems
@@ -92,7 +86,8 @@ uses Matveev’s theorem. The argument in §5 uses
 [Ellison's Theorem 3](https://www.numdam.org/item/STNB_1970-1971____A10_0.pdf#page=6).
 
 Under the author's direction OpenAI Codex developed most arguments and
-computations, drafted the texts and reviewed the evidence. See the author's
+computations, drafted the texts and reviewed the evidence. Claude (Opus) independently
+reviewed the paper and reproduced the finite searches. See the author's
 statement in [§8](paper/conclusion.tex).
 
 [CC BY 4.0 for documents and illustrations, MIT for code](../../LICENSE.md).

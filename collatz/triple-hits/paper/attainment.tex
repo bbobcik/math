@@ -58,7 +58,7 @@ At length 18 the start \(98\,818\,019\,831\,234\,574\,894\,171\)
 has six hits at width 49, yet \(\floor{18\delta}=7\).
 The gaps are \(121121122211221312\), one decimal digit per gap.
 The path is an excursion with \(x_0\equiv3\pmod{12}\).
-Thus the onset 19 cannot be lowered uniformly in the width.
+Thus Theorem~\ref{min} fails at \((N,K)=(18,49)\).
 
 The width obstruction persists as \(N\) increases.
 Appendix~\ref{periods} gives a periodic list \(W\) of 148 gaps,
@@ -73,10 +73,12 @@ There is room for all sufficiently large \(N\), since
 \(148\delta<128\). Now \(J=2N-128q<dN\). All nonempty prefix
 coefficients exceed one, including those in the decreasing final
 part. Prescribe terminal residue \(1\) at width 49. The final twos
-all miss. At distance at least 47 before the change, inversion
-recovers at least 48 bits from the odd bit at the change. Thus
+all miss. At the change to twos, the actual and periodic values are both odd.
+Inverting the same \(j\) gaps gives agreement in at least \(j+1\)
+low bits. Thus only the last 46 inputs before the change can add
+hits to the \(127q\) counted on the periodic lists. Hence
 \[\chainspacing
-                    F_{48}\le127q+47<\floor{\delta N}
+                    F_{48}\le127q+46<\floor{\delta N}
 \]
 eventually. The lifts give the same additional restrictions as
 before, and smaller widths can only decrease the count.

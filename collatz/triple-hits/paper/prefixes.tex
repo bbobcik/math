@@ -3,7 +3,7 @@ This appendix proves Lemmas~\ref{finite} and~\ref{free}. Neither
 lemma requires an endpoint comparison.
 
 \subsection{Which lists have to be examined}
-\termanchor{positive}For either additive sum \(Q\) or \(R\), suppose
+\termanchor{positive}For either sum \(Q\) or \(R\), suppose
 its total is positive. Delete the prefix ending at the last
 minimum of the running sum, including the empty prefix in the
 comparison. The remaining suffix scores at least as much as the
@@ -18,8 +18,7 @@ as a miss until a triple is visible. This gives an upper bound
 on every prefix score. Appending a gap at the right fixes more
 bits at the old endpoint, so no old upper bound can increase.
 
-The following procedure constructs a level of the search from
-the preceding one. The initial level consists of the empty list
+Level \(\ell\) consists of the retained lists of length \(\ell\). The empty list starts level zero
 with score zero. The test for \(R\) excludes a match, and that
 for \(Q\) allows all gaps.
 \begin{quote}\small
@@ -52,8 +51,8 @@ same visible inputs as successive backwards inversions.
 \subsection{The bound of four}
 For \(Q\) the search through length 91 gives 7,353 nonempty
 lists in all, with at most 337 on any level. The first crossing
-of five would have to end with gap one. There are 89 lists with
-this last gap and upper total at least five. Refining each while
+of five would have to end with gap one. Among the retained lists, 89 end in one
+and have upper total at least five. Refining each while
 requiring positive prefixes and total at least five leaves none
 by 24 terminal bits.
 
@@ -103,7 +102,7 @@ minimum cannot introduce a match. This proves Lemma~\ref{free}.
 
 \subsection{Every departure at nineteen bits}
 For each prospective phase take every odd \(y\bmod2^{19}\) at
-input \(u\) whose next gap differs from the prescribed \(g\).
+index \(u\) for which \(g(y)\) differs from the prescribed \(g\).
 The count is \(2^{18}-2^{18-g}\) since a prescribed gap fixes
 one odd class modulo \(2^{g+1}\). Invert the preceding 30 matching
 gaps, capping precision at 49. Sum the upper scores of those

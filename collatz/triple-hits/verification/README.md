@@ -8,14 +8,13 @@ kernel from the finite searches and the remaining mathematical arguments.
 From the repository root, with the pinned Lean toolchain installed, run
 
 ```sh
-cd collatz/hits
-LEAN_NUM_THREADS=2 lake build
-lake env lean -DwarningAsError=true Check.lean
-lake env lean -DwarningAsError=true ../triple-hits/verification/Statements.lean
-LEAN_NUM_THREADS=2 lake env leanchecker -v Hits
-lake env lean -s 65536 --run RecoveryCheck.lean
-lake exe replay
+collatz/triple-hits/verification/verify.sh
 ```
+
+Use `--build-only` for the routine checks, including all theorem proofs,
+the executable searches and comparison of regenerated Lean files. The
+default run also replays the local proof terms. Manual CI additionally
+replays the imports of `Hits.Separation` from an empty environment.
 
 The package reads three source modules from [Paper V](../../triples/).
 The [manifest](../../hits/lake-manifest.json) pins the Matveev library and
@@ -34,7 +33,10 @@ of *indices*. Its predicate asks for three adjacent set bits starting
 at a position $j$ with $j+3\le K$. The equality `count_inputs` proves
 that this count agrees with the mask implementation at every width
 and length. The consumer expands the floor expressions and the path
-conditions. Its sharpness statement specifies an arbitrary lower
+conditions. It defines the deadline directly from the fractional part of $dN$
+and checks all four open intervals. The two cutoff statements use this
+same count. A single path witnesses failure for all widths through 48.
+The sharpness statement specifies an arbitrary lower
 bound on the start after $N$ and $K$.
 
 ## How the kernel checks the main results
