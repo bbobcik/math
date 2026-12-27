@@ -1,5 +1,27 @@
 name: Verify Collatz preprints
-on: [push, pull_request]
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - '.github/workflows/conjecture-c.yml'
+      - 'collatz/formal/**'
+      - 'collatz/marked/**'
+      - 'collatz/conjecture-c/verification/**'
+      - 'collatz/exact-depth/verification/**'
+      - 'collatz/critical-patterns/verification/**'
+      - 'collatz/uniform-limits/verification/**'
+      - '!**/*.md'
+  pull_request:
+    paths:
+      - '.github/workflows/conjecture-c.yml'
+      - 'collatz/formal/**'
+      - 'collatz/marked/**'
+      - 'collatz/conjecture-c/verification/**'
+      - 'collatz/exact-depth/verification/**'
+      - 'collatz/critical-patterns/verification/**'
+      - 'collatz/uniform-limits/verification/**'
+      - '!**/*.md'
 
 permissions:
   contents: read
@@ -51,19 +73,3 @@ jobs:
         run: collatz/uniform-limits/verification/verify.sh
       - name: Replay selected results with three additional proof checkers
         run: python3 -B collatz/uniform-limits/verification/kernels.py
-
-  binary-triples:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - name: Reproduce the finite certificates and compare generated Lean sources
-        run: collatz/binary-triples/verification/reproduce.sh
-      - name: Install Elan
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y elan
-      - name: Fetch the mathlib cache for the pinned Subspace Theorem proof
-        run: collatz/binary-triples/verification/cache.sh
-      - name: Check the binary triples library, consumers, axioms and kernel replays
-        run: LEAN_NUM_THREADS=4 collatz/binary-triples/verification/verify.sh

@@ -1,0 +1,35 @@
+name: Verify binary triples
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - 'collatz/triples/**'
+      - 'collatz/binary-triples/verification/**'
+      - '!**/*.md'
+  pull_request:
+    paths:
+      - '.github/workflows/binary-triples.yml'
+      - 'collatz/triples/**'
+      - 'collatz/binary-triples/verification/**'
+      - '!**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  binary-triples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce the finite certificates and compare generated Lean sources
+        run: collatz/binary-triples/verification/reproduce.sh
+      - name: Install Elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+      - name: Fetch the mathlib cache for the pinned Subspace Theorem proof
+        run: collatz/binary-triples/verification/cache.sh
+      - name: Check the binary triples library, consumers, axioms and kernel replays
+        run: LEAN_NUM_THREADS=4 collatz/binary-triples/verification/verify.sh
