@@ -1,0 +1,196 @@
+\section{Excluding contact through the new run}\label{protection}
+
+We now specify \(C_0\) in~\eqref{stem}. We shall choose \(P\ge2\)
+and \(Q\ge K\) before \(m\). Write
+\begin{equation}\label{fixed}\begin{aligned}
+ C_0&=\bits{0}\,\ones{P+1}\,\bits{0}\,\ones{Q},
+ & i_*&=m+\ell(C_0),\\
+ N&=i_*+L,& z&=N+q .
+\end{aligned}\end{equation}
+From now on \(N\) denotes a cut. The height before the new run
+is \(X_N\). At the beginning of \(V_L\), Lemma~\ref{ones} gives
+\(3^K\mid X_{i_*}+1\), the congruence needed at level zero.
+
+\termanchor{protected}Call \(z\) \emph{protected} if for every
+integer \(d\ge0\) the following is impossible for \(0<x<n\)
+and \(s\ge0\).
+\begin{equation}\label{forbidden}
+  Y_s+1=3^d(X_z+1),\qquad o_s(x)\le o_z(n)+d .
+\end{equation}
+At \(d=0\) this excludes eligible contact at \(z\), and hence at
+earlier observed cuts by Lemma~\ref{extension}. For general \(d\)
+it excludes a match of gap \(-d\) at \(z\) on an eligible path to
+a later endpoint. Indeed subtracting the two remaining odd counts
+in~\eqref{contact} gives the inequality in~\eqref{forbidden}.
+
+\subsection{The cost of a zero}\label{charges}
+For the comparison in~\eqref{forbidden} align \(s\) with \(z\).
+At cut \(i\) the other clock reads \(j=i+s-z\).
+We use the comparison only when \(j\ge0\). Put
+\begin{equation}\label{saving}
+ \sigma=o_s(x)-o_z(n)-d,\qquad
+ k_i=o_i(n)-o_j(x)+\sigma .
+\end{equation}
+Thus \(k_z=-d\), \(\sigma\le0\), and \(o_j(x)+k_i\le o_i(n)\).
+For an ordinary visit at \(t\), substitute \(t\) for \(z\) and
+take \(d=0\). This gives exactly~\eqref{gap}.
+
+\termanchor{charge}Put \(G_i=3^{o_i(n)}/2^i\), and write \(w_i\)
+for~\eqref{state} at cut \(i\). Form the two quantities
+\[
+  U_i=\frac{X_i+1}{G_i},\qquad
+  V_i'=\frac{3^{k_i}(Y_j+1)}{G_i}.
+\]
+Their difference is \(w_i/G_i\). Both are nondecreasing. At an
+original zero \(U_i\) increases by \(1/G_i\). At a visitor zero
+\(V_i'\) increases by \(3^{k_i}/G_i\). Each otherwise stays fixed.
+These identities follow by applying \(T\) on each side and updating
+the gap by the difference of the two bits.
+
+\begin{lemma}[Bounds from the endpoint]\label{prices}
+On an aligned interval from \(u\) to \(v\), suppose \mbox{\(G_u/G_i\le C\)}
+throughout, \(3^{k_i}\le A\) before \(v\), and
+\(|w_v|\le A\), where \(A\ge1\). Then
+\begin{equation}\label{bill}
+ |w_u|\le CA(v-u+1).
+\end{equation}
+If instead all we know is \(w_v=0,\ k_v\le0\) and at most \(e\)
+original zeros on this interval, then \(k_u\le e\) and
+\(|w_u|\le3^e\).
+\end{lemma}
+\begin{proof}
+For~\eqref{bill} each sum of increases is at most \(CA(v-u)/G_u\).
+Their difference is bounded in absolute value by the larger sum.
+Add the terminal discrepancy in the same units.
+
+For the second assertion let \(f\) count the visitor zeros.
+Then \(k_u+f\le e\). If the two words are \(W\) and \(W'\),
+substitute~\eqref{affine} at the final match to get
+\(w_u=3^{k_u}A(W')-A(W)\). Both subtracted terms are nonnegative
+and at most \(3^e\), by~\eqref{offsetbound} and
+\(3^{k_u}2^f\le3^{k_u+f}\).
+\end{proof}
+
+We record one lower bound as well. If \(k_i<o_i(n)-i\), then
+\begin{equation}\label{excess}
+  2w_i\ge X_i+1 .
+\end{equation}
+Indeed, by~\eqref{allowance} the visitor term \(3^{k_i}(Y_j+1)\)
+is at most \(3^{o_i(n)}(x+1)/2^{o_i(n)-k_i}\). The denominator
+is at least \(2^{i+1}\). Compare with \(X_i+1\ge G_i(n+1)\).
+
+\subsection{Approach to a nonpositive gap}
+\begin{lemma}\label{approach}
+Suppose a visitor is present at \(N\), with \(k_N\le0\) and
+\(|w_N|\le1\). At every cut in \(V_L\) where it is present we have
+\(k_i<K\). At any such cut with \(k_i\ge-K\) we also have
+\begin{equation}\label{fixedprice}
+  |w_i|\le 2^{19200}3^K(3r_3+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The ratio of any two multipliers within \(V_L\) is at most
+\(2^{19200}\). If the gap ever reaches or exceeds \(K\), take
+its last occurrence at \(K\) and stop at the first state \((0,0)\)
+thereafter, or at \(N\) if there is none. The intervening length
+\(l\) is at least \(K\), since a tick changes the gap by at most
+one. By~\eqref{bill}, throughout the interval
+\[
+  |w_i|\le2^{19200}3^K(l+1).
+\]
+
+For \(K\le l<3r_3\) use the initial scale. We have
+\(2^{19200}\cdot3r_3\le 2^{6r_0}\) on substituting~\eqref{sizes}.
+For \(l\ge3r_3\) choose \(j\ge2\) as in Corollary~\ref{asymptotic}.
+Then \(r_j\ge K\) and
+\(\chainspacing l+1\le 3r_j^{36}\le 2^{r_j}\). The last inequality holds at
+\(4800\) and persists on increasing the integer by one, since
+\((1+1/4800)^{36}<2\).
+In both cases~\eqref{escape} holds before the stopping cut.
+Lemma~\ref{crossing} gives a contradiction.
+
+Now start at any present cut with gap at least \(-K\), and use
+the same stopping rule, allowing an immediate stop. Length at
+least \(3r_3\) would give the second contradiction again. Applying
+\eqref{bill} to the shorter interval proves~\eqref{fixedprice}.
+\end{proof}
+
+\subsection{Two fixed runs before the wait}\label{prep}
+The preparation by two runs separated by a zero has a precedent in
+Said Duran~\cite[Lemma~8]{said}. Here Lemma~\ref{isolation} reduces
+the possibilities at the opening to finitely many exact matches.
+The first run forces their gaps up. The second supplies the entry
+congruence for the first block test.
+
+\begin{proposition}[Protection]\label{safe}
+One can fix \(P,Q\) in~\eqref{fixed} so that for every sufficiently
+large \(m\), then every sufficiently large \(L\), the cut \(z\)
+is protected, for every \(q\ge0\) and every lift through that cut.
+For some fixed \(C_m\) we also have
+\begin{equation}\label{heightband}\chainspacing
+ H+3^{K+2}+2\le G_i\le C_m\qquad(m\le i\le N).
+\end{equation}
+\end{proposition}
+\begin{proof}
+From \(Z=0\) with \(\chainspacing 1\le k\le K+2\), a zero gives
+\mbox{\(\chainspacing Z=(1-3^k)/2<0\)}. On subsequent original ones
+\(Z\) stays negative by~\eqref{advance}. The gap increases without bound.
+Otherwise eventually each step multiplies a nonzero integer by
+\(3/2\), which cannot go on indefinitely. Choose \(P\ge2\) so
+\(P+1\) ones bring all these finitely many gaps above \(K+2\).
+Take \(Q=K\).
+
+At the opening \(G_m=(3/2)^m\). The multiplier can subsequently
+lose at most a factor \(2^{\ell(C_0)+9600}\) through \(N\).
+This gives~\eqref{heightband} for all sufficiently large \(m\)
+with \(C_m=2^{i_*+9600}\). All multipliers from cut zero to \(N\)
+are at least one, strictly so after zero. Summing the original
+charges gives
+\begin{equation}\label{actual}\chainspacing
+ G_i n\le X_i\le G_i(n+1+i),\qquad 0\le i\le N .
+\end{equation}
+In particular the path stays above \(n\) after its start.
+
+Suppose~\eqref{forbidden} holds. The visitor is present at \(N\),
+since even \(q\) odd steps from \(x<n\) would fall short of
+\(X_z\) by Lemma~\ref{ones}. Lemma~\ref{prices} on the last \(q\)
+ones gives the hypotheses of Lemma~\ref{approach}. Thus the gap
+is less than \(K\) in the history. Going back as far as \(m\)
+adds at most two to this upper bound, since only the two original
+zeros of \(C_0\) can decrease the gap in forward time.
+
+At each present cut from \(m\) to \(N\),~\eqref{bill} gives
+\[
+ \chainspacing |w_i|\le C_m 3^{K+2}(N+1)<n
+\]
+for large \(L\), by Corollary~\ref{asymptotic}. A visitor starting
+in this interval would have \(3^{k_i}(x+1)\le3^{K+2}n\) there,
+contradicting~\eqref{heightband}. It is therefore present at \(m\).
+A negative gap there is excluded by~\eqref{excess}. Hence
+\(k_{i_*}\ge-2\).
+
+Now~\eqref{fixedprice} applies at \(i_*\). Going back through
+\(C_0\) by~\eqref{bill}, with ratio bound \(2^{\ell(C_0)}\),
+gives \(|w_m|+1\le A_0\) for a fixed integer \(A_0\) independent
+of both \(m\) and \(L\). This independence lets us finish the
+choice of \(m\).
+
+Write \(n+1=2^m u\), \(k=k_m\), and let \(p_1\) be the visitor's
+odd count up to the aligned cut. By~\eqref{saving}, \(p_1\le m-k\).
+Set \(b=3^{m-k-p_1}u\). The aligned visitor height \(H_1\) satisfies
+\[
+  3^k\bigl(3^{p_1}b-H_1-1\bigr)=w_m .
+\]
+Apply Lemma~\ref{isolation} with \(y=x\), \(C=1\),
+\(R_1=A_1=A_0\). The displayed identity gives~\eqref{isobounds}.
+Since \(x+1\le2^m u\) and \(3^2\ge8\), it suffices
+for~\eqref{isoprice} that
+\[
+ 2^m A_0\le3^{m-k},\qquad 2^{2m} A_0^2\le8^{m-k}.
+\]
+Both hold for all sufficiently large \(m\), uniformly for
+\(0\le k\le K+2\). The lemma gives \(w_m=0\). The gap must be
+positive, since at most \(m\) odd ticks from a smaller start cannot
+reach \(X_m\). The choice of \(P\) now forces a gap above \(K+2\)
+within \(C_0\), a contradiction.
+\end{proof}

@@ -1,0 +1,182 @@
+\subsection{Two tests at each larger scale}\label{blocktests}
+For the passage from level \(j\) to \(j+1\) write
+\begin{equation}\label{sizes}
+ r=r_j,\qquad s=r_{j+1}=16r^5,\qquad
+ \delta_{j+1}=\delta_j/10,\qquad K=3r_1 .
+\end{equation}
+The new block contains \(r^3\) batches of \(2r\) groups of eight
+old blocks. This choice will give a factor \(1/2\) per batch.
+We align blocks of each size at multiples of that size from the
+beginning of the history. In this subsection \(s\) denotes a block
+length.
+
+Set the lower and upper gap bounds \((\alpha,\beta)\) equal to
+\((K,K)\) at \(j=0\) and to \((-r,r)\) thereafter. At a cut use
+the following lists of trials.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+List & Gap range & Bound on \(\lvert w\rvert\) & Maximum size\\
+\midrule
+Narrow & \([\alpha-r,\beta]\) & \(2^{6r}3^\beta\) & \(2^{16r}\)\\
+Wide & \([\alpha-128r,\beta]\) & \(2^{6r}3^\beta\) & \(2^{300r}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a symbolic trial use \(w=Z/F(-k)\). At \(j=0\) we impose one
+more restriction. The value \(X_*\) at the beginning of the history
+will satisfy \(3^K\mid X_*+1\). Given the prefix up to the cut,
+\eqref{affine} determines \(X+1\) modulo \(3^k\) for every \(k\)
+in either list, since \(0<k\le K\). We keep just
+\(Z\equiv X+1\pmod{3^k}\). This residue depends only on the past.
+
+To check the list sizes, at level zero write
+\(Z=b+3^k h\) with \(0\le b<3^k\). Then
+\(\lvert h\rvert\le 1+2^{6r}3^{\beta-k}\). At later levels enumerate
+the integers \(Z\) directly, using
+\(\lvert Z\rvert\le2^{6r}3^{\beta+\max(-k,0)}\).
+In the narrow list the exponent of three is at most \(3r\), and
+in the wide list at most \(130r\). Thus one can enumerate with
+radii \(2^{13r}\) and \(2^{267r}\), respectively. Even allowing
+\(130r+1\) gap choices gives the stated bounds.
+
+\begin{lemma}[Choice at the next scale]\label{upgrade}
+Join successive old blocks to length \(s\). We can condition on
+all three requirements below and retain~\eqref{parameters} at the
+new scale.
+\begin{enumerate}
+\item No positive start at most \(2^r\) realizes the new block.
+\item At the start of each old block, follow every trial on the
+narrow list to the end of the new block. Its final gap must be at
+least \(\alpha-128r\).
+\item At the start of the new block, follow every trial on the wide
+list. It must either exceed gap \(\beta\) or become quiet for \(8r\)
+ticks at some cut, including either boundary.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put \(\delta=\delta_j\). We bound the discarded mass in each
+requirement by \(2^{-r}\le\delta/30\), using \(2r\delta\ge5\).
+For a particular word the first bit of each old block has
+conditional probability at most \(4/5\). The first discard therefore
+costs at most \(2^r(4/5)^{16r^4}\).
+
+For the second, condition on the past up to the chosen old block.
+For any one listed trial the expected final weight is at most
+its initial weight. A failure would increase the weight by a factor
+greater than \(\rho^{-127r}\). Its probability is bounded by
+\(\rho^{127r}\le2^{-63r}\). Sum first over the narrow list and
+then over the \(16r^4\le2^r\) possible starting positions.
+
+For the third, count a trial's weight as zero from its first
+violation of the two conditions
+\[
+ k\le\beta,\qquad \text{the trial is not quiet for \(8r\) ticks}.
+\]
+At the beginning of each group of eight old blocks the remaining
+trials satisfy the second condition. By Lemma~\ref{join} the
+expected remaining weight contracts by a factor at most
+\mbox{\(\chainspacing 1-\eta_j\delta\le1-1/(2r)\)}. In \(2r\) groups it at least halves,
+since \((1-x)^l\le 1/(1+lx)\) for \(0\le x\le1\).
+After \(r^3\) batches the factor is at most \(2^{-r^3}\).
+A survivor has weight at least \(\rho^\beta\), and its initial
+weight was at most \(\rho^{\beta-130r}\). Summing over the wide
+list costs at most \(2^{300r}2^{130r-r^3}\).
+
+By Lemma~\ref{join} the joined distribution before conditioning
+has decrease at least \(\delta/5\). Discarding at most \(\delta/10\)
+leaves the required decrease \(\delta/10\) and more than the required
+first-bit mass. The last inequality in~\eqref{parameters} follows
+from \(s\ge10r\). Earlier requirements still hold within every old
+block, with the actual preceding prefix used for its lists.
+\end{proof}
+
+\subsection{Starting between boundaries}\label{cross}
+There is now an infinite binary word \(V\) whose every prefix has
+slope in \([2^{-9600},2^{9600}]\) and in which every complete
+aligned block meets Lemma~\ref{upgrade} at its scale. Indeed we have
+arbitrarily long such finite words. At each bit choose a continuation
+admitting arbitrarily long extensions. Every test for a completed
+block uses only bits already present. Write \(V_L\) for the first
+\(L\) bits.
+
+\begin{lemma}[Crossing two blocks]\label{crossing}
+Suppose the original path of an aligned pair follows a segment of
+\(V_L\) for at least \(3s\) ticks, starting at an arbitrary cut
+with gap at least \(\alpha\). At level zero assume \(3^K\mid X_*+1\).
+The following three conditions cannot hold at every cut of the
+segment before its last cut.
+\begin{equation}\label{escape}
+ k\le\beta,\qquad (k,Z)\ne(0,0),\qquad |w|\le 2^{6r}3^\beta .
+\end{equation}
+\end{lemma}
+
+\panel{\label{boundary}A trial enters at \(u\). Test~2 of Lemma~\ref{upgrade}
+starts at the next old boundary \(v\), possibly \(u\) itself.
+Test~3 uses the entire following block. The lower bounds refer to
+the gap at the indicated cut.}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={text=black}]
+\fill[ink!8] (0,0) rectangle (6,.67);
+\fill[ink!16] (6,0) rectangle (12,.67);
+\draw[ink] (0,0) rectangle (12,.67);
+\foreach \x in {.75,1.5,2.25,3,3.75,4.5,5.25}
+  \draw[ink] (\x,0)--++(0,.14);
+\draw[thick,ink] (6,0)--(6,.67);
+\node at (2.9,.35) {remainder tested from \(v\)};
+\node at (9,.35) {whole block of \(s\) ticks};
+\draw[flow] (3.19,1.22) node[above left,inner sep=1pt]{\(u\)} -- (3.19,.69);
+\draw[flow] (3.75,1.22) node[above right,inner sep=1pt]{\(v\)} -- (3.75,.69);
+\draw[ink,thin] (3.19,0)--(3.19,-.23)--(1.7,-.49) node[below]{\(k\ge\alpha\)};
+\draw[ink,thin] (3.75,0)--(3.75,-.49) node[below]{\(k\ge\alpha-r\)};
+\draw[ink,thin] (6,0)--(6,-.49) node[below]{\(k\ge\alpha-128r\)};
+\draw[ink,thin] (12,0)--(12,-.49) node[below left]{end before \(u+3s\)};
+\end{tikzpicture}}
+
+\begin{proof}
+Round the start forward to the next multiple of \(r\). This costs
+less than \(r\) in gap. The trial is on the narrow list there.
+The second requirement of Lemma~\ref{upgrade} places it on the wide
+list at the next strictly later multiple of \(s\). The whole
+following block ends strictly before the first \(3s\) ticks have
+elapsed. Since~\eqref{escape} rules out \(k>\beta\), Test~3 would
+force the trial to be quiet for \(8r\)~ticks at some cut in that
+block, possibly at either boundary.
+
+This is impossible. Throughout the comparison
+\(\chainspacing \alpha-3s\le k\le\beta\). Suppose \(k\ne0\) and put
+\(d=|k|\). Quietness would give \(3^d\equiv1\pmod{2^{8r}}\),
+so \(d\) would be a multiple of~\(2^{8r-2}\).
+Indeed, \(d\) must be even, and \(9^{2^j}-1\) has exactly
+\(j+3\) factors of two by successive squaring. An odd multiple of
+\(2^j\) gives the same count for the corresponding power of nine.
+But \(\chainspacing 0<d\le 3s+r<2^{8r-2}\). At level zero the gap stays positive
+strictly before tick \(3s=K\). At other levels, when \(k=0\),
+\eqref{escape} gives \mbox{\(\chainspacing 0<|Z|\le 2^{6r}3^r<2^{8r}\)}, again excluding
+quietness.
+\end{proof}
+
+\begin{corollary}[Two consequences of scale]\label{asymptotic}
+For every fixed \(C>0\), the following assertions hold.
+\begin{enumerate}
+\item For all sufficiently large \(L\), every lift of \(V_L\)
+exceeds \(C(L+1)\). The same holds for the start of a word in
+which \(V_L\) follows any fixed number of inputs.
+\item A segment of length \(l\) inside \(V_L\), with initial gap
+at least \(-2\), cannot avoid \((0,0)\) at all its cuts before
+the last while satisfying
+\[
+ 3^k\le C(l+1),\qquad |w|\le C(l+1)
+\]
+there, once \(l\) is sufficiently large.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For large \(l\) choose \(j\ge2\) with
+\mbox{\(\chainspacing 3r_{j+1}\le l<3r_{j+2}\)}.
+As \(r_{j+2}\le r_j^{36}\), we eventually have
+\mbox{\(C(l+1)<2^{r_j}\)}. For \(l=L\) the first
+\(r_{j+1}\) inputs exclude all starts through \(2^{r_j}\).
+In a fixed number of preceding ticks the value plus one increases
+by at most a fixed factor. For the second assertion use
+\(2^{r_j}\le3^{r_j}\) and Lemma~\ref{crossing}.
+\end{proof}

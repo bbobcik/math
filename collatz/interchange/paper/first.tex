@@ -1,0 +1,63 @@
+\begin{abstract}
+We prove that interchanging two adjacent parities can decide whether
+a Collatz path meets a path from a smaller positive start, even after
+an arbitrarily long common parity history. We count a meeting only
+if the path from the smaller start has used no more odd steps than
+the original path. Its total number of steps is unrestricted.
+We construct pairs of finite parity records that differ only at the
+interchange. For every positive start realizing the even-then-odd
+record, the first such meeting occurs at a specified step. For every
+positive start realizing the odd-then-even record, none occurs through that
+step. As the common history grows, runs of equal parity remain
+uniformly bounded and, after a fixed opening, each path stays between
+two fixed multiples of its start, both greater than one. A separate
+example places the interchange at steps \(2015\) and~\(2016\), with
+first contact at step~\(2016\) only in the even-then-odd order.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+Starting from \(15\), we reach \(20\) after six steps.
+Starting from \(13\), we reach the same value in one.
+This example of Said Duran~\cite[pp.~1--2]{said}
+illustrates the two clocks we shall use.
+
+\termanchor{map}One \emph{tick} applies the shortcut Collatz map
+\[
+  T(x)=
+  \begin{cases}
+    x/2,       & \text{if \(x\) is even},\\
+    (3x+1)/2,  & \text{if \(x\) is odd}.
+  \end{cases}
+\]
+We record an odd input by \bits{1} and an even input by
+\bits{0}.\footnote{\enspace We use monospaced type for binary digits.}
+In Figure~\ref{firstmeeting} the seven steps from \(15\) give the
+parity word \bits{1111000}, earliest input first. In binary,
+\(15\) is \bits{1111}.
+
+\panel{\label{firstmeeting}The two paths first meet at \(20\).
+The original path has used four odd ticks. The visitor has used one.
+The next step takes the original path below \(15\).}{%
+\begin{tikzpicture}[x=1.57cm,y=1cm]
+\foreach \i/\val in {0/15,1/23,2/35,3/53,4/80,5/40,7/10}{
+  \node[box,minimum width=9mm] (v\i) at (\i,0) {\(\val\)};}
+\node[box,minimum width=9mm,fill=ink!10,thick] (v6) at (6,0) {\(20\)};
+\foreach \i/\j/\b in {0/1/1,1/2/1,2/3/1,3/4/1,4/5/0,5/6/0,6/7/0}{
+  \draw[flow] (v\i)--node[above,inner sep=2pt]{\bits{\b}}(v\j);}
+\node[box,minimum width=9mm] (y) at (5,-1) {\(13\)};
+\draw[flow] (y.east)--node[below right,inner sep=1.7pt]{\bits{1}}(v6.south);
+\node[anchor=east] at (4.54,-1) {visitor};
+\node[anchor=east] at (-.46,0) {original};
+\end{tikzpicture}}
+
+\termanchor{clocks}Fix a positive integer \(n>1\) and put \(X_t=T^t(n)\).
+Observe this path up to and including the first time \(X_t<n\).
+If there is no such time, every tick is observed. A \emph{visitor}
+starts at a positive integer \(x<n\) and has values \(Y_s=T^s(x)\).
+Write \(o_t(n)\) for the number of odd inputs among
+\(X_0,\ldots,X_{t-1}\), with \(o_0(n)=0\).
+An observed time \(t\) gives \emph{eligible contact} if some such
+\(x\) and some integer \(s\ge0\) satisfy
+\begin{equation}\label{contact}
+ X_t=Y_s,\qquad o_s(x)\le o_t(n).
+\end{equation}

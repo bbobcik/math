@@ -1,0 +1,71 @@
+\section{Choosing the interchange}\label{adjacent}
+
+Fix a common word~\(E\). We append a tail as in~\eqref{return}
+with at most \(R_*\)~ones and at most \(F_*\)~zeros. Call the tail
+\emph{successful} if some lift of the word so obtained has eligible
+contact at its endpoint. This definition uses no lookahead. A prefix of
+a tail is again a tail, since cutting the piece \bits{01} after one
+input leaves the legal piece \bits{0}.
+
+\begin{lemma}[One move]\label{move}
+Assume that all positive lifts are observed through the tested cut
+and that for each allowed tail the decision is the same on every lift.
+Suppose some tail succeeds and every allowed tail of the form
+\(\copies{01}{r}\,\zeros{z}\) fails, including the empty tail.
+There are two allowed tails differing only by \bits{001} versus
+\bits{010}. On the first side every lift has first eligible contact
+at the endpoint. On the second side every lift has no eligible contact
+through the endpoint.
+\end{lemma}
+\begin{proof}
+Choose a shortest success. Among these minimize the sum of the positions
+of the ones in the tail. The tail is nonempty. If contact occurred one
+tick earlier, dropping the last bit would give a shorter success.
+Lemma~\ref{extension} excludes every earlier contact as well.
+
+The chosen tail cannot have the form \(\copies{01}{r}\,\zeros{z}\).
+Thus at least one copy of \bits{01} occurs after a one-bit piece~\bits{0}.
+Take the first such copy. The piece immediately before it must be
+\bits{0}. Interchange these two pieces.
+\[
+   U\,\bits{0}\,\bits{01}\,V
+   \quad\longmapsto\quad
+   U\,\bits{01}\,\bits{0}\,V .
+\]
+This preserves both counts and shortens the position sum by one.
+Hence the new tail fails. Lemma~\ref{extension} again gives exclusion
+through the endpoint.
+\end{proof}
+
+The proof uses no monotonicity of the decision under other moves.
+It also explains why the lookahead must be imposed last. A lift of
+a successful word need not place \bits{011} immediately after a
+shorter prefix.
+
+\subsection{How the bounds enter}\label{strategy}
+Write \(B\) also for the concatenation of the prescribed returns.
+The common word in Lemma~\ref{move} will have the form
+\begin{equation}\label{stem}
+ E=\ones{m}\,C_0\,V_L\,\ones{q}\,
+   \bits{0}\,\ones{a}\,B\,\bits{0}\,\ones{g}.
+\end{equation}
+Here \(C_0\) is fixed, \(V_L\) is a prefix of length \(L\) of one
+infinite parity word, and \(q,a,g\) are fixed before the final
+choice of \(L\). The cut \(z\) follows the displayed \(\ones{q}\).
+The prescribed string may continue a run already in progress.
+
+Three facts are needed. First, the common history must exclude
+earlier contact and render all nonpositive shifts at \(z\)
+unaffordable. Second, from the last visit below the original start
+there must be only a bounded time left to contact. This permits a
+fixed \(q\) and a simultaneous decision for every lift. Third, one
+ending must admit an affordable positive shift while each sorted
+ending admits none. Then Lemma~\ref{move} applies. Only finitely many
+pairs of tails meet the caps, so one pair occurs for unbounded \(L\).
+The remaining height and return estimates have to hold on that same
+subsequence.
+
+The next section explains the role of the long run. In the numerical
+example it suffices to count all the preceding even inputs. For
+unbounded \(L\) that count is unbounded, and the second fact above
+will take its place.

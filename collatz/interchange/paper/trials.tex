@@ -1,0 +1,148 @@
+\section{A common history with bounded multipliers}\label{history}
+
+Each repetition of \bits{01111011100} in~\eqref{records-eq} multiplies
+the slope by \(3^7/2^{11}>1\). We need a different
+way to wait. We shall keep the multiplier within fixed bounds and
+at the same time prevent two paths from remaining close in a
+particular sense. All the random choices below are on finite words.
+The eventual infinite word specifies only the supply of prefixes
+in~\eqref{stem}.
+
+\subsection{Following a possible visitor}\label{trial}
+At two aligned cuts let the current values be \(X,Y\). For any
+integer gap \(k\) put \(F(k)=3^{\max(k,0)}\) and define
+\begin{equation}\label{state}
+ \begin{aligned}
+ w&=X+1-3^k(Y+1),& Z&=F(-k)w,\\
+ \Delta(k)&=F(-k)-F(k).&&
+ \end{aligned}
+\end{equation}
+The integer pair \((k,Z)\) is a \emph{trial}. This is the advantage
+and the negative of the discrepancy in Said Duran~\cite[\S7,
+Lemma~8]{said}. A match means \(Z=0\). The special state \((0,0)\)
+means equality with zero gap.
+
+At each tick add the original bit to \(k\) and subtract the
+visitor's bit, by~\eqref{gap}. The bits agree exactly when \(Z\)
+is even.
+
+Thus the original bit determines the next trial. In these four
+rules \(k\) on the right is the gap before the tick.
+\begin{equation}\label{advance}
+\begin{array}{cccc}
+\text{Parity of } Z & \text{Original bit} & k_{\rm new} & 2Z_{\rm new}\\
+\midrule
+\text{even}&\bits{1}&k&3Z\\
+\text{even}&\bits{0}&k&Z+\Delta(k)\\
+\text{odd}&\bits{1}&k+1&
+ \begin{cases}3(Z-3^k),&k\ge0,\\ Z-1,&k<0,\end{cases}\\[2pt]
+\text{odd}&\bits{0}&k-1&
+ \begin{cases}3(Z+3^{-k}),&k\le0,\\ Z+1,&k>0.\end{cases}
+\end{array}
+\end{equation}
+Substitution in~\eqref{state} proves the rules. They also define
+a trial from arbitrary integer coordinates, whether or not a pair
+of positive paths realizes them.
+
+We want the gap of a trial to increase, since we shall have an
+upper bound on the gap of an actual visitor. When \(Z\) is odd, an
+original one helps. The difficulty lies in long stretches of even
+\(Z\), where neither choice changes the gap.
+
+\begin{lemma}[First possible difference]\label{firstflip}
+Call a trial \emph{quiet for \(h\) ticks} if \(2^h\) divides both
+\(Z\) and \(\Delta(k)\). Then the gap stays fixed for those ticks
+under every choice of original bits. If the trial is quiet for \(h\)
+ticks but not for \(h+1\), the two input parities can first differ
+at tick \(h+1\). For \(h>0\) a choice of the very first bit forces
+that difference regardless of the intervening bits.
+\end{lemma}
+\begin{proof}
+A quiet tick reduces the guaranteed divisibility by one power of
+two, by the first two rows of~\eqref{advance}. For \(h=0\) the
+integer \(Z\) must already be odd, since \(\Delta(k)\) is even.
+For \(h>0\) at least one of \(3Z\) and \(Z+\Delta(k)\) is not
+divisible by \(2^{h+1}\). Choose the corresponding first bit.
+The new \(Z\) is exactly divisible by \(2^{h-1}\), while
+\(\Delta(k)\) remains divisible by \(2^h\). Each further step up to
+the first difference removes just one factor of two from \(Z\).
+\end{proof}
+
+\subsection{The choice of a block}\label{blocklaw}
+We give a trial of gap \(k\) the weight \(\rho^k\), where
+\(\rho=7/10\). For independent bits with probability \(\pi\) of
+a one, the expected factor at a difference of parities is
+\[
+  \pi\rho+(1-\pi)/\rho\le 1-1/125
+  \qquad(3/5\le\pi\le7/10).
+\]
+Our choices will depend on earlier bits. For blocks of length \(r\) we require two bounds with
+nonnegative parameters \(\eta,\delta\). They must hold after every
+past for which the block is chosen.
+\begin{enumerate}
+\item Each possible first bit has probability at least \(\eta\).
+\item For every trial that is not quiet for \(r\) ticks the expected
+final weight is at most \((1-\delta)\rho^k\).
+\end{enumerate}
+A quiet trial keeps its weight.
+
+\begin{lemma}[Joining blocks]\label{join}
+A positive number of successive blocks satisfying these conditions
+satisfies them with \(\eta,\eta\delta\). Conditioning a distribution
+with parameters \(\eta,\delta\) on an event of probability at least
+\(1-\lambda>0\) allows the parameters \(\eta-\lambda,\delta-\lambda\)
+when both are nonnegative.
+\end{lemma}
+\begin{proof}
+The first bit retains its bound on joining. A trial that is not
+quiet for the first block receives the full decrease there.
+Otherwise locate the first possible difference by
+Lemma~\ref{firstflip}. If~that tick lies within the joined word,
+one choice of the first bit forces the difference. This choice has
+probability at least~\(\eta\).
+The weight stays unchanged until the block containing that tick.
+On this event the trial cannot be quiet for that entire block.
+Its conditional expectation therefore drops by at least the fraction
+\(\delta\). On all other branches and later blocks the expectation
+cannot increase. This proves the first assertion. Conditioning loses
+at most \(\lambda\) in the first-bit bound, and
+\((1-\delta)/(1-\lambda)\le1-\delta+\lambda\).
+\end{proof}
+
+\termanchor{scale}Start with \(r_0=4800\). We can control the slope
+of every prefix while preserving the two conditions. At the start
+of each block let \(M\) be the multiplier from the beginning of
+the history. Take independent bits, conditioned as follows.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Current slope & Probability of a one before conditioning & Keep the block if\\
+\midrule
+\(M\ge1\) & \(3/5\) & \(p\le3024\)\\
+\(M<1\) & \(7/10\) & \(p\ge3200\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two choices straddle the frequency at which the slope is one.
+Indeed \(3^{3024}<2^{4800}<3^{3200}\). After conditioning, a
+block moves \(M\) toward one, possibly across it. Its own multiplier
+and that of each prefix lie between \(2^{-4800}\) and \(2^{4800}\).
+Consequently \(M\) stays in this interval at block boundaries, and
+every prefix of the history has multiplier between \(2^{-9600}\)
+and \(2^{9600}\).
+
+For the first row attach factors \(21/20,37/40\) to a one and a
+zero. For the second row use \(20/21,10/9\). The product has mean
+one in either row. On discarded words it is at least \(1000\), by
+the integer comparisons obtained on clearing denominators in
+\[
+ (21/20)^{3024}(37/40)^{1776}\ge1000,\qquad
+ (20/21)^{3200}(10/9)^{1600}\ge1000.
+\]
+Thus at most \(1/1000\) of the mass is discarded. Apply
+Lemma~\ref{join} to the single bits with \(\eta=3/10\) and
+\(\delta=1/125\), then condition. We may start the induction with
+\begin{equation}\label{parameters}
+  \delta_0=1/1000,\qquad
+  \eta_j=1/5+\delta_j,\qquad 2r_j\delta_j\ge5 .
+\end{equation}

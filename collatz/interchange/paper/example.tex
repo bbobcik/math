@@ -1,0 +1,265 @@
+\section{The interchange at tick 2016}\label{numerical}
+
+\begin{proposition}\label{pair}
+Take any positive lifts of \(W_+\bits{011}\) and \(W_-\bits{011}\)
+from~\eqref{records-eq}. On each path \(X_i>n\) for \mbox{\(\chainspacing 1\le i\le2016\)}
+and \(X_{2016}>2^{502}n\). The first path has first eligible contact
+at tick \(2016\). The second has no eligible contact through that tick.
+Every eligible visitor at the first endpoint misses the opening and
+matches at tick \(1915\) with positive gap. There are visitors with
+durations \(1010\) and \(1009\) and respective odd counts \(955\)
+and \(954\).
+\end{proposition}
+
+The three cuts used in the proof have heights
+\[
+  X=X_4,\qquad F=X_{994},\qquad Z=X_{1915}.
+\]
+Between \(X\) and \(F\) the word \(L=\bits{01111011100}\)
+occurs ninety times. It has seven ones. The path from \(-34\)
+returns to \(-34\) in these eleven steps. This is a rotation of
+the loop at \(-17\) in~\cite[\S\S1--3]{loop}.
+Subtracting that path in the affine formula gives a positive integer
+\(u\) with
+\begin{equation}\label{reference}
+ 16(X+1)=81(n+1),\qquad
+ X+34=2^{990}u,\qquad F+34=3^{630}u .
+\end{equation}
+Indeed, the repeated word gives
+\(2^{990}(F+34)=3^{630}(X+34)\), and \(2\) and \(3\) are coprime.
+
+\subsection{Three suffix tests}
+Every nonempty prefix of either tested word has slope greater than one.
+For a direct check begin with \(a=b=1\), multiply \(b\) by two
+at each tick and \(a\) by three at each odd tick, and check \(b<a\)
+after each update. The endpoint comparison is \(2^{2518}<3^{1589}\).
+The offsets in~\eqref{affine} are nonnegative, giving the strict
+bounds in Proposition~\ref{pair}.
+
+Up to \(F\) there are \(634\) ones and \(360\) zeros.
+After the \(921\) ones there are at most \(67\) further zeros.
+This explains the choice
+\[
+ 921=2\cdot360+3\cdot67 .
+\]
+Lemma~\ref{matching} therefore forces a match at \(Z\) for every
+eligible visitor to any of the three cuts below. Apply
+Lemma~\ref{decode} for every trial weight from zero through the
+indicated length, inclusive.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Word from \(Z\) & Length & Weight & All shifts\\
+\midrule
+\(C\,\bits{00}\)  &100&33&\(-1,0\)\\
+\(C\,\bits{001}\) &101&34&\(-1,0,9,10,11,12\)\\
+\(C\,\bits{010}\) &101&34&\(-1,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To exclude nonpositive shifts we first bound the cost of reaching \(F\).
+
+\subsection{The price of reaching the reference cycle}\label{score}
+For a trajectory of magnitudes ending at \(34\) put \(a\) for
+its starting magnitude, \(l\) for its duration and \(p\) for its
+odd count. We claim
+\begin{equation}\label{scoreineq}
+  a\ge17,\qquad
+  2^{11p}\le2^{7l+7},\qquad
+  2^{11p}a^7\le 2^{7l}35^7.
+\end{equation}
+The exponents reflect the seven odd ticks in eleven steps.
+The possible loss of seven in the exponent comes from \(17\),
+which is already on the cycle.
+
+To check~\eqref{scoreineq}, close \(\{1,\ldots,36\}\) under
+the map \(M\) of \Sec{negative}. The additional entries are
+\[
+\begin{gathered}
+ 37,40,41,43,46,49,52,55,61,64,68,73,82,91,\\
+ 109,122,136,163,244 .
+\end{gathered}
+\]
+Denote the closed set by \(S\). For \(a\in S\) follow at most eleven
+steps to the first occurrence of \(34\), allowing time zero.
+Set \(\sigma(a)=35^7\,2^{7+7l-11p}\) for that first occurrence and
+zero if none occurs within the test. For \(a\notin S\) put
+\(\sigma(a)=128a^7\). The nonzero entries for \(a\le36\) are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(a\)&17&21&23&25&31&33&34\\
+\(7+7l-11p\)&0&2&3&4&6&7&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each \(a\in S\) check the following two implications by
+substitution, with \(\epsilon=a\bmod2\).
+\begin{align*}
+ \sigma(a)>0 &\ \Longrightarrow\ \sigma(a)\ge\max(35^7,128a^7),\\
+ \sigma\bigl(M(a)\bigr)>0 &\ \Longrightarrow\
+        0<2^{11\epsilon}\sigma(a)\le128\sigma\bigl(M(a)\bigr).
+\end{align*}
+Outside \(S\) the same implications hold. For even \(a\) use
+halving. For odd \(a\ge37\) use \mbox{\(M(a)/a\ge55/37\)} and
+\(55^7>2^4\,37^7\). Starting at \(\sigma(34)=128\cdot35^7\) and
+working backwards gives both power inequalities in~\eqref{scoreineq}
+and \(\sigma(a)>0\). The seven entries above then imply \(a\ge17\).
+In particular the eleven-step calculation imposes no deadline.
+
+\begin{lemma}\label{nofront}
+There is no arrival at \(F\) from a positive \(x<n\) using at
+most \(634\) odd ticks.
+\end{lemma}
+\begin{proof}
+Trim excess odd inputs as in Lemma~\ref{matching}, retaining at most
+\(630\). From the retained \(y\) let the duration and weight be
+\(l,p\). Put \(\Lambda=2^l3^{630-p}\).
+Subtract \(\Lambda u\) from \(y\). This preserves all \(l\) parities
+and subtracts \(3^{630}u\) at the endpoint, giving \(-34\)
+by~\eqref{reference}. The adjusted start is therefore \(-a<0\).
+
+Since \(2^{11}\le3^7\), multiplying the last two bounds
+in~\eqref{scoreineq} by \(2^{11(630-p)}\) gives
+\[
+  2^{990}\le2\Lambda,\qquad
+  2^{990}a\le35\Lambda .
+\]
+Now \(y+a=\Lambda u\), so
+\(2^{990}y\ge\Lambda(X-1)\). This yields \(\chainspacing y\ge(X-1)/2>n\).
+Thus trimming occurred, \(p=630\) and \(\Lambda=2^l\).
+By~\eqref{allowance} the removed part gives
+\mbox{\(\chainspacing 16(y+1)\le81(x+1)\le81n\)}. In particular \(y<X-1\).
+We must have \(l=989\), whence \(17\le a\le35/2\) and \(a=17\).
+It follows that \(2y=X\). But \(X\equiv-1\pmod3\), giving
+\(y\equiv1\pmod3\). The last discarded input was odd, and its
+successor must be \(2\pmod3\).
+\end{proof}
+
+\subsection{Excluding all nonpositive shifts}\label{nolow}
+A match with shift \(-d\), where \(d\ge0\), requires an arrival
+at \(3^d(Z+1)-1\) using at most \(1555+d\) odd ticks.
+Here \(1555=634+921\). Its duration is at least \(921\)
+by~\eqref{allowance}, since \(x<n<F\).
+
+Let \(Y\) be the visitor value \(921\) ticks before that arrival.
+If these ticks contain \(f\) even inputs, put \(k=d+f\).
+Applying~\eqref{affine} and~\eqref{offsetbound} to the two words
+of length \(921\) gives
+\[
+\chainspacing
+  Y+1\le3^k(F+1)\le Y+2^f.
+\]
+Thus the visitor reaches \(Y\) with at most \(634+k\) odd inputs,
+and for some integer \(b\),
+\begin{equation}\label{interval}\chainspacing
+ Y+b=3^k(F+34),\qquad
+ 1+33\cdot3^k\le b\le33\cdot3^k+2^k.
+\end{equation}
+If \(k=0\) this contradicts Lemma~\ref{nofront}. Also
+\(Y\ge3^k F\). By~\eqref{allowance},
+\(2^{634+k}3^kn\le3^{634+k}n\). Hence \(k\le400\), a convenient
+round bound since \(3^{634}<2^{1034}\).
+
+Trim the visitor to \(Y\) to retain at most \(630+k\) odd inputs.
+Again write \(y,l,p\) for the retained start, duration and weight.
+Removing at most four odd ticks gives \(y<X\).
+With \(\Lambda=2^l3^{630+k-p}\), subtracting \(\Lambda u\) now
+gives a path from \(-a\) to \(-b\), where \(y+a=\Lambda u\).
+For \(a\ge37\) we have
+\begin{equation}\label{shortscale}
+ 36\Lambda\le2^{990}a.
+\end{equation}
+Indeed \(36(y+a)\le a(X+34)\) follows from
+\((a-36)X\ge2a\) using \(X\ge74\) from~\eqref{reference}.
+
+For \(1\le k\le3\), the interval in~\eqref{interval} misses \(S\).
+At \(k=1\) it gives only \(100,101\), and at \(k\ge2\) its lower
+endpoint is at least \(298\). Every magnitude on this path is therefore
+at least \(37\). For \(4\le k\le400\), close \(1,\ldots,100\)
+under \(M\). To check the upper bound \(820\) on this closure,
+adjoin all successor values repeatedly until the set stops changing.
+The lower endpoint in~\eqref{interval} exceeds \(820\) here, so all
+magnitudes are at least \(101\).
+
+In the two ranges take respectively
+\[
+ (m_0,K,E)=(37,7,11),\qquad (101,50,79).
+\]
+At every odd magnitude the gain is at least \(M(m_0)/m_0\).
+The inequalities \(2^E m_0^K\le\bigl(2M(m_0)\bigr)^K\)
+and \(2^E\le3^K\) hold in each row. Multiplying along the path and
+accounting for the \(630+k-p\) unused odds yields
+\[
+ (2^E)^{630+k}a^K\le\Lambda^K b^K .
+\]
+By~\eqref{shortscale} this implies
+\[
+ (2^E)^{630+k}36^K\le (2^{990})^K b^K .
+\]
+But \(b\le34\cdot3^k\) gives the strict reverse inequality.
+For the first row substitute \(k=1,2,3\). For the second, square
+both sides and use \(3^{100}<2^{159}\) and
+\(159k+99000<158(630+k)\) for \(k\le400\).
+This excludes every nonpositive shift.
+
+\subsection{The two arrivals and the missed opening}
+We can now pay for shift \(12\) in the second row of the suffix table.
+Indeed \(2^{921}\le F+1\) by Lemma~\ref{ones}, and
+\(3^{630}<400\cdot2^{990}\) gives \(F+34<400(X+34)\).
+Substitution of~\eqref{reference} gives \(3(F+1)<8192n\),
+since \(X+34\ge2^{990}\). Both these starts lie strictly between
+zero and \(n\).
+\[
+  x=\frac{F+1}{2^{12}}-1,\qquad
+  T(x)=\frac{3(F+1)}{2^{13}}-1 .
+\]
+Lemma~\ref{pay} gives \(909+101\)
+ticks and \(921+34\) odd inputs from \(x\).
+Its first tick is odd, so starting at its successor removes one from
+each count. The other two rows have no positive shift. By
+Lemma~\ref{extension} this proves both contact decisions.
+
+It remains to exclude an opening match for every eligible visitor.
+A match anywhere in the four opening ones persists to their end,
+since both heights plus one have the same divisibility by powers of
+two. Its gap \(b\) there satisfies \(1\le b\le4\). Indeed, the
+visitor has used at most \(4-b\) odd ticks, and for \(b\le0\)
+inequality~\eqref{allowance} would give
+\[
+\chainspacing
+ X+1\le3^b(3/2)^{4-b}(x+1)<(3/2)^4(n+1)=X+1.
+\]
+Here \(x\) denotes the arbitrary visitor's own start.
+
+Write \(y\) for the aligned visitor value at the end of the opening.
+Then \(3^b(y+1)+33=2^{990}u\). There is just one possible
+residue of \(y\) modulo \(2^{990}\). For each row set
+\(r=(2^{990}c-33)/3^b-1\). Direct iteration gives
+\[
+\begin{array}{c|rrrr}
+ b&1&2&3&4\\
+ c&3&6&6&33\\
+ o_{990}(r)&986&987&2&3
+\end{array}
+\qquad
+ 3^{o_{990}(r)}c\le3^b\bigl(T^{990}(r)+1\bigr).
+\]
+Here \(0\le r<2^{990}\). Replacing \(r\) by \(r+2^{990}j\)
+replaces \(c\) by \(c+3^bj\) and preserves the inequality
+by~\eqref{affine}. Therefore it holds for \(y,u\).
+It also persists through the next \(921\) ticks after multiplying
+the right side by \(2^{921}\), since shifted offsets are nonnegative.
+
+Write \(p=o_{1911}(y)\), let \(Y=T^{1911}(y)\), and let \(d\)
+be the positive gap at \(Z\). Then \mbox{\(Z+1=3^d(Y+1)\)} and
+\(p+d=1551+b\), since the original has used \(630+921\)
+odd ticks between the matches. We obtain
+\[\chainspacing
+ 3^{1551}u
+ \le 2^{921}(Z+1)
+ = 3^{921}(F+1)
+ < 3^{1551}u ,
+\]
+where the last comparison uses~\eqref{reference}.
+This proves Proposition~\ref{pair}.\hfill\(\square\)

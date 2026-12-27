@@ -1,0 +1,186 @@
+\section{Constructing the endings}\label{construct}
+
+Fix the concatenation \(B\) of the prescribed returns. We shall
+construct one possible shift as large as we please. This will let
+us pay for it from below the original start. For the other order we
+shall need a bound excluding \emph{every} positive shift.
+Put
+\begin{equation}\label{endword}
+ \begin{aligned}
+ c&=e(B),& a&=2(c+5),\\
+ S(A)&=\bits{0}\,\ones{a}\,B\,\bits{0}\,\ones{g}\,A,
+ & L(A)&=\bits{0}\,\ones{g}\,A .
+ \end{aligned}
+\end{equation}
+Here \(g\ge4\) is still to be chosen. The tail \(A\) may be empty.
+
+\subsection{An obstruction from the first zero}
+\begin{lemma}\label{obstruct}
+If \(R(W)\le8\cdot2^c\), the word \(\bits{0}\,\ones{a}W\)
+admits no positive shift.
+\end{lemma}
+\begin{proof}
+Put \(p=a+p(W)\). Suppose a replacement has weight \(v>p\).
+Its first bit must be \bits{0}, since the shifted numerator is
+odd. Any word of weight \(v\) has ordinary numerator at least
+\(3^v-2^v\), by induction in~\eqref{prepend}. The leading zero
+therefore gives a lower bound \(2(3^v-2^v)\).
+By~\eqref{shifted}, the same numerator equals
+\[
+ 2(3^a-2^a)3^{p(W)}+2^{a+1}D(W)+3^v-3^p .
+\]
+Each pair of ones gains a factor \(9/4>2\), and five extra pairs
+give \((9/4)^5>16\). Hence \(2^{a+1}R(W)<3^a\).
+The displayed numerator is strictly less than \(2\cdot3^p+3^v\).
+This is impossible, since \(v\ge5\) gives \(6\cdot2^v\le3^v\)
+and \(3^v\ge3\cdot3^p\).
+\end{proof}
+
+The offset law
+\begin{equation}\label{offsetlaw}
+ R(UV)=R(U)+R(V)/\mu(U)
+\end{equation}
+follows from~\eqref{affine}. We have \(R(B)<2^c\) and
+\(1/\mu(B)\le2^c\), including when \(B\) is empty. Thus
+\(R\bigl(L(A)\bigr)\le7\) suffices to exclude a positive shift
+for \(S(A)\). The choice of \(a\) pays for these two bounds.
+
+\begin{lemma}\label{fall}
+If \(S(A)\) admits a positive shift, then \(\mu\bigl(L(A)\bigr)<1\).
+\end{lemma}
+\begin{proof}
+Both pieces \bits{0} and \bits{01} map \([0,2]\) into itself.
+Thus \(T_A(0)\le2\). If \(\mu\bigl(L(A)\bigr)\ge1\), then
+\[
+\chainspacing
+ R\bigl(L(A)\bigr)
+ = 2\bigl(1-(2/3)^g\bigr)+\frac{T_A(0)}{\mu\bigl(L(A)\bigr)}
+ <4 .
+\]
+Apply Lemma~\ref{obstruct} to \(W=B\,L(A)\).
+\end{proof}
+
+\subsection{Making a positive shift possible}
+We now construct the other extreme. We work with integer
+identities for words, so no particular lift has to be chosen yet.
+For a nonnegative gap \(k\) put \(b=3^kY-X\), where \(X,Y\)
+stand for the two current values. Say that a word \(W\)
+\emph{closes} \((k,b)\) if there is a word \(V\) of the same
+length with
+\begin{equation}\label{closes}
+ p(V)=p(W)+k,\qquad D(W)=D(V)+3^{p(W)}b .
+\end{equation}
+These equations give equality of the final values by~\eqref{affine}.
+
+The following table lets us put one step in front of a closing word.
+The first two columns are the two new input bits, and \(k',b'\)
+refer to the cut just after them. Each row says that closure from
+\((k',b')\) gives closure from \((k,b)\) upon prepending the indicated
+bits. Substitute in~\eqref{prepend} to check it.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Original & Visitor & \(k'\) & \(2b'\)\\
+\midrule
+\bits{0} & \bits{0} & \(k\)   & \(b\)\\
+\bits{0} & \bits{1} & \(k-1\) & \(b+3^{k-1}\)\\
+\bits{1} & \bits{0} & \(k+1\) & \(3b-1\)\\
+\bits{1} & \bits{1} & \(k\)   & \(3b-1+3^k\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the second row only when \(k\ge1\). Whenever both rows for an
+original bit are available, exactly one gives an integral \(b'\).
+
+\begin{lemma}\label{equalclose}
+From \(k=0\) and \(b>0\) there is a closing tail with \(r\) ones
+satisfying \(3\cdot4^r\le4\cdot3^r b\).
+\end{lemma}
+\begin{proof}
+For even \(b\), halve on both sides. For odd \(b\), write
+\(3b+1=2^t(2u+1)\), with \(t\ge1\). Use
+\(\zeros{t}\,\bits{1}\) against \(\bits{1}\,\zeros{t}\).
+Direct substitution in~\eqref{closes} gives the new pair \((0,u)\).
+The original block consists of \(t-1\) single zeros and a final
+piece \bits{01}. Since \(4u<3b\), induction applies when \(u>0\).
+When \(u=0\), the empty continuation closes the pair and the single
+one already satisfies the bound.
+\end{proof}
+
+From \(k>0\) and \(b>0\) use original zeros until \(k=0\).
+At fixed \(k\), consecutive visitor zeros halve the positive integer
+\(b\), so a visitor one must eventually reduce \(k\). In either
+row the quantity \((b-1+3^k)/2^k\) cannot increase.
+Consequently Lemma~\ref{equalclose} gives a closing tail with
+\begin{equation}\label{exitcost}
+ 3\cdot4^r\le 4\cdot3^r\frac{b-1+3^k}{2^k}.
+\end{equation}
+
+\begin{lemma}\label{saver}
+Start with \(k_0=k\ge0\) and \(b_0=b>1\). At each tick the original
+bit is \bits{1}. Choose the visitor bit that keeps the next value of~\(b\)
+integral. After \(i\) ticks denote the resulting pair by~\((k_i,b_i)\)
+and put \(u_i=b_i-1\). There are arbitrarily large \(g\) for which
+\[
+ \frac{u_g+3^{k_g}}{2^{k_g}}\left(\frac23\right)^g
+\]
+is as small as desired.
+\end{lemma}
+\begin{proof}
+Write \(u=b-1\) at the current tick. At a visitor one,
+\(2u'=3u+3^k\) and \(k'=k\), so the displayed
+quantity is unchanged from one tick to the next. At a visitor zero,
+\(2u'=3u\) and \(k'=k+1\). The ratio of the new quantity to the old is
+\[
+ \frac{u+2\cdot3^k}{2(u+3^k)} < 1 .
+\]
+Immediately after a visitor one we have \(2u\ge3^k\), so the first
+subsequent zero gives a ratio at most \(5/6\).
+Both bits occur infinitely often. Consecutive visitor zeros multiply
+the positive integer \(u\) by \(3/2\) at each step. Consecutive ones
+do the same to \(u+3^k\) at fixed \(k\). Neither is possible indefinitely,
+since each such step removes one factor of two. This gives as many
+reductions by \(5/6\) as required.
+\end{proof}
+
+\begin{proposition}\label{exits}
+Given any lower bound for the shift, we can choose \(g\ge4\), a
+tail \(A_*\) and a positive \(d\in\mathcal D\bigl(S(A_*)\bigr)\)
+at least that large. With \(r_*=p(A_*)\), no sorted tail
+\(A=\copies{01}{r}\,\zeros{f}\) with \(\chainspacing 0\le r\le r_*\)
+and \(f\ge0\) gives a positive shift for \(S(A)\).
+\end{proposition}
+\begin{proof}
+Choose an even \(d\) at least as large as requested. Begin with
+\bits{011} on each side. At a match with gap \(d\) the starting
+value of \(3^dY-X\) is \(1-3^d\). After these three bits the
+gap is still \(d\) and the difference is
+\(b=(3^d-1)/8\), an integer since \(9\equiv1\pmod8\).
+Equivalently, if the rest closes \((d,b)\), then prepending
+\bits{011} to each word gives equal shifted numerators.
+This follows from~\eqref{closes} and \(P(\bits{011})=9\).
+
+Take \(d\) large enough for \(d\ge c+1\) and \(b>2^{c+1}\).
+Continue through \(\ones{a-2}\,B\,\bits{0}\).
+This word has \(c+1\) zeros. Each can reduce the difference by
+at most a factor of two and the gap by at most one. On ones neither
+decreases while the difference exceeds one. The table therefore
+applies throughout, leaving \(b>1\) at the start of the final run.
+
+Apply Lemma~\ref{saver} until the displayed quantity there is at most
+\(2^{-\ell(B)-1}\) and \(g\ge4\). By~\eqref{exitcost} we can close
+with a tail \(A_*\) satisfying
+\begin{equation}\label{tailcap}
+ 3\cdot4^{r_*}\,2^{\ell(B)+1+g}\le4\cdot3^{r_*}\,3^g .
+\end{equation}
+This constructs the required shift. For a sorted tail \(A\) as in
+the statement, induction on \(r\) gives \(D(A)=2(4^r-3^r)\).
+Thus, by~\eqref{offsetlaw} and~\eqref{tailcap},
+\[
+\chainspacing
+ R\bigl(L(A)\bigr)
+ < 2+2(4/3)^r\,2^{g+1}/3^g
+ \le 2+8/3 < 7 .
+\]
+Lemma~\ref{obstruct} excludes every positive shift, as required.
+\end{proof}

@@ -1,0 +1,143 @@
+\section{Two clocks at one value}\label{two}
+
+\begin{lemma}[Extension]\label{extension}
+If eligible contact occurs at an observed cut~\(i\), it occurs at
+every later observed cut on the same path.
+\end{lemma}
+\begin{proof}
+From the common value the two paths take identical steps. Appending
+these steps to both paths increases their odd counts by the same amount.
+\end{proof}
+
+Thus, to establish first contact at \(t>0\), it suffices to find a
+visitor at \(t\) and exclude all visitors at \(t-1\). On the other
+side it suffices to exclude visitors at \(t\). This is why the
+comparison in Figure~\ref{swapfigure} will require three tests.
+
+\subsection{Integer formulas for a word}\label{integer}
+\termanchor{weight}For a word~\(W\), let \(\ell(W)\) denote its length
+and let \(p(W)\) and \(e(W)\) count its ones and zeros, respectively.
+We call \(p(W)\) its \emph{weight}. For a fixed word we abbreviate these
+quantities to \(\ell,p,e\). Put \(\mu(W)=3^p/2^\ell\).
+Applying the branches of~\(W\) formally gives an affine
+map~\(T_W\) of slope~\(\mu(W)\). We use two forms of this map.
+\begin{equation}\label{affine}
+\begin{aligned}
+  2^\ell T_W(u) &= 3^p u + D(W),\\
+  2^\ell\bigl(T_W(u)+1\bigr) &= 3^p(u+1)+P(W).
+\end{aligned}
+\end{equation}
+The \emph{ordinary numerator} \(D(W)\) and the \emph{shifted numerator}
+\(P(W)\) are zero for the empty word. Prepending a bit to~\(W\) gives
+\begin{equation}\label{prepend}
+\begin{array}{ll}
+ D(\bits{0}W)=2D(W), & D(\bits{1}W)=2D(W)+3^p,\\
+ P(\bits{0}W)=2P(W)+3^p, & P(\bits{1}W)=2P(W).
+\end{array}
+\end{equation}
+Here \(p\) counts the ones in \(W\) alone. Subtracting the two
+identities in~\eqref{affine} gives
+\begin{equation}\label{shifted}
+ P(W)+3^p=D(W)+2^\ell.
+\end{equation}
+We also use the offsets \(R(W)=D(W)/3^p\) and \(A(W)=P(W)/3^p\).
+Prepending \bits{0} or \bits{1} to the word~\(W\) gives
+\(A(\bits{0}W)=1+2A(W)\) or \(A(\bits{1}W)=2A(W)/3\), respectively.
+Consequently
+\begin{equation}\label{offsetbound}\chainspacing
+ 0\le A(W)\le 2^e-1,\qquad 0\le R(W)<2^e .
+\end{equation}
+
+\begin{lemma}[Realization]\label{realization}
+The lifts of a word of length \(\ell\) are the positive integers in
+one residue class modulo \(2^\ell\). For any integer \(u\), if
+\(T_W(u)\) is integral then the actual path from \(u\) has word~\(W\).
+\end{lemma}
+\begin{proof}
+The first identity in~\eqref{affine} is integral after division by
+\(2^\ell\) on exactly one residue class, since \(3^p\) is odd.
+For a nonempty word, reduction modulo two and~\eqref{prepend} force
+the first bit. Apply the same argument to the shorter word starting
+at the actual first successor.
+\end{proof}
+
+In particular we may subtract a multiple of \(2^\ell\) from a positive
+start and follow the same branches on a negative integer. This use of
+negative integers leaves the definition of a visitor unchanged.
+
+\begin{lemma}[Odd inputs]\label{ones}
+A positive integer \(N\) begins with \(\ones{q}\) precisely when
+\(2^q\mid(N+1)\). In that case
+\[
+  2^q\bigl(T^q(N)+1\bigr)=3^q(N+1).
+\]
+For any positive start \(x\) using at most \(h\) odd inputs in \(s\) ticks,
+\begin{equation}\label{allowance}
+  2^h\bigl(T^s(x)+1\bigr)\le3^h(x+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The word~\(\ones{q}\) has shifted numerator zero. Apply
+Lemma~\ref{realization} and~\eqref{affine}. An odd step multiplies
+height plus one by \(3/2\), and an even step cannot increase it.
+\end{proof}
+
+\subsection{Replacing the part after a match}\label{replacing}
+Suppose a visitor matches at an aligned cut with original value \(Z\)
+and visitor value \(J\). Call the two remaining words \(W,V\), in
+that order. They have the same length. Let \(d=p(V)-p(W)\).
+By the definition of a match,
+\begin{equation}\label{linear}
+ 3^{p(W)}(Z+1)=3^{p(V)}(J+1).
+\end{equation}
+It follows from~\eqref{affine} that the final values agree precisely
+when \(P(V)=P(W)\). Conversely, given \(W,Z\), an integer \(J>0\)
+and a word~\(V\) satisfying both equations, Lemma~\ref{realization}
+makes \(V\) the actual record from \(J\).
+
+\termanchor{shifts}The possible changes of weight form the set of
+\emph{shifts}
+\[
+ \mathcal D(W)=\{p(V)-p(W)\mid \ell(V)=\ell(W),\ P(V)=P(W)\}.
+\]
+This is the shifted-numerator test of
+\cite[\S2]{rise}. It remains to reach \(J\) from a smaller start within the
+available budget.
+
+\begin{lemma}[Reading the numerator]\label{decode}
+For each trial weight~\(v\) with \(\chainspacing 0\le v\le\ell\),
+there is at most one replacement of weight~\(v\). The following
+test decides whether it exists.
+\end{lemma}
+\begin{proof}
+By~\eqref{shifted}, a replacement~\(V\) must satisfy
+\[
+ D(V)=D(W)+3^v-3^p.
+\]
+Set \(a\) equal to the right-hand side. Reject if \(a<0\).
+If \(a\) is even, remove a leading \bits{0} and replace
+\(a\) by \(a/2\). If \(a\) is odd, require \(v>0\) and
+\(a\ge3^{v-1}\), remove a leading \bits{1} and replace \((v,a)\)
+by \(\bigl(v-1,(a-3^{v-1})/2\bigr)\). After \(\ell\) removals
+accept precisely \((0,0)\). Every step is forced and reversible
+by~\eqref{prepend}.
+\end{proof}
+
+\begin{lemma}[Paying for a shift]\label{pay}
+Let the original word from a cut of height \(N\) be
+\(\ones{q}W\). Suppose \(d\in\mathcal D(W)\), \(\chainspacing 0<d\le q\), and
+\[
+\chainspacing
+  2^d<N+1\le 2^d n .
+\]
+Then the endpoint admits a visitor within the odd budget from
+\(x=(N+1)/2^d-1\). Its duration is \(q-d+\ell(W)\) and its odd
+count is \(q+p(W)\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{ones} gives an integer \(x\) with \(\chainspacing 0<x<n\).
+From it take \(q-d\) odd steps. The resulting value \(J\) satisfies
+\(3^d(J+1)=T^q(N)+1\). A replacement of weight \(p(W)+d\)
+therefore gives the desired endpoint by~\eqref{linear}. Its extra
+odd inputs exactly replace the \(d\) omitted ones.
+\end{proof}

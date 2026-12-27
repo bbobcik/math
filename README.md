@@ -122,6 +122,25 @@ deadline for descent is 1, 4, 7 or 10 additional operations.
 
 [Proof overview](collatz/triple-hits/) · [Lean proof map](collatz/hits/) · [Verification guide](collatz/triple-hits/verification/) · [Review guide](collatz/triple-hits/REVIEW.md)
 
+### A single adjacent interchange decides first contact in Collatz paths
+
+**Unpublished draft v1.0.0** · [Build the three PDFs](collatz/interchange/#build-the-documents)
+
+| Document | PDF | TeX |
+|---|---|---|
+| A single adjacent interchange decides first contact in Collatz paths | Research paper · 27 pages | [Source](collatz/interchange/paper/interchange.tex) |
+| Two neighboring bits | Illustrated synopsis · 6 pages | [Source](collatz/interchange/synopsis/synopsis.tex) |
+| The last time below | Research story · 3 pages | [Source](collatz/interchange/origins/origins.tex) |
+
+Two parity records can agree for arbitrarily many steps and differ
+only by `001` versus `010`. In the first case a path from a smaller
+start first reaches the original path at a specified step. In the
+second case there is no such meeting through that step. We allow
+any incoming duration but count only meetings at which the incoming
+path has used no more odd steps than the original path.
+
+[Proof overview](collatz/interchange/) · [Lean statements](collatz/interchange/verification/Interchange/Statements.lean) · [Verification guide](collatz/interchange/verification/) · [Review guide](collatz/interchange/REVIEW.md)
+
 ## Verify a release
 
 Download the source archive and all eight assets from the same signed GitHub

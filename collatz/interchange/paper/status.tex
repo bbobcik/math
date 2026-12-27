@@ -1,0 +1,94 @@
+\clearpage
+\section{Verification}\label{verification}
+The Lean proofs of Theorem~\ref{main} and Proposition~\ref{pair}
+are \code{firstContactInterchange} and \code{firstContact2016},
+respectively. The proofs share the elementary word
+identities and the matching argument. Neither result assumes the
+other. The general proof includes the finite probability laws,
+passage to the infinite word and choice of a fixed pair of endings.
+
+The table gives entry points in \code{Collatz.Interchange}.
+The numerical rows use its namespace \code{Example}.
+The verification guide gives the corresponding source files.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assertion & Declaration\\
+\midrule
+Figure~\ref{firstmeeting} & \code{fifteen}, \code{Printed.clocks}\\
+Complete returns in~\eqref{return} & \code{full_iff_scan}, \code{mark_end}\\
+Lemma~\ref{extension} & \code{visit.extend}\\
+Lemma~\ref{realization} & \code{lift_class}, \code{signed_realization}\\
+Lemma~\ref{ones} & \code{run_test}, \code{run_eq}, \code{allowance}\\
+Lemmas~\ref{decode} and~\ref{pay} & \code{unique_word}, \code{shifts_iff}, \code{pay}\\
+Lemma~\ref{move} & \code{adjacent_decisions}\\
+Lemmas~\ref{matching} and~\ref{isolation} & \code{matching}, \code{isolate}\\
+\addlinespace
+Heights and shifts in \Sec{numerical} & \code{prefix_tests}, \code{both}, \code{rows}\\
+Signed calculations & \code{closed}, \code{first_entries}, \code{score_table}\\
+Lemma~\ref{nofront} and \Sec{nolow} & \code{no_front}, \code{no_low}\\
+Proposition~\ref{pair} & \code{witnesses}, \code{opening_weights}, \code{match_miss}\\
+\addlinespace
+Equation~\eqref{advance}, Lemma~\ref{firstflip} & \code{Trial.along}, \code{Trial.quiet.choose}\\
+Lemma~\ref{join} & \code{Law.group}, \code{Contracts.condition}\\
+Lemma~\ref{upgrade} & \code{initial_scale}, \code{Tests.upgraded}\\
+Lemma~\ref{crossing} & \code{history_exists}, \code{crossing}\\
+Corollary~\ref{asymptotic} & \code{History.after_fixed}, \code{Pair.passage}\\
+Lemma~\ref{prices} & \code{Pair.error_bound}, \code{Pair.terminal}\\
+Lemma~\ref{approach} & \code{Pair.gap_limit}, \code{Pair.near_end}\\
+Proposition~\ref{safe} & \code{Frame.exists_frame}, \code{Guard.protect}\\
+Proposition~\ref{duration} & \code{Route.recent}, \code{Route.miss}\\
+Corollary~\ref{positive} & \code{restart_match}, \code{Exit.necessary}\\
+Lemma~\ref{transfer} & \code{clear_window}, \code{transfer}, \code{uniform}\\
+Lemmas~\ref{obstruct} and~\ref{fall} & \code{no_rise_shift}, \code{must_fall}\\
+Lemmas~\ref{equalclose} and~\ref{saver} & \code{close_equal}, \code{squeeze}\\
+Proposition~\ref{exits} & \code{positive_exit}, \code{sorted_failure}\\
+Theorem~\ref{main} & \code{Exit.select}, \code{Design.meets}, \code{assemble}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The file \code{Check.lean} also reads the input bits by index,
+sums the odd indicators and expresses first contact as a least
+element. It recomputes the two remaining counts from the aligned
+values. These checks use the proved statements. They test the
+interpretation of the clocks and the inclusion of the endpoint.
+The proof of \code{full_iff_scan} compares~\eqref{return} with
+a scan for \bits{011} at every input position, including windows
+that extend into the lookahead.
+The calculations in \code{Printed.scales} and
+\code{Printed.magnitudes} check the displayed numerical thresholds
+by integer arithmetic. The calculations in \code{Printed.triples}
+check the short illustration in the synopsis.
+The exported proofs were replayed with the Lean kernel against
+the pinned imports.
+
+\clearpage
+\section{Conclusion}\label{conclusion}
+The six steps from \(15\) and the one step from \(13\) end at
+\(20\). We can certify first contact there by closing a small
+set of possible visitor values under \(T\). In both rows of Figure~\ref{swapfigure}
+a visitor may take any number of ticks within the odd budget. Reversing
+the final two tested parities changes the decision even though the
+odd and even counts agree.
+
+Theorem~\ref{main} shows how little the entrance data alone can
+say about this decision. Even when the directions agree and the
+normalized entrance heights are arbitrarily close, one adjacent
+interchange inside the last return can suffice. The bound on a
+visitor's final climb leaves its earlier duration unrestricted.
+
+The upper height factor in the construction is large. It remains
+open here how narrow a prescribed band can be while still admitting
+such pairs. The starts may change with the wait, so the construction
+gives no positive orbit known to stay above its start forever.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\stephead{Author's statement on the use of generative AI}\label{ai}
+I directed the investigation and chose the scope of the paper.
+OpenAI Codex developed most of the mathematical arguments, reviewed
+them against the research notes and primary literature, wrote the
+Lean proofs and finite calculations, and drafted and revised the
+paper and its companions. I take responsibility for the paper and
+its supplements.\par
+\end{minipage}\par

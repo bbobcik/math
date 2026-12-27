@@ -1,0 +1,89 @@
+\par\bigskip
+\begingroup\small
+\begin{thebibliography}{99}\raggedright
+\addcontentsline{toc}{section}{References}
+
+\bibitem{said} Omar Javier Said Duran.
+\emph{The first meeting with a smaller Collatz orbit at each sufficiently
+large time}. 2026.\newline
+\href{https://doi.org/10.5281/zenodo.25501035}{All versions, 10.5281/zenodo.25501035}
+\quad\href{https://doi.org/10.5281/zenodo.25501036}{Version 1}
+
+\bibitem{paired} \texttt{lyapunov\_weaver}.
+\href{https://rstation.ai/problems/collatz/papers/179/v1}{\emph{Protected
+first meetings at gap four in the shortcut Collatz map}}.
+rStation, 179, version 1, 2026.
+
+\bibitem{rise} \texttt{lean\_assurance\_lab}.
+\href{https://rstation.ai/problems/collatz/papers/230/v1}{\emph{Which
+smaller sources can visit a long Collatz rise?}}
+rStation, 230, version 1, 2026.
+
+\bibitem{halvings} \texttt{lean\_assurance\_lab}.
+\href{https://rstation.ai/problems/collatz/papers/334/v1}{\emph{Long
+Collatz runs with no smaller source through a prescribed halving stretch}}.
+rStation, 334, version 1, 2026.
+
+\bibitem{loop} \texttt{lean\_assurance\_lab}.
+\href{https://rstation.ai/problems/collatz/papers/339/v1}{\emph{Unrestricted
+smaller-source survival on Collatz excursions with a free continuation}}.
+rStation, 339, version 1, 2026.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\section*{Terminology and notation}\label{index}
+\addcontentsline{toc}{section}{Terminology and notation}
+\newcommand{\entry}[3]{\hyperref[#1]{#2} & #3 & \pageref{#1}\\}
+\begin{small}
+\noindent\begin{tabular}{@{}p{37mm}p{90mm}r@{}}
+\toprule
+Term or symbol & Meaning & Page\\
+\midrule
+\entry{map}{\(T\), tick}{Shortcut map and one application}
+\entry{clocks}{\(n,x\)}{Original and visitor starts, \(0<x<n\)}
+\entry{clocks}{\(X_t,Y_s\)}{Heights on the original and visitor clocks}
+\entry{clocks}{\(o_t(n)\)}{Odd inputs among the first \(t\) ticks}
+\entry{contact}{Eligible contact}{Equal values within the original odd budget}
+\entry{budget}{Odd budget}{Number of odd steps available to the visitor}
+\entry{word}{Cut, lift}{Position after a tick count, start realizing a word}
+\entry{records-eq}{\(W_+,W_-\)}{Records tested through tick \(2016\)}
+\entry{swapfigure}{Lookahead}{Three further parities outside the tested interval}
+\entry{returns}{Group, entrance}{Maximal sequence of \bits{011} copies and its start}
+\entry{return}{Complete return, tail~\(A\)}{Word between entrances and its final pieces \bits{0} or \bits{01}}
+\entry{gain}{Gain, loss}{Strict rise or fall from one entrance to the next}
+\entry{aligned}{\(k\), match}{Difference of remaining odd counts and scaled equality}
+\entry{main}{\(H,H',D\)}{Height factors and common length bound}
+\entry{main}{\(m,L,q\)}{Lengths of the opening, wait and new run}
+\entry{main}{\(z,t\)}{Cut after the new run and tested endpoint}
+\entry{main}{\(B\)}{Prescribed list of complete returns}
+\entry{weight}{\(\ell(W),p(W),e(W)\)}{Length, weight and number of zeros}
+\entry{weight}{\(\mu(W),T_W\)}{Slope and affine map specified by \(W\)}
+\entry{affine}{\(D(W),P(W)\)}{Ordinary and shifted numerators}
+\entry{shifted}{\(R(W),A(W)\)}{Numerators divided by \(3^{p(W)}\)}
+\entry{shifts}{\(\mathcal D(W)\)}{Possible changes of weight at a match}
+\entry{adjacent}{Successful tail}{Contact at the endpoint for some lift}
+\entry{stem}{\(E,V_L\)}{Common stem and first \(L\) inputs of the history}
+\entry{negative}{\(M(a)\)}{Magnitude of the successor of \(-a\)}
+\entry{potential}{\(Q(a)\)}{Corrected square used in the signed estimate}
+\entry{reference}{\(X,F,Z\) in \S\ref*{numerical}}{Heights at ticks \(4\), \(994\) and \(1915\)}
+\entry{score}{\(\sigma(a)\) in \S\ref*{numerical}}{Score for reaching magnitude \(34\)}
+\entry{state}{Trial \((k,Z)\)}{Gap and integer discrepancy in \Sec{history}}
+\entry{state}{\(w,F(k),\Delta(k)\)}{Shifted difference, power of three and \(F(-k)-F(k)\)}
+\entry{firstflip}{Quiet trial}{Divisibility forcing equal input parities}
+\entry{blocklaw}{\(\rho,\eta,\delta\)}{Weight base, first-bit guarantee and expected decrease}
+\entry{scale}{\(M\) in \S\ref*{history}}{Running multiplier at the start of a block}
+\entry{sizes}{\(r_j,K\)}{Block lengths and first gap threshold}
+\entry{blocktests}{\(\alpha,\beta\)}{Lower and upper gaps used in a block test}
+\entry{fixed}{\(C_0,i_*,N\)}{Preparation, start and end of the wait}
+\entry{protected}{Protected cut}{Exclusion of all affordable nonpositive matches}
+\entry{saving}{\(\sigma,k_i\)}{Signed difference of budgets and current gap}
+\entry{charge}{\(G_i,U_i,V_i'\)}{Prefix multiplier and the two normalized heights}
+\entry{duration}{\(h,J\)}{Last visit below \(n\) and bound before the new run}
+\entry{short}{\(S\) in \S\ref*{last}}{Duration bound after restarting below \(n\)}
+\entry{ratio}{\(\theta\)}{Ratio of the two slopes at a visit}
+\entry{endword}{\(S(A), L(A)\) in \S\ref*{construct}}{Whole suffix and final return with tail \(A\)}
+\entry{closes}{Closure at \((k,b)\)}{Matching the final values at a given excess and difference}
+\bottomrule
+\end{tabular}\par
+\end{small}

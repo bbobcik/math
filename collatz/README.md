@@ -107,3 +107,22 @@ by the fractional part of $N\log_2 3$. For distinct inputs the
 limiting minimum fraction at width 48 is $127(2-\log_2 3)/128$.
 
 [Paper VI · unpublished draft](triple-hits/) · [Lean proof map](hits/) · [Verification guide](triple-hits/verification/) · [Review guide](triple-hits/REVIEW.md)
+
+## First contact with a path from a smaller start
+
+Here a tick sends an even input $x$ to $x/2$ and an odd input to
+$(3x+1)/2$. Observe a path through its first drop below its start,
+or indefinitely if it never drops below it. A meeting with a path
+from a smaller positive start counts if the incoming path has used
+no more odd inputs than the observed path has used so far. Its total
+number of ticks is unrestricted.
+
+We construct pairs of parity records that agree for arbitrarily many ticks and differ
+only by `001` versus `010`. Every positive start realizing the first
+record gives first eligible contact at the specified tick. Every
+positive start realizing the second gives none through that tick.
+Runs have bounded length, and after a fixed opening the heights
+remain between two fixed multiples of the respective starts.
+A separate explicit pair places the interchange at ticks 2,015 and 2,016.
+
+[Paper VII · unpublished draft](interchange/) · [Lean statements](interchange/verification/Interchange/Statements.lean) · [Verification guide](interchange/verification/) · [Review guide](interchange/REVIEW.md)

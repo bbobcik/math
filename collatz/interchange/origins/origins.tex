@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=19mm,top=17mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\input{../paper/version.tex}
+\input{../paper/bits.tex}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,pdfauthor={Boleslav Bobčík},
+ pdftitle={The last time below (v\releaseversion)},
+ pdfsubject={First contact, research story, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@story{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{sea}Boleslav Bobčík\hfil First contact\enspace\textperiodcentered\enspace v\releaseversion\hfil\thepage}}
+\makeatother
+\pagestyle{story}
+\newcommand{\chapterhead}[2]{\clearpage
+\pdfbookmark[1]{#2}{guide.\thepage}{\small\sffamily\bfseries\color{sea}#1\hfill\rule[3pt]{36mm}{.7pt}\par}
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\aside}[1]{\par\vspace{3pt}\vfill{\color{sea}\hrule}\smallskip{\small\itshape #1\par}}
+\begin{document}
+\color{ink}
+\chapterhead{RESEARCH STORY}{The last time below}
+{\sffamily Boleslav Bobčík\quad
+\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}\hfill Version \releaseversion\par}
+
+On 22 December 2026 I asked to follow the same starting integer
+through the next several runs. I wanted to give priority to two
+things that might happen along the way. The path could fall below
+its starting number. Or it could join the path of a smaller number.
+
+It is easy to miss the second event if you compare the paths
+step for step. Here is an example from
+\href{https://doi.org/10.5281/zenodo.25501036}{Omar Javier Said Duran}
+that we use to introduce the paper.
+
+\begin{center}
+\begin{tikzpicture}[x=1.84cm,y=1cm,>=stealth]
+\foreach \x/\n in {0/15,1/23,2/35,3/53,4/80,5/40,6/20}
+ \node[draw=sea,rounded corners=3pt,minimum width=10mm,minimum height=7mm] (v\x) at (\x,0) {\(\n\)};
+\foreach \x/\y in {0/1,1/2,2/3,3/4,4/5,5/6}
+ \draw[->,thick,sea] (v\x)--(v\y);
+\node[above,sea] at (3,.45) {six ticks from \(15\)};
+\node[draw=rust,rounded corners=3pt,minimum width=10mm,minimum height=7mm] (x) at (5,-1.2) {\(13\)};
+\draw[->,thick,rust] (x.east)--(v6.south);
+\node[anchor=east,rust] at (4.6,-1.2) {one tick from \(13\)};
+\end{tikzpicture}
+\end{center}
+
+Halve an even value. At an odd value \(x\) take \((3x+1)/2\).
+The path from \(13\) is already at \(20\) after one tick. The
+path from \(15\) is at \(23\) then. It takes five more ticks to
+reach \(20\). One step later it falls to \(10\). The meeting and
+the fall are separate events.
+
+\sub{Keeping the original threshold}
+Suppose the first path has climbed far above its start \(n\).
+Even a very long fall may leave it above \(n\). A second path
+starting below the top of that climb could itself start well above
+\(n\). That would tell us nothing about a meeting with a smaller
+start in the sense I had asked for.
+
+So we kept the original threshold. From then on the visitor had
+to start below \(n\), however high the first path had climbed.
+We also had to say what freedom the visitor had on its own clock.
+
+\aside{The question of 22 December concerned a particular start.
+The example from \(15\) illustrates the question here. It was not
+the large starting integer under investigation.}
+
+\chapterhead{26 DECEMBER 2026}{A visitor can come back}
+By 26 December the notes were comparing ways to limit a visitor.
+One could count the odd steps, or count the even ones. A third
+possibility was to set a deadline. Requiring the two paths to take
+the same number of steps would have hidden the meeting on the
+previous page.
+
+For the question in this paper we count odd inputs. If the original
+path uses four of them before reaching a value, a visitor may use
+up to four to reach it. It may spend as long as it likes on the
+other steps. Count from both origins. The path from \(13\) on the
+previous page needs only one of the four.
+
+\sub{A second beginning}
+A visitor may pass below \(n\) several times. Imagine one that
+has already climbed above \(n\), gone down again, and finally
+joined the original path. This sketch shows a possible order of
+events, without assigning numbers to the heights.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[->,ink] (0,0)--(12.6,0) node[below left]{visitor time};
+\draw[dashed,sea] (0,1.42)--(12.6,1.42);
+\node[anchor=east,sea] at (0,1.42) {\(n\)};
+\draw[thick,ink] (.45,.55)--(1.7,1.85)--(3,2.4)--(4.3,1.12)--(5.6,2.29)--(6.9,.94);
+\draw[very thick,rust] (6.9,.94)--(8.2,1.96)--(9.5,2.66)--(10.8,1.86)--(12.1,2.6);
+\fill[rust] (6.9,.94) circle (2.4pt);
+\node[below,rust] at (6.9,.88) {last value below \(n\)};
+\node[above] at (11.8,2.66) {contact};
+\node[above] at (2.65,2.54) {earlier climb};
+\end{tikzpicture}
+\end{center}
+
+At the marked value we can start a new visitor. It qualifies
+as a smaller start and has the same future. Removing the earlier
+part cannot increase the cost in odd ticks.
+
+This choice became important in the proof. If we could bound the
+time left from the mark, we could search only a short final part
+when asking whether a visitor exists. To describe \emph{every}
+visitor we would still have to put the earlier part back and check
+its original allowance.
+
+\aside{The horizontal line never moves. It is the number from which
+the original path began, even when we reconsider the visitor.}
+
+\chapterhead{27 DECEMBER 2026}{An interchange at the end}
+The notes of 27 December contain two parity records with
+opposite answers. The first \(2014\) input parities agree.
+The next two have opposite orders. The diagram shows the last three
+tested inputs in time order, with \bits{0} for even and \bits{1}
+for odd.\footnote{\enspace We use monospaced type for binary digits.}
+
+\begin{center}
+\begin{tikzpicture}[x=1.64cm,y=.88cm,>=stealth]
+\foreach \x/\t in {0/2014,1/2015,2/2016}
+ \node at (\x,2) {\(\t\)};
+\foreach \y/\a/\b in {1/0/1,0/1/0}{
+  \node at (0,\y) {\bits{0}};
+  \foreach \x/\v in {1/\a,2/\b}
+    \node[draw=sea,minimum width=10mm,minimum height=6mm,rounded corners=2pt] at (\x,\y) {\bits{\v}};
+  \draw[->,sea,thick] (2.5,\y)--(3.2,\y);}
+\node[anchor=west] at (3.3,1) {first contact at tick \(2016\)};
+\node[anchor=west] at (3.3,0) {none through tick \(2016\)};
+\end{tikzpicture}
+\end{center}
+
+The lists require different starting numbers. Each list, with
+three more parities to mark the next group, admits infinitely
+many positive starts. Every one gives the indicated answer.
+
+\sub{Two different reasons for waiting}
+In the numerical pair a string of \(921\) ones makes the last
+part of an arriving path particularly easy to compare. The
+argument uses the number of earlier even inputs. Extending the
+same recipe indefinitely would call for longer and longer strings
+of ones.
+
+Another part of the work that day supplied a different way to
+wait. It put limits on the multiplier accumulated during a long
+shared stretch. It also tested possible visitors that could enter
+partway through that stretch. In the proof these tests give the
+bound we wanted on the time from the last smaller value. The
+string of ones can now be fixed before we choose the wait.
+
+The original question concerned one start. The result tells us
+something different about the information available from a finite
+record. We can make two records agree as long as we please and
+still have one neighboring interchange decide the first meeting.
+The starting integers may change each time we ask for a longer
+record.
+
+\aside{This account draws on my question and the dated research
+notes. Under my direction OpenAI Codex developed most arguments and
+calculations, checked the evidence and drafted this account.
+I take responsibility for the text.}\par\vspace{5pt}
+\end{document}

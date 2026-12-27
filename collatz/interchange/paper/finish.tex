@@ -1,0 +1,72 @@
+\subsection{The choice of the fixed pair}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose the preparation and \(m\) by Proposition~\ref{safe}.
+For all large \(L\) we have \(X_N+1\le 3C_m n\).
+Use Proposition~\ref{exits} to choose a shift \(d>0\) with
+\(2^d\ge3C_m\), together with \(g\) and \(A_*\).
+Allow every tail \(A\) with
+\[
+  p(A)\le p(A_*),\qquad e(A)\le e(A_*).
+\]
+Thus \(b=\ell\bigl(S(A_*)\bigr)\) bounds \(\ell\bigl(S(A)\bigr)\).
+The duration estimate in Proposition~\ref{duration} now fixes \(J\).
+Only at this stage choose \(q\ge4\), with \(q>d\) and
+\(q\ge2(J+2b)+3b\).
+
+Lemma~\ref{pay} makes \(A_*\) successful, since \(2^q\mid X_N+1\).
+By Corollary~\ref{positive}, success for any allowed tail requires
+a positive shift. Hence no sorted tail succeeds. Choose arbitrarily
+large waits by Lemma~\ref{transfer}. At each one Lemma~\ref{move}
+gives two tails differing by the indicated interchange. One pair
+occurs for unboundedly many waits, since the set of candidates is
+finite. Proposition~\ref{duration} and Corollary~\ref{positive}
+apply to every successful visitor. Now append the lookahead
+\bits{011} to each word. Lemma~\ref{realization} gives arbitrarily
+large positive lifts. Different words of equal length force distinct
+starts.
+
+\stephead{Complete returns and their directions}
+The word \(C_0\) starts with \bits{011}, and the run ending at \(z\)
+contains at least four ones. Thus the group at \(m\) begins a list
+of complete returns ending at \(z\). In detail, reading back from
+\(z\), set aside any initial ones of the part already read and the
+following pieces \bits{0} or \bits{01}. On reaching a copy of
+\bits{011}, join it to the next group if the intervening word is
+empty. Otherwise it starts a return of the form~\eqref{return}.
+The final run guarantees a nonempty exit at the rightmost group.
+The inserted return \(\bits{0}\,\ones{a}\), the prescribed list
+and the final return \(L(A)\) meet the same convention. The two
+last returns have the same initial run, length and counts.
+They have the same slope, strictly below one by Lemma~\ref{fall}.
+The inserted return has slope \(3^a/2^{a+1}>1\).
+
+Write \(C=C_m2^{q+b}\). Every subword of the tested record has
+slope between \(1/C\) and \(C\), by taking a ratio of prefix slopes.
+Choose \(K_0\) with \((9/8)^{K_0}>C\). Each run has length at
+most \(K_0\). Each group has at most \(K_0\) copies, since
+\(\mu(\bits{011})=9/8\). A tail of length \(l\) has slope at most
+\((8/9)^l\), as is seen on the two pieces separately. It also has
+length at most \(K_0\). Hence every complete return has length at
+most \(5K_0\). We may take
+\(D=5K_0+J+q+b\).
+
+For every nonempty return \(U\), the integers \(3^{p(U)}\) and
+\(2^{\ell(U)}\) differ. Also \(D(U)\le3^{\ell(U)}\).
+For large waits all entrance heights exceed \(3^D\).
+Thus~\eqref{affine} gives an actual strict rise or fall according
+to the slope, including on the two different final returns.
+
+\stephead{Normalized heights}
+By~\eqref{actual}, for large waits we may take \(H'=3C\).
+At any corresponding entrances the prefix multipliers are identical,
+including at \(t\), where the words have equal counts.
+On each path
+\[
+ \chainspacing
+ 0\le \frac{X_i}{n}-G_i\le\frac{C(t+1)}n .
+\]
+By Corollary~\ref{asymptotic} the last bound tends uniformly to
+zero. Discarding finitely many waits to meet the size requirements
+leaves the same fixed pair and an unbounded set of waits. This
+proves all the assertions.
+\end{proof}

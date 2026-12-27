@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=182mm,paperheight=246mm,hmargin=18mm,top=16mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,tikz,microtype}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{006964}
+\definecolor{rust}{HTML}{AB431D}
+\definecolor{wash}{HTML}{E0F2EF}
+\definecolor{peach}{HTML}{FBE7D9}
+\definecolor{slate}{HTML}{445F70}
+\input{../paper/version.tex}
+\input{../paper/bits.tex}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,pdfauthor={Boleslav Bobčík},pdftitle={Two neighboring bits (v\releaseversion)},
+ pdfsubject={First contact, illustrated synopsis, version \releaseversion}]{hyperref}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.1}
+\raggedbottom
+\makeatletter
+\def\ps@guide{\def\@oddhead{}\def\@oddfoot{\small\sffamily\color{slate}Boleslav Bobčík\hfil First contact\enspace\textperiodcentered\enspace v\releaseversion\hfil\bfseries\thepage\ / \pageref*{guideend}}}
+\makeatother
+\pagestyle{guide}
+\newcommand{\topic}[2]{\clearpage
+\pdfbookmark[1]{#2}{guide.\thepage}
+{\sffamily\bfseries\small\color{sea}#1\hfill\raisebox{3pt}{\rule{36mm}{.7pt}}}\par
+{\raggedright\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\large\sffamily\bfseries\color{sea}#1}\par\nopagebreak}
+\newcommand{\note}[1]{\par{\small\sffamily\color{slate}#1\par}}
+\newcommand{\key}[1]{\par\vfill\noindent\begin{minipage}{\linewidth}\color{sea}\hrule height 1pt\vspace{6pt}\sffamily\bfseries #1\end{minipage}\par}
+\newenvironment{fig}{\par\smallskip\begingroup\centering\sffamily\small\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]}{\end{tikzpicture}\par\endgroup\smallskip}
+\tikzset{go/.style={->,thick,slate},odd/.style={->,very thick,rust},leaf/.style={fill=sea,text=white,rounded corners=3pt,minimum width=9mm},tag/.style={fill=wash,text=sea,rounded corners=2pt,minimum height=7mm,font=\bfseries}}
+\begin{document}
+\color{ink}
+\topic{ILLUSTRATED SYNOPSIS}{Two neighboring bits}
+{\sffamily Boleslav Bobčík\quad
+\href{mailto:bolek@bobcik.com}{bolek@bobcik.com}\hfill Version \releaseversion\par}
+
+Two lists of instructions agree for \(2014\) steps. In one list the
+next two instructions are to halve and then take an odd step.
+In the other the order is reversed. At the end of those two steps
+a path from a smaller start can catch the first path. No smaller
+start can catch the second one within the same allowance.
+
+\sub{A meeting in six ticks}
+A tick halves an even number. At an odd number \(x\) it gives
+\((3x+1)/2\). Each arrow carries a \bits{1} for an odd input or
+a \bits{0} for an even input.\footnote{\enspace We use monospaced type for binary digits.}
+Read from left to right. The first six ticks from \(15\) give
+the parity word \bits{111100}. In binary, \(15\) is \bits{1111}.
+
+\begin{fig}
+\foreach \x/\v in {0/15,1/23,2/35,3/53,4/80,5/40,7/10}
+  \node[draw=sea,rounded corners=3pt,minimum width=9mm,minimum height=7mm] (z\x) at (1.76*\x,0) {\(\v\)};
+\node[leaf,minimum height=7mm] (z6) at (10.56,0) {\(20\)};
+\foreach \x/\y/\a in {0/1/1,1/2/1,2/3/1,3/4/1,4/5/0,5/6/0,6/7/0}
+  \draw[go] (z\x)--node[above]{\bits{\a}}(z\y);
+\node[tag] (v) at (8.8,-1.35) {\(13\)};
+\draw[go] (v.east)--node[below right]{\bits{1}}(z6.south);
+\node[anchor=east] at (8.12,-1.35) {visitor from a smaller start};
+\end{fig}
+
+The path from \(15\) reaches \(20\) after six ticks. The visitor
+from \(13\) reaches it after one. Count the odd inputs on each path
+up to the meeting. Four on the upper path give the visitor an
+allowance of four. It uses just one.
+
+\sub{The rule for counting a meeting}
+For a start \(n>1\), observe the original path up to and including
+its first value strictly below \(n\), if there is one. At each cut,
+ask whether some positive \(x<n\) reaches that value while using
+at most the original number of odd ticks so far. The first yes is
+\emph{first eligible contact}. There is no limit on a visitor's
+even ticks. It can even use zero ticks at a value below \(n\).
+
+\note{The meeting of \(15\) and \(13\) is an example of
+\href{https://doi.org/10.5281/zenodo.25501036}{Omar Javier Said Duran}.
+The next page checks that it is the first one.}
+\key{Count the odd inputs on each path from its own beginning.\vspace{5pt}}
+
+\topic{01 \enspace TWO CLOCKS}{Ruling out all earlier visits}
+A program that tries possible visitors for a million ticks can
+find a meeting. If it finds none, it has left out every longer
+visit. For \(15\) we can settle the question by looking at a small
+set of numbers instead.
+
+\begin{fig}
+\draw[rounded corners=6pt,fill=wash,draw=sea] (0,-.2) rectangle (12.7,2.25);
+\node[anchor=west,text=sea,font=\bfseries] at (.3,1.8) {All possible visitor values lie inside this set};
+\foreach \v in {1,...,14}
+  \node at (.89*\v-.28,1) {\(\v\)};
+\foreach \x/\v in {4.7/17,6.35/20,8/26}
+  \node[leaf,minimum height=5mm] at (\x,.28) {\(\v\)};
+\foreach \x/\v in {0/15,1/23,2/35,3/53,4/80,5/40}
+  \node[draw=rust,rounded corners=2pt,minimum width=11mm] at (1.06+2.10*\x,-.9) {\(\v\)};
+\node[text=rust] at (6.35,-1.56) {The first six original values all lie outside.};
+\end{fig}
+
+Every possible smaller start lies in the shaded set. Applying one
+tick to any member gives another member. For instance, \(11\)
+gives \(17\), then \(26\), then \(13\), then \(20\).
+This little check proves that no visitor can ever reach any of
+the six values in the bottom row. At \(20\) we already have a
+visitor. At the next tick the original path falls to \(10<15\).
+
+\sub{A shortcut for long histories}
+Suppose two paths have met within the allowance. From then on they
+follow identical steps. Each odd step increases the two counts by
+one, so the visitor remains within its allowance.
+
+\begin{fig}
+\node[leaf] (join) at (6,1.55) {meet};
+\draw[go] (.2,1.55)--(join.west);
+\draw[go] (1.8,.15)--(join.south west);
+\node[above] at (2.65,1.55) {original, \(p\) odd ticks};
+\node[below] at (2.65,.08) {visitor, \(v\le p\) odd ticks};
+\draw[go] (join.east)--(12.55,1.55);
+\node[above] at (9.6,1.55) {same next steps};
+\node[below] at (9.6,1.39) {same increase in \(p\) and \(v\)};
+\end{fig}
+
+To prove first contact at a given cut, find a visitor there and
+exclude visitors just one tick earlier. A visitor at any earlier
+cut would also qualify one tick before the proposed first contact.
+
+\key{One exclusion at an observed cut covers the whole earlier path.}
+
+\topic{02 \enspace INPUT ORDER}{Same counts, different order}
+A word of bits is a sequence of instructions, subject to the input
+having the indicated parity. Consider just three steps. Here are
+two examples for tracking the arithmetic, with the stopping rule
+set aside.
+
+\begin{fig}
+\foreach \y/\a/\b/\c/\d/\u/\v/\w in {1.5/4/2/1/2/0/0/1,0/2/1/2/1/0/1/0}{
+  \foreach \x/\n in {0/\a,1/\b,2/\c,3/\d}
+    \node[draw=sea,rounded corners=2pt,minimum width=9mm,minimum height=7mm] (p\x) at (2.2*\x,\y) {\(\n\)};
+  \foreach \x/\z/\i in {0/1/\u,1/2/\v,2/3/\w}
+    \draw[go] (p\x)--node[above]{\bits{\i}}(p\z);
+  \node[tag] at (8.7,\y) {\bits{\u\v\w}};
+}
+\node at (11.4,1.5) {\((3x+4)/8\)};
+\node at (11.4,0) {\((3x+2)/8\)};
+\end{fig}
+
+Both words halve three times and use one odd input. Thus both
+multiply the starting value \(x\) by \(3/8\) in the final formula.
+But the added one in \(3x+1\) enters at different times. In
+\bits{001} it is halved once. In \bits{010} it is halved twice.
+This gives \(4/8\) and \(2/8\).
+
+\sub{A whole class of starts}
+An integer has only one parity record. To compare the two orders
+we must use different starts. For example, adding eight to either
+start above preserves the three bits and adds three to the endpoint.
+In fact the two rows describe all positive starts congruent to
+four and two, respectively, modulo eight.
+
+For any word of length \(t\), its positive starts form one class
+modulo \(2^t\). We call each such start a \emph{lift}. To see the
+pattern, begin with the empty word, which admits every start.
+When we append one instruction, adding \(2^t\) to a start preserves
+the first \(t\) bits and changes the endpoint by a power of three,
+an odd number. Exactly half the lifts have the required next bit.
+
+\sub{Writing a long word}
+An exponent counts repetitions. Thus \(\ones{3}\) means \bits{111},
+and \(\copies{01}{2}\) means \bits{0101}. A count is in ordinary type.
+Only literal bits use the upright colored digits.
+
+\key{Counting the ones determines the multiplier once the length is
+known. The positions of the ones determine the added term.}
+
+\topic{03 \enspace A PAIR YOU CAN WRITE DOWN}{The last two instructions}
+The next words begin with four ones. Repeat \bits{01111011100}
+ninety times and then take \(921\) ones. This brings the clock to
+\(4+990+921=1915\).
+
+\begin{fig}
+\foreach \l/\r/\t in {0/2.1/{\ones{4}},2.1/8.1/{\copies{01111011100}{90}},8.1/12.5/{\ones{921}}}{
+ \draw[draw=sea,fill=wash] (\l,0) rectangle (\r,1);
+ \node at ({(\l+\r)/2},.5) {\(\t\)};}
+\foreach \x/\n in {0/0,2.1/4,8.1/994,12.5/1915}
+ \node[above] at (\x,1) {\(\n\)};
+\node[below] at (6.25,-.08) {original tick count at each boundary};
+\end{fig}
+
+Append a zero, four ones, a zero, \(29\) ones and \(63\) zeros.
+The two records still agree. Now use one of the two triples on the left below.
+The first bit of each triple is also common.
+
+\begin{fig}
+\foreach \x/\v in {0/2014,1/2015,2/2016,3/2017,4/2018,5/2019}
+ \node at (2.7+1.6*\x,1.1) {\(\v\)};
+\foreach \y/\a/\b/\c in {0/0/1/first,-.84/1/0/second}{
+ \node[anchor=east] at (1.55,\y) {\c};
+ \node at (2.7,\y) {\bits{0}};
+ \node[tag] at (4.3,\y) {\bits{\a}};
+ \node[tag] at (5.9,\y) {\bits{\b}};
+ \foreach \x/\v in {3/0,4/1,5/1} \node at (2.7+1.6*\x,\y) {\bits{\v}};}
+\draw[thick,sea] (6.7,1.5)--(6.7,-1.45);
+\node at (4.3,-1.73) {last tested inputs};
+\node at (9.1,-1.73) {lookahead};
+\end{fig}
+
+The three bits on the right announce a new group beginning with
+\bits{011}. Stop counting at tick \(2016\). Each path has spent
+\(1589\) odd ticks and \(427\) even ticks. Each is still above
+\(2^{502}\) times its own start.
+
+\sub{Every lift gives the stated answer}
+The first row has first eligible contact at tick \(2016\). One
+visitor uses \(1010\) ticks, \(955\) odd. Its first successor is
+also below the original start. From there the same visit takes
+\(1009\) ticks, \(954\) odd. The second row gives no eligible
+contact through tick \(2016\).
+
+\sub{Computing one visitor's start}
+Take the value \(F\) at tick \(994\) in the first row. The next
+\(921\) inputs are odd, so \(F+1\) is divisible by \(2^{921}\).
+The visitor of duration \(1010\) starts at \((F+1)/2^{12}-1\).
+It takes \(909\) odd steps and then \(101\) more steps to contact.
+
+\key{The paths differ in their final two tested instructions. The
+lookahead is the same on both sides and spends no part of the budget.}
+
+\topic{04 \enspace FINDING THE CHANGE}{A shortest success}
+A longer common history raises two problems. A visitor could have
+started long before the last few instructions. And even after we
+decide one ending, we need a neighbor that reverses the answer.
+
+\sub{Work back from contact}
+Align the two clocks by counting back from the common value. On the
+visitor path mark the last value below the original start \(n\).
+
+\begin{fig}
+\draw[go] (0,1.5)--(12.7,1.5);
+\draw[go] (1.4,0)--(12.7,0);
+\draw[sea,thick] (12.55,1.62)--(12.55,-.12);
+\draw[sea,dashed] (7.5,1.62)--(7.5,-.12);
+\fill[rust] (4.7,0) circle (2pt);
+\node[above] at (1.1,1.55) {from \(n\)};
+\node[above] at (9.9,1.55) {fixed final part};
+\node[below] at (1.25,-.06) {from \(x<n\)};
+\node[below] at (5,-.06) {last value below \(n\)};
+\node[below] at (11.65,-.06) {contact};
+\node at (9.9,.75) {same time remaining};
+\end{fig}
+
+In the construction the number of ticks from that mark to contact
+is bounded. A visitor can be restarted there. It can only save odd
+steps by doing so. This gives a short witness whenever there is any
+witness, however many times the original visitor went below \(n\).
+
+\sub{Use two kinds of pieces}
+After the last run of consecutive ones, allow a tail in which
+each one follows a zero. Pair each one with that zero. This leaves pieces
+\bits{0} and \bits{01}. Put separate caps on the counts of zeros
+and ones. Call a tail successful if some lift gives eligible contact
+at its end, before prescribing the lookahead. The proof supplies
+one success and rules out every tail with all \bits{01} pieces first,
+including the empty tail.
+
+Among the shortest successes take one minimizing the sum of the
+positions of its ones. Somewhere a piece \bits{0} must come just
+before a piece \bits{01}. Exchange these pieces.
+
+\begin{fig}
+\node at (0,0) {before};
+\node[tag] at (1.5,0) {\bits{0}};
+\node[tag,minimum width=15mm] at (2.85,0) {\bits{01}};
+\draw[go] (4.1,0)--(6.15,0);
+\node at (7.55,0) {after};
+\node[tag,minimum width=15mm] at (9.16,0) {\bits{01}};
+\node[tag] at (10.5,0) {\bits{0}};
+\end{fig}
+
+The one moves one place to the left. If this new tail succeeded,
+it would beat the chosen minimum. So it fails. An earlier meeting on either side would still qualify one tick
+before the end, giving a shorter success.
+
+\key{No rule about the effect of every swap is needed. The chosen
+minimum forces this particular swap to change the decision.}
+
+\topic{05 \enspace UNBOUNDED WAITS}{A fixed bound on every run}
+Repeating the eleven inputs on page 4 multiplies the linear part
+by \(3^7/2^{11}>1\) each time. That eventually exceeds any fixed
+upper bound. The general construction replaces this repetition.
+
+\sub{Choosing a history}
+At the start of a block we limit the number of ones so the
+multiplier moves toward one. We also test possible visitors. A trial
+that begins in the middle of a block must pass a test at the next
+boundary and another through the following block. The paper proves
+that some blocks meet all the tests simultaneously.
+
+\begin{fig}
+\fill[wash] (0,0) rectangle (6.1,1);
+\fill[peach] (6.1,0) rectangle (12.2,1);
+\node at (3,.5) {reach the boundary};
+\node at (9.2,.5) {test the whole next block};
+\draw[go] (2,1.6)--(6.1,1.6) node[midway,above] {part of a block};
+\draw[go] (6.1,1.6)--(12.2,1.6) node[midway,above] {one full block};
+\draw[thick,sea] (6.1,-.12)--(6.1,1.86);
+\end{fig}
+
+For suitable waits the answer for each candidate ending is the
+same on all its lifts. Only finitely many endings fit the caps.
+So one neighboring pair works for arbitrarily long common histories.
+The swap lies in the final tail. It need not occupy the last two ticks.
+
+\sub{Common features of the two paths}
+Mark each maximal group of consecutive copies of \bits{011}. Call
+the distance from the start of one group to the start of the next a
+return length. The paired paths have the same return lengths, counts
+of zeros and ones per return, and directions of change. Their heights
+at these boundaries, divided by their own starting values, get
+arbitrarily close. Every run and every return has a fixed length bound.
+
+Choose any \(H>1\). After a sufficiently long fixed opening,
+each height divided by its own start lies between \(H\) and a
+fixed upper bound through the tested endpoint.
+
+The starting numbers can change with the wait. This construction
+does not give a single positive integer that stays above its start
+forever.
+
+\note{The proofs and Lean verification are in the paper
+\emph{A single adjacent interchange decides first contact in Collatz
+paths} and its supplement.}
+\key{Under my direction OpenAI Codex developed most arguments and
+calculations and drafted this guide. I take responsibility for the
+text.}\label{guideend}
+\end{document}

@@ -1,0 +1,137 @@
+\section{Forcing a match}\label{longrun}
+
+Suppose the original path has reached \(N\) and its next word is
+\(\ones{q}W\). A visitor to the endpoint may have used extra odd
+inputs before this part began. The point of the following lemma is to
+measure how much of that earlier allowance can affect a match.
+Compare the long initial rise in~\cite[\S2]{rise}.
+
+\begin{lemma}[Matching with an allowance]\label{matching}
+Let \(p=p(W)\) and \(e=e(W)\). Suppose a visitor from \(\chainspacing 0<x<N\)
+reaches \(T_W\bigl(T^q(N)\bigr)\) in \(s\) ticks with
+\(o_s(x)\le h+q+p\), where \(h\) is a nonnegative integer.
+Suppose another nonnegative integer \(J_0\) satisfies
+\begin{equation}\label{cap}
+ 3^h(x+1)\le 2^{h+J_0}(N+1),\qquad q\ge 2J_0+3e .
+\end{equation}
+Then \(s\ge\ell(W)\), and the visitor matches at the cut just
+after \(\ones{q}\).
+\end{lemma}
+
+The two uses of~\eqref{cap} are worth distinguishing. If the word
+from \(n\) to \(N\) has \(h\) ones and \(J_0\) zeros, the first
+inequality follows from~\eqref{affine} and \(x+1\le n\).
+Alternatively we may begin at the visitor's last value below \(n\)
+and use a bound for the remaining odd count. In this application
+\(J_0=h\) suffices when \(x<N\). The match is a statement about
+the actual suffix of the visitor in both cases.
+
+\subsection{The negative comparison}\label{negative}
+Write \(M(a)=-T(-a)\) for \(a>0\). Thus \(M(a)=a/2\) for even \(a\)
+and \(M(a)=(3a-1)/2\) for odd \(a\). We want to estimate the growth
+of \(a^2\) from below. An odd step generally more than doubles the
+square. The steps at \(3\) and \(5\) require care. Put
+\begin{equation}\label{potential}
+ Q(a)=
+ \begin{cases}
+  9a^2,&a=2,4,\\
+  400,&a=7,\\
+  8a^2,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+At \(3\to4\to2\) and \(5\to7\to10\) the corrections put the
+required ratios at equality. For \(M(a)>1\),
+\begin{equation}\label{potentialstep}\chainspacing
+ 8a^2\le Q(a)\le9a^2,\qquad
+ 4Q\bigl(M(a)\bigr)\ge
+ \begin{cases}
+  Q(a),&a\text{ even},\\
+  8Q(a),&a\text{ odd}.
+ \end{cases}
+\end{equation}
+For \(a\le7\) this follows by substitution. For larger odd \(a\)
+use \((3a-1)^2\ge8a^2\). The even case follows from halving.
+
+\begin{lemma}[Isolation]\label{isolation}
+Start at \(y>0\) and reach \(H_1=T^l(y)\) with \(p_1\) odd inputs.
+Let \(b,C\) be positive integers, \(A_1,R_1\) nonnegative integers,
+and \(U=3^{p_1}b\). Suppose
+\begin{align}
+ C(H_1+1)&\le CU+A_1,& U&\le H_1+R_1,\label{isobounds}\\
+ (y+1)A_1&\le CU,& R_1^2(y+1)^2&\le8^{p_1}b^2.\label{isoprice}
+\end{align}
+Then \(H_1+1=U\).
+\end{lemma}
+\begin{proof}
+Suppose first \(y\ge2^lb\). By the shifted formula,
+\[
+\chainspacing
+  2^l(H_1+1)\ge 3^{p_1}(y+1)\ge 2^lU+3^{p_1}.
+\]
+It follows from~\eqref{isobounds} that \(C3^{p_1}\le2^lA_1\).
+Multiplying by \(b\) contradicts~\eqref{isoprice}, since \(A_1>0\).
+
+Otherwise put \(a=2^lb-y>0\). By Lemma~\ref{realization},
+the path from \(-a\) has the same bits and ends at \(H_1-U=-r\)
+with \(1\le r\le R_1\). Suppose \(r>1\). Magnitude one is fixed,
+so all prior magnitudes exceed one. Multiplying~\eqref{potentialstep}
+along the path gives \(8^{p_1}Q(a)\le4^l\,9r^2\).
+Also \(4(y+a)\le3a(y+1)\) since \(a\ge2\) and \(y\ge1\). Hence
+\[
+ 9(y+a)^2<Q(a)(y+1)^2 .
+\]
+Multiply by \(8^{p_1}\) and use \(y+a=2^lb\). Cancellation gives
+\(8^{p_1}b^2<r^2(y+1)^2\), again contradicting~\eqref{isoprice}.
+Thus \(r=1\).
+\end{proof}
+
+\subsection{The cut before the suffix}
+\begin{proof}[Proof of Lemma~\ref{matching}]
+Put \(N+1=2^qu\) and \(Z=T^q(N)\), so \(Z+1=3^qu\).
+If \(s<\ell(W)\), the shifted formula and~\eqref{allowance} give
+\[\chainspacing
+ 3^p(Z+1)
+ \le 2^{\ell(W)}\bigl(T^s(x)+1\bigr)
+ \le 3^{p+e}(x+1).
+\]
+Since \(q\ge3e\), we have \(3^e2^q\le3^q\), contradicting \(x<N\).
+
+Let \(Y\) be the visitor height just before the last \(\ell(W)\)
+ticks. Denote their word by \(V\), with \(v=p(V)\) and \(f=e(V)\).
+The gap and the remaining exponent are
+\[
+\chainspacing
+  d=v-p,\qquad m_1=q-d=q+f-e\ge0.
+\]
+At the common endpoint~\eqref{affine} yields
+\begin{equation}\label{squeeze}
+  3^v(Y+1)+P(V)=3^v\,3^{m_1}u+P(W).
+\end{equation}
+In particular \(3^{m_1}u\le Y+2^f\) by~\eqref{offsetbound}.
+
+The part up to \(Y\) uses at most \(h+m_1\) odd ticks. If it uses
+more than \(m_1\), discard its beginning up to and including the last
+excess odd tick. Let \(y\) be the retained start and \(p_1\le m_1\)
+its odd count up to \(Y\). This removes at most \(h\) odd inputs,
+so~\eqref{allowance} and~\eqref{cap} give
+\[
+\chainspacing
+ y+1\le 2^{J_0}(N+1)=2^{q+J_0}u .
+\]
+Use Lemma~\ref{isolation} with
+\[
+ H_1=Y,\quad b=3^{m_1-p_1}u,\quad C=3^v,\quad
+ A_1=P(W),\quad R_1=2^f.
+\]
+Equation~\eqref{squeeze} gives~\eqref{isobounds}. For the first
+inequality of~\eqref{isoprice} use \(P(W)\le3^p2^e\) and
+\(2^{q+J_0+e}\le3^q\). The latter follows on squaring, since
+\(2(q+J_0+e)\le3q\) and \(8<9\).
+The second inequality follows from
+\[\chainspacing
+ 2(f+q+J_0)\le3m_1,\qquad
+ 8^{m_1}u^2\le8^{p_1}b^2.
+\]
+The first bound here follows from \(q\ge2J_0+3e\) and \(f\ge0\).
+Thus \(Y+1=3^{m_1}u\), which gives the required match by~\eqref{linear}.
+\end{proof}

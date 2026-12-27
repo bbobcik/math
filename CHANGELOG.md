@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### A single adjacent interchange decides first contact in Collatz paths
+
+- Added the [Paper VII draft and companions](collatz/interchange/) on
+  opposite first-contact decisions after arbitrarily long common parity
+  histories with bounded runs.
+- Included [Lean proofs](collatz/interchange/verification/) of the general
+  theorem and a separate example at tick 2,016, with statement checks
+  and instructions for kernel replay.
+
 ### An exact minimum for odd Collatz inputs containing `111` in their low bits
 
 - Added the [Paper VI draft and companions](collatz/triple-hits/) on

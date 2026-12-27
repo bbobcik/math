@@ -1,0 +1,188 @@
+\section{The last visit below the start}\label{last}
+
+Fix \(m\) as in Proposition~\ref{safe}. Follow the upper path in
+Figure~\ref{lastdiagram}. At cut~\(N\) we append \(\ones{q}\) to reach
+\(z=N+q\), then append the word~\(W\) to reach \(t=z+\ell(W)\).
+We fix a bound~\(b\) on \(\ell(W)\) and leave \(q\) free. When \(q\ge2b\), no
+prefix of this addition has multiplier less than one, since
+\((3/2)^2>2\). Thus~\eqref{actual} extends through \(t\), and
+\(G_i\ge H\) for \(m\le i\le t\). Also
+\(G_i\le C_m2^{q+b}\) on the whole path.
+
+\begin{proposition}[A bound independent of the new run]\label{duration}
+There is a constant \(J\), depending on the fixed beginning and
+\(b\), such that for all sufficiently large \(L\) and every \(q\ge2b\)
+the following holds. For any eligible visitor from \(x\) arriving
+at \(t\) after \(s\) ticks, put
+\[
+  h=\max\{j\mid 0\le j\le s,\ Y_j<n\}.
+\]
+Then \(s-h\le J+q+b\), and the visitor misses the opening.
+\end{proposition}
+
+The cutoff in this maximum is the original start \(n\), even when
+\(Y_h\ne x\). Compare the shortest visitor in~\cite[\S3]{said}.
+We need the bound on the final part of \emph{each} eligible visit.
+
+\panel{\label{lastdiagram}The visitor is shown with \(Y_h<n\) at the cut \(u\)
+during the wait. The estimate concerns the solid part of its path. All odd
+inputs from \(x\) still count at contact.}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink,densely dotted] (5.15,.1)--(5.15,-1.45);
+\node[above] at (5.15,.09) {\(u\)};
+\def\contactX{11.8}
+\foreach \x/\name in {0/0,1.4/m,3.4/i_*,7.2/N,9.3/z,\contactX/t}{
+ \draw[ink] (\x,.10)--(\x,-.12);
+ \node[above] at (\x,.09) {\(\name\)};}
+\draw[flow] (0,0)--(\contactX,0);
+\foreach \x/\name in {.7/{\ones{m}},2.4/{C_0},5.83/{V_L},8.25/{\ones{q}},10.55/{W}}
+  \node[below] at (\x,-.05) {\(\name\)};
+\draw[ink,densely dashed] (1.65,-1.45)--(5.15,-1.45);
+\draw[flow] (5.15,-1.45)--(\contactX,-1.45);
+\foreach \x in {7.2,9.3,\contactX} \draw[ink] (\x,-.15)--(\x,-1.6);
+\fill[ink] (5.15,-1.45) circle (1.6pt);
+\node[above] at (.8,-1.42) {absent};
+\fill[ink] (1.65,-1.45) circle (1.5pt);
+\node[below] at (1.65,-1.5) {\(Y_0=x\)};
+\node[below] at (5.15,-1.5) {\(Y_h<n\)};
+\node[below] at (\contactX,-1.5) {\(Y_s=X_t\)};
+\node[above] at (6.18,-1.43) {\(\le J\) ticks};
+\node[above] at (8.25,-1.43) {\(q\) ticks};
+\node[above] at (10.55,-1.43) {\(\ell(W)\) ticks};
+\end{tikzpicture}}
+
+\begin{proof}
+Use first the visitor restarted at \(Y_h\), with duration \(s-h\).
+It still meets the original budget. At any earlier aligned cut through
+\(N\) it cannot be in state \((0,0)\), since this would give contact
+there by~\eqref{saving} and hence at \(z\).
+
+If \(s-h\le q+\ell(W)\), the duration assertion already holds.
+Otherwise the restarted visitor is present at \(N\). Start the
+comparison at the later of \(i_*\) and the original cut aligned
+with \(h\), and call this cut \(u\). For \(u\le i\le N\) write
+\(Y_j\) for the corresponding visitor value. We have
+\(2(Y_j+1)\ge n\), even at \(h\), since the very next value is
+at least \(n\). Lemma~\ref{prices} gives \(|w_N|\le 3^b\).
+
+Set \(U=3C_m\). For large \(L\),~\eqref{actual} and
+Corollary~\ref{asymptotic} give \(X_N+1\le Un\) and \(3^b<n\).
+Monotonicity of the second quantity in \Sec{charges} yields
+\[
+ \chainspacing
+ \frac{3^{k_i}(Y_j+1)}{G_i}
+ \le \frac{X_N+1-w_N}{G_N}\le (U+1)n .
+\]
+Thus \(3^{k_i}\le2U(U+1)\). By~\eqref{bill}, with
+\(A=3^b+2U(U+1)\), we obtain
+\[
+ \chainspacing |w_i|\le UA(N-u+1)<n .
+\]
+The strict inequality holds uniformly, since \(N-u\le L\).
+At \(u=i_*\) there have been only two original zeros, so
+\eqref{excess} excludes \(k_u<-2\). At \(u>i_*\) the visitor
+starts there below \(n\), and even \(k_u\le0\) would give
+\(w_u\ge X_u+1-n>n\).
+
+Apply Corollary~\ref{asymptotic} to the segment of length \(N-u\).
+It gives \(N-u<J\) with \(J\) independent of \(q\).
+For \(L\ge J\) this excludes \(u=i_*\). Counting from \(h\)
+now proves the duration bound.
+
+\stephead{Excluding an opening match}
+Return to the full visitor from \(x\). If it matches anywhere
+in the opening, the equality of the shifted heights up to a power
+of three forces equal input parities there. On a one both shifted
+heights are multiplied by \(3/2\), so the match persists to cut \(m\).
+There \(0<k_m\le m\). The upper bound follows from~\eqref{saving}.
+A nonpositive gap would force the visitor to reach
+\(3^{-k_m}(X_m+1)\) in shifted height with at most \(m-k_m\)
+odd inputs, contrary to~\eqref{allowance} and \(x<n\).
+
+Again \(|w_N|\le3^b\). At \(m\) the two quantities in \Sec{charges}
+are equal. Through \(N\) their total increases are bounded by
+\(N+3^b\), since each original zero costs at most one and the final
+normalized difference is at most \(3^b\). Hence throughout this part
+\[
+ |w_i|\le C_m(N+3^b).
+\]
+Each increase of the gap requires a visitor zero. Its charge
+\(3^{k_i}/G_i\) is at most \(N+3^b\), so immediately after the
+increase \(3^{k_{i+1}}\le3C_m(N+3^b)\). Together with \(k_m\le m\)
+this bounds \(3^{k_i}\) by a fixed multiple of \(L+1\).
+At \(i_*\) the gap is at least \(-2\). The full visitor also avoids
+\((0,0)\) through \(N\). Corollary~\ref{asymptotic} now rules out
+the entire wait of length \(L\), a contradiction.
+\end{proof}
+
+\begin{corollary}[Every visitor matches]\label{positive}
+For sufficiently large \(L\) and \(q\ge2(J+2b)+3b\), every
+eligible visitor at \(t\) matches at \(z\) with positive gap.
+If there is such a visitor, \(\mathcal D(W)\) contains a positive integer.
+\end{corollary}
+\begin{proof}
+Restart at the last value below \(n\). In Lemma~\ref{matching} use
+initial original height \(X_N\) and set both allowance parameters
+\(h,J_0\) equal to \(J+b+\ell(W)\). The duration bound suffices
+for its odd allowance, and \(3^h\le 2^{2h}\) gives~\eqref{cap}.
+The match lies on the restarted path and therefore on the original
+visitor. Its remaining counts are unchanged. Apply protection at
+\(z\) to the \emph{full} budget, then use~\eqref{linear}.
+\end{proof}
+
+\subsection{One decision for all lifts}\label{alllifts}
+We next use the duration bound in a different way. \termanchor{short}Put
+\(S=J+q+b\) and fix \(q\) as in Corollary~\ref{positive}.
+An eligible visit exists precisely when one exists with duration
+at most \(S\). The reverse implication is immediate, and the forward
+one uses the restart. The next lemma makes this test uniform over
+the lifts of each candidate, at the same waits for every candidate.
+
+\begin{lemma}\label{transfer}
+For arbitrarily large \(L\), simultaneously for all words \(W\)
+of length at most \(b\), eligible contact at \(t\) either occurs on
+every lift through \(t\) or occurs on none.
+\end{lemma}
+\begin{proof}
+Put \(T_0=i_*+q+b\), \(A_0=2^{2(T_0+S)+3}\).
+We may choose arbitrarily large \(L\) such that
+\begin{equation}\label{apart}
+ \left|3^p/2^v-1\right|>1/A_0
+ \quad\text{for all integers \(p\ge0\) and \(L-S\le v\le L+T_0\).}
+\end{equation}
+Indeed consider two consecutive disjoint intervals of this width.
+Two failures at distinct exponents of two, separated by \(d>0\),
+would give, on dividing the ratios, an integer \(j>0\) with
+\[
+ \chainspacing
+ \frac{A_0-1}{A_0+1}\,2^d\le3^j\le
+ \frac{A_0+1}{A_0-1}\,2^d .
+\]
+Since \(d\le2(T_0+S)+1\), this forces \(|3^j-2^d|<1\),
+contrary to parity. One whole interval is clear.
+
+Write \(U\) for the original word through \(t\), and suppose a
+visitor word \(V\) of length \(s\le S\) works on one lift. \termanchor{ratio}Set
+\[
+ \theta=\frac{3^{p(U)-p(V)}}{2^{t-s}} .
+\]
+By~\eqref{affine}, the required visitor start on a lift \(n\) is
+\begin{equation}\label{transport}
+ x=\theta\bigl(n+R(U)\bigr)-R(V).
+\end{equation}
+It is integral on every lift. Indeed all original endpoints agree
+modulo \(3^{p(U)}\) by~\eqref{affine}, and the original budget gives
+\(p(V)\le p(U)\). Thus divisibility of \(2^sX_t-D(V)\) by
+\(3^{p(V)}\) persists.
+
+For large \(L\) we have \(A_0\,2^S<n\), \(3^S<X_t\) and
+\(A_0R(U)<n\) on every lift. These follow from
+Corollary~\ref{asymptotic} and~\eqref{actual}, which gives
+\(R(U)\le t+1\). On the successful lift \(x<n\) and
+\(R(V)<2^S\), so \(\theta<1+1/A_0\). By~\eqref{apart},
+\(\theta<1-1/A_0\). Now~\eqref{transport} gives \(x<n\) on all
+lifts. Also \(D(V)\le3^s< X_t\) by~\eqref{offsetbound}, so the
+new start is positive. Lemma~\ref{realization} gives the actual
+visitor with this word. All bounds used in the choice of \(L\)
+are independent of \(W\).
+\end{proof}

@@ -1,0 +1,191 @@
+A visitor may take arbitrarily many even steps and fall below its
+own start repeatedly. In~\eqref{contact} each count starts at its
+own origin. \termanchor{budget}The \emph{odd budget} at time~\(t\)
+is \(o_t(n)\). First eligible contact occurs at the least observed
+\(t\) satisfying~\eqref{contact}. At the first strict descent the
+new value itself is a visitor of duration zero.
+
+In Figure~\ref{firstmeeting}, \(X_6=Y_1=20\) and
+\(o_6(15)=4\), whereas \(o_1(13)=1\). This is the first eligible
+contact even if we drop the budget. Indeed, the set
+\[
+  \{1,\ldots,14\}\cup\{17,20,26\}
+\]
+is closed under \(T\) and omits the first six values on the upper
+path. The first strict descent comes a tick later, at \(X_7=10\).
+
+\subsection{Two records with the same counts}\label{records}
+\termanchor{word}A \emph{cut} is the position after a specified number of
+ticks. A \emph{lift} of a word is a positive integer whose successive
+input parities spell that word. We read from left to right and use
+juxtaposition for concatenation. An exponent on a word denotes
+repetition. Thus \(\ones{3}\) is \bits{111} and \(\copies{01}{2}\)
+is \bits{0101}. We allow zero repetitions.
+
+Here are two records that agree for \(2014\) ticks. Put
+\begin{equation}\label{records-eq}
+\begin{aligned}
+ W_0 &= \ones{4}\,\copies{01111011100}{90}\,\ones{921},\\
+ C &= \bits{0}\;\ones{4}\;\bits{0}\;\ones{29}\;\zeros{63},\\
+ W_+ &= W_0\,C\,\bits{001}, \qquad W_- = W_0\,C\,\bits{010}.
+\end{aligned}
+\end{equation}
+Reversing the last two parities preserves the counts of \(1589\)
+odd and \(427\) even inputs. We prescribe three more bits \bits{011}
+as \emph{lookahead} to mark the boundary. They enter neither count.
+Every lift of \(W_+\bits{011}\) has first eligible contact at tick~\(2016\).
+No lift of \(W_-\bits{011}\) has eligible contact through that tick.
+
+\panel{\label{swapfigure}The last three tested inputs of~\eqref{records-eq}.
+The two clocks shown here belong to the two original paths. Each entry
+is the parity of the input to the tick above it.}{%
+\begin{tikzpicture}[x=1.48cm,y=.61cm]
+\node[anchor=east] at (-.58,0) {tick};
+\foreach \x/\t in {0/2014,1/2015,2/2016,3/2017,4/2018,5/2019}
+  \node at (\x,0) {\(\t\)};
+\foreach \y/\sign/\a/\b in {-1/+/0/1,-2/-/1/0}{
+  \node[anchor=east] at (-.58,\y) {\(W_{\sign}\)};
+  \node at (0,\y) {\bits{0}};
+  \node[band,rounded corners=1pt,inner xsep=4pt] at (1,\y) {\bits{\a}};
+  \node[band,rounded corners=1pt,inner xsep=4pt] at (2,\y) {\bits{\b}};
+  \foreach \x/\v in {3/0,4/1,5/1} \node at (\x,\y) {\bits{\v}};}
+\draw[ink,thick] (2.5,.4)--(2.5,-2.5);
+\node at (1,-3) {tested inputs};
+\node at (4,-3) {lookahead};
+\end{tikzpicture}}
+
+The two records require different starts. Within each class the
+visitor may depend on the start. Proposition~\ref{pair} proves the claim.
+
+\subsection{The interchange theorem}\label{mainstatement}
+The \(921\) consecutive ones in~\eqref{records-eq} help exclude other
+visitors. Our main result keeps every run bounded as the common history grows.
+
+\termanchor{returns}Mark every copy of \bits{011}. A maximal string of consecutive
+copies forms a \emph{group}. The cut just before its first bit is an
+\emph{entrance}. A \emph{complete return} runs from one entrance
+to the next. Figure~\ref{returnfigure} shows its parts.
+
+Let \(r\) count the copies in the group and \(a\) the extra ones before the
+\emph{tail}~\(A\) made of pieces \bits{0} and \bits{01}. The complete return is
+\begin{equation}\label{return}
+  \copies{011}{r}\,\ones{a}\,A,\qquad r\ge1,\quad a\ge0.
+\end{equation}
+
+\panel{\label{returnfigure}One complete return. The second \bits{011}
+continues the group. The third begins the next group and lies outside
+the return. The tail \bits{001} has pieces \bits{0} and \bits{01}.}{%
+\begin{tikzpicture}[x=.83cm,y=1cm,font=\small]
+\foreach \l/\r in {0/3,3/6,7/8,8/10,10/13}
+  \draw[ink,rounded corners=2pt] (\l+.06,-.22) rectangle (\r-.06,.22);
+\foreach \b [count=\i from 0] in {0,1,1,0,1,1,1,0,0,1,0,1,1}
+  \node at (\i+.5,0) {\bits{\b}};
+\foreach \l/\r/\lab in {0/6/{group \(r=2\)},6/7/{\(a=1\)},7/10/{tail \(A\)},10/13/{lookahead}}
+  \draw[ink] (\l+.06,.31) -- ++(0,.1) -- node[above,text=black]{\lab} (\r-.06,.41) -- ++(0,-.1);
+\foreach \x/\lab in {0/entrance,10/next entrance}{
+  \draw[ink,thick] (\x,.28) -- (\x,-.68) node[below,text=black]{\lab};}
+\draw[ink,<->] (0,-.48) -- node[fill=white,text=black]{complete return} (10,-.48);
+\end{tikzpicture}}
+
+\noindent The part \(\ones{a}A\) is nonempty, since another immediate
+\bits{011} would extend the group. To see why the tail splits into the stated
+pieces, observe that after the extra ones each zero can
+have at most one following one before the next entrance. Conversely,
+any word of the form~\eqref{return} with these properties, followed
+by \bits{011}, gives a complete return. The first
+run of ones has length \(2+a\) if \(r=1\) and length two otherwise.
+\termanchor{gain}Compare the heights at the two entrances. If the second
+is higher, we call the return a \emph{gain}. If it is lower, we call
+the return a \emph{loss}.
+
+\termanchor{aligned}For a contact \(X_t=Y_s\), align cuts \(i,j\) by
+the number of remaining ticks, so \(t-i=s-j\). Both indices must be
+nonnegative. The \emph{gap} at aligned cuts is
+\begin{equation}\label{gap}
+ k=\bigl(o_s(x)-o_j(x)\bigr)-\bigl(o_t(n)-o_i(n)\bigr).
+\end{equation}
+We say that the visitor \emph{matches} at cut~\(i\) if an aligned
+cut~\(j\) exists and \(X_i+1=3^k(Y_j+1)\).
+A visitor \emph{misses the opening} if it has no match at any cut
+from zero through the end of the opening. The addition of one is
+natural on a run of ones, since \(T(u)+1=3(u+1)/2\) at each odd input.
+
+\begin{theorem}[Adjacent interchange]\label{main}
+Fix a real \(H>1\) and a finite list \(B\) of complete returns,
+possibly empty. For every sufficiently large integer \(m\) there are
+a finite \(H'>H\), an integer \(D\), and pairs of finite words with
+the following properties.
+
+For an unbounded set of lengths \(L\) the words begin with
+\[
+  \ones{m}\,\bits{01}\,\ones{P}\,\bits{0}\,\ones{Q}\,V_L\,\ones{q}
+  \qquad(P\ge2,\ Q\ge1,\ q\ge4).
+\]
+Here \(P,Q,q\) are fixed, and \(V_L\) comprises the first \(L\)
+bits of one infinite word. The opening is exactly \(m\) ones.
+Complete returns fill the interval from cut~\(m\) to the end \(z\)
+of this common part. Then come a gain \(\bits{0}\,\ones{a}\),
+the list \(B\) and a loss \(\bits{0}\,\ones{g}\,A\) ending at
+cut~\(t\), with \(a,g\ge4\). These endings are fixed throughout the
+family. They differ only by \bits{001} versus \bits{010} in the tail \(A\).
+
+For every pair of positive lifts, with \bits{011} as lookahead,
+the following assertions hold.
+\begin{enumerate}
+\item The first word gives first eligible contact at~\(t\).
+The second gives no eligible contact through~\(t\).
+\item Every eligible visitor at \(t\) on the first side misses
+the opening and matches at \(z\) with positive gap. At most \(D\)
+ticks separate its last value below the original start from contact.
+\item On either side \(X_i>n\) for \(\chainspacing 1\le i\le t\), and
+\(\chainspacing Hn\le X_i\le H'n\) for
+\(\chainspacing m\le i\le t\). Every run and every
+complete return has length at most \(D\) ticks.
+\item The entrance times, group lengths, first runs, return lengths,
+odd and even counts per return, and directions of change agree.
+At corresponding entrances, including \(t\), the differences between
+heights divided by their own starts tend uniformly to zero as the
+history length tends to infinity.
+\end{enumerate}
+\end{theorem}
+
+At \(t\) the lookahead specifies just the first copy of \bits{011}
+in the next group. Both classes contain arbitrarily large starts.
+As \(L\) varies the starts may change. No meeting between the two
+original paths is required.
+
+\subsection{Earlier work and the argument}\label{prior}
+Said Duran~\cite[Theorem~1]{said} gives late first meetings at
+every sufficiently large prescribed time, even at heights above a
+fixed multiple of the start. In that comparison there is no odd
+budget. The paired construction in~\cite[\S\S1--2]{paired}
+gives opposite decisions for certain starts differing by four.
+Their parity records already differ at the third input.
+The exclusions in~\cite[Theorem~1]{halvings} allow unrestricted
+elapsed time at the original odd budget. With a fixed number of
+terminal halvings the long final run there may also be fixed.
+The repeated part nevertheless grows in height relative to the start.
+
+Our question joins the late interchange to two uniform requirements.
+All positive lifts must give the stated decisions. The heights after
+the opening must remain in a fixed band even as the shared record
+lengthens. The bound on the time since a visitor was last below \(n\)
+connects these requirements. It lets us compare all the lifts by a
+finite collection of possible final paths.
+
+For the reduction from a successful tail to one adjacent move, read
+\S\ref{two} and \S\ref{adjacent} first. The long-run argument
+in \S\ref{longrun} then gives a direct route to the numerical pair in
+\S\ref{numerical}. The proof for unbounded histories uses the same
+long-run argument independently of that pair. In \Sec{history}
+a choice of finite blocks keeps the multipliers bounded.
+Sections~\ref{protection} and~\ref{last} use those blocks twice,
+first to exclude earlier contact, then to bound the last part of
+every visit. Section~\ref{construct} constructs a successful ending
+and completes the proof.
+
+\stephead{Use of generative AI}
+OpenAI Codex contributed to the mathematical investigation,
+formalization in Lean, computations, drafting and review.
+The \hyperref[ai]{author's statement} at the end of
+\Sec{conclusion} describes its role.
