@@ -1,6 +1,6 @@
 # Uniform growth of pruned 3x+1 trees
 
-**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25601108](https://doi.org/10.5281/zenodo.25601108) · [v1.1.1](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1)
+**Boleslav Bobčík** · [Zenodo · all versions · 10.5281/zenodo.25601108](https://doi.org/10.5281/zenodo.25601108) · [v1.1.1](https://doi.org/10.5281/zenodo.25610570) · [Signed release v1.1.1](https://github.com/bbobcik/math/releases/tag/conjecture-c-v1.1.1) · [Related research](../RELATED.md)
 
 [Manuscript](paper/conjecture-c.tex) · [Illustrated synopsis](synopsis/) · [Research story](origins/) · [Lean statements](../formal/Collatz/TreeStatement.lean)
 

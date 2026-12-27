@@ -1,5 +1,7 @@
 # Collatz
 
+[Related research across the Collatz problem](RELATED.md) · [Preprints and releases](../README.md#collatz)
+
 ## Uniform growth of pruned inverse trees
 
 How fast does a backward tree grow if we can choose a different root at each depth?

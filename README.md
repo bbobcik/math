@@ -8,6 +8,8 @@ Boleslav Bobčík · <bolek@bobcik.com> · [Public repository](https://github.co
 
 ## Collatz
 
+[Related Collatz research](collatz/RELATED.md) · [Counting conventions and results](collatz/)
+
 For each published paper, the all-versions DOI opens the latest Zenodo record.
 The version link opens the exact preprint listed below. The signed GitHub release also includes
 the illustrated synopsis, the research story and the files needed to
