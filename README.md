@@ -124,7 +124,7 @@ deadline for descent is 1, 4, 7 or 10 additional operations.
 
 ### A single adjacent interchange decides first contact in Collatz paths
 
-[Release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0) · [Build the three PDFs](collatz/interchange/#build-the-documents)
+[Zenodo · all versions · 10.5281/zenodo.25702162](https://doi.org/10.5281/zenodo.25702162) · [v1.0.0](https://doi.org/10.5281/zenodo.25702163) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0) · [Build the three PDFs](collatz/interchange/#build-the-documents)
 
 | Document | PDF | TeX |
 |---|---|---|

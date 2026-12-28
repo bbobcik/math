@@ -125,4 +125,4 @@ Runs have bounded length, and after a fixed opening the heights
 remain between two fixed multiples of the respective starts.
 A separate explicit pair places the interchange at ticks 2,015 and 2,016.
 
-[Release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0) · [Paper VII and companions](interchange/) · [Lean statements](interchange/verification/Interchange/Statements.lean) · [Verification guide](interchange/verification/) · [Review guide](interchange/REVIEW.md)
+[Preprint · all versions](https://doi.org/10.5281/zenodo.25702162) · [v1.0.0](https://doi.org/10.5281/zenodo.25702163) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0) · [Paper VII and companions](interchange/) · [Lean statements](interchange/verification/Interchange/Statements.lean) · [Verification guide](interchange/verification/) · [Review guide](interchange/REVIEW.md)

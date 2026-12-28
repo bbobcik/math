@@ -1,6 +1,6 @@
 # A single adjacent interchange decides first contact in Collatz paths
 
-**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VII · [Release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0)
+**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VII · [Zenodo · all versions · 10.5281/zenodo.25702162](https://doi.org/10.5281/zenodo.25702162) · [v1.0.0](https://doi.org/10.5281/zenodo.25702163) · [Signed release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0)
 
 | Document | PDF | TeX |
 |---|---|---|
