@@ -1,12 +1,12 @@
 # A single adjacent interchange decides first contact in Collatz paths
 
-**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VII · Unpublished draft v1.0.0
+**Boleslav Bobčík** · <bolek@bobcik.com> · Paper VII · [Release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0)
 
 | Document | PDF | TeX |
 |---|---|---|
-| A single adjacent interchange decides first contact in Collatz paths | Research paper · 27 pages | [Source](paper/interchange.tex) |
-| Two neighboring bits | Illustrated synopsis · 6 pages | [Source](synopsis/synopsis.tex) |
-| The last time below | Research story · 3 pages | [Source](origins/origins.tex) |
+| A single adjacent interchange decides first contact in Collatz paths | [Preprint · 27 pages](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/interchange-v1.0.0.pdf) | [Source](paper/interchange.tex) |
+| Two neighboring bits | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/interchange-synopsis-v1.0.0.pdf) | [Source](synopsis/synopsis.tex) |
+| The last time below | [Research story · 3 pages](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/interchange-origins-v1.0.0.pdf) | [Source](origins/origins.tex) |
 
 [Build the documents](#build-the-documents) · [Lean proofs and reproduction](verification/) · [Review guide](REVIEW.md)
 
@@ -78,9 +78,11 @@ The generated PDFs are ignored.
 * `synopsis/build/interchange-synopsis-v1.0.0.pdf`
 * `origins/build/interchange-origins-v1.0.0.pdf`
 
-The `prepare` target creates an unsigned set and a checksum list in
+The `prepare` target creates an unsigned set and checksums for the PDFs in
 `paper/build/interchange-v1.0.0/`. The builder refuses signed or linked
-outputs.
+outputs. The [release manifest](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/SHA256SUMS)
+also covers the sources in the tagged revision. See
+[Verify a release](../../README.md#verify-a-release).
 
 ## Verify the proofs
 

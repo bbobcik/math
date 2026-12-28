@@ -2,14 +2,14 @@
 
 ## Unreleased
 
-### A single adjacent interchange decides first contact in Collatz paths
+## [Interchange v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0) · 2026-12-28
 
-- Added the [Paper VII draft and companions](collatz/interchange/) on
+- Added the [Paper VII preprint and companions](collatz/interchange/) on
   opposite first-contact decisions after arbitrarily long common parity
   histories with bounded runs.
 - Included [Lean proofs](collatz/interchange/verification/) of the general
   theorem and a separate example at tick 2,016, with statement checks
-  and instructions for kernel replay.
+  and a [workflow](.github/workflows/interchange.yml) for builds and kernel replay.
 
 ## [Triple hits v1.0.0](https://github.com/bbobcik/math/releases/tag/triple-hits-v1.0.0) · 2026-12-28
 

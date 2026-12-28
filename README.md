@@ -124,13 +124,13 @@ deadline for descent is 1, 4, 7 or 10 additional operations.
 
 ### A single adjacent interchange decides first contact in Collatz paths
 
-**Unpublished draft v1.0.0** · [Build the three PDFs](collatz/interchange/#build-the-documents)
+[Release v1.0.0](https://github.com/bbobcik/math/releases/tag/interchange-v1.0.0) · [Build the three PDFs](collatz/interchange/#build-the-documents)
 
 | Document | PDF | TeX |
 |---|---|---|
-| A single adjacent interchange decides first contact in Collatz paths | Research paper · 27 pages | [Source](collatz/interchange/paper/interchange.tex) |
-| Two neighboring bits | Illustrated synopsis · 6 pages | [Source](collatz/interchange/synopsis/synopsis.tex) |
-| The last time below | Research story · 3 pages | [Source](collatz/interchange/origins/origins.tex) |
+| A single adjacent interchange decides first contact in Collatz paths | [Preprint · 27 pages](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/interchange-v1.0.0.pdf) | [Source](collatz/interchange/paper/interchange.tex) |
+| Two neighboring bits | [Illustrated synopsis · 6 pages](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/interchange-synopsis-v1.0.0.pdf) | [Source](collatz/interchange/synopsis/synopsis.tex) |
+| The last time below | [Research story · 3 pages](https://github.com/bbobcik/math/releases/download/interchange-v1.0.0/interchange-origins-v1.0.0.pdf) | [Source](collatz/interchange/origins/origins.tex) |
 
 Two parity records can agree for arbitrarily many steps and differ
 only by `001` versus `010`. In the first case a path from a smaller
