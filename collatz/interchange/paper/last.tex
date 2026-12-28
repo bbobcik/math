@@ -138,16 +138,16 @@ at most \(S\). The reverse implication is immediate, and the forward
 one uses the restart. The next lemma makes this test uniform over
 the lifts of each candidate, at the same waits for every candidate.
 
-\begin{lemma}\label{transfer}
+\begin{lemma}[Transfer between lifts]\label{transfer}
 For arbitrarily large \(L\), simultaneously for all words \(W\)
 of length at most \(b\), eligible contact at \(t\) either occurs on
 every lift through \(t\) or occurs on none.
 \end{lemma}
 \begin{proof}
-Put \(T_0=i_*+q+b\), \(A_0=2^{2(T_0+S)+3}\).
+Put \(T_0=i_*+q+b\), \(M_0=2^{2(T_0+S)+3}\).
 We may choose arbitrarily large \(L\) such that
 \begin{equation}\label{apart}
- \left|3^p/2^v-1\right|>1/A_0
+ \left|3^p/2^v-1\right|>1/M_0
  \quad\text{for all integers \(p\ge0\) and \(L-S\le v\le L+T_0\).}
 \end{equation}
 Indeed consider two consecutive disjoint intervals of this width.
@@ -155,8 +155,8 @@ Two failures at distinct exponents of two, separated by \(d>0\),
 would give, on dividing the ratios, an integer \(j>0\) with
 \[
  \chainspacing
- \frac{A_0-1}{A_0+1}\,2^d\le3^j\le
- \frac{A_0+1}{A_0-1}\,2^d .
+ \frac{M_0-1}{M_0+1}\,2^d\le3^j\le
+ \frac{M_0+1}{M_0-1}\,2^d .
 \]
 Since \(d\le2(T_0+S)+1\), this forces \(|3^j-2^d|<1\),
 contrary to parity. One whole interval is clear.
@@ -175,12 +175,12 @@ modulo \(3^{p(U)}\) by~\eqref{affine}, and the original budget gives
 \(p(V)\le p(U)\). Thus divisibility of \(2^sX_t-D(V)\) by
 \(3^{p(V)}\) persists.
 
-For large \(L\) we have \(A_0\,2^S<n\), \(3^S<X_t\) and
-\(A_0R(U)<n\) on every lift. These follow from
+For large \(L\) we have \(M_0\,2^S<n\), \(3^S<X_t\) and
+\(M_0R(U)<n\) on every lift. These follow from
 Corollary~\ref{asymptotic} and~\eqref{actual}, which gives
 \(R(U)\le t+1\). On the successful lift \(x<n\) and
-\(R(V)<2^S\), so \(\theta<1+1/A_0\). By~\eqref{apart},
-\(\theta<1-1/A_0\). Now~\eqref{transport} gives \(x<n\) on all
+\(R(V)<2^S\), so \(\theta<1+1/M_0\). By~\eqref{apart},
+\(\theta<1-1/M_0\). Now~\eqref{transport} gives \(x<n\) on all
 lifts. Also \(D(V)\le3^s< X_t\) by~\eqref{offsetbound}, so the
 new start is positive. Lemma~\ref{realization} gives the actual
 visitor with this word. All bounds used in the choice of \(L\)

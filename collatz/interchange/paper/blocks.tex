@@ -42,7 +42,7 @@ radii \(2^{13r}\) and \(2^{267r}\), respectively. Even allowing
 
 \begin{lemma}[Choice at the next scale]\label{upgrade}
 Join successive old blocks to length \(s\). We can condition on
-all three requirements below and retain~\eqref{parameters} at the
+all three tests below and retain~\eqref{parameters} at the
 new scale.
 \begin{enumerate}
 \item No positive start at most \(2^r\) realizes the new block.
@@ -56,7 +56,7 @@ ticks at some cut, including either boundary.
 \end{lemma}
 \begin{proof}
 Put \(\delta=\delta_j\). We bound the discarded mass in each
-requirement by \(2^{-r}\le\delta/30\), using \(2r\delta\ge5\).
+test by \(2^{-r}\le\delta/30\), using \(2r\delta\ge5\).
 For a particular word the first bit of each old block has
 conditional probability at most \(4/5\). The first discard therefore
 costs at most \(2^r(4/5)^{16r^4}\).
@@ -87,7 +87,7 @@ By Lemma~\ref{join} the joined distribution before conditioning
 has decrease at least \(\delta/5\). Discarding at most \(\delta/10\)
 leaves the required decrease \(\delta/10\) and more than the required
 first-bit mass. The last inequality in~\eqref{parameters} follows
-from \(s\ge10r\). Earlier requirements still hold within every old
+from \(s\ge10r\). Earlier tests still hold within every old
 block, with the actual preceding prefix used for its lists.
 \end{proof}
 
@@ -133,12 +133,14 @@ the gap at the indicated cut.}{%
 \end{tikzpicture}}
 
 \begin{proof}
-Round the start forward to the next multiple of \(r\). This costs
-less than \(r\) in gap. The trial is on the narrow list there.
-The second requirement of Lemma~\ref{upgrade} places it on the wide
-list at the next strictly later multiple of \(s\). The whole
-following block ends strictly before the first \(3s\) ticks have
-elapsed. Since~\eqref{escape} rules out \(k>\beta\), Test~3 would
+From cut~\(u\) advance to the first multiple~\(v\) of \(r\) at or
+after~\(u\). The gap can drop by at most \(v-u<r\), so the trial is
+on the narrow list at~\(v\).
+Test~2 of Lemma~\ref{upgrade} places it on the wide list at the next
+strictly later multiple of~\(s\). The following block ends no later
+than \(u+r+2s\). Since \(r<s\), even its far boundary precedes
+cut~\(u+3s\) and hence the end of the segment.
+Since~\eqref{escape} rules out \(k>\beta\), Test~3 would
 force the trial to be quiet for \(8r\)~ticks at some cut in that
 block, possibly at either boundary.
 
@@ -156,7 +158,7 @@ quietness.
 \end{proof}
 
 \begin{corollary}[Two consequences of scale]\label{asymptotic}
-For every fixed \(C>0\), the following assertions hold.
+Fix \(C>0\).
 \begin{enumerate}
 \item For all sufficiently large \(L\), every lift of \(V_L\)
 exceeds \(C(L+1)\). The same holds for the start of a word in

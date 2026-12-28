@@ -141,7 +141,7 @@ set aside.
 \node at (11.4,0) {\((3x+2)/8\)};
 \end{fig}
 
-Both words halve three times and use one odd input. Thus both
+Both words have three ticks and one odd input. Thus both
 multiply the starting value \(x\) by \(3/8\) in the final formula.
 But the added one in \(3x+1\) enters at different times. In
 \bits{001} it is halved once. In \bits{010} it is halved twice.
@@ -260,8 +260,9 @@ one success and rules out every tail with all \bits{01} pieces first,
 including the empty tail.
 
 Among the shortest successes take one minimizing the sum of the
-positions of its ones. Somewhere a piece \bits{0} must come just
-before a piece \bits{01}. Exchange these pieces.
+positions of its ones. Find the first \bits{01} that comes after
+a one-bit piece~\bits{0}. The preceding piece must be~\bits{0}.
+Exchange these two pieces.
 
 \begin{fig}
 \node at (0,0) {before};
@@ -274,8 +275,9 @@ before a piece \bits{01}. Exchange these pieces.
 \end{fig}
 
 The one moves one place to the left. If this new tail succeeded,
-it would beat the chosen minimum. So it fails. An earlier meeting on either side would still qualify one tick
-before the end, giving a shorter success.
+it would beat the chosen minimum. So it fails. On the original
+side an earlier meeting would give a shorter success. On the
+swapped side it would persist to the end and make that tail succeed.
 
 \key{No rule about the effect of every swap is needed. The chosen
 minimum forces this particular swap to change the decision.}
@@ -327,6 +329,6 @@ forever.
 \emph{A single adjacent interchange decides first contact in Collatz
 paths} and its supplement.}
 \key{Under my direction OpenAI Codex developed most arguments and
-calculations and drafted this guide. I take responsibility for the
-text.}\label{guideend}
+calculations and drafted this guide. Claude (Opus) reviewed it.
+I take responsibility for the text.}\label{guideend}
 \end{document}

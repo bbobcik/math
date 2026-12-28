@@ -30,7 +30,7 @@ Here are two records that agree for \(2014\) ticks. Put
  W_+ &= W_0\,C\,\bits{001}, \qquad W_- = W_0\,C\,\bits{010}.
 \end{aligned}
 \end{equation}
-Reversing the last two parities preserves the counts of \(1589\)
+Interchanging the last two parities preserves the counts of \(1589\)
 odd and \(427\) even inputs. We prescribe three more bits \bits{011}
 as \emph{lookahead} to mark the boundary. They enter neither count.
 Every lift of \(W_+\bits{011}\) has first eligible contact at tick~\(2016\).
@@ -113,7 +113,7 @@ natural on a run of ones, since \(T(u)+1=3(u+1)/2\) at each odd input.
 \begin{theorem}[Adjacent interchange]\label{main}
 Fix a real \(H>1\) and a finite list \(B\) of complete returns,
 possibly empty. For every sufficiently large integer \(m\) there are
-a finite \(H'>H\), an integer \(D\), and pairs of finite words with
+a real \(H'>H\), an integer \(D\), and pairs of finite words with
 the following properties.
 
 For an unbounded set of lengths \(L\) the words begin with
@@ -144,15 +144,17 @@ complete return has length at most \(D\) ticks.
 \item The entrance times, group lengths, first runs, return lengths,
 odd and even counts per return, and directions of change agree.
 At corresponding entrances, including \(t\), the differences between
-heights divided by their own starts tend uniformly to zero as the
-history length tends to infinity.
+heights divided by their own starts tend to zero uniformly over all
+lifts as \(L\) tends to infinity through the chosen set of lengths.
 \end{enumerate}
 \end{theorem}
 
 At \(t\) the lookahead specifies just the first copy of \bits{011}
 in the next group. Both classes contain arbitrarily large starts.
 As \(L\) varies the starts may change. No meeting between the two
-original paths is required.
+original paths is required. The construction uses very long fixed runs.
+For example, Proposition~\ref{safe} takes \(Q=3r_1=48\cdot4800^5\)
+by~\eqref{sizes}. The pair in~\eqref{records-eq} is much shorter.
 
 \subsection{Earlier work and the argument}\label{prior}
 Said Duran~\cite[Theorem~1]{said} gives late first meetings at
@@ -185,7 +187,7 @@ every visit. Section~\ref{construct} constructs a successful ending
 and completes the proof.
 
 \stephead{Use of generative AI}
-OpenAI Codex contributed to the mathematical investigation,
-formalization in Lean, computations, drafting and review.
-The \hyperref[ai]{author's statement} at the end of
-\Sec{conclusion} describes its role.
+OpenAI Codex contributed to the mathematics, Lean proofs,
+calculations, writing and review. Claude (Opus) independently
+reviewed the paper. See the \hyperref[ai]{author's statement}
+in \Sec{conclusion}.

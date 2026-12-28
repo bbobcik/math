@@ -1,6 +1,6 @@
 \section{The interchange at tick 2016}\label{numerical}
 
-\begin{proposition}\label{pair}
+\begin{proposition}[The two records at tick 2016]\label{pair}
 Take any positive lifts of \(W_+\bits{011}\) and \(W_-\bits{011}\)
 from~\eqref{records-eq}. On each path \(X_i>n\) for \mbox{\(\chainspacing 1\le i\le2016\)}
 and \(X_{2016}>2^{502}n\). The first path has first eligible contact
@@ -38,14 +38,12 @@ bounds in Proposition~\ref{pair}.
 
 Up to \(F\) there are \(634\) ones and \(360\) zeros.
 After the \(921\) ones there are at most \(67\) further zeros.
-This explains the choice
-\[
- 921=2\cdot360+3\cdot67 .
-\]
-Lemma~\ref{matching} therefore forces a match at \(Z\) for every
-eligible visitor to any of the three cuts below. Apply
-Lemma~\ref{decode} for every trial weight from zero through the
-indicated length, inclusive.
+We chose \mbox{\(921=2\cdot360+3\cdot67\)} to meet~\eqref{cap}.
+At each of the three endpoints, Lemma~\ref{matching} forces
+every eligible visitor to match at~\(Z\).
+
+For each suffix, apply Lemma~\ref{decode} to every weight from
+zero through its length.\nopagebreak
 \begin{center}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
@@ -107,7 +105,7 @@ working backwards gives both power inequalities in~\eqref{scoreineq}
 and \(\sigma(a)>0\). The seven entries above then imply \(a\ge17\).
 In particular the eleven-step calculation imposes no deadline.
 
-\begin{lemma}\label{nofront}
+\begin{lemma}[Exclusion at tick 994]\label{nofront}
 There is no arrival at \(F\) from a positive \(x<n\) using at
 most \(634\) odd ticks.
 \end{lemma}
@@ -132,15 +130,16 @@ By~\eqref{allowance} the removed part gives
 \mbox{\(\chainspacing 16(y+1)\le81(x+1)\le81n\)}. In particular \(y<X-1\).
 We must have \(l=989\), whence \(17\le a\le35/2\) and \(a=17\).
 It follows that \(2y=X\). But \(X\equiv-1\pmod3\), giving
-\(y\equiv1\pmod3\). The last discarded input was odd, and its
-successor must be \(2\pmod3\).
+\(y\equiv1\pmod3\). Yet \(y\) is the successor of the last
+discarded odd input, so \(y\equiv2\pmod3\).
 \end{proof}
 
 \subsection{Excluding all nonpositive shifts}\label{nolow}
 A match with shift \(-d\), where \(d\ge0\), requires an arrival
 at \(3^d(Z+1)-1\) using at most \(1555+d\) odd ticks.
-Here \(1555=634+921\). Its duration is at least \(921\)
-by~\eqref{allowance}, since \(x<n<F\).
+Here \(1555=634+921\). A visit lasting fewer than \(921\) ticks
+would use at most \(921\) odd inputs. By~\eqref{allowance} and
+Lemma~\ref{ones} this would give \(\chainspacing 3^d(F+1)\le x+1<F+1\).
 
 Let \(Y\) be the visitor value \(921\) ticks before that arrival.
 If these ticks contain \(f\) even inputs, put \(k=d+f\).
@@ -207,9 +206,9 @@ This excludes every nonpositive shift.
 We can now pay for shift \(12\) in the second row of the suffix table.
 Indeed \(2^{921}\le F+1\) by Lemma~\ref{ones}, and
 \(3^{630}<400\cdot2^{990}\) gives \(F+34<400(X+34)\).
-Substitution of~\eqref{reference} gives \(3(F+1)<8192n\),
-since \(X+34\ge2^{990}\). Both these starts lie strictly between
-zero and \(n\).
+By~\eqref{reference}, \(16(X+34)=81n+609\), so \(X+34\ge2^{990}\)
+forces \(n>21\). Thus \(\chainspacing 3(F+1)<75(81n+609)<8192n\).
+Both starts below lie strictly between zero and~\(n\).
 \[
   x=\frac{F+1}{2^{12}}-1,\qquad
   T(x)=\frac{3(F+1)}{2^{13}}-1 .

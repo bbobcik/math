@@ -123,17 +123,24 @@ to the pinned dependencies and their compiled library cache.
 
 ```sh
 export LEAN_NUM_THREADS=2
+lake exe cache get
 lake --no-cache build Interchange:elabArts
 lake env lean -DautoImplicit=false -DwarningAsError=true -o .lake/build/lib/lean/Check.olean Check.lean
 lake env leanchecker -v Collatz Interchange Check
 ```
 
 [Check.lean](Check.lean) imports the [public library](Interchange.lean)
-and prints types, definitions and axiom dependencies. In this draft the
+and prints types, definitions and axiom dependencies. The
 two main declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 The last command replays the compiled proofs of the paper, its local
 Collatz imports and the consumer against the pinned external dependencies.
-The isolated replay of this draft covered 91 modules.
+The isolated replay for v1.0.0 covered 91 modules.
+
+The [GitHub workflow](../../../.github/workflows/interchange.yml) fetches
+only the required part of the mathlib cache. It builds the proofs and runs
+`Check.lean` on pushes and pull requests that touch the verification
+sources, the shared Collatz modules or the workflow. A manual run also
+performs the kernel replay.
 
 The consumer defines the iteration again, reads the bits by index and
 sums odd indicators from each origin. It expresses first contact as a

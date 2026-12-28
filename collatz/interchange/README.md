@@ -94,6 +94,8 @@ location when reproducing the proofs.
 
 Under the author's direction OpenAI Codex developed most arguments and
 calculations, wrote the Lean proofs, drafted the texts and reviewed the
-evidence. See the [author's statement in §11](paper/status.tex).
+evidence. Claude (Opus) independently reviewed the arguments and
+reproduced the finite calculations from the text.
+See the [author's statement in §11](paper/status.tex).
 
 [CC BY 4.0 for documents and illustrations, MIT for code](../../LICENSE.md).

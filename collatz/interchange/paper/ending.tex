@@ -15,7 +15,7 @@ Put
 Here \(g\ge4\) is still to be chosen. The tail \(A\) may be empty.
 
 \subsection{An obstruction from the first zero}
-\begin{lemma}\label{obstruct}
+\begin{lemma}[First zero]\label{obstruct}
 If \(R(W)\le8\cdot2^c\), the word \(\bits{0}\,\ones{a}W\)
 admits no positive shift.
 \end{lemma}
@@ -29,8 +29,8 @@ By~\eqref{shifted}, the same numerator equals
 \[
  2(3^a-2^a)3^{p(W)}+2^{a+1}D(W)+3^v-3^p .
 \]
-Each pair of ones gains a factor \(9/4>2\), and five extra pairs
-give \((9/4)^5>16\). Hence \(2^{a+1}R(W)<3^a\).
+Each pair of ones gains a factor \(9/4>2\). The five extra pairs
+give \((9/4)^5>16\), leaving room to spare in \(2^{a+1}R(W)<3^a\).
 The displayed numerator is strictly less than \(2\cdot3^p+3^v\).
 This is impossible, since \(v\ge5\) gives \(6\cdot2^v\le3^v\)
 and \(3^v\ge3\cdot3^p\).
@@ -45,7 +45,7 @@ follows from~\eqref{affine}. We have \(R(B)<2^c\) and
 \(R\bigl(L(A)\bigr)\le7\) suffices to exclude a positive shift
 for \(S(A)\). The choice of \(a\) pays for these two bounds.
 
-\begin{lemma}\label{fall}
+\begin{lemma}[Slope of the final return]\label{fall}
 If \(S(A)\) admits a positive shift, then \(\mu\bigl(L(A)\bigr)<1\).
 \end{lemma}
 \begin{proof}
@@ -92,16 +92,17 @@ Original & Visitor & \(k'\) & \(2b'\)\\
 Use the second row only when \(k\ge1\). Whenever both rows for an
 original bit are available, exactly one gives an integral \(b'\).
 
-\begin{lemma}\label{equalclose}
+\begin{lemma}[Closing a zero gap]\label{equalclose}
 From \(k=0\) and \(b>0\) there is a closing tail with \(r\) ones
 satisfying \(3\cdot4^r\le4\cdot3^r b\).
 \end{lemma}
 \begin{proof}
 For even \(b\), halve on both sides. For odd \(b\), write
-\(3b+1=2^t(2u+1)\), with \(t\ge1\). Use
-\(\zeros{t}\,\bits{1}\) against \(\bits{1}\,\zeros{t}\).
-Direct substitution in~\eqref{closes} gives the new pair \((0,u)\).
-The original block consists of \(t-1\) single zeros and a final
+\(3b+1=2^j(2u+1)\), with \(j\ge1\). Use
+\(\zeros{j}\,\bits{1}\) against \(\bits{1}\,\zeros{j}\).
+The first tick would make the gap negative, outside the table's
+domain. Substituting the whole blocks in~\eqref{closes} gives
+the new pair~\((0,u)\). The original block consists of \(j-1\) single zeros and a final
 piece \bits{01}. Since \(4u<3b\), induction applies when \(u>0\).
 When \(u=0\), the empty continuation closes the pair and the single
 one already satisfies the bound.
@@ -116,15 +117,15 @@ Consequently Lemma~\ref{equalclose} gives a closing tail with
  3\cdot4^r\le 4\cdot3^r\frac{b-1+3^k}{2^k}.
 \end{equation}
 
-\begin{lemma}\label{saver}
-Start with \(k_0=k\ge0\) and \(b_0=b>1\). At each tick the original
-bit is \bits{1}. Choose the visitor bit that keeps the next value of~\(b\)
-integral. After \(i\) ticks denote the resulting pair by~\((k_i,b_i)\)
-and put \(u_i=b_i-1\). There are arbitrarily large \(g\) for which
+\begin{lemma}[Reducing the cost of closure]\label{saver}
+Start with \(k_0\ge0\) and \(b_0>1\). At each tick the original bit
+is \bits{1}. Choose the visitor bit that keeps \(b\) integral.
+After \(i\) ticks write the pair as \((k_i,b_i)\) and put
+\(u_i=b_i-1\). For arbitrarily large \(g\) the quantity
 \[
  \frac{u_g+3^{k_g}}{2^{k_g}}\left(\frac23\right)^g
 \]
-is as small as desired.
+can be made as small as desired.
 \end{lemma}
 \begin{proof}
 Write \(u=b-1\) at the current tick. At a visitor one,
@@ -143,7 +144,7 @@ since each such step removes one factor of two. This gives as many
 reductions by \(5/6\) as required.
 \end{proof}
 
-\begin{proposition}\label{exits}
+\begin{proposition}[Separating the endings]\label{exits}
 Given any lower bound for the shift, we can choose \(g\ge4\), a
 tail \(A_*\) and a positive \(d\in\mathcal D\bigl(S(A_*)\bigr)\)
 at least that large. With \(r_*=p(A_*)\), no sorted tail
@@ -168,7 +169,9 @@ decreases while the difference exceeds one. The table therefore
 applies throughout, leaving \(b>1\) at the start of the final run.
 
 Apply Lemma~\ref{saver} until the displayed quantity there is at most
-\(2^{-\ell(B)-1}\) and \(g\ge4\). By~\eqref{exitcost} we can close
+\(2^{-\ell(B)-1}\) and \(g\ge4\). This choice leaves a factor
+\(2^{\ell(B)}\) to spare in the estimate for sorted tails.
+By~\eqref{exitcost} we can close
 with a tail \(A_*\) satisfying
 \begin{equation}\label{tailcap}
  3\cdot4^{r_*}\,2^{\ell(B)+1+g}\le4\cdot3^{r_*}\,3^g .
@@ -180,7 +183,7 @@ Thus, by~\eqref{offsetlaw} and~\eqref{tailcap},
 \chainspacing
  R\bigl(L(A)\bigr)
  < 2+2(4/3)^r\,2^{g+1}/3^g
- \le 2+8/3 < 7 .
+\le 2+8/3 < 7 .
 \]
 Lemma~\ref{obstruct} excludes every positive shift, as required.
 \end{proof}

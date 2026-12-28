@@ -1,0 +1,47 @@
+name: Verify first contact in Collatz paths
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - '.github/workflows/interchange.yml'
+      - 'collatz/formal/Collatz/**'
+      - 'collatz/interchange/verification/**'
+      - '!**/*.md'
+  pull_request:
+    paths:
+      - '.github/workflows/interchange.yml'
+      - 'collatz/formal/Collatz/**'
+      - 'collatz/interchange/verification/**'
+      - '!**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  interchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '2'
+    defaults:
+      run:
+        working-directory: collatz/interchange/verification
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+      - name: Fetch compiled dependencies for the paper and its shared imports
+        run: |
+          mapfile -t modules < <(awk '/^(public )?import Mathlib\./ {print $NF}' \
+            Interchange/*.lean ../../formal/Collatz/{Tick,LeafParity,InverseTree,ParityPaths,Preimages,Residues,WeightedTree}.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+      - name: Build the proofs and finite certificates
+        run: lake --no-cache build Interchange:elabArts
+      - name: Check both statements and report their axiom dependencies
+        run: lake env lean -DautoImplicit=false -DwarningAsError=true -o .lake/build/lib/lean/Check.olean Check.lean
+      - name: Replay all local proofs against the pinned imports
+        if: github.event_name == 'workflow_dispatch'
+        run: lake env leanchecker -v Collatz Interchange Check

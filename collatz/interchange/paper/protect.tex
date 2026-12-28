@@ -25,8 +25,8 @@ in~\eqref{contact} gives the inequality in~\eqref{forbidden}.
 
 \subsection{The cost of a zero}\label{charges}
 For the comparison in~\eqref{forbidden} align \(s\) with \(z\).
-At cut \(i\) the other clock reads \(j=i+s-z\).
-We use the comparison only when \(j\ge0\). Put
+\termanchor{present}At cut~\(i\) the visitor is \emph{present} if its
+aligned index \(j=i+s-z\) is nonnegative. At such cuts put
 \begin{equation}\label{saving}
  \sigma=o_s(x)-o_z(n)-d,\qquad
  k_i=o_i(n)-o_j(x)+\sigma .
@@ -80,7 +80,7 @@ is at most \(3^{o_i(n)}(x+1)/2^{o_i(n)-k_i}\). The denominator
 is at least \(2^{i+1}\). Compare with \(X_i+1\ge G_i(n+1)\).
 
 \subsection{Approach to a nonpositive gap}
-\begin{lemma}\label{approach}
+\begin{lemma}[Approach to the endpoint]\label{approach}
 Suppose a visitor is present at \(N\), with \(k_N\le0\) and
 \(|w_N|\le1\). At every cut in \(V_L\) where it is present we have
 \(k_i<K\). At any such cut with \(k_i\ge-K\) we also have
@@ -111,7 +111,7 @@ Lemma~\ref{crossing} gives a contradiction.
 
 Now start at any present cut with gap at least \(-K\), and use
 the same stopping rule, allowing an immediate stop. Length at
-least \(3r_3\) would give the second contradiction again. Applying
+least \(3r_3\) again contradicts Lemma~\ref{crossing}. Applying
 \eqref{bill} to the shorter interval proves~\eqref{fixedprice}.
 \end{proof}
 
@@ -155,8 +155,8 @@ Suppose~\eqref{forbidden} holds. The visitor is present at \(N\),
 since even \(q\) odd steps from \(x<n\) would fall short of
 \(X_z\) by Lemma~\ref{ones}. Lemma~\ref{prices} on the last \(q\)
 ones gives the hypotheses of Lemma~\ref{approach}. Thus the gap
-is less than \(K\) in the history. Going back as far as \(m\)
-adds at most two to this upper bound, since only the two original
+is less than \(K\) at every present cut in the history. Going back
+to earlier present cuts as far as \(m\) adds at most two, since only the two original
 zeros of \(C_0\) can decrease the gap in forward time.
 
 At each present cut from \(m\) to \(N\),~\eqref{bill} gives

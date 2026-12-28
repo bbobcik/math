@@ -22,8 +22,8 @@ The two uses of~\eqref{cap} are worth distinguishing. If the word
 from \(n\) to \(N\) has \(h\) ones and \(J_0\) zeros, the first
 inequality follows from~\eqref{affine} and \(x+1\le n\).
 Alternatively we may begin at the visitor's last value below \(n\)
-and use a bound for the remaining odd count. In this application
-\(J_0=h\) suffices when \(x<N\). The match is a statement about
+and bound the remaining odd count. For this restart in
+Corollary~\ref{positive}, \(J_0=h\) suffices since \(x<N\). The match is a statement about
 the actual suffix of the visitor in both cases.
 
 \subsection{The negative comparison}\label{negative}
@@ -69,11 +69,13 @@ Suppose first \(y\ge2^lb\). By the shifted formula,
   2^l(H_1+1)\ge 3^{p_1}(y+1)\ge 2^lU+3^{p_1}.
 \]
 It follows from~\eqref{isobounds} that \(C3^{p_1}\le2^lA_1\).
-Multiplying by \(b\) contradicts~\eqref{isoprice}, since \(A_1>0\).
+This forces \(A_1>0\). Multiplying by \(b\) now gives
+\(\chainspacing CU\le yA_1<(y+1)A_1\), contrary to~\eqref{isoprice}.
 
 Otherwise put \(a=2^lb-y>0\). By Lemma~\ref{realization},
-the path from \(-a\) has the same bits and ends at \(H_1-U=-r\)
-with \(1\le r\le R_1\). Suppose \(r>1\). Magnitude one is fixed,
+the path from \(-a\) has the same bits and ends at \(H_1-U=-r\).
+Since \(T\) preserves negativity, \(r\ge1\), and~\eqref{isobounds}
+gives \(r\le R_1\). Suppose \(r>1\). Magnitude one is fixed,
 so all prior magnitudes exceed one. Multiplying~\eqref{potentialstep}
 along the path gives \(8^{p_1}Q(a)\le4^l\,9r^2\).
 Also \(4(y+a)\le3a(y+1)\) since \(a\ge2\) and \(y\ge1\). Hence
@@ -98,7 +100,7 @@ Since \(q\ge3e\), we have \(3^e2^q\le3^q\), contradicting \(x<N\).
 
 Let \(Y\) be the visitor height just before the last \(\ell(W)\)
 ticks. Denote their word by \(V\), with \(v=p(V)\) and \(f=e(V)\).
-The gap and the remaining exponent are
+Since \(v\le p+e\) and \(q\ge3e\), we have
 \[
 \chainspacing
   d=v-p,\qquad m_1=q-d=q+f-e\ge0.

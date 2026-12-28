@@ -43,7 +43,8 @@ identities in~\eqref{affine} gives
 We also use the offsets \(R(W)=D(W)/3^p\) and \(A(W)=P(W)/3^p\).
 Prepending \bits{0} or \bits{1} to the word~\(W\) gives
 \(A(\bits{0}W)=1+2A(W)\) or \(A(\bits{1}W)=2A(W)/3\), respectively.
-Consequently
+Induction gives the bounds on \(A(W)\) below. For \(R(W)\) use
+\(R(W)=A(W)+1-1/\mu(W)\) from~\eqref{shifted} and \(D(W)\ge0\).
 \begin{equation}\label{offsetbound}\chainspacing
  0\le A(W)\le 2^e-1,\qquad 0\le R(W)<2^e .
 \end{equation}

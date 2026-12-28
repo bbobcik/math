@@ -11,7 +11,7 @@ input leaves the legal piece \bits{0}.
 Assume that all positive lifts are observed through the tested cut
 and that for each allowed tail the decision is the same on every lift.
 Suppose some tail succeeds and every allowed tail of the form
-\(\copies{01}{r}\,\zeros{z}\) fails, including the empty tail.
+\(\copies{01}{r}\,\zeros{f}\) fails, including the empty tail.
 There are two allowed tails differing only by \bits{001} versus
 \bits{010}. On the first side every lift has first eligible contact
 at the endpoint. On the second side every lift has no eligible contact
@@ -23,7 +23,7 @@ of the ones in the tail. The tail is nonempty. If contact occurred one
 tick earlier, dropping the last bit would give a shorter success.
 Lemma~\ref{extension} excludes every earlier contact as well.
 
-The chosen tail cannot have the form \(\copies{01}{r}\,\zeros{z}\).
+The chosen tail cannot have the form \(\copies{01}{r}\,\zeros{f}\).
 Thus at least one copy of \bits{01} occurs after a one-bit piece~\bits{0}.
 Take the first such copy. The piece immediately before it must be
 \bits{0}. Interchange these two pieces.
@@ -52,7 +52,7 @@ The common word in Lemma~\ref{move} will have the form
 Here \(C_0\) is fixed, \(V_L\) is a prefix of length \(L\) of one
 infinite parity word, and \(q,a,g\) are fixed before the final
 choice of \(L\). The cut \(z\) follows the displayed \(\ones{q}\).
-The prescribed string may continue a run already in progress.
+If \(V_L\) ends in \bits{1}, these \(q\) ones extend its final run.
 
 Three facts are needed. First, the common history must exclude
 earlier contact and render all nonpositive shifts at \(z\)
